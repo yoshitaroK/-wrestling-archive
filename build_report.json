@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-29T18:51:24+09:00",
+ "built_at": "2026-11-29T18:56:18+09:00",
  "as_of": "2026-11-29",
  "video_count": 3392,
  "raw_count": 3392,
@@ -26,9 +26,9 @@
   "wre-2026-other-d6636195-0930"
  ],
  "events_with_videos": 221,
- "previous_video_count": 3388,
+ "previous_video_count": 3392,
  "missing_from_previous": [],
- "new_since_previous": 4,
+ "new_since_previous": 0,
  "unavailable_now": [
   "xKG3ZxG6klM",
   "x1DJCCY2U1Q"
@@ -37,9 +37,9 @@
  "translation": {
   "total": 3516,
   "translated": 3516,
-  "new": 4,
+  "new": 0,
   "pending": 0,
-  "chars_used": 164,
+  "chars_used": 0,
   "error": "",
   "name_fixed": 0,
   "name_suspects": 8,
@@ -392,6 +392,7 @@
    "自由ケ丘学園高教",
    "自衛隊",
    "至学館大",
+   "試合の配信(YouTube)",
    "誠光",
    "警視庁",
    "近大",
