@@ -1,21 +1,21 @@
 {
- "built_at": "2026-11-29T10:56:56+09:00",
+ "built_at": "2026-11-29T18:51:24+09:00",
  "as_of": "2026-11-29",
- "video_count": 3388,
- "raw_count": 3388,
+ "video_count": 3392,
+ "raw_count": 3392,
  "duplicate_ids_removed": 0,
  "link_counts": {
   "livedate": 178,
+  "derived": 306,
   "matched": 2453,
   "unmatched": 191,
   "manual": 42,
-  "derived": 302,
   "candidate": 193,
   "series_only": 29
  },
  "overrides_applied": 42,
  "master_events": 445,
- "derived_events": 41,
+ "derived_events": 42,
  "event_dates_applied": [
   "x-olympics-2024-05-23",
   "x-world-championships-2021-10-05",
@@ -25,21 +25,21 @@
   "x-kansai-camp-2023-03-12",
   "wre-2026-other-d6636195-0930"
  ],
- "events_with_videos": 220,
+ "events_with_videos": 221,
  "previous_video_count": 3388,
  "missing_from_previous": [],
- "new_since_previous": 0,
+ "new_since_previous": 4,
  "unavailable_now": [
   "xKG3ZxG6klM",
   "x1DJCCY2U1Q"
  ],
  "from_other_channels": 277,
  "translation": {
-  "total": 3512,
-  "translated": 3512,
-  "new": 0,
+  "total": 3516,
+  "translated": 3516,
+  "new": 4,
   "pending": 0,
-  "chars_used": 0,
+  "chars_used": 164,
   "error": "",
   "name_fixed": 0,
   "name_suspects": 8,
@@ -336,9 +336,9 @@
   "warnings": []
  },
  "en": {
-  "pages": 1854,
+  "pages": 1855,
   "names": 640,
-  "machine_translations": 3512,
+  "machine_translations": 3516,
   "missing_names": [
    "1偵戦大",
    "KeePer技研",
