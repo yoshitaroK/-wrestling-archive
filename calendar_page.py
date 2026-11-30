@@ -218,6 +218,7 @@ CAL_CSS = """
 .lg.vid::before{background:var(--pink)}.lg.sch::before{background:#5b8def}.lg.can::before{background:#6b6a73}
 .lg.held::before,.dots i.held{background:transparent;box-shadow:inset 0 0 0 2px var(--ink2)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line);gap:1px}
+.cal-grid .cal-row{display:contents}
 .cal-grid .wd{background:var(--bg2);text-align:center;font-size:12px;color:var(--ink3);padding:6px 0}
 .cal-grid .wd.sun{color:#ff6a8a}.cal-grid .wd.sat{color:#7aa6ff}
 .cal-grid .day{background:var(--surface);min-height:104px;padding:5px;display:flex;flex-direction:column;gap:3px;cursor:pointer;border:0;text-align:left;font:inherit;color:inherit}
@@ -265,7 +266,7 @@ CAL_CSS = """
 }
 """
 
-CAL_VER = "2"
+CAL_VER = "3"
 SCRIPT_TAG = f'<script src="/assets/calendar.js?v={CAL_VER}"></script>'
 
 CAL_JS = r"""(function(){
@@ -296,10 +297,14 @@ CAL_JS = r"""(function(){
     title.textContent = t("ym", {y: y, m: m + 1});
     history.replaceState(null, "", "#" + y + "-" + pad(m + 1));
     var html = "", wd = T.wd;
-    for (var i = 0; i < 7; i++) html += '<div class="wd' + (i === 0 ? " sun" : i === 6 ? " sat" : "") + '">' + wd[i] + '</div>';
+    // 曜日の見出しと1週ごとに role="row" で囲む(読み上げで表として読めるように。見た目は CSS の display:contents で今の7列のまま)
+    html += '<div class="cal-row" role="row">';
+    for (var i = 0; i < 7; i++) html += '<div class="wd' + (i === 0 ? " sun" : i === 6 ? " sat" : "") + '" role="columnheader">' + wd[i] + '</div>';
+    html += '</div>';
     var first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
     var weeks = Math.ceil((first.getDay() + new Date(y, m + 1, 0).getDate()) / 7);
     for (var k = 0; k < weeks * 7; k++){
+      if (k % 7 === 0) html += '<div class="cal-row" role="row">';
       var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + k), ds = ymd(d), out = d.getMonth() !== m;
       var evs = out ? [] : onDay(ds);
       var cls = "day" + (out ? " out" : "") + (ds === today ? " today" : "") + (ds === sel ? " sel" : "") +
@@ -310,7 +315,8 @@ CAL_JS = r"""(function(){
       }).join("");
       if (evs.length > 3) chips += '<span class="cal-more">' + t("more", {n: evs.length - 3}) + '</span>';
       var dots = '<span class="dots">' + evs.slice(0, 4).map(function(x){ return '<i class="' + kind(x) + '"></i>'; }).join("") + '</span>';
-      html += '<div class="' + cls + '" data-d="' + ds + '"' + (out ? "" : ' role="gridcell" tabindex="0" aria-label="' + t("cell", {m: d.getMonth() + 1, d: d.getDate(), n: evs.length}) + '"') + '><span class="dn">' + d.getDate() + '</span>' + chips + dots + '</div>';
+      html += '<div class="' + cls + '" data-d="' + ds + '"' + ' role="gridcell"' + (out ? "" : ' tabindex="0" aria-label="' + t("cell", {m: d.getMonth() + 1, d: d.getDate(), n: evs.length}) + '"') + '><span class="dn">' + d.getDate() + '</span>' + chips + dots + '</div>';
+      if (k % 7 === 6) html += '</div>';
     }
     grid.innerHTML = html;
     renderList();
