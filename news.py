@@ -639,8 +639,8 @@ NEWS_CSS = """
 .nw-fig img{display:block;width:100%;height:auto;border-radius:6px;background:var(--surface-2)}
 .nw-fig figcaption{margin-top:6px;font-size:12px;color:var(--ink3);text-align:right}
 .nw-body p{margin:0 0 1.2em}
-.nw-body a{color:var(--link);text-decoration:none}
-.nw-body a:hover{text-decoration:underline}
+.nw-body a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nw-body a:hover{text-decoration-thickness:2px}
 .nw-body h2{font-size:17px;line-height:1.5;margin:1.8em 0 .7em;padding-left:10px;border-left:4px solid var(--pink)}
 .nw-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px;margin:0 0 1.2em}
 .nw-tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px;line-height:1.6}
