@@ -1188,6 +1188,9 @@ def series_page(s, ctx):
                 desc += f" Latest: {fmt_range(last.get('start'), last.get('end'))}" + (f", {N(last.get('venue'))}." if last.get("venue") else ".")
         elif total:
             desc = f"{i18n.plural(total, 'stream/video', 'streams/videos')} from the {name}, organized by year. {span + ', ' if span else ''}{i18n.plural(len(with_v), 'edition')}."
+            if not s.get("master") and len(with_v) > 1:
+                lv = max(with_v, key=lambda x: (x["year"], x.get("start") or ""))
+                desc += f" Latest: the {lv['year']} edition ({i18n.plural(lv['n'], 'video')})."
         else:
             desc = f"Editions, photos and links for the {name}. No videos yet."
         if name != s["name"] and len(desc) < 150:
@@ -1201,7 +1204,16 @@ def series_page(s, ctx):
             if feat_dated:
                 desc += f"最新は{fmt_range(last.get('start'), last.get('end'))}" + (f"、{last['venue']}。" if last.get("venue") else "。")
         elif total:
-            desc = f"{s['name']}の配信動画{total}本を開催年ごとに掲載。{span + '、' if span else ''}{len(with_v)}開催回。"
+            # マスター未収録の大会(動画から作った大会)。日付は推定なので入れず、区分・国内/海外・最新の回の年と本数を足す
+            kind = "・".join(g for g in (s.get("groups") or []) if g not in ("未確認", "一般"))
+            where = {"国内": "国内", "海外": "海外"}.get(s.get("scope") or "", "")
+            desc = (f"{s['name']}{'' if 'レスリング' in s['name'] else '(レスリング)'}の配信動画{total}本を開催年ごとに掲載。"
+                    f"{span + '、' if span else ''}{len(with_v)}開催回。")
+            if kind or where:
+                desc += f"{where}の" * bool(where) + f"{kind}の" * bool(kind) + "大会。"
+            if len(with_v) > 1:
+                lv = max(with_v, key=lambda x: (x["year"], x.get("start") or ""))
+                desc += f"最新は{year_label(lv['year'])}の回(動画{lv['n']}本)。"
         else:
             # 配信動画がまだない大会(写真・アルバムや結果のリンクだけの開催回がある)
             desc = f"{s['name']}の開催年ごとの情報・写真。配信動画はまだありません。"
