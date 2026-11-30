@@ -1516,14 +1516,18 @@ def tech_pages(tech, cats, shown, ctx):
         path = f"/technique/{c['slug']}/"
         cn, cd = N(c["name"]), N(c.get("description", ""))
         crumbs = [(home, "/"), (tech_t, "/technique/"), (cn, None)]
-        title = L(f"{cn}の技術動画({len(vids)}本)|{SITE_NAME}", f"{cn} – Technique Videos ({len(vids)}) | {site_name()}")
-        desc = L(f"レスリングの{cn}の技術・練習動画{len(vids)}本。{cd}。", f"{i18n.plural(len(vids), 'wrestling technique video')}: {cn}. {cd}.")
+        # 題名・見出しは「レスリングの〇〇」から始める(「レスリング タックル」のように検索されるため)。説明文に動画を出しているクラブ名を足す
+        h1_t = L(f"レスリングの{cn}", cn)
+        clubs = [N(ch["name"]) for ch in channels if any(v["_chslug"] == ch["slug"] for v in vids)]
+        title = L(f"レスリングの{cn} 技術・練習動画({len(vids)}本)|{SITE_NAME}", f"{cn} – Wrestling Technique Videos ({len(vids)}) | {site_name()}")
+        desc = L(f"レスリングの{cn}の技術・練習動画{len(vids)}本。{cd}。" + (f"{'・'.join(clubs)}が公開している動画を、公開日の新しい順に並べています。" if clubs else ""),
+                 f"{i18n.plural(len(vids), 'wrestling technique video')}: {cn}. {cd}." + (f" Published by {', '.join(clubs)}, newest first." if clubs else ""))
         lead = L(f"{cd}。レスリングクラブが公開している動画{len(vids)}本を、公開日の新しい順に並べています。",
                  f"{cd}. {i18n.plural(len(vids), 'video')} published by wrestling clubs, newest first.")
         jsonld = {"@context": "https://schema.org", "@graph": [breadcrumb_ld(crumbs),
-                  tech_ld(L(f"{cn}の技術動画", f"{cn} technique videos"), path, lead, vids)]}
+                  tech_ld(L(f"レスリングの{cn}の技術動画", f"{cn} wrestling technique videos"), path, lead, vids)]}
         h = head(title, desc, path, f"https://i.ytimg.com/vi/{vids[0]['id']}/hqdefault.jpg", jsonld, ctx["css"])
-        h += '<main id="content" class="wrap page">' + breadcrumb_html(crumbs) + f"<h1>{e(cn)}</h1>"
+        h += '<main id="content" class="wrap page">' + breadcrumb_html(crumbs) + f"<h1>{e(h1_t)}</h1>"
         h += '<p class="lead">' + e(lead) + '</p>'
         h += cat_nav(cats, counts, current=c["slug"])
         h += tech_list(cn, n_videos(len(vids)), vids, cat_names, gid="list")
