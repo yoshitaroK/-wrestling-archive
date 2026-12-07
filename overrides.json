@@ -258,6 +258,18 @@
  ],
  "event_links": [
   {
+   "event_id": "x-world-championships-2025-09-13",
+   "url": "https://cdn.uww.org/2026-05/final-book-2025_senior_world_championships_20260528.pdf",
+   "label": "UWW の公式結果冊子",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "event_id": "x-world-championships-2026-10-24",
+   "url": "https://cdn.uww.org/2026-11/results_10_astana.pdf",
+   "label": "UWW の公式結果冊子",
+   "checked_on": "2026-12-07"
+  },
+  {
    "event_id": "wre-2026-shakaijin-open-1031",
    "url": "https://jwfcssite.wixsite.com/open2026",
    "label": "大会公式サイト",
@@ -333,6 +345,28 @@
    "source_url": "https://cdn.uww.org/2026-01/results_09_belgrade_upd_doping_case_2.pdf",
    "basis": "UWW の公式結果冊子の表紙「Belgrade, RS / 10 Sep - 18 Sep 2022」",
    "checked_on": "2026-10-07"
+  },
+  {
+   "event_id": "x-world-championships-2025-09-13",
+   "series": "x-world-championships",
+   "year": 2025,
+   "start": "2025-09-13",
+   "end": "2025-09-21",
+   "venue": "ザグレブ(クロアチア)",
+   "source_url": "https://cdn.uww.org/2026-05/final-book-2025_senior_world_championships_20260528.pdf",
+   "basis": "UWW の公式結果冊子の表紙「Zagreb, HR / 13 Sep - 21 Sep 2025」",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "event_id": "x-world-championships-2026-10-24",
+   "series": "x-world-championships",
+   "year": 2026,
+   "start": "2026-10-24",
+   "end": "2026-11-01",
+   "venue": "アスタナ(カザフスタン)",
+   "source_url": "https://cdn.uww.org/2026-11/results_10_astana.pdf",
+   "basis": "UWW の公式結果冊子の表紙「Astana, KZ / 24 Oct - 1 Nov 2026」",
+   "checked_on": "2026-12-07"
   },
   {
    "event_id": "x-para-2023-01-25",
