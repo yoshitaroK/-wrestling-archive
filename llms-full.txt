@@ -391,6 +391,7 @@
 ### オリンピック
 - 大会ページ: https://japanwrestlingchannel.com/events/x-olympics/
 - [オリンピック](https://japanwrestlingchannel.com/events/x-olympics/2024/): 2024年8月5日〜11日・パリ(フランス)・動画12本
+  - 日本代表のメダル(世界レスリング連合 UWW の公式結果。選手ページがある人のみ)(出典: https://cdn.uww.org/2026-07/2024-olympic-games_final-book_20260722.pdf): 金8 フリースタイル57kg 樋口黎、フリースタイル65kg 清岡幸大郎、グレコローマン60kg 文田健一郎、グレコローマン77kg 日下尚、女子53kg 藤波朱理、女子57kg 櫻井つぐみ、女子62kg 元木咲良、女子76kg 鏡優翔 / 銀1 フリースタイル74kg 高谷大地 / 銅2 女子50kg 須﨑優衣、女子68kg 尾﨑野乃香
 
 ### 全国高校総体（インターハイ）
 - 大会ページ: https://japanwrestlingchannel.com/events/interhigh/
@@ -468,6 +469,7 @@
 ### 世界選手権
 - 大会ページ: https://japanwrestlingchannel.com/events/x-world-championships/
 - [世界選手権](https://japanwrestlingchannel.com/events/x-world-championships/2026/): 2026年10月24日〜11月1日・アスタナ(カザフスタン)・動画0本
+  - 日本代表のメダル(世界レスリング連合 UWW の公式結果。選手ページがある人のみ)(出典: https://cdn.uww.org/2026-11/results_10_astana.pdf): 金3 グレコローマン60kg 五味虹登、女子50kg 須﨑優衣、女子53kg 清岡もえ / 銀3 フリースタイル97kg 吉田アラシ、女子57kg 永本聖奈、女子62kg 尾﨑野乃香 / 銅4 フリースタイル74kg 青柳善の輔、女子55kg 原田渚、女子65kg 池畑菜々、女子72kg 吉武まひろ
   - ニュース: [世界選手権フリー 青柳善の輔が74kg級3位 団体はアメリカが優勝](https://japanwrestlingchannel.com/news/2026-worlds-freestyle-day9-finals/)
   - ニュース: [世界選手権フリー 青柳善の輔が74kg級4強 デークは3階級目の世界王者に](https://japanwrestlingchannel.com/news/2026-worlds-freestyle-day8-finals/)
   - ニュース: [世界選手権女子 清岡もえが53kg級優勝 団体は日本が2点差で2位](https://japanwrestlingchannel.com/news/2026-worlds-women-day6-7-finals/)
@@ -482,9 +484,13 @@
   - ニュース: [世界選手権が開幕 五味虹登が昨年の世界王者を破り決勝へ](https://japanwrestlingchannel.com/news/2026-worlds-day1/)
   - ニュース: [【展望】世界選手権・女子 石井亜海が第1シードで連覇に挑む 須﨑優衣・尾﨑野乃香も出場](https://japanwrestlingchannel.com/news/2026-worlds-women-preview/)
 - [世界選手権](https://japanwrestlingchannel.com/events/x-world-championships/2025/): 2025年9月13日〜21日・ザグレブ(クロアチア)・動画0本
+  - 日本代表のメダル(世界レスリング連合 UWW の公式結果。選手ページがある人のみ)(出典: https://cdn.uww.org/2026-05/final-book-2025_senior_world_championships_20260528.pdf): 金7 フリースタイル70kg 青柳善の輔、フリースタイル74kg 髙橋海大、女子53kg 村山春菜、女子59kg 尾西桜、女子62kg 元木咲良、女子65kg 森川美和、女子68kg 石井亜海 / 銀3 フリースタイル65kg 清岡幸大郎、フリースタイル86kg 石黒隼士、グレコローマン77kg 日下尚 / 銅3 フリースタイル97kg 吉田アラシ、グレコローマン82kg 吉田泰造、女子55kg 内田颯夏
 - [世界選手権](https://japanwrestlingchannel.com/events/x-world-championships/2023/): 2023年9月18日〜24日・動画17本
+  - 日本代表のメダル(世界レスリング連合 UWW の公式結果。選手ページがある人のみ)(出典: https://cdn.uww.org/2024-04/2023_seniors-world-chsips_final-book-20240424.pdf): 金6 女子50kg 須﨑優衣、女子53kg 藤波朱理、女子55kg 村山春菜、女子57kg 櫻井つぐみ、女子65kg 尾﨑野乃香、女子76kg 鏡優翔 / 銀3 フリースタイル57kg 樋口黎、グレコローマン60kg 文田健一郎、女子62kg 元木咲良 / 銅3 フリースタイル74kg 高谷大地、グレコローマン77kg 日下尚、女子72kg 森川美和
 - [世界選手権](https://japanwrestlingchannel.com/events/x-world-championships/2022/): 2022年9月10日〜18日・ベオグラード(セルビア)・動画19本
+  - 日本代表のメダル(世界レスリング連合 UWW の公式結果。選手ページがある人のみ)(出典: https://cdn.uww.org/2026-01/results_09_belgrade_upd_doping_case_2.pdf): 金7 フリースタイル61kg 樋口黎、フリースタイル70kg 成國大志、女子50kg 須﨑優衣、女子55kg 志土地真優、女子57kg 櫻井つぐみ、女子62kg 尾﨑野乃香、女子65kg 森川美和 / 銀1 女子68kg 石井亜海 / 銅5 グレコローマン55kg 塩谷優、グレコローマン60kg 文田健一郎、女子59kg 元木咲良、女子72kg 古市雅子、女子76kg 鏡優翔
 - [世界選手権](https://japanwrestlingchannel.com/events/x-world-championships/2021/): 2021年10月2日〜10日・オスロ(ノルウェー)・動画1本
+  - 日本代表のメダル(世界レスリング連合 UWW の公式結果。選手ページがある人のみ)(出典: https://cdn.uww.org/2026-01/results_10_oslo_upd_doping_case.pdf): 金5 グレコローマン55kg 松井謙、女子50kg 吉元玲美那、女子53kg 藤波朱理、女子55kg 櫻井つぐみ、女子72kg 古市雅子 / 銀2 女子65kg 森川美和、女子68kg 宮道りん / 銅4 フリースタイル61kg 長谷川敏裕、グレコローマン63kg 清水賢亮、女子57kg 南條早映、女子62kg 尾﨑野乃香
 
 ### 日本代表決定プレーオフ
 - 大会ページ: https://japanwrestlingchannel.com/events/national-team-playoff/
