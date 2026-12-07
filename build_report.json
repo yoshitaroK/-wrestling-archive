@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:23:53+09:00",
+ "built_at": "2026-12-07T13:06:27+09:00",
  "as_of": "2026-12-07",
  "video_count": 3392,
  "raw_count": 3392,
@@ -15,11 +15,13 @@
  },
  "overrides_applied": 42,
  "master_events": 445,
- "derived_events": 42,
+ "derived_events": 44,
  "event_dates_applied": [
   "x-olympics-2024-05-23",
   "x-world-championships-2021-10-05",
   "x-world-championships-2022-09-12",
+  "x-world-championships-2025-09-13",
+  "x-world-championships-2026-10-24",
   "x-para-2023-01-25",
   "x-shinjuku-lions-2023-02-26",
   "x-kansai-camp-2023-03-12",
@@ -99,7 +101,7 @@
   "uww_video_links": 1966,
   "og_cards": {
    "events-ja": {
-    "made": 0,
+    "made": 2,
     "kept": 8,
     "removed": 0,
     "errors": []
@@ -111,7 +113,7 @@
     "errors": []
    },
    "events-en": {
-    "made": 0,
+    "made": 2,
     "kept": 8,
     "removed": 0,
     "errors": []
@@ -128,7 +130,7 @@
   "rows": 1159,
   "hidden_minor": 0,
   "no_link": 23,
-  "skipped_unknown_event": 121,
+  "skipped_unknown_event": 111,
   "history_rows": 5087,
   "history_linked": 1428,
   "history_hidden": 7,
@@ -336,8 +338,8 @@
   "warnings": []
  },
  "en": {
-  "pages": 1855,
-  "names": 640,
+  "pages": 1857,
+  "names": 642,
   "machine_translations": 3516,
   "missing_names": [
    "1偵戦大",
