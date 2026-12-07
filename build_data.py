@@ -488,7 +488,8 @@ def source_type(url: str, evidence_level: str) -> str:
 def apply_event_dates(out_events, overrides):
     """overrides.json の event_dates で、公式の資料で確かめた開催日・開催地を開催回に入れる。
     マスター未収録(動画の公開日から推定)の回を推定ではない日付にするほか、マスターで「開催予定」のまま終わった回を
-    結果の資料で「開催済み」にするのにも使う。開催回ID(ページのアドレス)は変えない"""
+    結果の資料で「開催済み」にするのにも使う。開催回ID(ページのアドレス)は変えない。
+    マスター未収録のシリーズ(DERIVED_RULES)で series・year も書いた回は、動画が無くても開催回を作る(build の derived_events。#416)"""
     by_id = {e["id"]: e for e in out_events}
     applied = []
     for o in overrides.get("event_dates", []):
@@ -813,6 +814,12 @@ def build(videos_raw, master, aliases, overrides, legacy_map=None, as_of=None, p
         if v["link"] == "derived":
             groups[v["series"]].append(v)
     used_ids = set()
+    # 動画がまだ無いが、公式の結果資料で開催日・開催地を確かめた回(overrides.json の event_dates に series・year を書いたもの)。
+    # 同じシリーズ・同じ年の動画が来たら、推定の回を別に作らずこの開催回につなぐ(#416)
+    planned = {}
+    for o in overrides.get("event_dates", []):
+        if o.get("series") in DERIVED_META and o.get("year") and o.get("event_id") and o.get("start") and o.get("end"):
+            planned[(o["series"], int(o["year"]))] = o
 
     def eff_year(v):
         m_ = v["_meta"]
@@ -837,6 +844,9 @@ def build(videos_raw, master, aliases, overrides, legacy_map=None, as_of=None, p
             first, last = run[0]["_live_day"], run[-1]["_live_day"]
             kai = next((v["_meta"]["kai"] for v in run if v["_meta"]["kai"]), None)
             eid = f"x-{xsid[2:]}-{first.isoformat()}"
+            po = planned.get((xsid, eff_year(run[0])))
+            if po and po["event_id"] not in used_ids:
+                eid = po["event_id"]
             while eid in used_ids:
                 eid += "b"
             used_ids.add(eid)
@@ -850,6 +860,16 @@ def build(videos_raw, master, aliases, overrides, legacy_map=None, as_of=None, p
             })
             for v in run:
                 v["event"] = eid
+    # 動画が1本も無い回も開催回として作る(開催日・開催地・出典は下の apply_event_dates で入る)
+    for (xsid, y), po in sorted(planned.items()):
+        if po["event_id"] in used_ids:
+            continue
+        used_ids.add(po["event_id"])
+        derived_events.append({
+            "id": po["event_id"], "series_id": xsid, "year": y, "name": DERIVED_META[xsid]["name"],
+            "status": "unverified", "start_date": po["start"], "end_date": po["end"],
+            "venue": None, "date_quality": "video_published_date", "derived": True, "source_urls": [], "notes": [],
+        })
 
     # ------------------------------------------------------------------
     # 出力データの組み立て
@@ -888,6 +908,9 @@ def build(videos_raw, master, aliases, overrides, legacy_map=None, as_of=None, p
             "date_quality": "video_published_date", "derived": True, "notes": e["notes"],
             "n": counts_by_event.get(e["id"], 0),
         })
+        # 結果の資料などのリンク(overrides.json の event_links)。動画が無い回も、これがあればページができる(#416)
+        if links_by_event.get(e["id"]):
+            out_events[-1]["links"] = links_by_event[e["id"]]
 
     out_series = []
     series_counts = Counter(v["series"] for v in videos if v["series"])

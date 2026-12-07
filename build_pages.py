@@ -655,8 +655,10 @@ def event_page(ev, ctx):
         title = f"{name} {yr} – {i18n.plural(len(vids), 'video')} | {site_name()}"
         desc = f"{name} ({ev['year']}): {i18n.plural(len(vids), 'stream/video', 'streams/videos')}. {counts}." + when
         if not vids:
-            title = f"{name} {yr} – Photos | {site_name()}"
-            desc = f"{name} ({ev['year']}): photos." + when
+            # 動画が無い回は、写真があれば「写真」、無ければ「結果」(結果の欄がある回)と書く。写真の無い回に「写真」と書かない(#416)
+            what = "Photos" if has_ph else ("Results" if has_results else "Tournament info")
+            title = f"{name} {yr} – {what} | {site_name()}"
+            desc = f"{name} ({ev['year']}): {what.lower()}." + when
         if summ:
             n_w, uww = summ
             n_c = players.champions_count(ev, ctx)
@@ -674,8 +676,12 @@ def event_page(ev, ctx):
         title = f"{tname} {tyr} 配信・動画{res_t}({len(vids)}本)|{SITE_NAME}"
         desc = f"{tname} {ev['year']}年のレスリング{res_d}配信・動画{len(vids)}本。{counts}。" + when
         if not vids:
-            title = f"{tname} {tyr} 写真{res_t}|{SITE_NAME}"
-            desc = f"{tname} {ev['year']}年のレスリング{res_d}写真。" + when
+            if has_ph:
+                title = f"{tname} {tyr} 写真{res_t}|{SITE_NAME}"
+                desc = f"{tname} {ev['year']}年のレスリング{res_d}写真。" + when
+            else:
+                title = f"{tname} {tyr} {'結果' if has_results else '大会情報'}|{SITE_NAME}"
+                desc = f"{tname} {ev['year']}年のレスリング{'の結果' if has_results else 'の大会情報'}。" + when
         # 入賞者の欄がある回は、説明文の終わりに人数を足す(日付・会場より後ろ。全体で120字ほどに収まるときだけ。#314)
         if summ:
             n_w, uww = summ
