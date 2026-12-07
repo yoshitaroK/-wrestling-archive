@@ -2222,6 +2222,29 @@ def llms_winners(data, ctx):
     return out
 
 
+def llms_uww_medals(ev, ctx):
+    """llms-full.txt のオリンピック・世界選手権の回に足す「日本代表のメダル」の1行。無ければ空文字。
+    使うのは開催回ページの「日本代表の成績」と同じ ctx["winners"](players.load が「未成年=いいえ」「公開=はい」で選んだ、
+    選手ページがある人だけ)の1〜3位。名前と所属だけで、選手ページへのリンクは付けない"""
+    import players
+    medals = defaultdict(list)
+    srcs = []
+    rows = sorted(ctx.get("winners", {}).get(ev["id"], []),
+                  key=lambda x: (players.style_key(x[1].get("スタイル", "")), players.weight_key(x[1].get("階級", ""))))
+    for p, r in rows:
+        place = (r.get("成績") or "").strip()
+        if place in ("1位", "2位", "3位") and players.is_uww(r):
+            medals[place].append(f"{N(r.get('スタイル', ''))}{r.get('階級', '')} {players.pname(p).replace(' ', '').replace(chr(0x3000), '')}")
+            if r.get("出典URL") and r["出典URL"].strip() not in srcs:
+                srcs.append(r["出典URL"].strip())
+    if not medals:
+        return ""
+    label = {"1位": "金", "2位": "銀", "3位": "銅"}
+    return ("  - 日本代表のメダル(世界レスリング連合 UWW の公式結果。選手ページがある人のみ)"
+            + (f"(出典: {'、'.join(srcs)})" if srcs else "") + ": "
+            + " / ".join(f"{label[k]}{len(medals[k])} " + "、".join(medals[k]) for k in ("1位", "2位", "3位") if medals[k]))
+
+
 def llms_full_txt(data, series_list, ctx):
     """llms.txt の詳しい版。大会ごとに、開催回の開催日・会場・動画の本数・ページのURLを並べる"""
     lines = [llms_txt(data, series_list, ctx).rstrip("\n"), "", "## 開催回の一覧(新しい順)", ""]
@@ -2245,6 +2268,10 @@ def llms_full_txt(data, series_list, ctx):
                 lines.append(f"  - 結果(日本レスリング協会): {jwf}")
             if v["id"] in winners:
                 lines.append(winners[v["id"]])
+            if x["id"] in ("x-olympics", "x-world-championships"):
+                medal_line = llms_uww_medals(v, ctx)
+                if medal_line:
+                    lines.append(medal_line)
             for a in ctx.get("news_by_event", {}).get(v["id"], []):
                 lines.append(f"  - ニュース: [{a['title']}]({SITE}/news/{a['slug']}/)")
         lines.append("")
