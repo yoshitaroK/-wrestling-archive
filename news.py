@@ -82,19 +82,79 @@ def load(root, report):
 
 
 def with_size(root, img):
-    """写真の縦横の大きさを足す(読み込み中に文章がずれないように)。分からないときはそのまま"""
+    """写真の縦横の大きさを足す(読み込み中に文章がずれないように)。分からないときはそのまま。
+    スマートフォン用の小さい版(800px・1200px)も作って srcset に使う(Issue #406)"""
     try:
         from PIL import Image
         with Image.open(os.path.join(root, IMAGE_DIR, img["file"])) as im:
-            return dict(img, w=im.width, h=im.height)
+            img = dict(img, w=im.width, h=im.height)
     except Exception:  # Pillow が無い・root が分からないときは大きさを書かずに出す
         return img
+    small = sized_images(root, img)
+    return dict(img, small=small) if small else img
+
+
+SIZED_DIR = "sized"  # 小さい版を置く assets/news/sized/(自動で作る。手で入れない)
+SIZED_WIDTHS = (800, 1200)
+
+
+def sized_name(file, width):
+    stem = os.path.splitext(file)[0]
+    return f"{stem}-{width}.jpg"
+
+
+def sized_images(root, img):
+    """元の写真より幅の小さい版を assets/news/sized/ に作り、[(アドレス, 幅)] を返す。
+    元の写真が新しくなったら作り直す。作れなかった版は入れない(元の写真だけで出す)"""
+    src = os.path.join(root, IMAGE_DIR, img["file"])
+    out_dir = os.path.join(root, IMAGE_DIR, SIZED_DIR)
+    out = []
+    for width in SIZED_WIDTHS:
+        if not img.get("w") or img["w"] <= width:
+            continue
+        dst = os.path.join(out_dir, sized_name(img["file"], width))
+        try:
+            if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+                from PIL import Image, ImageOps
+                os.makedirs(out_dir, exist_ok=True)
+                with Image.open(src) as im:
+                    im = ImageOps.exif_transpose(im).convert("RGB")
+                    im.thumbnail((width, width * 10), Image.LANCZOS)
+                    # exif を渡さないので、撮影場所などの情報は保存されない(写真ページの縮小版と同じ画質 82)
+                    im.save(dst, "JPEG", quality=82, optimize=True, progressive=True)
+            out.append((f"/{IMAGE_DIR}/{SIZED_DIR}/{sized_name(img['file'], width)}", width))
+        except Exception:
+            continue
+    return out
+
+
+def clean_sized(root, arts):
+    """記事で使わなくなった写真の小さい版を消す(photo_gallery.py の keep と同じ考え方)"""
+    out_dir = os.path.join(root, IMAGE_DIR, SIZED_DIR)
+    if not os.path.isdir(out_dir):
+        return
+    keep = set()
+    for f in os.listdir(os.path.join(root, IMAGE_DIR)):
+        if os.path.isfile(os.path.join(root, IMAGE_DIR, f)):
+            keep.update(sized_name(f, w) for w in SIZED_WIDTHS)
+    for name in os.listdir(out_dir):
+        if name not in keep:
+            os.remove(os.path.join(out_dir, name))
+
+
+def srcset_attr(img, e, sizes):
+    """srcset と sizes。src は元の写真のまま(srcset を読まない読み手にも大きい絵が渡るように)"""
+    if not img.get("small") or not img.get("w"):
+        return ""
+    cand = [f"{u} {w}w" for u, w in img["small"]] + [f"/{IMAGE_DIR}/{img['file']} {img['w']}w"]
+    return f' srcset="{e(", ".join(cand))}" sizes="{sizes}"'
 
 
 def image_html(img, e, top=False):
     """記事の写真(見出しの下・本文の途中)"""
     wh = f' width="{img["w"]}" height="{img["h"]}"' if img.get("w") else ""
-    return (f'<figure class="nw-fig"><img src="/{IMAGE_DIR}/{e(img["file"])}" alt="{e(img.get("alt") or "")}"{wh} decoding="async"'
+    ss = srcset_attr(img, e, "(max-width:720px) 100vw, 680px")  # 記事の写真は幅 680px まで
+    return (f'<figure class="nw-fig"><img src="/{IMAGE_DIR}/{e(img["file"])}"{ss} alt="{e(img.get("alt") or "")}"{wh} decoding="async"'
             + (' fetchpriority="high">' if top else ' loading="lazy">')
             + (f'<figcaption>{e(img["credit"])}</figcaption>' if img.get("credit") else "") + "</figure>")
 
@@ -230,6 +290,7 @@ def build(root, ctx, bp, report):
         return []
     arts = load(root, report)
     report["articles"] = len(arts)
+    clean_sized(root, arts)
     if not arts:
         return []
     e = bp.e
@@ -567,7 +628,7 @@ def list_html(arts, ctx, bp, crumbs, desc):
     img = a.get("image")
     wh = f' width="{img["w"]}" height="{img["h"]}"' if img and img.get("w") else ""
     h += (f'<article class="{cls(a, " nl-top" + ("" if img else " noimg"))}"><a href="{href(a)}">'
-          + (f'<span class="nl-img"><img src="/{IMAGE_DIR}/{e(img["file"])}" alt="{e(img.get("alt") or "")}"{wh} decoding="async" fetchpriority="high">'
+          + (f'<span class="nl-img"><img src="/{IMAGE_DIR}/{e(img["file"])}"{srcset_attr(img, e, "(max-width:900px) 100vw, 880px")} alt="{e(img.get("alt") or "")}"{wh} decoding="async" fetchpriority="high">'
              + (f'<small class="nl-cr">{e(img["credit"])}</small>' if img.get("credit") else "") + "</span>" if img else "")
           + '<span class="nl-tx"><span class="nl-k"><span class="nl-new">LATEST</span>' + when(a)
           + (f'<span class="nc">{e(a["category"])}</span>' if a.get("category") else "")
