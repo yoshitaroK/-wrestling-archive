@@ -396,7 +396,7 @@ class _Top:
         past = _js_sort([e for e in E if (e.get("n", 0) > 0 or (e.get("links") and e["id"] in self.PAGES)) and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled'],
                         lambda a, b: a["start"] < b["start"])[:12]
         future = _js_sort([e for e in E if e.get("n", 0) > 0 and e.get("start") and e["start"] > self.today_iso], lambda a, b: not (a["start"] < b["start"]))
-        recent = _js_sort([v for v in self.d.get("videos", []) if v.get("vs") != 'unavailable'], lambda a, b: a["p"] < b["p"])[:12]
+        recent = _js_sort([v for v in self.d.get("videos", []) if v.get("vs") not in ('unavailable', 'upcoming')], lambda a, b: a["p"] < b["p"])[:12]
         rich = sorted([x for x in series if x.get("master") and x.get("n", 0) > 0], key=lambda x: -x["n"])[:12]
         k = [0]
         all_ = lambda href, text=None: '<a class="all" href="' + href + '">' + (text or L('すべて見る ›', 'See all ›')) + '</a>'
