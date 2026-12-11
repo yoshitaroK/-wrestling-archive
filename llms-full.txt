@@ -727,7 +727,7 @@
 成績は日本レスリング協会の入賞者一覧と、世界レスリング連合(UWW)の公式結果によります。所属は大会のときのものです。
 
 - [相原 志織(アイハラ シオリ)](https://japanwrestlingchannel.com/players/p-269723/): 日本体育大学・2022年全日本社会人選手権 3位・大会成績1件
-- [青柳 善の輔(アオヤギ ヨシノスケ)](https://japanwrestlingchannel.com/players/p-aa54fa/): クリナップ株式会社・2025年世界選手権 優勝・大会成績27件
+- [青柳 善の輔(アオヤギ ヨシノスケ)](https://japanwrestlingchannel.com/players/p-aa54fa/): クリナップ・2025年世界選手権 優勝・大会成績27件
 - [明石 知花(アカシ チカ)](https://japanwrestlingchannel.com/players/p-ef01ad/): 法政大学・2025年東日本学生選手権（春季大会） 準優勝・大会成績7件
 - [赤嶺 明柳(アカミネ メイリュウ)](https://japanwrestlingchannel.com/players/p-0adc8b/): 日本体育大学・2025年全日本学生選手権 準優勝・大会成績7件
 - [秋保 大地(アキホ ダイチ)](https://japanwrestlingchannel.com/players/p-a77c26/): 早稲田大学・2026年東日本学生選手権（春季大会） 優勝・大会成績4件
@@ -753,7 +753,7 @@
 - [池田 徹平(イケダ テッペイ)](https://japanwrestlingchannel.com/players/p-591ec6/): 立命館大学・2025年西日本学生新人選手権 優勝・大会成績4件
 - [池畑 菜々(イケハタ ナナ)](https://japanwrestlingchannel.com/players/p-03a5df/): 育英大学・2026年世界選手権 3位・大会成績11件
 - [池畑 葉菜(イケハタ ハナ)](https://japanwrestlingchannel.com/players/p-a0f08e/): 育英大学・2025年東日本学生選手権（春季大会） 優勝・大会成績4件
-- [石井 亜海(イシイ アミ)](https://japanwrestlingchannel.com/players/p-790b0a/): クリナップ株式会社・2025年世界選手権 優勝・大会成績18件
+- [石井 亜海(イシイ アミ)](https://japanwrestlingchannel.com/players/p-790b0a/): クリナップ・2025年世界選手権 優勝・大会成績18件
 - [石黒 峻士(イシグロ タカシ)](https://japanwrestlingchannel.com/players/p-ec1346/): MTXGOLDKIDS・2025年アジア選手権 3位・大会成績27件
 - [石黒 隼士(イシグロ ハヤト)](https://japanwrestlingchannel.com/players/p-8f8118/): 自衛隊体育学校・パリ 2024 オリンピック 7位・大会成績20件
 - [石原 三四郎(イシハラ サンシロウ)](https://japanwrestlingchannel.com/players/p-6a924a/): 学校法人中央大学・2024年全日本大学グレコローマン選手権 優勝・大会成績9件
@@ -781,7 +781,7 @@
 - [今井 佑海(イマイ ウミ)](https://japanwrestlingchannel.com/players/p-5a7d49/): 自衛隊体育学校・2023年U23世界選手権 優勝・大会成績15件
 - [今井 海陽(イマイ カイヨウ)](https://japanwrestlingchannel.com/players/p-a9eaca/): 日本大学・2025年全日本学生選手権 3位・大会成績7件
 - [今井 悠稀(イマイ ハルキ)](https://japanwrestlingchannel.com/players/p-268f11/): 国士舘大学・2025年東日本学生選手権（秋季大会） 優勝・大会成績7件
-- [今村 太陽(イマムラ アサヒ)](https://japanwrestlingchannel.com/players/p-51b5b7/): 福島県/いわき市レスリング教室・2024年全国社会人オープン選手権 優勝・大会成績12件
+- [今村 太陽(イマムラ アサヒ)](https://japanwrestlingchannel.com/players/p-51b5b7/): いわき市レスリング教室・2024年全国社会人オープン選手権 優勝・大会成績12件
 - [岩崎 和志(イワサキ カズシ)](https://japanwrestlingchannel.com/players/p-347656/): 中央大学・2025年東日本学生選手権（春季大会） 優勝・大会成績6件
 - [岩﨑 美優(イワサキ ミユウ)](https://japanwrestlingchannel.com/players/p-c897f9/): 中央大学・2026年全日本学生選手権 5位・大会成績1件
 - [岩澤 歩(イワサワ アユム)](https://japanwrestlingchannel.com/players/p-22c49d/): 日本体育大学・2023年全日本学生選手権 準優勝・大会成績7件
@@ -880,7 +880,7 @@
 - [清岡 もえ(キヨオカ モエ)](https://japanwrestlingchannel.com/players/p-3aae5a/): ALSOK・2026年世界選手権 優勝・大会成績17件
 - [日下 尚(クサカ ナオ)](https://japanwrestlingchannel.com/players/p-92138e/): マルハン北日本カンパニー・パリ 2024 オリンピック 金メダル・大会成績21件
 - [栗城 和弥(クリキ カズヤ)](https://japanwrestlingchannel.com/players/p-3fb5f8/): 日本体育大学・2025年東日本学生選手権（秋季大会） 準優勝・大会成績1件
-- [黒木 美帆(クロキ ミホ)](https://japanwrestlingchannel.com/players/p-294d1d/): 福岡大学レスリング部・2023年全日本社会人選手権 3位・大会成績2件
+- [黒木 美帆(クロキ ミホ)](https://japanwrestlingchannel.com/players/p-294d1d/): 福岡大学・2023年全日本社会人選手権 3位・大会成績2件
 - [桑原 彩美(クワハラ アヤミ)](https://japanwrestlingchannel.com/players/p-9adf20/): 関西学院大学・2025年全国社会人オープン選手権 3位・大会成績2件
 - [小泉 瑛士(コイズミ エイシ)](https://japanwrestlingchannel.com/players/p-608e48/): 同志社大学・2025年全日本学生選手権 5位・大会成績1件
 - [小岩 芽以(コイワ メイ)](https://japanwrestlingchannel.com/players/p-7f1267/): 東洋大学・2026年東日本学生選手権（春季大会） 準優勝・大会成績1件
@@ -902,7 +902,7 @@
 - [五味 虹登(ゴミ コウト)](https://japanwrestlingchannel.com/players/p-772f86/): 育英大学・2026年世界選手権 優勝・大会成績11件
 - [サエード サレヒ](https://japanwrestlingchannel.com/players/p-a16aa1/): 松阪クラブ・2024年全日本社会人選手権 3位・大会成績1件
 - [坂井 愛(サカイ アイ)](https://japanwrestlingchannel.com/players/p-8dac45/): 中央大学・2026年全日本学生選手権 3位・大会成績2件
-- [榊 流斗(サカキ リュウト)](https://japanwrestlingchannel.com/players/p-c5888f/): クリナップ(株)・2021年天皇杯全日本選手権 優勝・大会成績8件
+- [榊 流斗(サカキ リュウト)](https://japanwrestlingchannel.com/players/p-c5888f/): クリナップ・2021年天皇杯全日本選手権 優勝・大会成績8件
 - [阪部 創(サカベ ソウ)](https://japanwrestlingchannel.com/players/p-8714a9/): 自衛隊体育学校・2023年明治杯全日本選抜選手権 優勝・大会成績22件
 - [坂本 由宇(サカモト ユウ)](https://japanwrestlingchannel.com/players/p-15c7e8/): Bearcatwrestlingclub・2024年U23世界選手権 優勝・大会成績4件
 - [櫻井 杏菜(サクライ アンナ)](https://japanwrestlingchannel.com/players/p-793f07/): 育英大学・2026年東日本学生選手権（春季大会） 準優勝・大会成績6件
@@ -926,7 +926,7 @@
 - [塩谷 優(シオタニ ユウ)](https://japanwrestlingchannel.com/players/p-4a26a6/): 自衛隊体育学校・2022年世界選手権 3位・大会成績20件
 - [志賀 晃次郎(シガ コウジロウ)](https://japanwrestlingchannel.com/players/p-e46fa2/): 警視庁第六機動隊・2018年天皇杯全日本選手権 優勝・大会成績12件
 - [茂野 颯良(シゲノ ソラ)](https://japanwrestlingchannel.com/players/p-23cff5/): 大阪体育大学・2025年全日本大学選手権 7位・大会成績2件
-- [志土地 真優(シドチ マユ)](https://japanwrestlingchannel.com/players/p-332d9e/): 株式会社ジェイテクト・東京 2020 オリンピック 金メダル・大会成績15件
+- [志土地 真優(シドチ マユ)](https://japanwrestlingchannel.com/players/p-332d9e/): ジェイテクト・東京 2020 オリンピック 金メダル・大会成績15件
 - [島崎 翔悟(シマサキ ショウゴ)](https://japanwrestlingchannel.com/players/p-ffa350/): 専修大学・2025年東日本学生選手権（春季大会） 優勝・大会成績5件
 - [島袋 希理瑠(シマブクロ キリル)](https://japanwrestlingchannel.com/players/p-6d2e89/): 株式会社C-Knacks・2025年全国社会人オープン選手権 優勝・大会成績6件
 - [清水 賢亮(シミズ ケンスケ)](https://japanwrestlingchannel.com/players/p-3791a5/): 自衛隊体育学校・2021年世界選手権 3位・大会成績17件
@@ -1047,7 +1047,7 @@
 - [福井 大翔(フクイ ヤマト)](https://japanwrestlingchannel.com/players/p-48438b/): 山梨学院大学・2026年全日本学生選手権 5位・大会成績1件
 - [藤井 達哉(フジイ タツヤ)](https://japanwrestlingchannel.com/players/p-924849/): 栗東市役所・2026年明治杯全日本選抜選手権 優勝・大会成績18件
 - [藤倉 優花(フジクラ ユウカ)](https://japanwrestlingchannel.com/players/p-72e259/): 育英大学・2024年全日本社会人選手権 優勝・大会成績11件
-- [藤澤 汰陽(フジサワ タイヨウ)](https://japanwrestlingchannel.com/players/p-9e57cd/): 国士館大学・2024年全日本大学グレコローマン選手権 5位・大会成績3件
+- [藤澤 汰陽(フジサワ タイヨウ)](https://japanwrestlingchannel.com/players/p-9e57cd/): 国士舘大学・2024年全日本大学グレコローマン選手権 5位・大会成績3件
 - [藤田 宝星(フジタ ホウセイ)](https://japanwrestlingchannel.com/players/p-eddb91/): 日本大学・2026年明治杯全日本選抜選手権 準優勝・大会成績5件
 - [藤波 朱理(フジナミ アカリ)](https://japanwrestlingchannel.com/players/p-2c952a/): 株式会社レスター・パリ 2024 オリンピック 金メダル・大会成績14件
 - [藤波 諒太郎(フジナミ リョウタロウ)](https://japanwrestlingchannel.com/players/p-bdec7e/): 金沢北陵高校教員・2023年全日本社会人選手権 優勝・大会成績10件
@@ -1079,7 +1079,7 @@
 - [松本 晃大(マツモト コウダイ)](https://japanwrestlingchannel.com/players/p-83f307/): 中央大学・2026年東日本学生選手権（春季大会） 優勝・大会成績4件
 - [松本 千奈都(マツモト チナツ)](https://japanwrestlingchannel.com/players/p-633065/): 日本大学・2026年東日本学生選手権（春季大会） 準優勝・大会成績6件
 - [松山 楓(マツヤマ カエデ)](https://japanwrestlingchannel.com/players/p-346a0a/): 法政大学・2026年東日本学生選手権（春季大会） 優勝・大会成績10件
-- [松雪 泰葉(マツユキ ヤスハ)](https://japanwrestlingchannel.com/players/p-3053b4/): 株式会社ジェイテクト・2022年U23世界選手権 3位・大会成績22件
+- [松雪 泰葉(マツユキ ヤスハ)](https://japanwrestlingchannel.com/players/p-3053b4/): ジェイテクト・2022年U23世界選手権 3位・大会成績22件
 - [丸 未永海(マル ミナミ)](https://japanwrestlingchannel.com/players/p-200023/): 山梨学院大学・2025年全日本社会人選手権 3位・大会成績4件
 - [丸山 千恵蔵(マルヤマ チエゾウ)](https://japanwrestlingchannel.com/players/p-10d53b/): 日本体育大学助手・2023年U23世界選手権 3位・大会成績11件
 - [丸山 政陽(マルヤマ ナリヤ)](https://japanwrestlingchannel.com/players/p-44a449/): 日本体育大学・2023年全日本学生選手権 準優勝・大会成績7件
@@ -1088,7 +1088,7 @@
 - [水口 竣介(ミズグチ シュンスケ)](https://japanwrestlingchannel.com/players/p-9abf14/): (公財)奈良県スポーツ協会・2022年全日本大学グレコローマン選手権 優勝・大会成績7件
 - [三多見 明(ミタミ アキラ)](https://japanwrestlingchannel.com/players/p-482f52/): 滋賀県警察・2023年全日本学生選手権 優勝・大会成績7件
 - [三井 正信(ミツイ マサノブ)](https://japanwrestlingchannel.com/players/p-83fdbf/): 日本大学・2025年明治杯全日本選抜選手権 3位・大会成績4件
-- [光谷 真都(ミツタニ シヅ)](https://japanwrestlingchannel.com/players/p-cf0e3d/): 日本大学レスリング部・2025年全国社会人オープン選手権 準優勝・大会成績4件
+- [光谷 真都(ミツタニ シヅ)](https://japanwrestlingchannel.com/players/p-cf0e3d/): 日本大学・2025年全国社会人オープン選手権 準優勝・大会成績4件
 - [満永 大楽(ミツナガ タイラ)](https://japanwrestlingchannel.com/players/p-ca301b/): 拓殖大学・2025年東日本学生選手権（春季大会） 3位・大会成績3件
 - [三橋 柚汰(ミツハシ ユタ)](https://japanwrestlingchannel.com/players/p-407a14/): 新潟県レスリング協会・2025年全国社会人オープン選手権 優勝・大会成績2件
 - [南 登陽(ミナミ トウヤ)](https://japanwrestlingchannel.com/players/p-67138b/): 育英大学・2025年東日本学生選手権（春季大会） 優勝・大会成績4件
@@ -1142,7 +1142,7 @@
 - [山内 奏美(ヤマノウチ カナミ)](https://japanwrestlingchannel.com/players/p-1daae2/): 神奈川大学・2025年東日本学生選手権（春季大会） 準優勝・大会成績5件
 - [山本 泰輝(ヤマモト タイキ)](https://japanwrestlingchannel.com/players/p-529a0a/): 自衛隊体育学校・2023年明治杯全日本選抜選手権 優勝・大会成績34件
 - [山本 貴裕(ヤマモト タカヒロ)](https://japanwrestlingchannel.com/players/p-b64b5f/): 豊浦レスリングクラブ・2016年明治杯全日本選抜選手権 準優勝・大会成績11件
-- [山本 和佳(ヤマモト ノドカ)](https://japanwrestlingchannel.com/players/p-af2d97/): 東新住建株式会社・2024年U23世界選手権 3位・大会成績18件
+- [山本 和佳(ヤマモト ノドカ)](https://japanwrestlingchannel.com/players/p-af2d97/): 東新住建・2024年U23世界選手権 3位・大会成績18件
 - [湯浅 堅斗(ユアサ ミト)](https://japanwrestlingchannel.com/players/p-6105da/): 専修大学・2025年東日本学生選手権（秋季大会） 優勝・大会成績3件
 - [弓矢 健人(ユミヤ ケント)](https://japanwrestlingchannel.com/players/p-7e0763/): 株式会社イーライフグループ・2024年アジア選手権 優勝・大会成績11件
 - [弓矢 紗希(ユミヤ サキ)](https://japanwrestlingchannel.com/players/p-d805b4/): 日本体育大学・2026年全日本学生選手権 準優勝・大会成績6件
@@ -1232,7 +1232,7 @@
 - [乙黒 拓斗](https://japanwrestlingchannel.com/players/p-867dcb/): 自衛隊体育学校・東京 2020 オリンピック 金メダル・大会成績8件
 - [亀井 竜昇](https://japanwrestlingchannel.com/players/p-4d44f7/): NTCコンサルタンツ・2017年天皇杯全日本選手権 3位・大会成績4件
 - [亀原 宏明](https://japanwrestlingchannel.com/players/p-04ecb3/): NSCC・2024年全国社会人オープン選手権 3位・大会成績1件
-- [二ノ宮 寛斗](https://japanwrestlingchannel.com/players/p-dea86f/): 不二精機(株)・2022年明治杯全日本選抜選手権 準優勝・大会成績13件
+- [二ノ宮 寛斗](https://japanwrestlingchannel.com/players/p-dea86f/): 不二精機株式会社・2022年明治杯全日本選抜選手権 準優勝・大会成績13件
 - [二俣 友明](https://japanwrestlingchannel.com/players/p-b535bb/): NSCC・2021年全日本大学グレコローマン選手権 優勝・大会成績5件
 - [五十嵐 彩季](https://japanwrestlingchannel.com/players/p-53437b/): 至学館大学・2019年明治杯全日本選抜選手権 優勝・大会成績6件
 - [五十嵐 未帆](https://japanwrestlingchannel.com/players/p-df4adc/): 明光ネットワークジャパン・2017年明治杯全日本選抜選手権 準優勝・大会成績12件
@@ -1246,7 +1246,7 @@
 - [井上 樹](https://japanwrestlingchannel.com/players/p-abb440/): 徳山大学・2019年天皇杯全日本選手権 8位・大会成績1件
 - [井上 諒汰](https://japanwrestlingchannel.com/players/p-74866a/): 中央大学・2019年天皇杯全日本選手権 8位・大会成績1件
 - [井上 謙二](https://japanwrestlingchannel.com/players/p-96c727/): アテネ 2004 オリンピック 銅メダル・大会成績1件
-- [井上 貴尋](https://japanwrestlingchannel.com/players/p-e43d74/): 三恵海運・2015年明治杯全日本選抜選手権 準優勝・大会成績2件
+- [井上 貴尋](https://japanwrestlingchannel.com/players/p-e43d74/): 三恵海運株式会社・2015年明治杯全日本選抜選手権 準優勝・大会成績2件
 - [井出 光星](https://japanwrestlingchannel.com/players/p-291a16/): 自衛隊体育学校・2022年全日本社会人選手権 準優勝・大会成績3件
 - [井筒 勇人](https://japanwrestlingchannel.com/players/p-13e51b/): 拓殖大学・2018年天皇杯全日本選手権 準優勝・大会成績7件
 - [井筒 諒](https://japanwrestlingchannel.com/players/p-04b1af/): 日本体育大学・2017年天皇杯全日本選手権 3位・大会成績1件
@@ -1254,7 +1254,7 @@
 - [今井 海優](https://japanwrestlingchannel.com/players/p-6cfe73/): 自衛隊体育学校・2022年明治杯全日本選抜選手権 準優勝・大会成績10件
 - [今 佑海](https://japanwrestlingchannel.com/players/p-a0d58a/): リバーサルジム新宿Me,We・2019年天皇杯全日本選手権 3位・大会成績7件
 - [今川 朋乃伽](https://japanwrestlingchannel.com/players/p-9fe88a/): 日本体育大学・2018年明治杯全日本選抜選手権 3位・大会成績2件
-- [今村 大地](https://japanwrestlingchannel.com/players/p-fa3f1f/): 福島県いわき市レスリング教室・2024年全国社会人オープン選手権 準優勝・大会成績4件
+- [今村 大地](https://japanwrestlingchannel.com/players/p-fa3f1f/): いわき市レスリング教室・2024年全国社会人オープン選手権 準優勝・大会成績4件
 - [今永 望夢](https://japanwrestlingchannel.com/players/p-9fd04b/): 日本体育大学・2026年東日本学生選手権（春季大会） 準優勝・大会成績2件
 - [今泉 勇人](https://japanwrestlingchannel.com/players/p-ef419b/): 中央大学・2025年東日本学生選手権（秋季大会） 優勝・大会成績2件
 - [今野 港斗](https://japanwrestlingchannel.com/players/p-64876b/): 拓殖大学・2020年全日本大学グレコローマン選手権 7位・大会成績1件
@@ -1375,22 +1375,22 @@
 - [合田 悠悟](https://japanwrestlingchannel.com/players/p-05c55c/): 東洋大学・2023年全日本学生選手権 5位・大会成績4件
 - [吉井 瑞江](https://japanwrestlingchannel.com/players/p-b2f348/): 自衛隊体育学校・2015年天皇杯全日本選手権 4位・大会成績1件
 - [吉井 華将](https://japanwrestlingchannel.com/players/p-31f97c/): 国際武道大学・2026年東日本学生選手権（春季大会） 3位・大会成績1件
-- [吉元 玲美那](https://japanwrestlingchannel.com/players/p-efe9ea/): KeePer技研(株)・2021年世界選手権 優勝・大会成績20件
+- [吉元 玲美那](https://japanwrestlingchannel.com/players/p-efe9ea/): KeePer技研株式会社・2021年世界選手権 優勝・大会成績20件
 - [吉岡 紗希](https://japanwrestlingchannel.com/players/p-f82a18/): 東洋大学・2022年全日本社会人選手権 3位・大会成績1件
-- [吉川 かりん](https://japanwrestlingchannel.com/players/p-d28313/): 福岡大学レスリング部・2023年全日本社会人選手権 準優勝・大会成績5件
+- [吉川 かりん](https://japanwrestlingchannel.com/players/p-d28313/): 福岡大学・2023年全日本社会人選手権 準優勝・大会成績5件
 - [吉川 海優](https://japanwrestlingchannel.com/players/p-7a7ca6/): 自衛隊体育学校・2023年全日本社会人選手権 優勝・大会成績3件
 - [吉川 航平](https://japanwrestlingchannel.com/players/p-6d71f5/): 秋田商業高校教員・2020年天皇杯全日本選手権 3位・大会成績6件
 - [吉川 裕介](https://japanwrestlingchannel.com/players/p-b5ecc7/): 自衛隊体育学校・2014年天皇杯全日本選手権 3位・大会成績4件
 - [吉村 拓海](https://japanwrestlingchannel.com/players/p-9541a6/): 自衛隊体育学校・2023年全日本社会人選手権 3位・大会成績6件
-- [吉村 海里](https://japanwrestlingchannel.com/players/p-1d5d54/): 国士館大学・2022年全日本学生選手権 3位・大会成績6件
-- [吉村 涼菜](https://japanwrestlingchannel.com/players/p-68aeb1/): 東洋大学レスリング部・2019年明治杯全日本選抜選手権 7位・大会成績2件
+- [吉村 海里](https://japanwrestlingchannel.com/players/p-1d5d54/): 国士舘大学・2022年全日本学生選手権 3位・大会成績6件
+- [吉村 涼菜](https://japanwrestlingchannel.com/players/p-68aeb1/): 東洋大学・2019年明治杯全日本選抜選手権 7位・大会成績2件
 - [吉村 翔吾](https://japanwrestlingchannel.com/players/p-dbf809/): 日本体育大学・2025年東日本学生選手権（春季大会） 準優勝・大会成績1件
 - [吉永 信太郎](https://japanwrestlingchannel.com/players/p-b6e8ee/): 専修大学・2020年全日本大学グレコローマン選手権 優勝・大会成績6件
 - [吉永 光輝](https://japanwrestlingchannel.com/players/p-2ffb27/): 近畿大学・2023年全日本大学グレコローマン選手権 準優勝・大会成績4件
 - [吉永 恵二郎](https://japanwrestlingchannel.com/players/p-131e15/): 日本文理大学・2024年全日本大学グレコローマン選手権 7位・大会成績1件
 - [吉澤 英](https://japanwrestlingchannel.com/players/p-e493a9/): 育英大学・2024年天皇杯全日本選手権 3位・大会成績2件
 - [吉田 アミン](https://japanwrestlingchannel.com/players/p-cb48ba/): 三恵海運株式会社・2024年全国社会人オープン選手権 優勝・大会成績2件
-- [吉田 ロヤ](https://japanwrestlingchannel.com/players/p-fe39ac/): 日本大学レスリング部・2025年全国社会人オープン選手権 準優勝・大会成績4件
+- [吉田 ロヤ](https://japanwrestlingchannel.com/players/p-fe39ac/): 日本大学・2025年全国社会人オープン選手権 準優勝・大会成績4件
 - [吉田 大夢](https://japanwrestlingchannel.com/players/p-fe4fbc/): 中京学院大学・2020年全日本大学グレコローマン選手権 準優勝・大会成績2件
 - [吉田 奨健](https://japanwrestlingchannel.com/players/p-f01ed8/): 帝塚山大学・2024年全日本大学選手権 準優勝・大会成績5件
 - [吉田 拓真](https://japanwrestlingchannel.com/players/p-1fd595/): 東京農業大学・2025年東日本学生選手権（秋季大会） 準優勝・大会成績3件
@@ -1557,7 +1557,7 @@
 - [小林 直生](https://japanwrestlingchannel.com/players/p-d30c3a/): 育英大学・2026年全日本学生選手権 3位・大会成績1件
 - [小林 篤弥](https://japanwrestlingchannel.com/players/p-75ad8b/): 関西学院大学・2026年全日本大学グレコローマン選手権 8位・大会成績1件
 - [小林 隆介](https://japanwrestlingchannel.com/players/p-bca52f/): 拓殖大学・2016年明治杯全日本選抜選手権 準優勝・大会成績2件
-- [小栁 勇斗](https://japanwrestlingchannel.com/players/p-7f2190/): 東洋大学レスリング部・2020年全日本大学グレコローマン選手権 3位・大会成績2件
+- [小栁 勇斗](https://japanwrestlingchannel.com/players/p-7f2190/): 東洋大学・2020年全日本大学グレコローマン選手権 3位・大会成績2件
 - [小栁 和也](https://japanwrestlingchannel.com/players/p-6ae582/): 自衛隊体育学校・2018年明治杯全日本選抜選手権 優勝・大会成績9件
 - [小澤 楽翔](https://japanwrestlingchannel.com/players/p-9c1d2e/): 中央大学・2023年全日本学生選手権 5位・大会成績3件
 - [小玉 彩天奈](https://japanwrestlingchannel.com/players/p-ae3b57/): MTX ACADEMY・2020年天皇杯全日本選手権 準優勝・大会成績8件
@@ -1639,7 +1639,7 @@
 - [嶋田 大育](https://japanwrestlingchannel.com/players/p-f33a93/): 青森市レスリング協会・2015年明治杯全日本選抜選手権 準優勝・大会成績4件
 - [嶋田 英莉](https://japanwrestlingchannel.com/players/p-3aceaa/): 育英大学・2021年全日本学生選手権 3位・大会成績3件
 - [川井 千晶](https://japanwrestlingchannel.com/players/p-bc4b42/): 日本体育大学・2023年天皇杯全日本選手権 3位・大会成績3件
-- [川井 友香子](https://japanwrestlingchannel.com/players/p-5620fd/): サントリ―・東京 2020 オリンピック 金メダル・大会成績10件
+- [川井 友香子](https://japanwrestlingchannel.com/players/p-5620fd/): サントリー・東京 2020 オリンピック 金メダル・大会成績10件
 - [川岡 司](https://japanwrestlingchannel.com/players/p-597f06/): 松阪クラブ・2023年全日本社会人選手権 3位・大会成績1件
 - [川嶋 洸翔](https://japanwrestlingchannel.com/players/p-1a18c4/): 中京学院大学・2025年全日本大学グレコローマン選手権 5位・大会成績3件
 - [川市 竜之介](https://japanwrestlingchannel.com/players/p-9e4770/): 徳山大学・2020年全日本大学グレコローマン選手権 8位・大会成績1件
@@ -1707,7 +1707,7 @@
 - [服部 大虎](https://japanwrestlingchannel.com/players/p-32069d/): 土浦警察署・2021年明治杯全日本選抜選手権 3位・大会成績6件
 - [服部 弘慶](https://japanwrestlingchannel.com/players/p-cec0ec/): 警視庁レスリングクラブ・2022年全日本社会人選手権 3位・大会成績1件
 - [服部 里桜](https://japanwrestlingchannel.com/players/p-7239b4/): 法政大学・2022年全日本学生選手権 5位・大会成績1件
-- [木下 貴輪](https://japanwrestlingchannel.com/players/p-a00016/): クリナップ(株)・2020年天皇杯全日本選手権 優勝・大会成績14件
+- [木下 貴輪](https://japanwrestlingchannel.com/players/p-a00016/): クリナップ・2020年天皇杯全日本選手権 優勝・大会成績14件
 - [木下 駿](https://japanwrestlingchannel.com/players/p-8d9ecc/): 自衛隊体育学校OB・2017年明治杯全日本選抜選手権 準優勝・大会成績5件
 - [木井 たから](https://japanwrestlingchannel.com/players/p-035527/): 法政大学・2022年全日本社会人選手権 3位・大会成績2件
 - [木島 鼓羽太](https://japanwrestlingchannel.com/players/p-8e99b6/): 専修大学・2026年東日本学生選手権（春季大会） 準優勝・大会成績1件
@@ -1718,7 +1718,7 @@
 - [木村 太智](https://japanwrestlingchannel.com/players/p-954c3e/): 中央大学・2026年東日本学生選手権（春季大会） 優勝・大会成績4件
 - [木村 安里](https://japanwrestlingchannel.com/players/p-025a73/): 群馬大学・2015年明治杯全日本選抜選手権 優勝・大会成績4件
 - [木村 海騎](https://japanwrestlingchannel.com/players/p-f543ec/): 専修大学・2021年全日本学生選手権 3位・大会成績2件
-- [木村 陽仁](https://japanwrestlingchannel.com/players/p-8c27d6/): 国士舘大学レスリング部・2020年天皇杯全日本選手権 7位・大会成績1件
+- [木村 陽仁](https://japanwrestlingchannel.com/players/p-8c27d6/): 国士舘大学・2020年天皇杯全日本選手権 7位・大会成績1件
 - [本原 晴来](https://japanwrestlingchannel.com/players/p-552a51/): 専修大学・2026年東日本学生選手権（春季大会） 準優勝・大会成績2件
 - [本多 正虎](https://japanwrestlingchannel.com/players/p-855a72/): 山梨学院大学・2026年全日本大学グレコローマン選手権 5位・大会成績1件
 - [本田原 鈴](https://japanwrestlingchannel.com/players/p-582fb7/): 東洋大学・2022年全日本学生選手権 5位・大会成績1件
@@ -1739,7 +1739,7 @@
 - [東 桂佑](https://japanwrestlingchannel.com/players/p-33255e/): 神奈川大学・2015年天皇杯全日本選手権 4位・大会成績1件
 - [東 虎徹](https://japanwrestlingchannel.com/players/p-a209b2/): 拓殖大学・2026年東日本学生選手権（春季大会） 3位・大会成績1件
 - [松井 勇樹](https://japanwrestlingchannel.com/players/p-97a549/): 日本体育大学・2022年全日本学生選手権 5位・大会成績1件
-- [松井 涼](https://japanwrestlingchannel.com/players/p-657f36/): レスターホールディングス・2018年明治杯全日本選抜選手権 準優勝・大会成績4件
+- [松井 涼](https://japanwrestlingchannel.com/players/p-657f36/): 株式会社レスターホールディングス・2018年明治杯全日本選抜選手権 準優勝・大会成績4件
 - [松井 滉季](https://japanwrestlingchannel.com/players/p-ca8d95/): 慶應義塾大学・2022年全日本大学選手権 8位・大会成績1件
 - [松井 礼士](https://japanwrestlingchannel.com/players/p-369b3b/): 南九州大学・2026年全日本大学グレコローマン選手権 3位・大会成績1件
 - [松井 翔](https://japanwrestlingchannel.com/players/p-4aabf8/): ワセダクラブ・2024年全日本社会人選手権 3位・大会成績1件
@@ -1772,7 +1772,7 @@
 - [松雪 成葉](https://japanwrestlingchannel.com/players/p-b46171/): ジェイテクト・2021年天皇杯全日本選手権 優勝・大会成績8件
 - [松雪 泰成](https://japanwrestlingchannel.com/players/p-1a093a/): 株式会社レスターホールディングス・2023年全日本社会人選手権 優勝・大会成績12件
 - [松﨑 勇人](https://japanwrestlingchannel.com/players/p-38e8bc/): 日本体育大学・2019年天皇杯全日本選手権 3位・大会成績3件
-- [林 謙太郎](https://japanwrestlingchannel.com/players/p-664803/): 大阪府警・2024年全国社会人オープン選手権 準優勝・大会成績1件
+- [林 謙太郎](https://japanwrestlingchannel.com/players/p-664803/): 大阪府警察・2024年全国社会人オープン選手権 準優勝・大会成績1件
 - [林 雷](https://japanwrestlingchannel.com/players/p-75c781/): 日体クラブ・2019年天皇杯全日本選手権 3位・大会成績4件
 - [柳瀬 陸](https://japanwrestlingchannel.com/players/p-f996c0/): 自衛隊体育学校・2024年全国社会人オープン選手権 準優勝・大会成績3件
 - [柳生 実咲](https://japanwrestlingchannel.com/players/p-093da2/): 至学館大学・2026年全日本学生選手権 5位・大会成績1件
@@ -1802,7 +1802,7 @@
 - [植松 誠二](https://japanwrestlingchannel.com/players/p-9772d5/): 北杜レスリングクラブ・2022年全日本社会人選手権 準優勝・大会成績2件
 - [椎葉 桂己](https://japanwrestlingchannel.com/players/p-392fca/): 中央大学・2020年全日本大学グレコローマン選手権 7位・大会成績1件
 - [楳沢 智治](https://japanwrestlingchannel.com/players/p-e55de3/): SPIDER・2024年全国社会人オープン選手権 3位・大会成績1件
-- [榊原 凌我](https://japanwrestlingchannel.com/players/p-c15699/): 国士館大学・2020年全日本大学グレコローマン選手権 8位・大会成績1件
+- [榊原 凌我](https://japanwrestlingchannel.com/players/p-c15699/): 国士舘大学・2020年全日本大学グレコローマン選手権 8位・大会成績1件
 - [榊原 啓三](https://japanwrestlingchannel.com/players/p-b961ef/): 神奈川大学グラロス・2025年全日本社会人選手権 3位・大会成績2件
 - [榊 颯太](https://japanwrestlingchannel.com/players/p-e05cc2/): 専修大学・2025年東日本学生選手権（秋季大会） 準優勝・大会成績2件
 - [榎本 凌太](https://japanwrestlingchannel.com/players/p-56d141/): 同志社大学・2014年天皇杯全日本選手権 3位・大会成績2件
@@ -1933,9 +1933,9 @@
 - [甲斐 武蔵](https://japanwrestlingchannel.com/players/p-decbe1/): 国士舘大学・2026年東日本学生選手権（春季大会） 3位・大会成績2件
 - [畔上 浩輝](https://japanwrestlingchannel.com/players/p-5d00aa/): 近畿大学・2023年全日本大学選手権 8位・大会成績1件
 - [畠野 尊](https://japanwrestlingchannel.com/players/p-9a7483/): 神奈川大学・2025年東日本学生選手権（秋季大会） 3位・大会成績1件
-- [番地 啓太](https://japanwrestlingchannel.com/players/p-09984c/): 国士館大学・2019年明治杯全日本選抜選手権 準優勝・大会成績5件
+- [番地 啓太](https://japanwrestlingchannel.com/players/p-09984c/): 国士舘大学・2019年明治杯全日本選抜選手権 準優勝・大会成績5件
 - [登坂 絵莉](https://japanwrestlingchannel.com/players/p-7f390d/): 東新住建・リオデジャネイロ 2016 オリンピック 金メダル・大会成績10件
-- [白井 勝太](https://japanwrestlingchannel.com/players/p-60734e/): (株)クインテット・2021年天皇杯全日本選手権 優勝・大会成績14件
+- [白井 勝太](https://japanwrestlingchannel.com/players/p-60734e/): クインテット・2021年天皇杯全日本選手権 優勝・大会成績14件
 - [白川 大虎](https://japanwrestlingchannel.com/players/p-fcdf0a/): 育英大学・2026年東日本学生選手権（春季大会） 準優勝・大会成績1件
 - [白鳥 夏希](https://japanwrestlingchannel.com/players/p-22eedc/): 拓殖大学・2025年全日本学生選手権 5位・大会成績1件
 - [白鳥 慶樹](https://japanwrestlingchannel.com/players/p-58f4c4/): 日本体育大学・2019年明治杯全日本選抜選手権 5位・大会成績1件
@@ -1973,7 +1973,7 @@
 - [福井 裕士](https://japanwrestlingchannel.com/players/p-764d99/): 天理大学・2023年明治杯全日本選抜選手権 準優勝・大会成績10件
 - [福岡 大知](https://japanwrestlingchannel.com/players/p-d75fa0/): PTS/RB・2024年全日本社会人選手権 優勝・大会成績2件
 - [福岡 愛美](https://japanwrestlingchannel.com/players/p-7f455b/): PTS/RB・2024年全日本社会人選手権 準優勝・大会成績1件
-- [福島 宇美](https://japanwrestlingchannel.com/players/p-50f84e/): 明治大学体育会レスリング部・2020年天皇杯全日本選手権 4位・大会成績4件
+- [福島 宇美](https://japanwrestlingchannel.com/players/p-50f84e/): 明治大学・2020年天皇杯全日本選手権 4位・大会成績4件
 - [福永 誠笑](https://japanwrestlingchannel.com/players/p-1a49d4/): 専修大学・2022年全日本社会人選手権 3位・大会成績1件
 - [福田 悠李](https://japanwrestlingchannel.com/players/p-934133/): 大東文化大学・2020年全日本大学グレコローマン選手権 8位・大会成績1件
 - [福田 東記](https://japanwrestlingchannel.com/players/p-97c7ae/): 国士舘大学・2016年天皇杯全日本選手権 3位・大会成績1件
@@ -1998,7 +1998,7 @@
 - [笹原 正三](https://japanwrestlingchannel.com/players/p-f646fd/): メルボルン 1956 オリンピック 金メダル・大会成績1件
 - [笹沼 拓己](https://japanwrestlingchannel.com/players/p-3824c0/): 慶應義塾大学・2026年東日本学生選手権（春季大会） 優勝・大会成績3件
 - [箱石 彪宇](https://japanwrestlingchannel.com/players/p-2bf264/): 国士舘大学・2025年東日本学生選手権（秋季大会） 3位・大会成績1件
-- [米平 安寛](https://japanwrestlingchannel.com/players/p-87412b/): 三恵海運・2015年明治杯全日本選抜選手権 優勝・大会成績4件
+- [米平 安寛](https://japanwrestlingchannel.com/players/p-87412b/): 三恵海運株式会社・2015年明治杯全日本選抜選手権 優勝・大会成績4件
 - [米満 丈翔](https://japanwrestlingchannel.com/players/p-2c35cc/): 帝塚山大学・2026年全日本大学グレコローマン選手権 7位・大会成績1件
 - [米満 達弘](https://japanwrestlingchannel.com/players/p-73625e/): ロンドン 2012 オリンピック 金メダル・大会成績1件
 - [米澤 凌](https://japanwrestlingchannel.com/players/p-fa3987/): 早稲田大学・2019年天皇杯全日本選手権 3位・大会成績6件
@@ -2021,7 +2021,7 @@
 - [芹川 力亜](https://japanwrestlingchannel.com/players/p-43a68d/): 日本体育大学・2021年全日本学生選手権 3位・大会成績1件
 - [若原 大輝](https://japanwrestlingchannel.com/players/p-0a4e73/): 徳山大学・2021年全日本大学グレコローマン選手権 5位・大会成績1件
 - [茂中 仁](https://japanwrestlingchannel.com/players/p-f817e2/): 天理大学・2024年全日本大学選手権 7位・大会成績1件
-- [茂野 吏玖](https://japanwrestlingchannel.com/players/p-b0e744/): 国士館大学・2024年全日本大学グレコローマン選手権 5位・大会成績4件
+- [茂野 吏玖](https://japanwrestlingchannel.com/players/p-b0e744/): 国士舘大学・2024年全日本大学グレコローマン選手権 5位・大会成績4件
 - [草間 正汰](https://japanwrestlingchannel.com/players/p-fd6388/): 中央大学・2023年全日本学生選手権 5位・大会成績2件
 - [荒井 政雄](https://japanwrestlingchannel.com/players/p-483e2f/): モントリオール 1976 オリンピック 銅メダル・大会成績1件
 - [荒川 寛満](https://japanwrestlingchannel.com/players/p-f35796/): 東洋大学・2025年東日本学生選手権（秋季大会） 3位・大会成績1件
@@ -2070,7 +2070,7 @@
 - [西谷 海音](https://japanwrestlingchannel.com/players/p-80d900/): 山梨学院大学・2020年全日本大学グレコローマン選手権 準優勝・大会成績1件
 - [西願寺 颯](https://japanwrestlingchannel.com/players/p-a9fcc7/): 自衛隊体育学校・2023年全日本社会人選手権 準優勝・大会成績2件
 - [角本 大地](https://japanwrestlingchannel.com/players/p-2b9c88/): 明治大学・2025年東日本学生選手権（春季大会） 準優勝・大会成績1件
-- [角谷 萌々果](https://japanwrestlingchannel.com/players/p-677963/): アイシン・エィ・ダブリュ(株)・2016年明治杯全日本選抜選手権 準優勝・大会成績8件
+- [角谷 萌々果](https://japanwrestlingchannel.com/players/p-677963/): アイシン・エィ・ダブリュ・2016年明治杯全日本選抜選手権 準優勝・大会成績8件
 - [角 雅人](https://japanwrestlingchannel.com/players/p-6b6612/): 自衛隊体育学校・2022年明治杯全日本選抜選手権 優勝・大会成績17件
 - [計良 涼介](https://japanwrestlingchannel.com/players/p-7231a7/): 早稲田大学・2021年明治杯全日本選抜選手権 3位・大会成績3件
 - [請川 凰太良](https://japanwrestlingchannel.com/players/p-32d74c/): 拓殖大学・2025年全日本学生選手権 3位・大会成績1件
@@ -2100,7 +2100,7 @@
 - [近藤 大朗](https://japanwrestlingchannel.com/players/p-b811db/): 慶應義塾大学・2025年東日本学生選手権（春季大会） 3位・大会成績2件
 - [近藤 雅貴](https://japanwrestlingchannel.com/players/p-dbd116/): 警視庁第六機動隊・2015年明治杯全日本選抜選手権 準優勝・大会成績3件
 - [速水 雷亞](https://japanwrestlingchannel.com/players/p-90b1de/): 立命館大学・2024年全日本大学選手権 3位・大会成績1件
-- [進藤 芽伊](https://japanwrestlingchannel.com/players/p-6a4e03/): クリナップ株式会社・2023年明治杯全日本選抜選手権 優勝・大会成績11件
+- [進藤 芽伊](https://japanwrestlingchannel.com/players/p-6a4e03/): クリナップ・2023年明治杯全日本選抜選手権 優勝・大会成績11件
 - [道上 陽翔](https://japanwrestlingchannel.com/players/p-dda325/): 九州共立大学・2026年全日本大学グレコローマン選手権 5位・大会成績1件
 - [道免 陸哉](https://japanwrestlingchannel.com/players/p-c6436f/): 明治大学・2021年全日本大学グレコローマン選手権 5位・大会成績1件
 - [遠藤 來梧](https://japanwrestlingchannel.com/players/p-4e94f9/): 東海大学・2026年東日本学生選手権（春季大会） 優勝・大会成績3件
@@ -2154,11 +2154,11 @@
 - [青山 夢斗](https://japanwrestlingchannel.com/players/p-a41b41/): 自衛隊体育学校・2024年全日本社会人選手権 準優勝・大会成績6件
 - [青柳 裕樹](https://japanwrestlingchannel.com/players/p-f0a124/): 神奈川大学・2023年全日本学生選手権 3位・大会成績4件
 - [音泉 秀幸](https://japanwrestlingchannel.com/players/p-3e2e42/): ALSOK・2015年明治杯全日本選抜選手権 準優勝・大会成績3件
-- [須恵 勝貴](https://japanwrestlingchannel.com/players/p-37ebaf/): 大阪府警・2019年天皇杯全日本選手権 7位・大会成績1件
+- [須恵 勝貴](https://japanwrestlingchannel.com/players/p-37ebaf/): 大阪府警察・2019年天皇杯全日本選手権 7位・大会成績1件
 - [須惠 勝貴](https://japanwrestlingchannel.com/players/p-83f363/): 大阪府警察・2024年全日本社会人選手権 準優勝・大会成績4件
 - [須田 快晴](https://japanwrestlingchannel.com/players/p-6b917e/): 山梨学院大学・2023年全日本学生選手権 3位・大会成績1件
 - [須藤 純哉](https://japanwrestlingchannel.com/players/p-6cb64a/): 立命館大学・2023年全日本大学選手権 5位・大会成績1件
-- [類家 直美](https://japanwrestlingchannel.com/players/p-dcdc79/): (株)レスター・2019年天皇杯全日本選手権 優勝・大会成績12件
+- [類家 直美](https://japanwrestlingchannel.com/players/p-dcdc79/): 株式会社レスター・2019年天皇杯全日本選手権 優勝・大会成績12件
 - [飯山 福斗](https://japanwrestlingchannel.com/players/p-d103f5/): 中央大学・2026年東日本学生選手権（春季大会） 準優勝・大会成績1件
 - [飯島 千晶](https://japanwrestlingchannel.com/players/p-d77829/): 警視庁第六機動隊・2015年明治杯全日本選抜選手権 準優勝・大会成績5件
 - [飯沼 啓将](https://japanwrestlingchannel.com/players/p-9b4e07/): 同志社大学・2023年全日本大学選手権 3位・大会成績1件
