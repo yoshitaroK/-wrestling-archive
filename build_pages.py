@@ -2900,22 +2900,31 @@ def build(root=HERE, inline_css=False, only=None):
         ctx["event_cards"] = og_cards.Cards(root, 0, og_cards.EVENT_DIR, keep_others=only is not None)
         ctx["same_name"] = same_name_events([ev for ev in data["events"] if ev["id"] in slugs], S)
         ctx["same_title"] = same_title_events([ev for ev in data["events"] if ev["id"] in slugs], S)
+        def ev_lastmod(ev):
+            """開催回ページの sitemap の lastmod(#433)。毎日の更新日(as_of)にはしない。次のいちばん新しい日:
+            動画の公開日・結果(速報)の出典の記事の日付(#359)・この開催回のニュースの日付(日本語版だけ)・開催の最初の日と最終日
+            (表示が「開催予定 → 開催中 → 開催されました」と変わるため。as_of 以前の日だけ)。どれも無ければ ""(lastmod を書かない)"""
+            days = [jst_date(v.get("p")) for v in by_event.get(ev["id"], [])]
+            days.append(players.results_date(ev, ctx))
+            if not i18n.en():  # ニュースの欄は日本語版だけ
+                days += [a.get("date") or "" for a in ctx.get("news_by_event", {}).get(ev["id"], [])]
+            days += [(ev.get(k) or "")[:10] for k in ("start", "end") if not ev.get("derived")]
+            as_of = (data.get("as_of") or "")[:10]
+            return max((d for d in days if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or "") and (not as_of or d <= as_of)), default="")
         for ev in data["events"]:
             if ev["id"] in slugs and (only is None or ev["id"] in only):
                 path, doc = event_page(ev, ctx)
-                lastmod = max((jst_date(v.get("p")) for v in by_event.get(ev["id"], [])), default=data.get("as_of"))
-                # 結果(速報)を載せた回は、結果の出典の記事の日付が新しければそれにする(#359)
-                lastmod = max(lastmod or "", players.results_date(ev, ctx)) or lastmod
-                pages.append((path, doc, lastmod))
+                pages.append((path, doc, ev_lastmod(ev) or None))
         ctx.setdefault("og_cards", {})["events-" + lang] = ctx.pop("event_cards").finish()
         for s in data["series"]:
             # 配信動画がなくても、写真・アルバムや結果のリンクで開催回のページがある大会は、大会のページも作る(開催回ページの「大会名」のリンク先)
             has_page = s.get("n") or any(x["id"] in slugs for x in events_by_series[s["id"]])
             if has_page and (only is None or s["id"] in only):
                 path, doc = series_page(s, ctx)
-                vids = [v for x in events_by_series[s["id"]] for v in by_event.get(x["id"], [])] + loose_by_series[s["id"]]
-                lastmod = max((jst_date(v.get("p")) for v in vids), default=data.get("as_of"))
-                pages.append((path, doc, lastmod))
+                # 大会ページの lastmod は、ページがある開催回の lastmod と、大会に直接つながる動画の公開日のいちばん新しい日。無ければ書かない(#433)
+                days = [ev_lastmod(x) for x in events_by_series[s["id"]] if x["id"] in slugs or x.get("n")]
+                days += [jst_date(v.get("p")) for v in loose_by_series[s["id"]]]
+                pages.append((path, doc, max((d for d in days if d), default="") or None))
         if only is None:
             tcfg = load_json(root, "tech_categories.json", {"categories": []})
             cats = tcfg.get("categories", [])

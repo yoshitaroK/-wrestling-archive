@@ -452,7 +452,8 @@ def latest_class(p):
 def last_updated(p, ctx, as_of=""):
     """選手のデータのいちばん新しい日(成績の開催回の最終日・試合動画・国際大会の動画の公開日)。
     構造化データの dateModified と sitemap の lastmod に使う。毎日の更新日にしないのは、
-    データが変わっていないページの日付まで毎日変わって、更新日の意味が無くなるため"""
+    データが変わっていないページの日付まで毎日変わって、更新日の意味が無くなるため。
+    データの日付が無い人は ""(sitemap の lastmod も dateModified も書かない。#433)"""
     days = []
     for r in p["results"]:
         ev = ctx.get("events_by_id", {}).get(r.get("開催回ID", "")) or {}
@@ -463,7 +464,7 @@ def last_updated(p, ctx, as_of=""):
         if v.get("p"):
             days.append(v["p"][:10])
     days = [d for d in days if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) and (not as_of or d <= as_of[:10])]
-    return max(days) if days else (as_of or "")[:10]
+    return max(days) if days else ""
 
 
 def awards(p, ctx, bp, limit=10):
@@ -1320,7 +1321,7 @@ def build(root, data, ctx, bp):
     # 英語版で、ローマ字が同じになる選手(例:小林冴祐と小林康介がどちらも Kosuke KOBAYASHI)。タイトルに所属を入れて見分ける
     by_name = Counter(pname(p) for p in players)
     ctx["same_name_players"] = {p["id"] for p in players if by_name[pname(p)] > 1} if i18n.en() else set()
-    pages = [(*player_page(p, ctx, bp, cards.url(p, ctx, bp, sys.modules[__name__])), last_updated(p, ctx, data.get("as_of") or "") or data.get("as_of"))
+    pages = [(*player_page(p, ctx, bp, cards.url(p, ctx, bp, sys.modules[__name__])), last_updated(p, ctx, data.get("as_of") or "") or None)
              for p in players]
     ctx.setdefault("og_cards", {})["en" if i18n.en() else "ja"] = cards.finish()
     pages.append((*index_page(players, ctx, bp), data.get("as_of")))
