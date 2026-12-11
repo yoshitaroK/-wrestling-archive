@@ -160,6 +160,9 @@ def _js_sort(items, before):
     return sorted(items, key=functools.cmp_to_key(lambda a, b: 1 if before(a, b) else -1))
 
 
+# 特集の「最近開催された大会」に出す大会の、動画の本数の下限(assets/top.js の HERO_MIN_N と同じ)
+HERO_MIN_N = 3
+
 class _Top:
     def __init__(self, data, slugs, hero, rules, names, now):
         self.d, self.R = data, rules
@@ -197,11 +200,13 @@ class _Top:
         return '#' + urlencode([('s', sid)] + ([('e', eid)] if eid else []))
 
     # ---- 特集(buildFeature の1件目) ----
+    # (HERO_MIN_N はモジュールの先頭。top.js の HERO_MIN_N と同じ数)
     def feature(self):
         R, E = self.R, self.d.get("events", [])
-        past = _js_sort([e for e in E if e.get("n", 0) > 0 and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled' and not R["NO_HERO"].get(e["series"])],
+        # top.js の buildFeature と同じ:最近の大会は動画が HERO_MIN_N 本以上、これからの大会は開催回ページを先に作った回も入れる
+        past = _js_sort([e for e in E if e.get("n", 0) >= HERO_MIN_N and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled' and not R["NO_HERO"].get(e["series"])],
                         lambda a, b: a["start"] < b["start"])
-        future = _js_sort([e for e in E if e.get("n", 0) > 0 and e.get("start") and e["start"] > self.today_iso and not R["NO_HERO"].get(e["series"])],
+        future = _js_sort([e for e in E if (e.get("n", 0) > 0 or (e["id"] in self.PAGES and e.get("status") == 'scheduled')) and e.get("start") and e["start"] > self.today_iso and not R["NO_HERO"].get(e["series"])],
                           lambda a, b: not (a["start"] < b["start"]))
         used = {}
 
@@ -220,7 +225,7 @@ class _Top:
             return {"kind": kind, "href": self.event_page(e["id"]) or self.link_to(e["series"], e["id"]),
                     "name": L(e.get("official_name") or e.get("name"), self.N(s["name"] if s else e.get("name")) + ' ' + str(e["year"])),
                     "short": self.N(s["name"] if s else e.get("name")), "year": e["year"], "off": L(e.get("official_name") or e.get("name") or '', ''), "start": e.get("start"),
-                    "meta": '<span><span class="num">' + str(e.get("n", 0)) + '</span>' + L('本', ' videos') + '</span><span>' + esc(fmt_range(e.get("start"), e.get("end"))) + '</span>' +
+                    "meta": '<span><span class="num">' + str(e.get("n", 0)) + '</span>' + L('本', ' video' if e.get("n", 0) == 1 else ' videos') + '</span><span>' + esc(fmt_range(e.get("start"), e.get("end"))) + '</span>' +
                             ('<span>' + esc(self.N(e["venue"])) + '</span>' if e.get("venue") else ''),
                     "photo": photo_for(e), "vid": v["id"] if v else ''}
 
@@ -257,9 +262,22 @@ class _Top:
             out.append(x)
         rank = {'live': 0, 'soon': 1, 'result': 2}
         out = [p[0] for p in sorted([(x, i) for i, x in enumerate(out)], key=lambda p: (rank[p[0]["kind"]], p[1]))]
+        # 開催予定の大会は近い順に2件まで(小さな大会のすぐあとに大きな大会が控えているとき、両方出せるように)。top.js の buildFeature も同じにする
+        for fe in future[:2]:
+            x = ev_slide(fe, 'upcoming')
+            if not x["photo"] and fe["id"] in R["FEATURE_ART"]:
+                x["art"] = R["FEATURE_ART"][fe["id"]]
+            if not x["photo"] and not x.get("art") and not x["vid"]:
+                s = self.S.get(fe["series"])
+                pv = [o for o in s["events"] if o.get("n", 0) > 0][-1:] if s else []
+                vs = self.by_event.get(pv[0]["id"], []) if pv else []
+                m = next((v for v in vs if v.get("k") == 'match'), vs[0] if vs else None)
+                if m:
+                    x["vid"] = m["id"]
+            if not fe.get("n"):
+                x["meta"] = '<span>' + esc(fmt_range(fe.get("start"), fe.get("end"))) + '</span>' + ('<span>' + esc(self.N(fe["venue"])) + '</span>' if fe.get("venue") else '')
+            out.append(x)
         out += [ev_slide(e, 'recent') for e in past[:2]]
-        if future:
-            out.append(ev_slide(future[0], 'upcoming'))
         for i, p in enumerate(self.HERO):
             if not used.get(i) and len(out) < 5:
                 used[i] = 1
@@ -370,7 +388,7 @@ class _Top:
             lo, hi = min(yrs), max(yrs)
             span = str(lo) + ((L('〜', '–') + str(hi)) if lo != hi else '') + L('年', '')
         return ('<a class="tile" href="' + esc(self.series_page(s["id"]) or self.link_to(s["id"], '')) + '">' + thumb(fv["id"] if fv else '', self.N(s["name"])) +
-                '<div class="tt">' + esc(self.N(s["name"])) + '</div><div class="tm"><span class="num">' + str(s.get("n", 0)) + '</span>' + L('本 ', ' videos · ') + span + '</div></a>')
+                '<div class="tt">' + esc(self.N(s["name"])) + '</div><div class="tm"><span class="num">' + str(s.get("n", 0)) + '</span>' + L('本 ', ' video · ' if s.get("n", 0) == 1 else ' videos · ') + span + '</div></a>')
 
     def series_page(self, sid):
         s = self.S.get(sid)

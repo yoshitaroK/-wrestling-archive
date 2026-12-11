@@ -286,7 +286,7 @@ function tileSeries(s){
   var lastE = s.events.filter(function(e){return e.n>0;}).pop(), lv = lastE ? (byEvent[lastE.id]||[]) : [];
   var fv = lv.filter(function(v){return v.k==='match';})[0] || lv[0];
   var yrs = s.events.filter(function(e){return e.n>0;}).map(function(e){return e.year;});
-  return '<a class="tile" href="'+esc(seriesPage(s.id)||linkTo(s.id,''))+'">'+thumb(fv?fv.id:'', N(s.name))+'<div class="tt">'+esc(N(s.name))+'</div><div class="tm"><span class="num">'+s.n+'</span>'+L('本 ',' videos · ')+
+  return '<a class="tile" href="'+esc(seriesPage(s.id)||linkTo(s.id,''))+'">'+thumb(fv?fv.id:'', N(s.name))+'<div class="tt">'+esc(N(s.name))+'</div><div class="tm"><span class="num">'+s.n+'</span>'+L('本 ',s.n==1?' video · ':' videos · ')+
     (yrs.length? Math.min.apply(null,yrs)+(Math.min.apply(null,yrs)!==Math.max.apply(null,yrs)?L('〜','–')+Math.max.apply(null,yrs):'')+L('年',''):'')+'</div></a>';
 }
 // 横に流れる列。tiles は1枚ずつの HTML、more は見出しの右の「すべて見る」
@@ -324,10 +324,13 @@ var FEATURE_ART = {'wre-2026-kokutai-1012': {src:'/assets/feature/kokutai-2026.j
   tile:'/assets/feature/kokutai-2026-s.jpg 480w, /assets/feature/kokutai-2026-m.jpg 960w',
   srcset:'/assets/feature/kokutai-2026-s.jpg 480w, /assets/feature/kokutai-2026-m.jpg 960w, /assets/feature/kokutai-2026.jpg 1600w', pos:'22% 50%'}};
 var FEAT = [], featI = 0;
+var HERO_MIN_N = 3;
 function buildFeature(){
-  var past = DATA.events.filter(function(e){ return e.n>0 && e.start && e.start<=TODAY_ISO && e.status!=='cancelled' && !NO_HERO[e.series]; })
+  // 「最近開催された大会」は動画が HERO_MIN_N 本以上ある大会だけ(1本だけの大会が一番目立つ場所に出ないように)。top_prerender.py の feature も同じにする
+  var past = DATA.events.filter(function(e){ return e.n>=HERO_MIN_N && e.start && e.start<=TODAY_ISO && e.status!=='cancelled' && !NO_HERO[e.series]; })
     .sort(function(a,b){ return a.start<b.start?1:-1; });
-  var future = DATA.events.filter(function(e){ return e.n>0 && e.start && e.start>TODAY_ISO && !NO_HERO[e.series]; })
+  // 「これから開催される大会」は、配信枠がある大会のほか、開催回ページを先に作った大会(動画はまだ無い)も入れる
+  var future = DATA.events.filter(function(e){ return (e.n>0 || (PAGES[e.id] && e.status==='scheduled')) && e.start && e.start>TODAY_ISO && !NO_HERO[e.series]; })
     .sort(function(a,b){ return a.start<b.start?-1:1; });
   var used = {};
   // 大会の写真(hero.json に載っている写真だけ)があればそれを、なければ試合動画のサムネイルを背景にする
@@ -341,7 +344,7 @@ function buildFeature(){
     // 大きく出すのは短い呼び名と年(short・year)。正式な大会名(off)はその下に小さく出す(日本語版だけ)
     return {kind:kind, href:eventPage(e.id)||linkTo(e.series,e.id), name:L(e.official_name||e.name, N(s?s.name:e.name)+' '+e.year),
       short:N(s?s.name:e.name), year:e.year, off:L(e.official_name||e.name||'', ''), start:e.start,
-      meta:'<span><span class="num">'+e.n+'</span>'+L('本',' videos')+'</span><span>'+esc(fmtRange(e.start,e.end))+'</span>'+(e.venue?'<span>'+esc(N(e.venue))+'</span>':''),
+      meta:'<span><span class="num">'+e.n+'</span>'+L('本',e.n==1?' video':' videos')+'</span><span>'+esc(fmtRange(e.start,e.end))+'</span>'+(e.venue?'<span>'+esc(N(e.venue))+'</span>':''),
       photo:photoFor(e), vid:v?v.id:''};
   }
   // 始まる3日前から終わって7日までの大会で、結果・公式サイトのリンク(overrides.json の event_links)がある大会を一番前に出す
@@ -362,8 +365,18 @@ function buildFeature(){
   // 開催中の大会を先に、次に「まもなく開催」、終わった大会(結果)はそのあと。同じ種類どうしは上の並び(FEAT_ORDER・開催日)のまま
   var KIND_RANK = {live:0, soon:1, result:2};
   out = out.map(function(x,i){ return [x,i]; }).sort(function(a,b){ return (KIND_RANK[a[0].kind]-KIND_RANK[b[0].kind]) || (a[1]-b[1]); }).map(function(p){ return p[0]; });
+  // 開催予定の大会を「最近開催された大会」より前に出す(初めて来た人が、これから何が見られるかをすぐつかめるように)
+  // 近い順に2件まで(小さな大会のすぐあとに大きな大会が控えているとき、両方出せるように)。top_prerender.py の feature も同じにする
+  future.slice(0,2).forEach(function(fe){
+    var fx = evSlide(fe,'upcoming');
+    if(!fx.photo && FEATURE_ART[fe.id]) fx.art = FEATURE_ART[fe.id];
+    // 動画がまだない大会は、同じ大会の前の年の試合動画を背景にし、本数は出さない
+    if(!fx.photo && !fx.art && !fx.vid){ var fs = S[fe.series], fpv = fs ? fs.events.filter(function(o){ return o.n>0; }).pop() : null, fvs = fpv ? (byEvent[fpv.id]||[]) : [];
+      var fm = fvs.filter(function(v){ return v.k==='match'; })[0] || fvs[0]; if(fm) fx.vid = fm.id; }
+    if(!fe.n) fx.meta = '<span>'+esc(fmtRange(fe.start,fe.end))+'</span>'+(fe.venue?'<span>'+esc(N(fe.venue))+'</span>':'');
+    out.push(fx);
+  });
   out = out.concat(past.slice(0,2).map(function(e){ return evSlide(e,'recent'); }));
-  if(future[0]) out.push(evSlide(future[0],'upcoming'));
   HERO.forEach(function(p,i){ if(!used[i] && out.length<5){ used[i]=1; out.push({kind:'photo', href:p.href, name:p.label, meta:'', photo:p, vid:''}); } });
   return out;
 }
@@ -556,7 +569,7 @@ function seriesBlock(item){
   var h = '<div class="series'+(open?' open':'')+'" id="s-'+esc(s.id)+'">';
   h += '<button type="button" class="shead" aria-expanded="'+open+'" aria-controls="sb-'+esc(s.id)+'" data-series="'+esc(s.id)+'"><span class="sthumb" aria-hidden="true">'+thumb(seriesThumb(s), '')+'</span><span class="body">'+
     '<span class="sname">'+esc(N(s.name))+'</span><span class="smeta">'+
-    '<span class="pill"><span class="num">'+s.n+'</span>'+L('本',' videos')+'</span>'+(span?'<span class="tabnum">'+span+'</span>':'')+
+    '<span class="pill"><span class="num">'+s.n+'</span>'+L('本',s.n==1?' video':' videos')+'</span>'+(span?'<span class="tabnum">'+span+'</span>':'')+
     s.groups.map(function(g){return '<span class="tag">'+esc(N(g))+'</span>';}).join('')+
     (s.scope==='海外'?'<span class="tag">'+L('海外','Overseas')+'</span>':'')+(s.master?'':'<span class="tag unlisted">'+L('開催情報を確認中','Event details TBC')+'</span>')+
     '<span class="kinds">'+esc(kindText(seriesVids(s)))+'</span>'+

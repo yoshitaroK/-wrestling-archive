@@ -883,8 +883,6 @@ def event_page(ev, ctx):
 
     # 開催年の年表(ほかの年へのリンク)
     h += year_rail(s, ev["id"], ctx)
-    if gallery:
-        h += f'<div class="ev-anchor" id="photos">{gallery}</div>'
 
     # 動画(試合配信は日付→マット順)
     by_day = defaultdict(list)
@@ -905,6 +903,9 @@ def event_page(ev, ctx):
         h += vgroup(kind_label(k), n_videos(len(lst)), lst, gid=k)
     if vids:
         h += "</div>"
+    # 写真は動画の後ろ(多くの人は試合を見に来るので、スクロールせずに動画にたどり着けるように。動画が無い回は、ここが最初の欄になる)
+    if gallery:
+        h += f'<div class="ev-anchor" id="photos">{gallery}</div>'
     cands = [v for v in cand_by_event.get(ev["id"], []) if v["id"] not in uniq]
     if cands:
         h += ('<details class="more-box"><summary>' + L(f"この開催回の可能性がある動画(確認待ち {len(cands)}本)",
@@ -1496,10 +1497,16 @@ def tech_video_row(v, cat_names, show_channel=True):
             f'{tr_line(v["t"])}<div class="vm">{"".join(meta)}</div></div></li>')
 
 
-def tech_list(title, sub, vids, cat_names, show_channel=True, gid=""):
+def tech_list(title, sub, vids, cat_names, show_channel=True, gid="", per=0):
+    """per を付けると、per 本ずつのページに分けて、下にページ送りを出す(assets/site.js の section[data-per])"""
     if not vids:
         return ""
-    return (f'<section class="vgroup"{f" id={chr(34)}{gid}{chr(34)}" if gid else ""}><h2 class="vh">{e(title)}<small>{e(sub)}</small></h2>'
+    pager = ""
+    if per and len(vids) > per:
+        rng = L(f"{{a}}〜{{b}}本目/{len(vids)}本", f"{{a}}–{{b}} of {len(vids)}")
+        pager = (f' data-per="{per}" data-label="{L("動画のページ", "Video pages")}" data-prev="{L("前のページ", "Previous page")}"'
+                 f' data-next="{L("次のページ", "Next page")}" data-range="{e(rng)}"')
+    return (f'<section class="vgroup"{f" id={chr(34)}{gid}{chr(34)}" if gid else ""}{pager}><h2 class="vh">{e(title)}<small>{e(sub)}</small></h2>'
             f'<ul class="vlist">{"".join(tech_video_row(v, cat_names, show_channel) for v in vids)}</ul></section>')
 
 
@@ -1556,7 +1563,8 @@ def tech_pages(tech, cats, shown, ctx):
         f'<li><a href="{U("/technique/" + c["slug"] + "/")}"><span class="cn">{e(N(c["name"]))}</span><span class="cd">{e(N(c.get("description", "")))}</span>'
         f'<span class="cc"><b class="num">{counts[c["slug"]]}</b>{L("本", " videos")}</span></a></li>'
         for c in cats if counts.get(c["slug"])) + "</ul>"
-    h += tech_list(L("新着", "Latest"), L("公開日の新しい順", "Newest first"), shown[:30], cat_names, gid="new")
+    # 全部の動画を新しい順に。30本ずつのページに分ける(前は新着30本だけで、残りを見る方法がなかった)
+    h += tech_list(L("すべての動画", "All videos"), L(f"公開日の新しい順・{len(shown)}本", f"Newest first · {i18n.plural(len(shown), 'video')}"), shown, cat_names, gid="new", per=30)
     if channels:
         h += f'<section class="section"><h2>{L("チャンネル", "Channels")}</h2><ul class="chlist">' + "".join(
             f'<li><a href="{U("/technique/" + c["slug"] + "/")}"><span class="cn">{e(N(c["name"]))}</span>'
