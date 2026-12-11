@@ -345,7 +345,7 @@
 - [令和8年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2026/): 2026年12月24日〜27日(予定)・東京・駒沢オリンピック公園総合運動場体育館・動画0本
 - [令和7年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2025/): 2025年12月18日〜21日・東京・駒沢体育館・動画31本・写真あり
   - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2025/6288
-- [令和6年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2024/): 2024年12月19日〜22日・東京・代々木競技場第2体育館大会・動画29本
+- [令和6年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2024/): 2024年12月19日〜22日・東京・代々木競技場第2体育館・動画29本
   - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2024/594
 - [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2023/): 2023年12月21日〜24日・東京・代々木競技場第2体育館・動画6本
 - [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2022/): 2022年12月22日〜25日・東京・駒沢体育館・動画67本
@@ -2246,7 +2246,7 @@
 - 入口のページ: https://japanwrestlingchannel.com/technique/
 
 ### 区分ごとのページ
-- [タックルの技術動画](https://japanwrestlingchannel.com/technique/tackle/): 動画14本。片足タックル、両足タックル、ハイクロッチなど
+- [タックルの技術動画](https://japanwrestlingchannel.com/technique/tackle/): 動画14本。片足タックル、両足タックル、ハイクラッチなど
 - [組み手・スタンドの技術動画](https://japanwrestlingchannel.com/technique/stand/): 動画10本。組み手争い、差し、崩しなど立った状態の攻防
 - [投げ技の技術動画](https://japanwrestlingchannel.com/technique/throw/): 動画3本。反り投げ、首投げ、腕取り、一本背負いなど
 - [グラウンドの技術動画](https://japanwrestlingchannel.com/technique/ground/): 動画5本。ローリング、アンクルホールド、股裂き、がぶりなど寝技の攻め
