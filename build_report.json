@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-11T15:12:18+09:00",
+ "built_at": "2026-12-11T15:21:37+09:00",
  "as_of": "2026-12-11",
  "video_count": 3392,
  "raw_count": 3392,
@@ -240,7 +240,7 @@
  "news": {
   "errors": [],
   "warnings": [],
-  "articles": 43
+  "articles": 44
  },
  "books": {
   "errors": [],
@@ -249,7 +249,7 @@
  },
  "search": {
   "ja": {
-   "news": 43,
+   "news": 44,
    "results": 260,
    "results_excluded": 459,
    "results_linked": 233,
