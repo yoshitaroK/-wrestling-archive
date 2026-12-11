@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-11T15:23:52+09:00",
+ "built_at": "2026-12-11T16:45:32+09:00",
  "as_of": "2026-12-11",
  "video_count": 3392,
  "raw_count": 3392,
@@ -95,32 +95,32 @@
   "hidden_private": 123,
   "errors": [],
   "video_excluded": 5,
-  "video_links": 1125,
+  "video_links": 1107,
   "event_results": 719,
   "event_results_linked": 340,
   "uww_video_links": 1966,
   "og_cards": {
    "events-ja": {
-    "made": 0,
+    "made": 1,
     "kept": 10,
     "removed": 0,
     "errors": []
    },
    "ja": {
-    "made": 0,
-    "kept": 1483,
+    "made": 2,
+    "kept": 1481,
     "removed": 0,
     "errors": []
    },
    "events-en": {
-    "made": 0,
+    "made": 1,
     "kept": 10,
     "removed": 0,
     "errors": []
    },
    "en": {
-    "made": 0,
-    "kept": 1483,
+    "made": 2,
+    "kept": 1481,
     "removed": 0,
     "errors": []
    }
@@ -338,7 +338,7 @@
   "warnings": []
  },
  "en": {
-  "pages": 1857,
+  "pages": 1858,
   "names": 642,
   "machine_translations": 3516,
   "missing_names": [
