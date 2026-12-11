@@ -826,7 +826,11 @@ function afterRender(){
     sv.textContent = '0'; requestAnimationFrame(step);
   } else if(!sv.dataset.done) sv.textContent = V.length + (window.UWW_N||0);
   var r = DATA.report||{};
-  document.getElementById('build-info').textContent = L('データ更新:'+fmtDate(DATA.as_of)+'。動画'+(r.video_count||V.length)+'本。', 'Data updated: '+fmtDate(DATA.as_of)+'. '+plural(r.video_count||V.length,'video')+'.');
+  // 収録本数(上の stat-v)と同じ数を出し、その内訳(国内の配信・動画と国際大会の動画)も書く。ページによって違う数に見えないように
+  var nv = r.video_count||V.length, nu = window.UWW_N||0;
+  document.getElementById('build-info').textContent = nu
+    ? L('データ更新:'+fmtDate(DATA.as_of)+'。収録'+(nv+nu)+'本(国内の配信・動画'+nv+'本、国際大会の動画'+nu+'本)。', 'Data updated: '+fmtDate(DATA.as_of)+'. '+plural(nv+nu,'video')+' ('+nv+' from Japan, '+nu+' international).')
+    : L('データ更新:'+fmtDate(DATA.as_of)+'。動画'+nv+'本。', 'Data updated: '+fmtDate(DATA.as_of)+'. '+plural(nv,'video')+'.');
   // 年表レールは選択中の年が見える位置までスクロールする
   Array.prototype.forEach.call(document.querySelectorAll('.rail'), function(r){
     var b = r.querySelector('.yr[aria-pressed="true"]'); if(b) r.scrollLeft = Math.max(0, b.offsetLeft - r.clientWidth/2 + b.offsetWidth/2);

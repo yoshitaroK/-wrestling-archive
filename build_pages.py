@@ -211,22 +211,31 @@ def assign_slugs(data, slug_path):
     return ev_slugs
 
 
+# これから開催される大会は、開始のこの日数前から開催回ページを作る(配信が始まる前に、検索やトップの NEXT から来た人の行き先を用意する)
+UPCOMING_PAGE_DAYS = 30
+
+
+def upcoming_soon(ev, today=None):
+    """大会データ(master_events.json)で開催予定の回のうち、開始まで UPCOMING_PAGE_DAYS 日以内で、まだ終わっていない回"""
+    if ev.get("derived") or ev.get("status") != "scheduled" or not re.match(r"\d{4}-\d{2}-\d{2}", ev.get("start") or ""):
+        return False
+    if today is None:
+        import calendar_page
+        today = calendar_page.today_jst()
+    limit = (datetime.strptime(today, "%Y-%m-%d") + timedelta(days=UPCOMING_PAGE_DAYS)).strftime("%Y-%m-%d")
+    return ev["start"][:10] <= limit and (ev.get("end") or ev["start"])[:10] >= today
+
+
 def page_worthy(ev):
-    # 配信動画がある開催回のほか、写真・アルバム(photos.json)や、結果・公式サイトのリンク(overrides.json の event_links)がある開催回もページを作る
-    return ev.get("n", 0) > 0 or bool(ev.get("_photo_page")) or bool(ev.get("links"))
+    # 配信動画がある開催回のほか、写真・アルバム(photos.json)や、結果・公式サイトのリンク(overrides.json の event_links)がある開催回もページを作る。
+    # もうすぐ開催される回(upcoming_soon)も、配信の前にページを作る。一度作ったページは page_slugs.json に残るので、あとから消えない
+    return ev.get("n", 0) > 0 or bool(ev.get("_photo_page")) or bool(ev.get("links")) or upcoming_soon(ev)
 
 
 # ---------------------------------------------------------------- 共通パーツ
 
 OG_DEFAULT = SITE + "/ogp.png?v=2"
 OG_DEFAULT_EN = SITE + "/ogp-en.png?v=1"
-
-# ブラウザが日本語以外で、言語をまだ選んでいない人は英語版へ移す(検索ロボットは移さない)。日本語版のページにだけ入れる
-LANG_REDIRECT_JS = ("<script>(function(){try{if(localStorage.getItem('lang'))return;}catch(x){return;}"
-                    "var u=navigator.userAgent||'';if(/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly/i.test(u))return;"
-                    "var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).join(',').toLowerCase();"
-                    "if(!l||/(^|,)ja/.test(l))return;location.replace('/en'+location.pathname+location.search+location.hash);})();</script>")
-
 
 def lang_switch(path):
     """ヘッダーの言語切り替え。押した言語を覚えて、次からは自動で移動しない"""
@@ -623,7 +632,9 @@ def event_page(ev, ctx):
         if vids:
             lead_parts.append(f" Includes {win + ' and ' if win else ''}{i18n.plural(len(vids), 'video')} from {src} ({counts}){', organized by day' if matches else ''}.")
         else:
-            lead_parts.append((f" Includes {win}." if win else "") + " No videos for this edition yet. " + ("See the photos below." if has_ph else "Use the buttons below for results and tournament information."))
+            lead_parts.append((f" Includes {win}." if win else "") + (
+                " Streams will be added to this page once they are published. Use the buttons below for tournament information." if status == "scheduled" and not has_ph
+                else " No videos for this edition yet. " + ("See the photos below." if has_ph else "Use the buttons below for results and tournament information.")))
         if others:
             lead_parts.append(f" Includes {n_main} Japan Wrestling Channel streams plus videos from {', '.join(others)}." if n_main
                               else f" All videos are published by {', '.join(others)}.")
@@ -645,7 +656,9 @@ def event_page(ev, ctx):
         if vids:
             lead_parts.append(f"{win + 'と、' if win else ''}{src}{len(vids)}本({counts})を{'日程ごとに' if matches else ''}掲載しています。")
         else:
-            lead_parts.append((f"{win}を掲載しています。" if win else "") + "この開催回の配信動画はまだありません。" + ("下の「写真」から写真を見られます。" if has_ph else "結果や大会の情報は、下のボタンから見られます。"))
+            lead_parts.append((f"{win}を掲載しています。" if win else "") + (
+                "配信の動画が公開されたら、このページに載せます。大会の情報は、下のボタンから見られます。" if status == "scheduled" and not has_ph
+                else "この開催回の配信動画はまだありません。" + ("下の「写真」から写真を見られます。" if has_ph else "結果や大会の情報は、下のボタンから見られます。")))
         if others:
             lead_parts.append(f"Japan Wrestling Channel の配信{n_main}本のほか、{'、'.join(others)}の動画を含みます。" if n_main
                               else f"いずれも{'、'.join(others)}が公開している動画です。")
@@ -1668,7 +1681,7 @@ def index_page(ctx, series_list):
                                   f"Pick one to see dates, venues and videos for each year.")) + "</p>"
     stats = [(L("大会", "Tournaments"), f'<b class="num">{len(series_list)}</b>{L("大会", "")}'),
              (L("動画のある開催回", "Editions with videos"), f'<b class="num">{n_ed}</b>{L("回", "")}'),
-             (L("動画", "Videos"), f'<b class="num">{total}</b>{L("本", "")}')]
+             (L("大会ページの動画", "Videos on tournament pages"), f'<b class="num">{total}</b>{L("本", "")}')]
     h += '<dl class="sx-stats">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in stats) + "</dl></header>"
 
     # ---- 種別の入口

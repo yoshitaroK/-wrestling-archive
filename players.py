@@ -180,6 +180,21 @@ def load(root):
     return players, report
 
 
+# 選手名のすぐ後ろにこの言葉が続くときは、大会名の一部(例:「藤波朱理杯」のキッズ大会)なので、その選手の試合動画にしない
+NAME_AS_EVENT = ("杯", "記念", "カップ", "cup")
+
+
+def name_in_title(key, title):
+    """タイトルに選手名があるか。「藤波朱理杯」のように大会名の一部になっているところは数えない"""
+    i = title.find(key)
+    while i >= 0:
+        rest = title[i + len(key):].lstrip()
+        if not rest.lower().startswith(NAME_AS_EVENT):
+            return True
+        i = title.find(key, i + 1)
+    return False
+
+
 def attach_videos(players, videos, exclude=frozenset()):
     """動画タイトルに選手名が含まれる動画を結びつける。exclude は外す (選手ID, 動画ID)"""
     n = 0
@@ -189,7 +204,7 @@ def attach_videos(players, videos, exclude=frozenset()):
             continue
         hits = {}
         for v, t in titles:
-            if any(k in t for k in p["keys"]) and (p["id"], v["id"]) not in exclude:
+            if any(name_in_title(k, t) for k in p["keys"]) and (p["id"], v["id"]) not in exclude:
                 hits[v["id"]] = v
         p["videos"] = sorted(hits.values(), key=lambda v: v.get("p") or "", reverse=True)
         n += len(p["videos"])
