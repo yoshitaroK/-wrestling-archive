@@ -9,7 +9,8 @@
 - ウェブフォントの CSS(<link data-font media="print">)が届いたら media を all にする。
   ふつうの rel="stylesheet" だと、別のサーバーから CSS が届くまで画面が一切描かれなかった(LCP が遅い)。
   ページの中に onload="..." を書かないのは、CSP で 'unsafe-inline' を外す計画(docs/security-headers.md)のため
-- 日本語以外のブラウザを英語版へ移す(日本語版のページだけ。<script data-redirect> のとき)
+- 日本語以外のブラウザの人に、画面の下で英語版を案内する(日本語版のページだけ。<script data-redirect> のとき)。
+  前は英語版へ自動で移していたが、日本語のページが検索に出にくくなるおそれがあるのでやめた。×で閉じると次からは出さない(localStorage の langhint)
 - テーマ(明るい・暗い)の切り替え。最初は誰にでも黒で出す(サイトの顔を1つにする。運営者の決定 2026-11-10)。
   トップページのボタンで白を選んだ人には、次からも白で出す(localStorage の theme2)
 - YouTube のサムネイルが読み込めないときに、別の大きさの画像に替える(<img data-thumb>)
@@ -44,7 +45,7 @@ assets/site.js(defer で読み込む)には、ページを読み終えてから�
 """
 import os
 
-HEAD_VER = "8"
+HEAD_VER = "9"
 SITE_VER = "4"
 CONTACT_VER = "1"
 
@@ -68,12 +69,25 @@ window.gtag=function(){dataLayer.push(arguments);};
 gtag('js',new Date());gtag('config','__GA_ID__');
 document.addEventListener('load',function(e){var l=e.target;if(l&&l.tagName==='LINK'&&l.hasAttribute('data-font'))l.media='all';},true);
 if(me&&me.hasAttribute('data-redirect'))(function(){
-  try{if(localStorage.getItem('lang'))return;}catch(x){return;}
+  // 前は英語版へ自動で移していたが、日本語のページが検索に出にくくなるおそれがあるので、画面の下に英語版の案内を出すだけにした
+  try{if(localStorage.getItem('lang')||localStorage.getItem('langhint'))return;}catch(x){return;}
   var u=navigator.userAgent||'';
   if(/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly/i.test(u))return;
   var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).join(',').toLowerCase();
   if(!l||/(^|,)ja/.test(l))return;
-  location.replace('/en'+location.pathname+location.search+location.hash);
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.createElement('div'),a=document.createElement('a'),x=document.createElement('button'),t=document.createElement('span');
+    b.className='langhint';b.setAttribute('role','region');b.setAttribute('aria-label','Language');b.lang='en';
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border:1px solid var(--line-hi);border-radius:12px;background:var(--navy);color:var(--on-navy);font-size:14px;line-height:1.5;box-shadow:var(--shadow-hi)';
+    t.textContent='This page is in Japanese.';t.style.flex='1';
+    a.href='/en'+location.pathname+location.search+location.hash;a.hreflang='en';a.textContent='English version \u2192';
+    a.style.cssText='color:var(--on-navy);font-weight:700;white-space:nowrap';
+    a.addEventListener('click',function(){try{localStorage.setItem('lang','en');}catch(e){}});
+    x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u00d7';
+    x.style.cssText='flex:none;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:var(--on-navy-2);font-size:22px;line-height:1;cursor:pointer';
+    x.addEventListener('click',function(){try{localStorage.setItem('langhint','1');}catch(e){}b.remove();});
+    b.appendChild(t);b.appendChild(a);b.appendChild(x);document.body.appendChild(b);
+  });
 })();
 var t;
 try{t=localStorage.getItem('theme2');localStorage.removeItem('theme');sessionStorage.removeItem('theme');}catch(e){}

@@ -527,7 +527,11 @@ def render(data, slugs, hero, rules, now=None, home=None, uww_n=0):
         parts["asof"] = fmt_date(data["master_as_of"])
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", data.get("as_of") or ""):
         nv = (data.get("report") or {}).get("video_count") or len(data.get("videos", []))
-        parts["build"] = L(f"データ更新:{fmt_date(data['as_of'])}。動画{nv}本。", f"Data updated: {fmt_date(data['as_of'])}. {nv} {'video' if nv == 1 else 'videos'}.")
+        # top.js の afterRender と同じ:収録本数(上の stat-v と同じ数)と、その内訳
+        nu = uww_n or 0
+        parts["build"] = (L(f"データ更新:{fmt_date(data['as_of'])}。収録{nv + nu}本(国内の配信・動画{nv}本、国際大会の動画{nu}本)。",
+                            f"Data updated: {fmt_date(data['as_of'])}. {nv + nu} videos ({nv} from Japan, {nu} international).") if nu else
+                          L(f"データ更新:{fmt_date(data['as_of'])}。動画{nv}本。", f"Data updated: {fmt_date(data['as_of'])}. {nv} {'video' if nv == 1 else 'videos'}."))
     # top.js が data.json を読まずに最初の画面を動かすための中身(特集の全件・開催年の選択肢・作った日)。
     # トップの列と特集が両方そろったときだけ書く(どちらかが欠けたら、top.js は今までどおり data.json を読む)
     if sh and fh and parts.get("stat") and parts.get("build"):
