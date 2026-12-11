@@ -121,6 +121,33 @@ def norm(s):
     return re.sub(r"\s+", "", s)
 
 
+# 所属の書き方のちがい(「(株)」と「株式会社」、「舘」と「館」、部の名前の有る無しなど)を1つにまとめる表。左の書き方を右に置きかえて表示する。
+# 同じ団体の書き方のちがいだけを書く(別の会社・大学院・職員などは、別の所属のままにする)。新しく見つけたら1行足す
+CLUB_ALIASES = {
+    "クリナップ(株)": "クリナップ", "クリナップ株式会社": "クリナップ",
+    "国士館大学": "国士舘大学", "国士舘大学レスリング部": "国士舘大学",
+    "サントリ―": "サントリー",
+    "(株)レスター": "株式会社レスター", "レスターホールディングス": "株式会社レスターホールディングス",
+    "KeePer技研(株)": "KeePer技研株式会社",
+    "アイシン・エィ・ダブリュ(株)": "アイシン・エィ・ダブリュ",
+    "不二精機(株)": "不二精機株式会社",
+    "三恵海運": "三恵海運株式会社",
+    "東新住建株式会社": "東新住建",
+    "株式会社ジェイテクト": "ジェイテクト",
+    "(株)クインテット": "クインテット",
+    "大阪府警": "大阪府警察",
+    "福島県/いわき市レスリング教室": "いわき市レスリング教室", "福島県いわき市レスリング教室": "いわき市レスリング教室",
+    "日本大学レスリング部": "日本大学", "東洋大学レスリング部": "東洋大学", "福岡大学レスリング部": "福岡大学",
+    "明治大学体育会レスリング部": "明治大学",
+}
+
+
+def club_name(s):
+    """所属の表示名。CLUB_ALIASES の書き方のちがいをそろえる(全角・半角のかっこのちがいも同じに扱う)"""
+    s = (s or "").strip()
+    return CLUB_ALIASES.get(s) or CLUB_ALIASES.get(s.replace("(", "(").replace(")", ")")) or s
+
+
 def is_yes(v):
     return norm(v).lower() in YES
 
@@ -158,7 +185,7 @@ def load(root):
             continue
         aliases = [a.strip() for a in (r.get("別表記") or "").split(";") if a.strip()]
         names = [name] + aliases
-        players.append({"id": pid, "name": name, "kana": r.get("ふりがな", ""), "club": r.get("所属", ""), "aliases": aliases,
+        players.append({"id": pid, "name": name, "kana": r.get("ふりがな", ""), "club": club_name(r.get("所属", "")), "aliases": aliases,
                         "roman": r.get("ローマ字", ""), "roman_ok": is_yes(r.get("ローマ字確認")),
                         "keys": sorted({norm(n) for n in names if len(norm(n)) >= 3}, key=len, reverse=True),
                         "results": [], "videos": []})

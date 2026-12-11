@@ -224,7 +224,7 @@ def years_html(cat, years, by_year, kept, cur, bp, compact=False):
         vids = by_year[y]
         n_ev = len({v["ev"] for v in vids})
         items += (f'<li><a href="{e(year_href(cat, y, kept))}"><span class="uy-y num">{e(y)}</span>'
-                  f'<span class="uy-c">{L(f"{len(vids)}本", f"{len(vids)} videos")}</span>'
+                  f'<span class="uy-c">{L(f"{len(vids)}本", i18n.plural(len(vids), "video"))}</span>'
                   f'<span class="uy-s">{L(f"{n_ev}大会", i18n.plural(n_ev, "event"))}</span></a></li>')
     return f'<ul class="uww-years">{items}</ul>'
 
@@ -240,7 +240,7 @@ def groups_html(lst, bp, open_n=2):
     for i, k in enumerate(keys):
         vids = sorted(groups[k], key=lambda v: (v["p"], v["t"]))
         head = f'{ev_name(k[1])} {k[0]}'.strip()
-        h += (f'<details class="uww-g"{" open" if i < open_n else ""}><summary><h2>{e(head)}</h2><small>{L(f"{len(vids)}本", f"{len(vids)} videos")}</small></summary>'
+        h += (f'<details class="uww-g"{" open" if i < open_n else ""}><summary><h2>{e(head)}</h2><small>{L(f"{len(vids)}本", i18n.plural(len(vids), "video"))}</small></summary>'
               f'<ul class="vlist">{"".join(row(v, bp) for v in vids)}</ul></details>')
     return h
 
@@ -276,7 +276,7 @@ def build(root, ctx, bp):
             continue
         evs = len({(v["ev"], v["y"]) for v in lst})
         cards += (f'<li><a href="{U("/uww/" + cat + "/")}"><span class="uc-n">{e(cat_name(cat))}</span>'
-                  f'<span class="uc-c">{L(f"{len(lst):,}本", f"{len(lst):,} videos")}</span>'
+                  f'<span class="uc-c">{L(f"{len(lst):,}本", (f"{len(lst):,} videos" if len(lst) != 1 else "1 video"))}</span>'
                   f'<span class="uc-s">{L(f"{evs}大会・年", f"{evs} events")}</span></a></li>')
     new = sorted((v for lst in data.values() for v in lst), key=lambda v: (v["p"], v["id"]), reverse=True)[:20]
     body = (f'{eyebrow()}<h1>{top_t}</h1><p class="lead">{e(intro())}</p>'
@@ -299,7 +299,7 @@ def build(root, ctx, bp):
         if note(cat):
             body += f'<p class="hint">{e(note(cat))}</p>'
         body += f'<nav class="uww-tabs" aria-label="{L("年代", "Age category")}">{nav}</nav>'
-        body += f'<p class="uww-count">{L(f"{len(lst):,}本", f"{len(lst):,} videos")}</p>'
+        body += f'<p class="uww-count">{L(f"{len(lst):,}本", (f"{len(lst):,} videos" if len(lst) != 1 else "1 video"))}</p>'
         if cat not in SPLIT_CATS:
             body += groups_html(lst, bp)
             cmod = max(v["p"] for v in lst)
@@ -317,7 +317,7 @@ def build(root, ctx, bp):
             body += f'<h2>{L("新しい年の動画", "Latest years")}</h2>'
             for y in kept:
                 body += (f'<section class="uww-ys" id="y{e(y)}"><h3 class="uww-yh"><span class="num">{e(y)}</span>'
-                         f'<small>{L(f"{len(by_year[y])}本", f"{len(by_year[y])} videos")}</small></h3>{groups_html(by_year[y], bp)}</section>')
+                         f'<small>{L(f"{len(by_year[y])}本", i18n.plural(len(by_year[y]), "video"))}</small></h3>{groups_html(by_year[y], bp)}</section>')
         if by_year.get(""):
             body += f'<h2>{L("年が分からない動画", "Videos with no year")}</h2>' + groups_html(by_year[""], bp, open_n=0)
         cmod = max(v["p"] for v in lst)
