@@ -406,7 +406,8 @@ def video_row(v, show_basis=False):
     meta = []
     if v.get("ch"):
         meta.append(f'<span class="chlabel">{e(N(v["ch"]))}</span>')
-    if v.get("dh"):
+    # 開催日(配信の日)は、公開日と同じ日なら出さない(同じ日付が2回並ばないように)
+    if v.get("dh") and v["dh"] != jst_date(v.get("p")):
         meta.append(f'<span class="d">{e(fmt_date(v["dh"]))}</span>')
     if v.get("m"):
         meta.append(f'<span>{e(L(v["m"] + "マット", "Mat " + v["m"]))}</span>')
@@ -1643,7 +1644,8 @@ def index_page(ctx, series_list):
     stats = [(L("大会", "Tournaments"), f'<b class="num">{len(series_list)}</b>{L("大会", "")}'),
              (L("動画のある開催回", "Editions with videos"), f'<b class="num">{n_ed}</b>{L("回", "")}'),
              (L("動画", "Videos"), f'<b class="num">{total}</b>{L("本", "")}')]
-    h += '<dl class="sx-stats">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in stats) + "</dl></header>"
+    h += '<dl class="sx-stats">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in stats) + "</dl>"
+    h += f'<p class="hint">{L("📷 のついた大会は、写真も見られます。", "Tournaments marked 📷 also have photos.")}</p></header>'
 
     # ---- 種別の入口
     doors = [f'<a href="#ix-recent">{L("最近の大会", "Recent")}</a>']
@@ -1673,7 +1675,7 @@ def index_page(ctx, series_list):
         if has_photo:
             th = th[:-len("</div>")] + photo_mark() + "</div>"
         h += (f'<li><a class="tile" href="{U("/events/" + x["id"] + "/")}">{th}<span class="tt">{e(N(x["name"]))}</span>'
-              f'<span class="tm"><span><b class="num">{x.get("n", 0)}</b>{L("本", " videos")}</span><span>{e(span)}</span>{tags}</span></a></li>')
+              f'<span class="tm"><span><b class="num">{x.get("n", 0)}</b>{L("本", " video" if x.get("n", 0) == 1 else " videos")}</span><span>{e(span)}</span>{tags}</span></a></li>')
     h += "</ul></section>"
 
     # ---- 種別ごとの一覧(すべての大会)

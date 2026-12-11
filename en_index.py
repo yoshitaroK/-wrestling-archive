@@ -30,7 +30,7 @@ PAIRS = [
      f'<meta property="og:description" content="{DESC}">'),
     ('<meta property="og:url" content="https://japanwrestlingchannel.com/">', '<meta property="og:url" content="https://japanwrestlingchannel.com/en/">'),
     ('<meta property="og:image" content="https://japanwrestlingchannel.com/ogp.png?v=2">', '<meta property="og:image" content="https://japanwrestlingchannel.com/ogp-en.png?v=1">'),
-    ('aria-label="レスリング配信アーカイブ(トップへ)"', 'aria-label="Japan Wrestling Archive (home)"'),
+    ('href="/" id="home" aria-label="レスリング配信アーカイブ(トップへ)"', 'href="/en/" id="home" aria-label="Japan Wrestling Archive (home)"'),
     (site_frame.official_text(False), site_frame.official_text(True)),
     ('<a class="lang" href="/en/" hreflang="en" lang="en" title="English version" data-lang="en">English</a>',
      '<a class="lang" href="/" hreflang="ja" lang="ja" title="日本語版を表示" data-lang="ja">日本語</a>'),

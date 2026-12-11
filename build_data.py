@@ -787,6 +787,9 @@ def build(videos_raw, master, aliases, overrides, legacy_map=None, as_of=None, p
             v["series"], v["event"] = o["series_id"], None
         if o.get("kind"):
             v["kind"] = o["kind"]
+        # タイトルにスタイル(フリー・グレコ・女子)が書かれていない動画は "styles": ["グレコ"] のように書いて補う
+        if o.get("styles"):
+            v["styles"] = sorted(o["styles"])
         v["link"] = "manual"
         v["basis"] = f"手動確認: {o.get('basis', '')}(確認日 {o.get('checked_on', '')})"
         v["cand"] = []
