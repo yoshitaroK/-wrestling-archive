@@ -66,6 +66,7 @@ GitHub Actions が毎日(日本時間 6:00)動画を取得し、大会データ�
 - `event_id` は開催回のIDです。サイトで開催年を選ぶとURLの `e=` の後ろに表示されます。
 - 開催回が分からず大会だけ決めたい場合は `event_id` の代わりに `"series_id": "tenno-cup"` のように書きます。
 - 動画の種類を直したい場合は `"kind": "interview"`(match / interview / announcement / highlight / other)を追加します。
+- タイトルにスタイルが書かれていない動画は `"styles": ["グレコ"]`(フリー / グレコ / 女子)を追加すると、スタイルを表示できます。
 
 ## データを直す PR の決まり(#75)
 
