@@ -561,7 +561,8 @@ def photo_pages(ctx, photos_by_page, bp):
     else:
         h += f'<p class="empty">{L("まだ写真はありません。", "No photos yet.")}</p>'
     h += "</main>" + bp.footer(ctx["as_of"])
-    pages.append((path, h, ctx["as_of"]))
+    # 写真を足した日の記録が無いので、sitemap の lastmod は書かない(毎日の更新日にしない。#433)
+    pages.append((path, h, None))
 
     # 大会ごとの写真ページ
     for p in paths:
@@ -594,7 +595,7 @@ def photo_pages(ctx, photos_by_page, bp):
         h += gallery_html(lst, e, name, p)
         h += back.replace('class="elinks"', 'class="elinks pback"')
         h += "</main>" + bp.footer(ctx["as_of"])
-        pages.append((path, h, ctx["as_of"]))
+        pages.append((path, h, None))
     return pages
 
 

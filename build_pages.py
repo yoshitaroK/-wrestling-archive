@@ -211,22 +211,31 @@ def assign_slugs(data, slug_path):
     return ev_slugs
 
 
+# これから開催される大会は、開始のこの日数前から開催回ページを作る(配信が始まる前に、検索やトップの NEXT から来た人の行き先を用意する)
+UPCOMING_PAGE_DAYS = 30
+
+
+def upcoming_soon(ev, today=None):
+    """大会データ(master_events.json)で開催予定の回のうち、開始まで UPCOMING_PAGE_DAYS 日以内で、まだ終わっていない回"""
+    if ev.get("derived") or ev.get("status") != "scheduled" or not re.match(r"\d{4}-\d{2}-\d{2}", ev.get("start") or ""):
+        return False
+    if today is None:
+        import calendar_page
+        today = calendar_page.today_jst()
+    limit = (datetime.strptime(today, "%Y-%m-%d") + timedelta(days=UPCOMING_PAGE_DAYS)).strftime("%Y-%m-%d")
+    return ev["start"][:10] <= limit and (ev.get("end") or ev["start"])[:10] >= today
+
+
 def page_worthy(ev):
-    # 配信動画がある開催回のほか、写真・アルバム(photos.json)や、結果・公式サイトのリンク(overrides.json の event_links)がある開催回もページを作る
-    return ev.get("n", 0) > 0 or bool(ev.get("_photo_page")) or bool(ev.get("links"))
+    # 配信動画がある開催回のほか、写真・アルバム(photos.json)や、結果・公式サイトのリンク(overrides.json の event_links)がある開催回もページを作る。
+    # もうすぐ開催される回(upcoming_soon)も、配信の前にページを作る。一度作ったページは page_slugs.json に残るので、あとから消えない
+    return ev.get("n", 0) > 0 or bool(ev.get("_photo_page")) or bool(ev.get("links")) or upcoming_soon(ev)
 
 
 # ---------------------------------------------------------------- 共通パーツ
 
 OG_DEFAULT = SITE + "/ogp.png?v=2"
 OG_DEFAULT_EN = SITE + "/ogp-en.png?v=1"
-
-# ブラウザが日本語以外で、言語をまだ選んでいない人は英語版へ移す(検索ロボットは移さない)。日本語版のページにだけ入れる
-LANG_REDIRECT_JS = ("<script>(function(){try{if(localStorage.getItem('lang'))return;}catch(x){return;}"
-                    "var u=navigator.userAgent||'';if(/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly/i.test(u))return;"
-                    "var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).join(',').toLowerCase();"
-                    "if(!l||/(^|,)ja/.test(l))return;location.replace('/en'+location.pathname+location.search+location.hash);})();</script>")
-
 
 def lang_switch(path):
     """ヘッダーの言語切り替え。押した言語を覚えて、次からは自動で移動しない"""
@@ -540,10 +549,28 @@ def title_name(ev, s):
     """開催回ページの <title>・説明文の頭に置く大会名(#358)。
     日本語版は、まとめている大会(シリーズ)の名前(例:天皇杯全日本選手権)。「令和7年度」「第〇回」で始まる正式名より、
     検索で打たれる言葉に近いため。見出し(h1)と SportsEvent の name は今までどおり正式名(event_name)。
-    シリーズとしてまとめていない地方大会など・英語版は event_name のまま"""
+    シリーズとしてまとめていない地方大会など・英語版は event_name のまま。
+    オリンピックの回は、検索で打たれる「パリ五輪」の形にする(都市は開催回の会場から取る。会場が無ければ今のまま。#432)"""
+    city = olympic_city(ev, s)
+    if not i18n.en() and city:
+        return f"{city}五輪"
     if not i18n.en() and s.get("master"):
         return series_name(s)
     return event_name(ev, s)
+
+
+def olympic_city(ev, s):
+    """オリンピックの開催回の開催都市(会場「パリ(フランス)」の「(」より前。英語版は「Paris, France」の「,」より前)。
+    オリンピック以外・会場が無い回・日付が推定の回は ""(#432)"""
+    if s.get("id") != "x-olympics" or ev.get("derived"):
+        return ""
+    v = (ev.get("venue") or "").strip()
+    # 会場が2つある回・区切りが読み取りにくい回(「/」「・」を含む)は都市名を付けない(venue_address と同じ考え方)
+    if not v or re.search(r"[//・]", v):
+        return ""
+    if i18n.en():
+        return N(v).split(",")[0].strip()
+    return re.split(r"[((]", v, maxsplit=1)[0].strip()
 
 
 def same_title_events(events, S):
@@ -606,7 +633,9 @@ def event_page(ev, ctx):
         if vids:
             lead_parts.append(f" Includes {win + ' and ' if win else ''}{i18n.plural(len(vids), 'video')} from {src} ({counts}){', organized by day' if matches else ''}.")
         else:
-            lead_parts.append((f" Includes {win}." if win else "") + " No videos for this edition yet. " + ("See the photos below." if has_ph else "Use the buttons below for results and tournament information."))
+            lead_parts.append((f" Includes {win}." if win else "") + (
+                " Streams will be added to this page once they are published. Use the buttons below for tournament information." if status == "scheduled" and not has_ph
+                else " No videos for this edition yet. " + ("See the photos below." if has_ph else "Use the buttons below for results and tournament information.")))
         if others:
             lead_parts.append(f" Includes {n_main} Japan Wrestling Channel streams plus videos from {', '.join(others)}." if n_main
                               else f" All videos are published by {', '.join(others)}.")
@@ -628,7 +657,9 @@ def event_page(ev, ctx):
         if vids:
             lead_parts.append(f"{win + 'と、' if win else ''}{src}{len(vids)}本({counts})を{'日程ごとに' if matches else ''}掲載しています。")
         else:
-            lead_parts.append((f"{win}を掲載しています。" if win else "") + "この開催回の配信動画はまだありません。" + ("下の「写真」から写真を見られます。" if has_ph else "結果や大会の情報は、下のボタンから見られます。"))
+            lead_parts.append((f"{win}を掲載しています。" if win else "") + (
+                "配信の動画が公開されたら、このページに載せます。大会の情報は、下のボタンから見られます。" if status == "scheduled" and not has_ph
+                else "この開催回の配信動画はまだありません。" + ("下の「写真」から写真を見られます。" if has_ph else "結果や大会の情報は、下のボタンから見られます。")))
         if others:
             lead_parts.append(f"Japan Wrestling Channel の配信{n_main}本のほか、{'、'.join(others)}の動画を含みます。" if n_main
                               else f"いずれも{'、'.join(others)}が公開している動画です。")
@@ -648,17 +679,23 @@ def event_page(ev, ctx):
     tyr = f"{ev['year']}" + (L(f"年({tday})", f" ({tday})") if tday else L("年", ""))
     # このページに結果の欄(入賞者の欄 または 結果(速報)の欄)がある年だけ、題名・説明文に「結果」と書く(#358)
     has_results = bool(summ) or bool(ctx.get("event_results", {}).get(ev["id"]))
+    # 結果の欄が UWW の公式結果の日本代表の成績だけの回(日本の選手の行が1件以上)は、題名に「日本代表の結果」と書く(#432)
+    team_jp = bool(summ) and summ[0] > 0 and all(players.is_uww(r) for _, r in ctx.get("winners", {}).get(ev["id"], []))
     # 説明文の後ろの「いつ・どこで」。日付が推定(derived)の回は「開催」と書かず、本文と同じく動画の配信日を書く。
     # 文の終わりの「。」/「.」は1つだけにする(#300。前は推定の回が「…本。。」になっていた)
     if i18n.en():
         when = (f" Video publish dates: {rng} (official dates not yet confirmed)." if ev.get("derived") else
                 f" Held {rng}" + (f" at {venue}." if venue else ".")) if ev.get("start") else (f" Venue: {venue}." if venue and not ev.get("derived") else "")
-        title = f"{name} {yr} – {i18n.plural(len(vids), 'video')} | {site_name()}"
+        # オリンピックの回は題名に開催都市を、日本代表の成績(UWW の公式結果)の欄がある回は「Team Japan results」を入れる(#432)
+        city = olympic_city(ev, s)
+        tn = f"{name} {yr}" + (f" ({city})" if city else "")
+        jp = "Team Japan results, " if team_jp else ""
+        title = f"{tn} – {jp}{i18n.plural(len(vids), 'video')} | {site_name()}"
         desc = f"{name} ({ev['year']}): {i18n.plural(len(vids), 'stream/video', 'streams/videos')}. {counts}." + when
         if not vids:
             # 動画が無い回は、写真があれば「写真」、無ければ「結果」(結果の欄がある回)と書く。写真の無い回に「写真」と書かない(#416)
             what = "Photos" if has_ph else ("Results" if has_results else "Tournament info")
-            title = f"{name} {yr} – {what} | {site_name()}"
+            title = f"{tn} – {'Team Japan results' if jp and not has_ph else what} | {site_name()}"
             desc = f"{name} ({ev['year']}): {what.lower()}." + when
         if summ:
             n_w, uww = summ
@@ -673,7 +710,9 @@ def event_page(ev, ctx):
         # 題名は「大会名 西暦 配信・動画(本数)」の順(検索で打たれる言葉を前に。#358)。
         # 「レスリング」は題名の終わりのサイト名(レスリング配信アーカイブ)に入っているので重ねず、説明文の頭に入れる。
         # 結果の欄がある年だけ「結果」を入れる
-        res_t, res_d = ("・結果", "の結果と") if has_results else ("", "の")
+        # 日本代表の成績(UWW の公式結果)の欄がある回は「日本代表の結果」と書く(検索で打たれる言葉。#432)
+        jp = "日本代表の" if team_jp else ""
+        res_t, res_d = (f"・{jp}結果", "の結果と") if has_results else ("", "の")
         title = f"{tname} {tyr} 配信・動画{res_t}({len(vids)}本)|{SITE_NAME}"
         desc = f"{tname} {ev['year']}年のレスリング{res_d}配信・動画{len(vids)}本。{counts}。" + when
         if not vids:
@@ -681,7 +720,7 @@ def event_page(ev, ctx):
                 title = f"{tname} {tyr} 写真{res_t}|{SITE_NAME}"
                 desc = f"{tname} {ev['year']}年のレスリング{res_d}写真。" + when
             else:
-                title = f"{tname} {tyr} {'結果' if has_results else '大会情報'}|{SITE_NAME}"
+                title = f"{tname} {tyr} {jp + '結果' if has_results else '大会情報'}|{SITE_NAME}"
                 desc = f"{tname} {ev['year']}年のレスリング{'の結果' if has_results else 'の大会情報'}。" + when
         # 入賞者の欄がある回は、説明文の終わりに人数を足す(日付・会場より後ろ。全体で120字ほどに収まるときだけ。#314)
         if summ:
@@ -845,8 +884,6 @@ def event_page(ev, ctx):
 
     # 開催年の年表(ほかの年へのリンク)
     h += year_rail(s, ev["id"], ctx)
-    if gallery:
-        h += f'<div class="ev-anchor" id="photos">{gallery}</div>'
 
     # 動画(試合配信は日付→マット順)
     by_day = defaultdict(list)
@@ -867,6 +904,9 @@ def event_page(ev, ctx):
         h += vgroup(kind_label(k), n_videos(len(lst)), lst, gid=k)
     if vids:
         h += "</div>"
+    # 写真は動画の後ろ(多くの人は試合を見に来るので、スクロールせずに動画にたどり着けるように。動画が無い回は、ここが最初の欄になる)
+    if gallery:
+        h += f'<div class="ev-anchor" id="photos">{gallery}</div>'
     cands = [v for v in cand_by_event.get(ev["id"], []) if v["id"] not in uniq]
     if cands:
         h += ('<details class="more-box"><summary>' + L(f"この開催回の可能性がある動画(確認待ち {len(cands)}本)",
@@ -1458,10 +1498,16 @@ def tech_video_row(v, cat_names, show_channel=True):
             f'{tr_line(v["t"])}<div class="vm">{"".join(meta)}</div></div></li>')
 
 
-def tech_list(title, sub, vids, cat_names, show_channel=True, gid=""):
+def tech_list(title, sub, vids, cat_names, show_channel=True, gid="", per=0):
+    """per を付けると、per 本ずつのページに分けて、下にページ送りを出す(assets/site.js の section[data-per])"""
     if not vids:
         return ""
-    return (f'<section class="vgroup"{f" id={chr(34)}{gid}{chr(34)}" if gid else ""}><h2 class="vh">{e(title)}<small>{e(sub)}</small></h2>'
+    pager = ""
+    if per and len(vids) > per:
+        rng = L(f"{{a}}〜{{b}}本目/{len(vids)}本", f"{{a}}–{{b}} of {len(vids)}")
+        pager = (f' data-per="{per}" data-label="{L("動画のページ", "Video pages")}" data-prev="{L("前のページ", "Previous page")}"'
+                 f' data-next="{L("次のページ", "Next page")}" data-range="{e(rng)}"')
+    return (f'<section class="vgroup"{f" id={chr(34)}{gid}{chr(34)}" if gid else ""}{pager}><h2 class="vh">{e(title)}<small>{e(sub)}</small></h2>'
             f'<ul class="vlist">{"".join(tech_video_row(v, cat_names, show_channel) for v in vids)}</ul></section>')
 
 
@@ -1518,7 +1564,8 @@ def tech_pages(tech, cats, shown, ctx):
         f'<li><a href="{U("/technique/" + c["slug"] + "/")}"><span class="cn">{e(N(c["name"]))}</span><span class="cd">{e(N(c.get("description", "")))}</span>'
         f'<span class="cc"><b class="num">{counts[c["slug"]]}</b>{L("本", " videos")}</span></a></li>'
         for c in cats if counts.get(c["slug"])) + "</ul>"
-    h += tech_list(L("新着", "Latest"), L("公開日の新しい順", "Newest first"), shown[:30], cat_names, gid="new")
+    # 全部の動画を新しい順に。30本ずつのページに分ける(前は新着30本だけで、残りを見る方法がなかった)
+    h += tech_list(L("すべての動画", "All videos"), L(f"公開日の新しい順・{len(shown)}本", f"Newest first · {i18n.plural(len(shown), 'video')}"), shown, cat_names, gid="new", per=30)
     if channels:
         h += f'<section class="section"><h2>{L("チャンネル", "Channels")}</h2><ul class="chlist">' + "".join(
             f'<li><a href="{U("/technique/" + c["slug"] + "/")}"><span class="cn">{e(N(c["name"]))}</span>'
@@ -1643,7 +1690,7 @@ def index_page(ctx, series_list):
                                   f"Pick one to see dates, venues and videos for each year.")) + "</p>"
     stats = [(L("大会", "Tournaments"), f'<b class="num">{len(series_list)}</b>{L("大会", "")}'),
              (L("動画のある開催回", "Editions with videos"), f'<b class="num">{n_ed}</b>{L("回", "")}'),
-             (L("動画", "Videos"), f'<b class="num">{total}</b>{L("本", "")}')]
+             (L("大会ページの動画", "Videos on tournament pages"), f'<b class="num">{total}</b>{L("本", "")}')]
     h += '<dl class="sx-stats">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in stats) + "</dl>"
     h += f'<p class="hint">{L("📷 のついた大会は、写真も見られます。", "Tournaments marked 📷 also have photos.")}</p></header>'
 
@@ -2876,22 +2923,31 @@ def build(root=HERE, inline_css=False, only=None):
         ctx["event_cards"] = og_cards.Cards(root, 0, og_cards.EVENT_DIR, keep_others=only is not None)
         ctx["same_name"] = same_name_events([ev for ev in data["events"] if ev["id"] in slugs], S)
         ctx["same_title"] = same_title_events([ev for ev in data["events"] if ev["id"] in slugs], S)
+        def ev_lastmod(ev):
+            """開催回ページの sitemap の lastmod(#433)。毎日の更新日(as_of)にはしない。次のいちばん新しい日:
+            動画の公開日・結果(速報)の出典の記事の日付(#359)・この開催回のニュースの日付(日本語版だけ)・開催の最初の日と最終日
+            (表示が「開催予定 → 開催中 → 開催されました」と変わるため。as_of 以前の日だけ)。どれも無ければ ""(lastmod を書かない)"""
+            days = [jst_date(v.get("p")) for v in by_event.get(ev["id"], [])]
+            days.append(players.results_date(ev, ctx))
+            if not i18n.en():  # ニュースの欄は日本語版だけ
+                days += [a.get("date") or "" for a in ctx.get("news_by_event", {}).get(ev["id"], [])]
+            days += [(ev.get(k) or "")[:10] for k in ("start", "end") if not ev.get("derived")]
+            as_of = (data.get("as_of") or "")[:10]
+            return max((d for d in days if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or "") and (not as_of or d <= as_of)), default="")
         for ev in data["events"]:
             if ev["id"] in slugs and (only is None or ev["id"] in only):
                 path, doc = event_page(ev, ctx)
-                lastmod = max((jst_date(v.get("p")) for v in by_event.get(ev["id"], [])), default=data.get("as_of"))
-                # 結果(速報)を載せた回は、結果の出典の記事の日付が新しければそれにする(#359)
-                lastmod = max(lastmod or "", players.results_date(ev, ctx)) or lastmod
-                pages.append((path, doc, lastmod))
+                pages.append((path, doc, ev_lastmod(ev) or None))
         ctx.setdefault("og_cards", {})["events-" + lang] = ctx.pop("event_cards").finish()
         for s in data["series"]:
             # 配信動画がなくても、写真・アルバムや結果のリンクで開催回のページがある大会は、大会のページも作る(開催回ページの「大会名」のリンク先)
             has_page = s.get("n") or any(x["id"] in slugs for x in events_by_series[s["id"]])
             if has_page and (only is None or s["id"] in only):
                 path, doc = series_page(s, ctx)
-                vids = [v for x in events_by_series[s["id"]] for v in by_event.get(x["id"], [])] + loose_by_series[s["id"]]
-                lastmod = max((jst_date(v.get("p")) for v in vids), default=data.get("as_of"))
-                pages.append((path, doc, lastmod))
+                # 大会ページの lastmod は、ページがある開催回の lastmod と、大会に直接つながる動画の公開日のいちばん新しい日。無ければ書かない(#433)
+                days = [ev_lastmod(x) for x in events_by_series[s["id"]] if x["id"] in slugs or x.get("n")]
+                days += [jst_date(v.get("p")) for v in loose_by_series[s["id"]]]
+                pages.append((path, doc, max((d for d in days if d), default="") or None))
         if only is None:
             tcfg = load_json(root, "tech_categories.json", {"categories": []})
             cats = tcfg.get("categories", [])
