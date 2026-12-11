@@ -413,7 +413,7 @@ function renderShelves(){
     .sort(function(a,b){ return a.start<b.start?1:-1; }).slice(0,12);
   var future = DATA.events.filter(function(e){ return e.n>0 && e.start && e.start>TODAY_ISO; })
     .sort(function(a,b){ return a.start<b.start?-1:1; });
-  var recent = V.filter(function(v){ return v.vs!=='unavailable'; }).slice().sort(function(a,b){ return a.p<b.p?1:-1; }).slice(0,12);
+  var recent = V.filter(function(v){ return v.vs!=='unavailable' && v.vs!=='upcoming'; }).slice().sort(function(a,b){ return a.p<b.p?1:-1; }).slice(0,12);
   var rich = DATA.series.filter(function(s){ return s.master && s.n>0; }).sort(function(a,b){ return b.n-a.n; }).slice(0,12);
   var h = '';
   if(future.length) h += shelf(L('これから開催される大会','Upcoming tournaments'), L('配信枠が公開されています','Stream pages are already published'), future.map(tileEvent), '<a class="all" href="'+U('/events/calendar/')+'">'+L('カレンダーを見る ›','See the calendar ›')+'</a>', 'UPCOMING');

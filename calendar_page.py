@@ -78,6 +78,14 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
 
 def entries(data, ctx):
     slugs, S = ctx["slugs"], ctx["S"]
+    # 「動画あり」は、いま見られる動画(配信前の枠・見られなくなった動画を除く)が1本以上ある大会だけ。
+    # 配信前の枠しか無い大会は「配信予定」と出す。配信が始まれば(vs が live・available になれば)「動画あり」に戻る
+    watch, upcoming = set(), set()
+    for v in data.get("videos") or []:
+        if v.get("vs") == "upcoming":
+            upcoming.add(v.get("e"))
+        elif v.get("vs") != "unavailable":
+            watch.add(v.get("e"))
     out = []
     for ev in data["events"]:
         name = ev.get("official_name") or ev.get("name") or ""
@@ -91,8 +99,11 @@ def entries(data, ctx):
         else:
             src = next((x.get("url") for x in ev.get("sources") or [] if (x.get("url") or "").startswith("http")), "")
             url, ext = src, bool(src)
-        base = {"u": url, "x": ext, "vid": bool(ev.get("n")), "st": ev.get("status") or "",
+        has = bool(ev.get("n")) and ev["id"] in watch
+        base = {"u": url, "x": ext, "vid": has, "st": ev.get("status") or "",
                 "d": bool(ev.get("derived"))}
+        if not has and ev["id"] in upcoming:
+            base["up"] = True
         sessions = [x for x in ev.get("sessions") or [] if DATE_RE.match(x.get("start_date") or "")]
         if sessions:
             for i, x in enumerate(sessions, 1):
@@ -129,11 +140,11 @@ def fmt_md(s, e):
 # カレンダーの画面に出す文字(JavaScript に渡す)
 JS_TEXT = {
     "ja": {"ym": "{y}年{m}月", "wd": ["日", "月", "火", "水", "木", "金", "土"], "more": "ほか{n}件", "cell": "{m}月{d}日 大会{n}件",
-           "day": "{m}月{d}日の大会", "month": "この月の大会({n}件)", "can": "中止", "vid": "動画あり", "sch": "予定", "held": "開催済み",
+           "day": "{m}月{d}日の大会", "month": "この月の大会({n}件)", "can": "中止", "vid": "動画あり", "sch": "予定", "up": "配信予定", "held": "開催済み",
            "derived": "(配信日)", "noday": "この日の大会はありません。", "nomonth": "この月に登録されている大会はありません。", "dash": "〜",
            "gc": "＋ Google カレンダー", "ic": "＋ iPhone・Outlook など"},
     "en": {"ym": "{M} {y}", "wd": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "more": "+{n} more", "cell": "{M} {d}: {n} tournaments",
-           "day": "Tournaments on {M} {d}", "month": "Tournaments this month ({n})", "can": "Cancelled", "vid": "Videos", "sch": "Scheduled", "held": "Held",
+           "day": "Tournaments on {M} {d}", "month": "Tournaments this month ({n})", "can": "Cancelled", "vid": "Videos", "sch": "Scheduled", "up": "Stream scheduled", "held": "Held",
            "derived": " (stream dates)", "noday": "No tournaments on this day.", "nomonth": "No tournaments listed for this month.", "dash": "–",
            "gc": "+ Google Calendar", "ic": "+ Apple / Outlook"},
 }
@@ -192,12 +203,12 @@ def kind(x):
 
 def list_item(x, e):
     cls = kind(x)
-    badge = JS_TEXT[i18n.LANG][cls]
+    badge = JS_TEXT[i18n.LANG]["up" if cls == "sch" and x.get("up") else cls]
     name = e(x["n"])
     if x["u"]:
         tgt = ' target="_blank" rel="noopener"' if x["x"] else ""
         name = f'<a href="{e(x["u"])}"{tgt}>{name}{" ↗" if x["x"] else ""}</a>'
-    note = JS_TEXT[i18n.LANG]["derived"] if x["d"] else ""
+    note = f'<small>{JS_TEXT[i18n.LANG]["derived"]}</small>' if x["d"] else ""
     T = JS_TEXT[i18n.LANG]
     add = (f'<span class="addc"><a href="{e(x["gc"])}" target="_blank" rel="noopener">{T["gc"]}</a>'
            f'<a href="{e(x["ic"])}" download>{T["ic"]}</a></span>') if x.get("gc") else ""
@@ -239,6 +250,7 @@ CAL_CSS = """
 .cal-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .cal-list li{display:grid;grid-template-columns:88px 1fr auto;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
 .cal-list .cd{font-weight:700;font-size:14px;color:var(--ink2)}
+.cal-list .cd small{display:block;font-size:11px;font-weight:400;color:var(--ink3)}
 .cal-list .cn{font-size:15px;line-height:1.45}
 .cal-list .cn small{display:block;font-size:12px;color:var(--ink3)}
 .cal-list .cn a{color:var(--ink);text-decoration:none}
@@ -266,7 +278,7 @@ CAL_CSS = """
 }
 """
 
-CAL_VER = "3"
+CAL_VER = "4"
 SCRIPT_TAG = f'<script src="/assets/calendar.js?v={CAL_VER}"></script>'
 
 CAL_JS = r"""(function(){
@@ -327,8 +339,8 @@ CAL_JS = r"""(function(){
     ltitle.textContent = sel ? t("day", {m: +sel.slice(5,7), d: +sel.slice(8,10)}) : t("month", {n: evs.length});
     allBtn.hidden = !sel;
     list.innerHTML = evs.length ? evs.map(function(x){
-      var k = kind(x), badge = T[k];
-      return '<li class="' + k + '"><span class="cd">' + md(x.s, x.e) + (x.d ? T.derived : "") + '</span><span class="cn">' +
+      var k = kind(x), badge = T[k === "sch" && x.up ? "up" : k];
+      return '<li class="' + k + '"><span class="cd">' + md(x.s, x.e) + (x.d ? '<small>' + T.derived + '</small>' : "") + '</span><span class="cn">' +
              link(x, esc(x.n)) + '<small>' + esc(x.v) + '</small>' +
              (x.gc ? '<span class="addc"><a href="' + esc(x.gc) + '" target="_blank" rel="noopener">' + T.gc + '</a><a href="' + esc(x.ic) + '" download>' + T.ic + '</a></span>' : '') +
              '</span><span class="cb">' + badge + '</span></li>';

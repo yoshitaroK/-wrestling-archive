@@ -56,8 +56,8 @@
     ltitle.textContent = sel ? t("day", {m: +sel.slice(5,7), d: +sel.slice(8,10)}) : t("month", {n: evs.length});
     allBtn.hidden = !sel;
     list.innerHTML = evs.length ? evs.map(function(x){
-      var k = kind(x), badge = T[k];
-      return '<li class="' + k + '"><span class="cd">' + md(x.s, x.e) + (x.d ? T.derived : "") + '</span><span class="cn">' +
+      var k = kind(x), badge = T[k === "sch" && x.up ? "up" : k];
+      return '<li class="' + k + '"><span class="cd">' + md(x.s, x.e) + (x.d ? '<small>' + T.derived + '</small>' : "") + '</span><span class="cn">' +
              link(x, esc(x.n)) + '<small>' + esc(x.v) + '</small>' +
              (x.gc ? '<span class="addc"><a href="' + esc(x.gc) + '" target="_blank" rel="noopener">' + T.gc + '</a><a href="' + esc(x.ic) + '" download>' + T.ic + '</a></span>' : '') +
              '</span><span class="cb">' + badge + '</span></li>';
