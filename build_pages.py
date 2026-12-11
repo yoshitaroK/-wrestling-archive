@@ -539,10 +539,28 @@ def title_name(ev, s):
     """開催回ページの <title>・説明文の頭に置く大会名(#358)。
     日本語版は、まとめている大会(シリーズ)の名前(例:天皇杯全日本選手権)。「令和7年度」「第〇回」で始まる正式名より、
     検索で打たれる言葉に近いため。見出し(h1)と SportsEvent の name は今までどおり正式名(event_name)。
-    シリーズとしてまとめていない地方大会など・英語版は event_name のまま"""
+    シリーズとしてまとめていない地方大会など・英語版は event_name のまま。
+    オリンピックの回は、検索で打たれる「パリ五輪」の形にする(都市は開催回の会場から取る。会場が無ければ今のまま。#432)"""
+    city = olympic_city(ev, s)
+    if not i18n.en() and city:
+        return f"{city}五輪"
     if not i18n.en() and s.get("master"):
         return series_name(s)
     return event_name(ev, s)
+
+
+def olympic_city(ev, s):
+    """オリンピックの開催回の開催都市(会場「パリ(フランス)」の「(」より前。英語版は「Paris, France」の「,」より前)。
+    オリンピック以外・会場が無い回・日付が推定の回は ""(#432)"""
+    if s.get("id") != "x-olympics" or ev.get("derived"):
+        return ""
+    v = (ev.get("venue") or "").strip()
+    # 会場が2つある回・区切りが読み取りにくい回(「/」「・」を含む)は都市名を付けない(venue_address と同じ考え方)
+    if not v or re.search(r"[//・]", v):
+        return ""
+    if i18n.en():
+        return N(v).split(",")[0].strip()
+    return re.split(r"[((]", v, maxsplit=1)[0].strip()
 
 
 def same_title_events(events, S):
@@ -647,17 +665,23 @@ def event_page(ev, ctx):
     tyr = f"{ev['year']}" + (L(f"年({tday})", f" ({tday})") if tday else L("年", ""))
     # このページに結果の欄(入賞者の欄 または 結果(速報)の欄)がある年だけ、題名・説明文に「結果」と書く(#358)
     has_results = bool(summ) or bool(ctx.get("event_results", {}).get(ev["id"]))
+    # 結果の欄が UWW の公式結果の日本代表の成績だけの回(日本の選手の行が1件以上)は、題名に「日本代表の結果」と書く(#432)
+    team_jp = bool(summ) and summ[0] > 0 and all(players.is_uww(r) for _, r in ctx.get("winners", {}).get(ev["id"], []))
     # 説明文の後ろの「いつ・どこで」。日付が推定(derived)の回は「開催」と書かず、本文と同じく動画の配信日を書く。
     # 文の終わりの「。」/「.」は1つだけにする(#300。前は推定の回が「…本。。」になっていた)
     if i18n.en():
         when = (f" Video publish dates: {rng} (official dates not yet confirmed)." if ev.get("derived") else
                 f" Held {rng}" + (f" at {venue}." if venue else ".")) if ev.get("start") else (f" Venue: {venue}." if venue and not ev.get("derived") else "")
-        title = f"{name} {yr} – {i18n.plural(len(vids), 'video')} | {site_name()}"
+        # オリンピックの回は題名に開催都市を、日本代表の成績(UWW の公式結果)の欄がある回は「Team Japan results」を入れる(#432)
+        city = olympic_city(ev, s)
+        tn = f"{name} {yr}" + (f" ({city})" if city else "")
+        jp = "Team Japan results, " if team_jp else ""
+        title = f"{tn} – {jp}{i18n.plural(len(vids), 'video')} | {site_name()}"
         desc = f"{name} ({ev['year']}): {i18n.plural(len(vids), 'stream/video', 'streams/videos')}. {counts}." + when
         if not vids:
             # 動画が無い回は、写真があれば「写真」、無ければ「結果」(結果の欄がある回)と書く。写真の無い回に「写真」と書かない(#416)
             what = "Photos" if has_ph else ("Results" if has_results else "Tournament info")
-            title = f"{name} {yr} – {what} | {site_name()}"
+            title = f"{tn} – {'Team Japan results' if jp and not has_ph else what} | {site_name()}"
             desc = f"{name} ({ev['year']}): {what.lower()}." + when
         if summ:
             n_w, uww = summ
@@ -672,7 +696,9 @@ def event_page(ev, ctx):
         # 題名は「大会名 西暦 配信・動画(本数)」の順(検索で打たれる言葉を前に。#358)。
         # 「レスリング」は題名の終わりのサイト名(レスリング配信アーカイブ)に入っているので重ねず、説明文の頭に入れる。
         # 結果の欄がある年だけ「結果」を入れる
-        res_t, res_d = ("・結果", "の結果と") if has_results else ("", "の")
+        # 日本代表の成績(UWW の公式結果)の欄がある回は「日本代表の結果」と書く(検索で打たれる言葉。#432)
+        jp = "日本代表の" if team_jp else ""
+        res_t, res_d = (f"・{jp}結果", "の結果と") if has_results else ("", "の")
         title = f"{tname} {tyr} 配信・動画{res_t}({len(vids)}本)|{SITE_NAME}"
         desc = f"{tname} {ev['year']}年のレスリング{res_d}配信・動画{len(vids)}本。{counts}。" + when
         if not vids:
@@ -680,7 +706,7 @@ def event_page(ev, ctx):
                 title = f"{tname} {tyr} 写真{res_t}|{SITE_NAME}"
                 desc = f"{tname} {ev['year']}年のレスリング{res_d}写真。" + when
             else:
-                title = f"{tname} {tyr} {'結果' if has_results else '大会情報'}|{SITE_NAME}"
+                title = f"{tname} {tyr} {jp + '結果' if has_results else '大会情報'}|{SITE_NAME}"
                 desc = f"{tname} {ev['year']}年のレスリング{'の結果' if has_results else 'の大会情報'}。" + when
         # 入賞者の欄がある回は、説明文の終わりに人数を足す(日付・会場より後ろ。全体で120字ほどに収まるときだけ。#314)
         if summ:
