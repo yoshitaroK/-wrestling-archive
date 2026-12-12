@@ -325,6 +325,12 @@
    "url": "https://www.youtube.com/watch?v=MW45p_CNaac",
    "label": "試合の配信(YouTube)",
    "checked_on": "2026-11-29"
+  },
+  {
+   "event_id": "wre-2026-tenno-cup-1224",
+   "url": "https://www.japan-wrestling.jp/competition/2026/7553",
+   "label": "大会の案内(日本レスリング協会)",
+   "checked_on": "2026-12-12"
   }
  ],
  "event_dates": [

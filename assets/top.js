@@ -315,9 +315,11 @@ var NO_HERO = {'x-fujinami-cup':1};
 // 特集の一番前に出さない開催回(国スポは終わったので、次の大会に席を譲る)。大会ページや下の列には今までどおり出る
 var HIDE_FEAT = {'wre-2026-kokutai-1012':1};
 // 特集の一番前に並べる順番(開催中→まもなく開催→結果の順に分けたうえで、ここに書いた開催回が先、あとは開催日の新しい順)
-var FEAT_ORDER = ['wre-2026-east-women-league-1129', 'wre-2026-juniorhigh-senbatsu-1121', 'wre-2026-university-championship-1114', 'wre-2026-university-greco-1023', 'wre-2026-women-open-1024'];
+var FEAT_ORDER = ['wre-2026-tenno-cup-1224', 'wre-2026-east-women-league-1129', 'wre-2026-juniorhigh-senbatsu-1121', 'wre-2026-university-championship-1114', 'wre-2026-university-greco-1023', 'wre-2026-women-open-1024'];
 // 3日前より早く「まもなく開催」に出す開催回(書いた日から出す)
-var FEAT_FROM = {'wre-2026-university-championship-1114':'2026-11-03'};
+var FEAT_FROM = {'wre-2026-university-championship-1114':'2026-11-03', 'wre-2026-tenno-cup-1224':'2026-12-12'};
+// 特設ページ(/special/)がある開催回。特集の2つ目のボタンを「特集ページへ」にする(日本語版だけ)
+var FEAT_SPECIAL = {'wre-2026-tenno-cup-1224':'/special/tenno-cup-2026/'};
 // 特集の背景に使う、大会ごとに作った絵(assets/feature/)。写真も動画もまだない大会に使う。pos はスマホで見せる横の位置
 // small・tile はタイル(スマホは横幅の41%、パソコンは260px)用、srcset は特集の大きな枠で画面に合った大きさを選ばせる用。大きい版(src)はそのまま残す
 var FEATURE_ART = {'wre-2026-kokutai-1012': {src:'/assets/feature/kokutai-2026.jpg', small:'/assets/feature/kokutai-2026-s.jpg',
@@ -360,6 +362,7 @@ function buildFeature(){
       var m = vs.filter(function(v){ return v.k==='match'; })[0] || vs[0]; if(m) x.vid = m.id; }
     if(!e.n) x.meta = '<span>'+esc(fmtRange(e.start,e.end))+'</span>'+(e.venue?'<span>'+esc(N(e.venue))+'</span>':'');
     x.ext = e.links[0].url; x.extLabel = e.links[0].label;
+    if(FEAT_SPECIAL[e.id] && LANG==='ja') x.special = FEAT_SPECIAL[e.id];
     return x;
   });
   // 開催中の大会を先に、次に「まもなく開催」、終わった大会(結果)はそのあと。同じ種類どうしは上の並び(FEAT_ORDER・開催日)のまま
@@ -397,7 +400,7 @@ function showFeature(i){
     '<a class="fn" href="'+esc(f.href)+'">'+(f.short ? esc(f.short)+' <span class="fy">'+esc(f.year)+'</span>' : esc(f.name))+'</a>'+
     (f.off && f.off!==f.short ? '<div class="foff">'+esc(f.off)+'</div>' : '')+
     (f.meta?'<div class="fm">'+f.meta+'</div>':'')+
-    (f.ext ? '<div class="ctas"><a class="cta" href="'+esc(f.ext)+'" target="_blank" rel="noopener">'+(LANG==='ja' && f.extLabel ? esc(f.extLabel)+'を見る' : t[1])+' ↗</a><a class="cta2" href="'+esc(f.href)+'">'+L('大会ページへ','Tournament page')+'</a></div>'
+    (f.ext ? '<div class="ctas"><a class="cta" href="'+esc(f.ext)+'" target="_blank" rel="noopener">'+(LANG==='ja' && f.extLabel ? esc(f.extLabel)+'を見る' : t[1])+' ↗</a><a class="cta2" href="'+esc(f.special||f.href)+'">'+(f.special?'特集ページへ':L('大会ページへ','Tournament page'))+'</a></div>'
            : '<a class="cta" href="'+esc(f.href)+'" tabindex="-1">'+t[1]+'</a>')+'</div>'+
     // 背景が動画の絵(文字入りのことが多い)のときは、背景はぼかして暗くし、絵そのものは横に小さく出す(yt)
     '<div class="fside">'+(yt ? '<a class="fposter" href="'+esc(f.href)+'" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/'+encodeURIComponent(f.vid)+'/maxresdefault.jpg" alt="" referrerpolicy="no-referrer" data-thumb></a>' : '')+

@@ -1,0 +1,651 @@
+{
+ "about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。高校・中学に所属する選手の名前は入れていない",
+ "source": "https://www.japan-wrestling.jp/competition/2026/7553",
+ "checked_on": "2026-12-12",
+ "weights": [
+  {
+   "style": "フリースタイル",
+   "weight": "57kg",
+   "entries": 24,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition39.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_57_bracket.pdf",
+   "mat": "B",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "小川 大和",
+     "club": "日本体育大学"
+    },
+    {
+     "seed": 2,
+     "name": "長谷川 敏裕",
+     "club": "三恵海運株式会社"
+    },
+    {
+     "seed": 3,
+     "name": "永井 陸斗",
+     "club": "日本大学"
+    },
+    {
+     "seed": 4,
+     "name": "樋口 黎",
+     "club": "ミキハウス"
+    }
+   ]
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "61kg",
+   "entries": 20,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition10.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_61_bracket.pdf",
+   "mat": "B",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": []
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "65kg",
+   "entries": 21,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition11.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_65_bracket.pdf",
+   "mat": "A",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "清岡 幸大郎",
+     "club": "株式会社カクシングループ"
+    },
+    {
+     "seed": 2,
+     "name": "田南部 魁星",
+     "club": "ミキハウス"
+    },
+    {
+     "seed": 3,
+     "name": "須田 宝",
+     "club": "山梨学院大学"
+    }
+   ]
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "70kg",
+   "entries": 18,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition12.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_70_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "冨山 悠真",
+     "club": "自衛隊体育学校"
+    }
+   ]
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "74kg",
+   "entries": 18,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition13.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_74_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "青柳 善の輔",
+     "club": "クリナップ株式会社"
+    },
+    {
+     "seed": 2,
+     "name": "成國 大志",
+     "club": "筒井メディカルグループ"
+    },
+    {
+     "seed": 3,
+     "name": "山口 叶太",
+     "club": "中央大学"
+    }
+   ]
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "79kg",
+   "entries": 14,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition14.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_79_bracket.pdf",
+   "mat": "B",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
+   "seeds": []
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "86kg",
+   "entries": 13,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition15.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_86_bracket.pdf",
+   "mat": "A",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "石黒 隼士",
+     "club": "自衛隊体育学校"
+    },
+    {
+     "seed": 2,
+     "name": "岡澤 ナツラ",
+     "club": "慶應義塾大学"
+    },
+    {
+     "seed": 3,
+     "name": "淺野 稜悟",
+     "club": "中央大学"
+    },
+    {
+     "seed": 4,
+     "name": "髙橋 夢大",
+     "club": "三恵海運株式会社"
+    }
+   ]
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "92kg",
+   "entries": 17,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition16.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_92_bracket.pdf",
+   "mat": "A",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "金澤 空大",
+     "club": "早稲田大学"
+    },
+    {
+     "seed": 2,
+     "name": "石黒 峻士",
+     "club": "MTX GOLDKIDS"
+    },
+    {
+     "seed": 3,
+     "name": "増田 大将",
+     "club": "山梨学院大学"
+    }
+   ]
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "97kg",
+   "entries": 12,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition17.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_97_bracket.pdf",
+   "mat": "B",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "吉田 アラシ",
+     "club": "三恵海運株式会社"
+    }
+   ]
+  },
+  {
+   "style": "フリースタイル",
+   "weight": "125kg",
+   "entries": 16,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition18.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_125_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "山本 泰輝",
+     "club": "自衛隊体育学校"
+    },
+    {
+     "seed": 2,
+     "name": "藤田 宝星",
+     "club": "日本大学"
+    },
+    {
+     "seed": 3,
+     "name": "リボウィッツ 和青",
+     "club": "日本大学"
+    },
+    {
+     "seed": 4,
+     "name": "園田 平",
+     "club": "自衛隊体育学校"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "55kg",
+   "entries": 19,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition19.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_55_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "伊藤 慶大",
+     "club": "育英大学"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "60kg",
+   "entries": 16,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition20.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_60_bracket.pdf",
+   "mat": "A",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "鈴木 絢大",
+     "club": "株式会社レスター"
+    },
+    {
+     "seed": 2,
+     "name": "五味 虹登",
+     "club": "群馬ヤクルト販売株式会社"
+    },
+    {
+     "seed": 3,
+     "name": "文田 健一郎",
+     "club": "ミキハウス"
+    },
+    {
+     "seed": 4,
+     "name": "稲葉 海人",
+     "club": "滋賀県スポーツ協会"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "63kg",
+   "entries": 20,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition21.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_63_bracket.pdf",
+   "mat": "B",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "中村 真翔",
+     "club": "育英大学"
+    },
+    {
+     "seed": 2,
+     "name": "小柴 亮太",
+     "club": "佐賀県庁"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "67kg",
+   "entries": 13,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition22.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_67_bracket.pdf",
+   "mat": "A",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "曽我部 京太郎",
+     "club": "ALSOK株式会社"
+    },
+    {
+     "seed": 2,
+     "name": "遠藤 功章",
+     "club": "株式会社東和エンジニアリング"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "72kg",
+   "entries": 15,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition23.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_72_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "成國 大志",
+     "club": "筒井メディカルグループ"
+    },
+    {
+     "seed": 2,
+     "name": "菊田 創",
+     "club": "青山学院大学"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "77kg",
+   "entries": 15,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition24.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_77_bracket.pdf",
+   "mat": "B",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "日下 尚",
+     "club": "マルハン北日本カンパニー"
+    },
+    {
+     "seed": 2,
+     "name": "堀北 一咲望",
+     "club": "宮崎県スポーツ協会"
+    },
+    {
+     "seed": 3,
+     "name": "曽我部 凜大郎",
+     "club": "（有）aiwa benefit"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "82kg",
+   "entries": 16,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition25.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_82_bracket.pdf",
+   "mat": "A",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "藤井 達哉",
+     "club": "栗東市役所"
+    },
+    {
+     "seed": 2,
+     "name": "樋口 徹心",
+     "club": "株式会社 誠光"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "87kg",
+   "entries": 18,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition26.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_87_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "吉田 泰造",
+     "club": "日本体育大学"
+    },
+    {
+     "seed": 2,
+     "name": "阪部 創",
+     "club": "自衛隊体育学校"
+    },
+    {
+     "seed": 3,
+     "name": "磯江 大成",
+     "club": "宮崎県スポーツ協会"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "97kg",
+   "entries": 17,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition27.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_97_bracket.pdf",
+   "mat": "B",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "仲里 優力",
+     "club": "松尾建設"
+    },
+    {
+     "seed": 2,
+     "name": "鶴田 峻大",
+     "club": "自衛隊体育学校"
+    }
+   ]
+  },
+  {
+   "style": "グレコローマン",
+   "weight": "130kg",
+   "entries": 11,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition28.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_130_bracket.pdf",
+   "mat": "A",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "奈良 勇太",
+     "club": "警視庁第六機動隊"
+    },
+    {
+     "seed": 2,
+     "name": "奥村 総太",
+     "club": "自衛隊体育学校"
+    }
+   ]
+  },
+  {
+   "style": "女子",
+   "weight": "50kg",
+   "entries": 17,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition29.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_50_bracket.pdf",
+   "mat": "A",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "須﨑 優衣",
+     "club": "株式会社キッツ"
+    },
+    {
+     "seed": 2,
+     "name": "小川 凜佳",
+     "club": "育英大学"
+    },
+    {
+     "seed": 3,
+     "name": "森川 晴凪",
+     "club": "至学館大学"
+    }
+   ]
+  },
+  {
+   "style": "女子",
+   "weight": "53kg",
+   "entries": 18,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition30.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_53_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "清岡 もえ",
+     "club": "ALSOK株式会社"
+    },
+    {
+     "seed": 2,
+     "name": "原田 渚",
+     "club": "育英大学"
+    },
+    {
+     "seed": 3,
+     "name": "内田 颯夏",
+     "club": "日本大学"
+    },
+    {
+     "seed": 4,
+     "name": "村山 春菜",
+     "club": "自衛隊体育学校"
+    }
+   ]
+  },
+  {
+   "style": "女子",
+   "weight": "55kg",
+   "entries": 17,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition31.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_55_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "小野 こなみ",
+     "club": "日本体育大学"
+    }
+   ]
+  },
+  {
+   "style": "女子",
+   "weight": "57kg",
+   "entries": 15,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition32.pdf"
+  },
+  {
+   "style": "女子",
+   "weight": "59kg",
+   "entries": 21,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition33.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_59_bracket.pdf",
+   "mat": "A",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "伊藤 渚",
+     "club": "日本体育大学"
+    }
+   ]
+  },
+  {
+   "style": "女子",
+   "weight": "62kg",
+   "entries": 7,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition34.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_62_bracket.pdf",
+   "mat": "B",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "尾﨑 野乃香",
+     "club": "慶應義塾大学"
+    },
+    {
+     "seed": 2,
+     "name": "尾西 桜",
+     "club": "日本体育大学"
+    },
+    {
+     "seed": 3,
+     "name": "元木 咲良",
+     "club": "育英大学助手"
+    }
+   ]
+  },
+  {
+   "style": "女子",
+   "weight": "65kg",
+   "entries": 13,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition35.pdf"
+  },
+  {
+   "style": "女子",
+   "weight": "68kg",
+   "entries": 4,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition36.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_68_bracket.pdf",
+   "mat": "C",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "石井 亜海",
+     "club": "クリナップ株式会社"
+    },
+    {
+     "seed": 2,
+     "name": "森川 美和",
+     "club": "ALSOK株式会社"
+    }
+   ]
+  },
+  {
+   "style": "女子",
+   "weight": "72kg",
+   "entries": 11,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition37.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_72_bracket.pdf",
+   "mat": "C",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "竹元 紫凛",
+     "club": "育英大学"
+    },
+    {
+     "seed": 2,
+     "name": "吉田 千沙都",
+     "club": "南九州大学"
+    }
+   ]
+  },
+  {
+   "style": "女子",
+   "weight": "76kg",
+   "entries": 10,
+   "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition38.pdf"
+  }
+ ]
+}

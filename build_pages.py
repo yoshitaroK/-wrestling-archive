@@ -2770,7 +2770,7 @@ def extract_css(index_path):
     import uww_page
     import news
     import books
-    return (m.group(1) if m else "") + books.BOOK_CSS + PAGE_CSS + players.PLAYER_CSS + calendar_page.CAL_CSS + photo_gallery.PHOTO_CSS + champions.CHAMP_CSS + uww_page.UWW_CSS + news.NEWS_CSS
+    return (m.group(1) if m else "") + books.BOOK_CSS + PAGE_CSS + players.PLAYER_CSS + calendar_page.CAL_CSS + photo_gallery.PHOTO_CSS + champions.CHAMP_CSS + uww_page.UWW_CSS + news.NEWS_CSS + __import__("special_page").SPECIAL_CSS
 
 
 # AI の学習用のクローラーは断り、検索・引用用のクローラーと検索エンジンは受け入れる(Issue #23。運営者が決めた方針)。
@@ -2868,7 +2868,8 @@ def build(root=HERE, inline_css=False, only=None):
                events_by_series=events_by_series, all_events=data["events"], css=css, as_of=data.get("as_of"),
                gallery=lambda path, title: photo_gallery.gallery_html(photos_by_page.get(path), e, title, path,
                                                                      U(photo_gallery.photo_path(path)) if photos_by_page.get(path) else None),
-               photo_paths=set(photos_by_page) | set(photo_gallery.ALBUMS))
+               photo_paths=set(photos_by_page) | set(photo_gallery.ALBUMS),
+               photos_by_page=photos_by_page)  # photos_by_page は特設ページ(special_page.py)の「前回大会の写真」で使う
 
     import players
     import calendar_page
@@ -2970,6 +2971,9 @@ def build(root=HERE, inline_css=False, only=None):
             pages.extend(players.build(root, data, ctx, me))
             # 歴代優勝者のページ(/champions/)。日本語版と英語版(英語版の名前はローマ字が確かな人だけ。#76)
             pages.extend((path, doc, data.get("as_of")) for path, doc in champions.build(ctx, me))
+            # 大会の特設ページ(/special/)。日本語版だけ(special_page.py)
+            import special_page
+            pages.extend((path, doc, data.get("as_of")) for path, doc in special_page.build(ctx, me))
             # ニュース(/news/)。news.json と articles/ から。日本語版だけ
             import news
             news_report = {"errors": [], "warnings": []}

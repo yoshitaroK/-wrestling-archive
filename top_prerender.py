@@ -6,7 +6,7 @@
   そのため一番大きな表示(LCP)が遅く、JavaScript を動かさない検索エンジン・AI のクローラーには最新の大会が見えなかった。
 - ここで作る HTML は、assets/top.js の buildFeature()・showFeature(0)・renderShelves() の最初の2列と同じものにする。
   読み込み後は top.js が今までどおり全部を描き直すので、見た目は変わらない(top.js を変えたら、ここも合わせる)。
-- 特集の並びの決まり(FEAT_ORDER・HIDE_FEAT・FEAT_FROM・NO_HERO・FEATURE_ART)は assets/top.js に書いてあるものを読む
+- 特集の並びの決まり(FEAT_ORDER・HIDE_FEAT・FEAT_FROM・NO_HERO・FEATURE_ART・FEAT_SPECIAL)は assets/top.js に書いてあるものを読む
   (二か所に書かないため)。読めなかったときは書き込まずに、今までの空の形のままにする(ビルドは止めない)。
 - 書き込む場所は index.html の <!--pre:名前--> と <!--/pre:名前--> の間。毎日の更新で中身が入れ替わる。
   元のファイル(PR で直す index.html)では、この間は空の形(DEFAULT)にしておく。en_index.py は英語版を作る前に strip() で空の形に戻す。
@@ -85,7 +85,7 @@ def _js_value(src, name):
 def read_rules(root):
     with open(os.path.join(root, "assets", "top.js"), encoding="utf-8") as f:
         src = f.read()
-    return {k: _js_value(src, k) for k in ("NO_HERO", "HIDE_FEAT", "FEAT_ORDER", "FEAT_FROM", "FEATURE_ART")}
+    return {k: _js_value(src, k) for k in ("NO_HERO", "HIDE_FEAT", "FEAT_ORDER", "FEAT_FROM", "FEATURE_ART", "FEAT_SPECIAL")}
 
 
 # ---------- top.js と同じ書き方(文字の形をそろえる) ----------
@@ -259,6 +259,8 @@ class _Top:
             if not e.get("n"):
                 x["meta"] = '<span>' + esc(fmt_range(e.get("start"), e.get("end"))) + '</span>' + ('<span>' + esc(self.N(e["venue"])) + '</span>' if e.get("venue") else '')
             x["ext"], x["extLabel"] = e["links"][0]["url"], e["links"][0].get("label")
+            if R.get("FEAT_SPECIAL", {}).get(e["id"]) and i18n.LANG == 'ja':
+                x["special"] = R["FEAT_SPECIAL"][e["id"]]
             out.append(x)
         rank = {'live': 0, 'soon': 1, 'result': 2}
         out = [p[0] for p in sorted([(x, i) for i, x in enumerate(out)], key=lambda p: (rank[p[0]["kind"]], p[1]))]
@@ -313,7 +315,7 @@ class _Top:
                '<a class="fn" href="' + esc(f["href"]) + '">' + ((esc(f["short"]) + ' <span class="fy">' + esc(f["year"]) + '</span>') if f.get("short") else esc(f["name"])) + '</a>' +
                (('<div class="foff">' + esc(f["off"]) + '</div>') if f.get("off") and f["off"] != f.get("short") else '') +
                ('<div class="fm">' + f["meta"] + '</div>' if f.get("meta") else '') +
-               ('<div class="ctas"><a class="cta" href="' + esc(f["ext"]) + '" target="_blank" rel="noopener">' + (esc(f["extLabel"]) + 'を見る' if i18n.LANG == 'ja' and f.get("extLabel") else t[1]) + ' ↗</a><a class="cta2" href="' + esc(f["href"]) + '">' + L('大会ページへ', 'Tournament page') + '</a></div>'
+               ('<div class="ctas"><a class="cta" href="' + esc(f["ext"]) + '" target="_blank" rel="noopener">' + (esc(f["extLabel"]) + 'を見る' if i18n.LANG == 'ja' and f.get("extLabel") else t[1]) + ' ↗</a><a class="cta2" href="' + esc(f.get("special") or f["href"]) + '">' + ('特集ページへ' if f.get("special") else L('大会ページへ', 'Tournament page')) + '</a></div>'
                 if f.get("ext") else '<a class="cta" href="' + esc(f["href"]) + '" tabindex="-1">' + t[1] + '</a>') + '</div>' +
                '<div class="fside">' + (('<a class="fposter" href="' + esc(f["href"]) + '" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/' + esc(f["vid"]) + '/maxresdefault.jpg" alt="" referrerpolicy="no-referrer" data-thumb></a>') if yt else '') +
                ('<div class="fnav"><button type="button" class="fb" data-feat="-1" aria-label="' + L('前の特集', 'Previous') + '">‹</button><div class="fdots">' +
