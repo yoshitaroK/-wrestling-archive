@@ -825,6 +825,12 @@ def event_page(ev, ctx):
         h += '<p class="elinks">' + "".join(
             f'<a class="elink{" primary" if ("結果" in t or "Results" in t or "results" in t) and i < len(ev.get("links") or []) else ""}" href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>'
             for i, (u, t) in enumerate(links)) + "</p>"
+    # 特設ページがある回は、特設ページへのリンク(特設ページは日本語版だけ。special_page.py)
+    if not i18n.en():
+        import special_page
+        sp = special_page.for_event(ev["id"])
+        if sp:
+            h += f'<p class="elinks"><a class="elink primary" href="{U(sp[0])}">{e(sp[1])}を見る →</a></p>'
     # これから開催される大会は「カレンダーに追加」
     import calendar_page
     if (ev.get("start") and not ev.get("derived") and status not in ("cancelled", "postponed")
@@ -1376,6 +1382,12 @@ def series_page(s, ctx):
             h += f'<a class="sx-next" href="{ev_url(nxt)}">{inner}<span class="sx-go">{L("くわしく見る", "Details")} →</span></a>'
         else:
             h += f'<p class="sx-next">{inner}</p>'
+        # 次の開催に特設ページがあれば、そのリンク(日本語版だけ)
+        if not i18n.en():
+            import special_page
+            sp = special_page.for_event(nxt["id"])
+            if sp:
+                h += f'<p class="elinks"><a class="elink primary" href="{U(sp[0])}">{e(sp[1])}を見る →</a></p>'
     if feat or nxt:
         h += "</section>"
 
