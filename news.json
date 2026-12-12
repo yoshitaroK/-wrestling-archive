@@ -2,6 +2,59 @@
  "about": "ニュースの一覧。1件ごとに slug(URL)・date・title・category・event_id(開催回ID)・lead(一覧に出す1文)・tags を書き、本文は articles/<slug>.md に書きます。書き方は news.py の説明を見てください。 sources には記事に使った出典の URL を入れます(自動でニュースを作るとき、同じ結果を二度記事にしないために使います)。",
  "articles": [
   {
+   "slug": "2026-tenno-cup-preview-fs",
+   "date": "2026-12-12",
+   "title": "【天皇杯展望・フリー】57kg級は樋口黎が第4シードの激戦 山本泰輝は7連覇かかる",
+   "category": "天皇杯全日本選手権",
+   "event_id": "wre-2026-tenno-cup-1224",
+   "lead": "天皇杯全日本選手権のフリースタイル10階級の見どころ。57kg級は前回王者の小川大和、五輪王者の樋口黎らがシードに並び、125kg級は山本泰輝が7連覇に挑む。",
+   "tags": [
+    "天皇杯2026",
+    "樋口黎",
+    "清岡幸大郎",
+    "青柳善の輔",
+    "山本泰輝"
+   ],
+   "sources": [
+    "https://www.japan-wrestling.jp/competition/2026/7553"
+   ]
+  },
+  {
+   "slug": "2026-tenno-cup-preview-gr",
+   "date": "2026-12-12",
+   "title": "【天皇杯展望・グレコ】60kg級に世界王者・五味虹登と五輪王者・文田健一郎",
+   "category": "天皇杯全日本選手権",
+   "event_id": "wre-2026-tenno-cup-1224",
+   "lead": "天皇杯全日本選手権のグレコローマン10階級の見どころ。60kg級は2026年世界王者の五味虹登とパリ五輪金の文田健一郎がそろい、77kg級は日下尚が第1シード。",
+   "tags": [
+    "天皇杯2026",
+    "五味虹登",
+    "文田健一郎",
+    "日下尚"
+   ],
+   "sources": [
+    "https://www.japan-wrestling.jp/competition/2026/7553"
+   ]
+  },
+  {
+   "slug": "2026-tenno-cup-preview-women",
+   "date": "2026-12-12",
+   "title": "【天皇杯展望・女子】53kg級に世界王者4人 須﨑優衣・清岡もえは世界一から連覇へ",
+   "category": "天皇杯全日本選手権",
+   "event_id": "wre-2026-tenno-cup-1224",
+   "lead": "天皇杯全日本選手権の女子10階級の見どころ。53kg級は清岡もえ、村山春菜ら世界王者4人が出場し、50kg級は世界王者の須﨑優衣が第1シード。",
+   "tags": [
+    "天皇杯2026",
+    "須﨑優衣",
+    "清岡もえ",
+    "藤波朱理",
+    "尾﨑野乃香"
+   ],
+   "sources": [
+    "https://www.japan-wrestling.jp/competition/2026/7553"
+   ]
+  },
+  {
    "slug": "2026-east-women-league",
    "date": "2026-11-29",
    "title": "東日本大学女子リーグ、育英大が優勝 決勝は日体大に5-0",
