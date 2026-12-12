@@ -136,7 +136,7 @@ def page(key, cfg, ctx, bp):
           f'{(" width=" + chr(34) + str(hero_ph["fw"]) + chr(34) + " height=" + chr(34) + str(hero_ph["fh"]) + chr(34)) if hero_ph.get("fw") else ""}>'
           if hero_ph else "")
     big = days[0].replace("-", ".") + " – " + days[-1][5:].replace("-", ".") if days else ""
-    h += (f'<section class="sp-hero" aria-labelledby="sp-h1">{bg}<div class="sp-shade"></div><div class="wrap sp-hin">'
+    h += (f'<section class="sp-hero sp-theme" aria-labelledby="sp-h1">{bg}<div class="sp-shade"></div><div class="wrap sp-hin">'
           + bp.breadcrumb_html(crumbs)
           + f'<p class="sp-k">SPECIAL FEATURE</p><h1 id="sp-h1">{e(title.replace(" 特集", ""))}<span>特集</span></h1>'
           f'<p class="sp-n">{e(N(ev.get("name") or ""))}</p>'
@@ -154,7 +154,7 @@ def page(key, cfg, ctx, bp):
           "var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),s=p.dataset.start,en=p.dataset.end;"
           "var d=Math.round((Date.parse(s)-Date.parse(t))/864e5);"
           "p.innerHTML=d>0?'開幕まで あと<b class=\"num\">'+d+'</b>日':(t<=en?'<b>開催中</b>':'大会は終わりました');p.hidden=false;})();</script>")
-    h += '<main id="content" class="wrap page sp">'
+    h += '<div class="sp-zone sp-theme"><main id="content" class="wrap page sp">'
     # 数字の帯
     n_entry = sum(w.get("entries") or 0 for w in ws)
     stats = [(len(days), "日間", "大会の日数")] + ([(n_entry, "人", f"出場({len(ws)}階級)")] if n_entry else []) + [(n_prev, "人", f"前回({prev_year}年)の王者"),
@@ -266,7 +266,7 @@ def page(key, cfg, ctx, bp):
               f'{e(N(s["name"]))}の歴代優勝者を見る →</a></p></section>')
     h += ('<p class="hint sp-note">このページは Japan Wrestling Channel が独自にまとめた特集で、大会の公式ページではありません。'
           '日程・出場選手などの正式な情報は、日本レスリング協会の発表を見てください。</p>')
-    h += "</main>" + bp.footer(ctx["as_of"])
+    h += "</main></div>" + bp.footer(ctx["as_of"])
     return path, h
 
 
@@ -283,9 +283,24 @@ def build(ctx, bp):
 
 
 SPECIAL_CSS = """
+/* 特設ページだけの色(天皇杯=深い藍と金)。サイトの色の名前(トークン)をこのページの中だけ置きかえるので、
+   前回の優勝者の表・写真などの共通の部品も同じ色になる。白テーマでも、このページの中は藍のまま */
+.sp-theme{--sp-bg:#0b1030;--sp-bg2:#070a20;--sp-gold:#d9b45b;--sp-gold-hi:#f2dc9b;
+  --bg:var(--sp-bg);--bg2:var(--sp-bg2);--surface:#121a42;--surface-2:#18214f;--ink:#f3efe3;--ink2:#cdd2ea;--ink3:#97a0c8;
+  --line:#28316a;--line-hi:#3b4688;--pink:var(--sp-gold);--pink-fill:var(--sp-gold);--pink-deep:#b8913a;--pink-tint:rgba(217,180,91,.12);--pink-line:#6b5a2e;
+  color-scheme:dark}
+.sp-zone{background:radial-gradient(1200px 500px at 50% 0,#16205a 0%,var(--sp-bg) 60%) no-repeat,var(--sp-bg);color:var(--ink);padding-bottom:48px;border-top:1px solid var(--sp-gold)}
+.sp-zone a{color:var(--sp-gold-hi)}
+.sp-hero h1{background:linear-gradient(180deg,#fff 0%,var(--sp-gold-hi) 55%,var(--sp-gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.sp-hero h1 span{background:var(--sp-gold) !important;color:var(--sp-bg2) !important;-webkit-text-fill-color:var(--sp-bg2)}
+.sp-ctas .cta{background:var(--sp-gold) !important;color:var(--sp-bg2) !important}
+.sp-seeds b{color:var(--sp-bg2) !important}
+.sp-days li,.sp-cards li,.sp-w,.sp-stats li{box-shadow:inset 0 1px 0 rgba(242,220,155,.06)}
+.sp-stats{border-color:var(--sp-gold) !important;background:var(--line) !important}
+
 .sp-hero{position:relative;overflow:hidden;background:var(--navy);color:var(--on-navy);min-height:560px;display:flex;align-items:flex-end}
 .sp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.sp-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.25) 35%,rgba(0,0,0,.88) 100%)}
+.sp-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,32,.35) 0%,rgba(7,10,32,.2) 35%,rgba(11,16,48,.92) 88%,var(--sp-bg) 100%)}
 .sp-hin{position:relative;width:100%;padding-top:12px;padding-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .sp-hero .crumbs,.sp-hero .crumbs a{color:var(--on-navy-2)}
 .sp-k{margin:120px 0 6px;font-family:var(--num);font-weight:600;font-size:15px;letter-spacing:.32em;color:var(--pink)}
