@@ -22,6 +22,10 @@ import players as P
 SPECIALS = {
     "tenno-cup-2026": {"event": "wre-2026-tenno-cup-1224", "title": "天皇杯 2026 特集", "worlds": "2026",
                        "hero": "tenno-cup-2025-16.jpg",
+                       # シードでなくても紹介したい選手(運営者の指示)。出典を確かめたものだけ書く
+                       "notable": {("フリースタイル", "61kg"): [
+                           {"name": "小野 正之助", "note": "2024年 世界選手権 61kg 優勝",
+                            "source": "https://uww.org/article/world-championships-sadulaev-caps-golden-return-92kg-title"}]},
                        "video": "/assets/video/tenno-cup-2026-pv.mp4", "poster": "/assets/video/tenno-cup-2026-pv.jpg"},
 }
 WEEK = "月火水木金土日"
@@ -224,9 +228,16 @@ def page(key, cfg, ctx, bp):
                     meta.append("決勝 " + day_label(w["final"]))
                 if w.get("mat"):
                     meta.append(f'{w["mat"]}マット')
+                notes = ""
+                for x in cfg.get("notable", {}).get((w["style"], w["weight"]), []):
+                    p = by_name.get(x["name"].replace(" ", ""))
+                    nm = f'<a href="{U("/players/" + p["id"] + "/")}">{e(x["name"])}</a>' if p else e(x["name"])
+                    notes += (f'<li><b>★</b><span>{nm}<small>{e(x["note"])}'
+                              f'(<a href="{e(x["source"])}" target="_blank" rel="noopener">出典</a>)</small></span></li>')
                 h += (f'<li class="sp-w"><div class="sp-wh"><b class="num">{e(w["weight"][:-2])}<small>kg</small></b>'
                       f'<span>{e("・".join(meta))}</span></div>'
                       + (f'<p class="sp-sl">シード</p><ol class="sp-seeds">{seeds}</ol>' if seeds else '<p class="sp-sl">シードなし</p>')
+                      + (f'<p class="sp-sl">注目</p><ul class="sp-seeds sp-notes">{notes}</ul>' if notes else "")
                       + "".join(f'<a class="sp-pdf" href="{e(w[k])}" target="_blank" rel="noopener">{t} ↗</a>'
                                 for k, t in (("bracket_url", "組み合わせ表"), ("entry_url", "出場選手")) if w.get(k))
                       + "</li>")
@@ -357,6 +368,8 @@ SPECIAL_CSS = """
 .sp-seeds a{color:var(--ink);text-decoration:none}
 .sp-seeds a:hover{color:var(--pink)}
 .sp-seeds small{margin-left:6px;font-weight:400;font-size:11.5px;color:var(--ink3)}
+.sp-notes b{background:transparent !important;color:var(--pink) !important;font-size:16px}
+.sp-notes small a{color:var(--pink)}
 .sp-pdf{margin-top:auto;padding-top:4px;font-size:12.5px;font-weight:700;color:var(--pink);margin-right:12px;display:inline-block}
 .sp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .sp-cards li{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
