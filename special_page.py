@@ -8,7 +8,7 @@
   - 世界で戦った選手(その年の世界選手権でメダルを取った、選手ページがある人。出場するとは書かない)
   - 試合の配信(日ごと)、結果(速報)とニュース(あれば)、歴代優勝者へのリンク
 高校生以下の選手は、選手ページへのリンクも見出しも出さない(名前は歴代優勝者の表と同じく「—」)。
-新しい大会の特設ページは SPECIALS に1行足す。
+新しい大会の特設ページは SPECIALS に1行足す。PR ムービーは assets/video/ に置き、SPECIALS の video・poster に書く。
 """
 from collections import defaultdict
 
@@ -21,7 +21,8 @@ import players as P
 # 特設ページ:名前(URL)→ 開催回ID・見出し・世界選手権の年・頭に敷く前回大会の写真(大人の選手が写っているもの)
 SPECIALS = {
     "tenno-cup-2026": {"event": "wre-2026-tenno-cup-1224", "title": "天皇杯 2026 特集", "worlds": "2026",
-                       "hero": "tenno-cup-2025-16.jpg"},
+                       "hero": "tenno-cup-2025-16.jpg",
+                       "video": "/assets/video/tenno-cup-2026-pv.mp4", "poster": "/assets/video/tenno-cup-2026-pv.jpg"},
 }
 WEEK = "月火水木金土日"
 SHORT = {"フリースタイル": "フリー", "グレコローマン": "グレコ", "女子": "女子"}
@@ -161,6 +162,12 @@ def page(key, cfg, ctx, bp):
              (len(st_list), "人", "連覇がかかる選手")] + ([] if n_entry else [(len(wm), "人", f"{cfg['worlds']}年 世界のメダリスト")])
     h += '<ul class="sp-stats">' + "".join(
         f'<li><b class="num">{n}</b><small>{u}</small><span>{e(t)}</span></li>' for n, u, t in stats) + "</ul>"
+    # PR ムービー(Japan Wrestling Channel が作った告知映像。写真は自分たちで撮ったもの・音はオリジナル)
+    if cfg.get("video"):
+        h += ('<section class="sp-sec sp-pv" aria-labelledby="sp-pv-h"><p class="sp-sk">TRAILER</p><h2 id="sp-pv-h">PR ムービー</h2>'
+              f'<video controls playsinline preload="none" poster="{e(cfg.get("poster", ""))}" width="1920" height="1080">'
+              f'<source src="{e(cfg["video"])}" type="video/mp4"></video>'
+              '<p class="hint">Japan Wrestling Channel が作った告知映像です(写真は Japan Wrestling Channel 撮影・音はオリジナル)。</p></section>')
     nav = [("日程・配信", "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [("連覇がかかる選手", "sp-streak"), ("世界で戦った選手", "sp-world"),
            ("前回の優勝者", "champions"), ("前回大会の写真", "sp-photos")]
     h += '<nav class="px-jump sp-nav" aria-label="ページ内の移動">' + "".join(f'<a href="#{i}">{t}</a>' for t, i in nav) + "</nav>"
@@ -362,6 +369,7 @@ SPECIAL_CSS = """
 .sp-more{font-weight:700;color:var(--pink)}
 .sp-sec .photos{margin-top:0}
 .sp-note{margin-top:36px}
+.sp-pv video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--card-r);background:#000}
 @media (max-width:760px){.sp-stats{grid-template-columns:repeat(2,1fr)}.sp-days{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.sp-hero{min-height:520px}.sp-k{margin-top:80px}.sp-hero h1{font-size:44px}.sp-hero h1 span{font-size:17px;margin-left:8px}
   .sp-date{font-size:34px}.sp-stats b,.sp-days b{font-size:36px}.sp-sec h2{font-size:22px}}
