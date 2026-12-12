@@ -442,6 +442,7 @@ HERO_PHOTOS = [
     "shakaijin-2026-29.jpg",
     "shakaijin-open-2026-30.jpg",
     "university-championship-2026-07.jpg",
+    "tenno-cup-2025-02.jpg",  # 天皇杯2026の特集(写真がまだ無いので前回の写真)
 ]
 HERO_JSON = os.path.join("assets", "hero.json")
 
