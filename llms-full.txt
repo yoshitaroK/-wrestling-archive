@@ -3,7 +3,7 @@
 > YouTubeで公開されている日本のレスリング大会の配信・動画3,392本を、大会名・開催年・日程ごとに整理した Japan Wrestling Channel 公式のアーカイブです。動画はサイト内の YouTube プレーヤーで再生できます。大会の開催日・会場は照合用の大会データに基づきます。
 
 - サイト: https://japanwrestlingchannel.com/
-- データ更新日: 2026年12月11日
+- データ更新日: 2026年12月12日
 - お問い合わせ: https://japanwrestlingchannel.com/contact.html
 
 ## 主なページ
@@ -2289,7 +2289,7 @@
 - [少年・少女レスリング教室](https://japanwrestlingchannel.com/books/9784469262964/)
 - [アテネでつかむ金メダル 中京女子大レスリング部からアテネ五輪へ飛ぶ三人](https://japanwrestlingchannel.com/books/9784764820197/)
 - [佐藤満レスリング入門 □.1](https://japanwrestlingchannel.com/books/9784873899770/)
-- [DVDでよくわかるレスリング](https://japanwrestlingchannel.com/books/9784408453293/)
+- [DVDでよくわかるレスリング (Level Up Book with DVD)](https://japanwrestlingchannel.com/books/9784408453293/)
 - [日本レスリングの物語](https://japanwrestlingchannel.com/books/9784000242929/): 柳澤健・岩波書店・2012年5月発売
 - [弾丸タックル 2](https://japanwrestlingchannel.com/books/9784253211789/): 佐藤由幸・秋田書店・2013年7月発売
 - [弾丸タックル : 高校レスリング青春物語 7](https://japanwrestlingchannel.com/books/9784253211871/): 佐藤由幸・秋田書店・2015年3月発売
