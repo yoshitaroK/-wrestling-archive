@@ -41,6 +41,8 @@ def main(d):
         rows = re.findall(r"^\s*\d+\s+(\S+(?: \S+)?)\s{2,}(.+?)\s*$", t.split("所 属", 1)[-1], re.M)
         weights[key] = {"style": key[0], "weight": key[1] + "kg", "entries": len(rows), "entry_url": BASE + f"12/261224_competition{i:02d}.pdf"}
         clubs[key] = {nm.replace(" ", ""): club for nm, club in rows}
+        # 出場する大人の選手(高校・中学の所属の人は入れない)。特設ページの「注目」を選ぶのに使う
+        weights[key]["entrants"] = [{"name": nm, "club": club} for nm, club in rows if not SCHOOL.search(club)]
     # 組み合わせ表
     for f in sorted(os.listdir(d)):
         m = re.match(r"2026Ecup_(FS|GR|WW)_(\d+)_bracket\.pdf$", f)
