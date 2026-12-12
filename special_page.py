@@ -1,0 +1,276 @@
+"""
+大会の特設ページ(/special/<名前>/)。日本語版だけ。最初は天皇杯 2026(運営者の依頼 2026-12-12)。
+
+1ページに、その大会についてこのサイトが持っているものをまとめる。
+  - 日程・会場・大会の案内(日本レスリング協会の大会ページ)と、開催回ページへのリンク
+  - 前回の優勝者(歴代優勝者の表 ctx["champions"] から。名前を載せない人の決まりも同じ)
+  - 連覇がかかる選手(前回の優勝者のうち、同じ大会で続けて優勝している人)
+  - 世界で戦った選手(その年の世界選手権でメダルを取った、選手ページがある人。出場するとは書かない)
+  - 試合の配信(日ごと)、結果(速報)とニュース(あれば)、歴代優勝者へのリンク
+高校生以下の選手は、選手ページへのリンクも見出しも出さない(名前は歴代優勝者の表と同じく「—」)。
+新しい大会の特設ページは SPECIALS に1行足す。
+"""
+from collections import defaultdict
+
+import i18n
+from i18n import N, U
+import champions as C
+import players as P
+
+# 特設ページ:名前(URL)→ 開催回ID・見出し・世界選手権の年・頭に敷く前回大会の写真(大人の選手が写っているもの)
+SPECIALS = {
+    "tenno-cup-2026": {"event": "wre-2026-tenno-cup-1224", "title": "天皇杯 2026 特集", "worlds": "2026",
+                       "hero": "tenno-cup-2025-16.jpg"},
+}
+WEEK = "月火水木金土日"
+
+
+def day_label(d):
+    import datetime
+    y, m, dd = map(int, d.split("-"))
+    return f"{m}月{dd}日({WEEK[datetime.date(y, m, dd).weekday()]})"
+
+
+def streaks(ev, ctx):
+    """前回の優勝者のうち、この大会で続けて優勝している人。[(スタイル, 階級, 優勝者, 続けて優勝した回数)](2回以上だけ)"""
+    t = ctx.get("champions", {}).get(ev["series"])
+    prev = C.previous_winners(ev, ctx)
+    if not t or not prev:
+        return []
+    y, groups = prev
+
+    def won(st, year, w):
+        """その年に同じ人(選手IDか名前)がそのスタイルで優勝しているか(階級は問わない)"""
+        for ws in (t.get(st) or {}).get(year, {}).values():
+            for x in ws:
+                if (w["id"] and x["id"] == w["id"]) or (not w["id"] and x["name"] == w["name"]):
+                    return True
+        return False
+
+    out = []
+    for st, ws in groups:
+        for wcls, winners in ws:
+            for w in winners:
+                name, _ = C.shown_winner(w, ctx)
+                if not name:
+                    continue
+                n, year = 1, y - 1
+                while won(st, year, w):
+                    n, year = n + 1, year - 1
+                if n >= 2:
+                    out.append((st, wcls, w, n))
+    return sorted(out, key=lambda x: -x[3])
+
+
+def world_medalists(year, ctx):
+    """その年の世界選手権でメダル(1〜3位)を取った、選手ページがある人。[(選手, 成績の行)]"""
+    out = []
+    for p in ctx.get("players", []):
+        for r in p["results"]:
+            if r.get("大会名") == "世界選手権" and r.get("開催年") == year and r.get("成績") in ("1位", "2位", "3位"):
+                out.append((p, r))
+    return sorted(out, key=lambda x: (x[1]["成績"], P.style_key(x[1].get("スタイル", "")), P.weight_key(x[1].get("階級", ""))))
+
+
+def page(key, cfg, ctx, bp):
+    import datetime
+    import photo_gallery
+    e = bp.e
+    ev = ctx["events_by_id"].get(cfg["event"])
+    if not ev:
+        return None
+    s = ctx["S"][ev["series"]]
+    path = f"/special/{key}/"
+    title = cfg["title"]
+    days = []
+    if ev.get("start") and ev.get("end"):
+        d0, d1 = (datetime.date.fromisoformat(ev[k][:10]) for k in ("start", "end"))
+        days = [(d0 + datetime.timedelta(days=i)).isoformat() for i in range((d1 - d0).days + 1)]
+    when = (day_label(days[0]) + "〜" + day_label(days[-1])) if days else ""
+    venue = N(ev.get("venue") or "")
+    slug = ctx["slugs"].get(ev["id"])
+    ev_href = U(f"/events/{slug}/") if slug else ""
+    srcs = [x["url"] for x in ev.get("sources", []) if x.get("url")]
+    # 前回大会の写真(写真ページに載せているもの)
+    prev = C.previous_winners(ev, ctx)
+    prev_year = prev[0] if prev else ev["year"] - 1
+    prev_ev = next((x for x in ctx["events_by_series"].get(ev["series"], []) if x.get("year") == prev_year), None)
+    prev_path = f"/events/{ctx['slugs'][prev_ev['id']]}/" if prev_ev and prev_ev["id"] in ctx["slugs"] else ""
+    photos = ctx.get("photos_by_page", {}).get(prev_path) or []
+    hero_ph = next((p for p in photos if p["file"] == cfg.get("hero")), photos[0] if photos else None)
+    st_list = streaks(ev, ctx)
+    wm = world_medalists(cfg["worlds"], ctx)
+    n_prev = sum(1 for _, ws in (prev[1] if prev else []) for _, xs in ws for x in xs if C.shown_winner(x, ctx)[0])
+    desc = (f"{N(ev.get('name') or s['name'])}({when}・{venue})の特集。前回の優勝者、連覇がかかる選手、世界で戦った選手、"
+            "前回大会の写真、試合の配信と結果を Japan Wrestling Channel がまとめています。")
+    crumbs = [("トップ", "/"), ("大会一覧", "/events/"), (N(s["name"]), f"/events/{s['id']}/"), (title, None)]
+    jsonld = {"@context": "https://schema.org", "@graph": [bp.breadcrumb_ld(crumbs), {
+        "@type": "SportsEvent", "name": N(ev.get("name") or s["name"]), "sport": "Wrestling",
+        "startDate": ev.get("start"), "endDate": ev.get("end"), "url": bp.SITE + U(path),
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {"@type": "Place", "name": venue, "address": {"@type": "PostalAddress", "addressCountry": "JP"}}}]}
+    og = (bp.SITE + hero_ph["full"]) if hero_ph else ""
+    h = bp.head(f"{title}|{bp.SITE_NAME}", desc, path, og, jsonld, ctx["css"], alternates=False)
+    # 頭:前回大会の写真を全面に敷き、大会名・日程・開幕までの日数を大きく出す(ワールドカップの特設サイトのような入口)
+    bg = (f'<img class="sp-bg" src="{e(hero_ph["full"])}" alt="" decoding="async" fetchpriority="high"'
+          f'{(" width=" + chr(34) + str(hero_ph["fw"]) + chr(34) + " height=" + chr(34) + str(hero_ph["fh"]) + chr(34)) if hero_ph.get("fw") else ""}>'
+          if hero_ph else "")
+    big = days[0].replace("-", ".") + " – " + days[-1][5:].replace("-", ".") if days else ""
+    h += (f'<section class="sp-hero" aria-labelledby="sp-h1">{bg}<div class="sp-shade"></div><div class="wrap sp-hin">'
+          + bp.breadcrumb_html(crumbs)
+          + f'<p class="sp-k">SPECIAL FEATURE</p><h1 id="sp-h1">{e(title.replace(" 特集", ""))}<span>特集</span></h1>'
+          f'<p class="sp-n">{e(N(ev.get("name") or ""))}</p>'
+          f'<p class="sp-date"><span class="num">{e(big)}</span></p>'
+          f'<p class="sp-where">{e(when)}{(" ・ " + e(venue)) if venue else ""}</p>'
+          f'<p class="sp-cd" data-start="{e(ev.get("start") or "")}" data-end="{e(ev.get("end") or "")}" hidden></p>'
+          '<div class="sp-ctas">'
+          + (f'<a class="cta" href="{ev_href}">試合の配信・結果を見る</a>' if ev_href else "")
+          + (f'<a class="cta2" href="{e(srcs[0])}" target="_blank" rel="noopener">大会の案内(日本レスリング協会) ↗</a>' if srcs else "")
+          + "</div>"
+          + (f'<p class="sp-cr">写真:{prev_year}年の大会 {e(photo_gallery.credit_text(hero_ph["credit"]))}</p>' if hero_ph else "")
+          + "</div></section>")
+    # 開幕までの日数(JavaScript がある時だけ。日本時間で数える)
+    h += ("<script>(function(){var p=document.querySelector('.sp-cd');if(!p)return;"
+          "var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),s=p.dataset.start,en=p.dataset.end;"
+          "var d=Math.round((Date.parse(s)-Date.parse(t))/864e5);"
+          "p.innerHTML=d>0?'開幕まで あと<b class=\"num\">'+d+'</b>日':(t<=en?'<b>開催中</b>':'大会は終わりました');p.hidden=false;})();</script>")
+    h += '<main id="content" class="wrap page sp">'
+    # 数字の帯
+    stats = [(len(days), "日間", "大会の日数"), (n_prev, "人", f"前回({prev_year}年)の王者"),
+             (len(st_list), "人", "連覇がかかる選手"), (len(wm), "人", f"{cfg['worlds']}年 世界のメダリスト")]
+    h += '<ul class="sp-stats">' + "".join(
+        f'<li><b class="num">{n}</b><small>{u}</small><span>{e(t)}</span></li>' for n, u, t in stats) + "</ul>"
+    nav = [("日程・配信", "sp-live"), ("連覇がかかる選手", "sp-streak"), ("世界で戦った選手", "sp-world"),
+           ("前回の優勝者", "champions"), ("前回大会の写真", "sp-photos")]
+    h += '<nav class="px-jump sp-nav" aria-label="ページ内の移動">' + "".join(f'<a href="#{i}">{t}</a>' for t, i in nav) + "</nav>"
+    # 日程・配信
+    vids = ctx["by_event"].get(ev["id"], [])
+    by_day = defaultdict(list)
+    for v in vids:
+        by_day[(v.get("dh") or (v.get("p") or "")[:10])].append(v)
+    h += '<section class="sp-sec" id="sp-live" aria-labelledby="sp-live-h"><p class="sp-sk">SCHEDULE</p><h2 id="sp-live-h">日程・配信</h2>'
+    if days:
+        h += '<ol class="sp-days">'
+        for i, d in enumerate(days):
+            y, m, dd = d.split("-")
+            h += (f'<li><span class="sp-dn">DAY {i + 1}</span><b class="num">{int(m)}.{int(dd)}</b>'
+                  f'<span class="sp-wd">{WEEK[datetime.date.fromisoformat(d).weekday()]}曜日</span>'
+                  f'<span class="sp-dv">{(f"配信 {len(by_day[d])}本") if by_day.get(d) else "配信の予定は決まりしだい"}</span></li>')
+        h += "</ol>"
+    if vids:
+        h += bp.vgroup("配信", f"{len(vids)}本", vids, gid="sp-v")
+    h += '<p class="hint">各日のスタイル・階級の割り当ては、日本レスリング協会の発表を見てください。</p></section>'
+    # 結果(速報)とニュース
+    if ctx.get("event_results", {}).get(ev["id"]) and ev_href:
+        h += (f'<section class="sp-sec"><p class="sp-sk">RESULTS</p><h2>結果(速報)</h2>'
+              f'<p><a class="sp-more" href="{ev_href}#results">大会ページの「結果(速報)」を見る →</a></p></section>')
+    arts = ctx.get("news_by_event", {}).get(ev["id"])
+    if arts:
+        import news
+        h += news.event_section(arts, e)
+    # 連覇がかかる選手
+    h += '<section class="sp-sec" id="sp-streak" aria-labelledby="sp-streak-h"><p class="sp-sk">DEFENDING CHAMPIONS</p><h2 id="sp-streak-h">連覇がかかる選手</h2>'
+    if st_list:
+        h += '<ul class="sp-cards">'
+        for st, wcls, w, n in st_list:
+            name, club = C.shown_winner(w, ctx)
+            nm = f'<a href="{U("/players/" + w["id"] + "/")}">{e(name)}</a>' if w["id"] else e(name)
+            h += (f'<li><span class="sp-big"><b class="num">{n + 1}</b>連覇へ</span><span class="sp-nm">{nm}</span>'
+                  f'<span class="sp-sub">{e(N(st))} {e(C.wname(wcls))}・いま{n}連覇中{("・" + e(club)) if club else ""}</span></li>')
+        h += "</ul>"
+    else:
+        h += '<p class="hint">前回の優勝者で、続けて優勝している選手はいません。</p>'
+    h += ('<p class="hint">前回の優勝者のうち、同じスタイルで続けて優勝している選手です(階級は変わっていることがあります)。'
+          '出場するかどうかは、日本レスリング協会の発表を見てください。</p></section>')
+    # 世界で戦った選手
+    if wm:
+        rk = {"1位": "金", "2位": "銀", "3位": "銅"}
+        h += (f'<section class="sp-sec" id="sp-world" aria-labelledby="sp-world-h"><p class="sp-sk">WORLD MEDALISTS</p><h2 id="sp-world-h">世界で戦った選手</h2>'
+              f'<p class="hint">{cfg["worlds"]}年の世界選手権でメダルを取った日本の選手です(世界レスリング連合の公式結果から)。'
+              'この大会に出場するかどうかは、日本レスリング協会の発表を見てください。</p><ul class="sp-cards">')
+        for p, r in wm:
+            h += (f'<li><span class="sp-big">世界選手権 <b>{rk[r["成績"]]}</b></span>'
+                  f'<span class="sp-nm"><a href="{U("/players/" + p["id"] + "/")}">{e(P.pname(p))}</a></span>'
+                  f'<span class="sp-sub">{e(N(r.get("スタイル", "")))} {e(r.get("階級", ""))}{("・" + e(N(p["club"]))) if p.get("club") else ""}</span></li>')
+        h += "</ul></section>"
+    # 前回の優勝者(開催回ページと同じ欄)
+    h += C.previous_html(ev, ctx, bp)
+    # 前回大会の写真
+    if photos or prev_path in photo_gallery.ALBUMS:
+        h += (f'<section class="sp-sec" id="sp-photos" aria-labelledby="sp-photos-h"><p class="sp-sk">GALLERY</p>'
+              f'<h2 id="sp-photos-h">前回大会の写真 <small>{prev_year}年</small></h2>'
+              + photo_gallery.gallery_html(photos, e, f"{N(s['name'])} {prev_year}年", prev_path,
+                                           U(photo_gallery.photo_path(prev_path)) if photos else None)
+              + "</section>")
+    # 歴代優勝者
+    if ev["series"] in ctx.get("champions", {}):
+        h += (f'<section class="sp-sec"><p class="sp-sk">HISTORY</p><h2>歴代優勝者</h2><p><a class="sp-more" href="{U("/champions/" + ev["series"] + "/")}">'
+              f'{e(N(s["name"]))}の歴代優勝者を見る →</a></p></section>')
+    h += ('<p class="hint sp-note">このページは Japan Wrestling Channel が独自にまとめた特集で、大会の公式ページではありません。'
+          '日程・出場選手などの正式な情報は、日本レスリング協会の発表を見てください。</p>')
+    h += "</main>" + bp.footer(ctx["as_of"])
+    return path, h
+
+
+def build(ctx, bp):
+    """特設ページを作って (path, doc) のリストを返す。日本語版だけ"""
+    if i18n.en():
+        return []
+    out = []
+    for key, cfg in SPECIALS.items():
+        pg = page(key, cfg, ctx, bp)
+        if pg:
+            out.append(pg)
+    return out
+
+
+SPECIAL_CSS = """
+.sp-hero{position:relative;overflow:hidden;background:var(--navy);color:var(--on-navy);min-height:560px;display:flex;align-items:flex-end}
+.sp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.sp-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.25) 35%,rgba(0,0,0,.88) 100%)}
+.sp-hin{position:relative;width:100%;padding-top:12px;padding-bottom:36px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.sp-hero .crumbs,.sp-hero .crumbs a{color:var(--on-navy-2)}
+.sp-k{margin:120px 0 6px;font-family:var(--num);font-weight:600;font-size:15px;letter-spacing:.32em;color:var(--pink)}
+.sp-hero h1{margin:0;font-size:68px;line-height:1.05;font-weight:900;letter-spacing:.02em}
+.sp-hero h1 span{display:inline-block;margin-left:14px;padding:2px 12px;font-size:24px;vertical-align:middle;background:var(--pink-fill);color:#fff;border-radius:4px;letter-spacing:.1em}
+.sp-n{margin:10px 0 0;font-size:15px;color:var(--on-navy-2)}
+.sp-date{margin:14px 0 0;font-family:var(--num);font-size:46px;line-height:1;letter-spacing:.04em}
+.sp-where{margin:6px 0 0;font-size:15px;color:var(--on-navy-2)}
+.sp-cd{margin:14px 0 0;font-size:16px;font-weight:700}
+.sp-cd b{font-family:var(--num);font-size:40px;color:var(--pink);margin:0 4px}
+.sp-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sp-ctas a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none}
+.sp-ctas .cta{background:var(--pink-fill);color:#fff}
+.sp-ctas .cta2{border:1px solid rgba(255,255,255,.55);color:var(--on-navy)}
+.sp-cr{margin:16px 0 0;font-size:11.5px;color:var(--on-navy-2)}
+.sp-stats{list-style:none;margin:-28px 0 0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--card-r);overflow:hidden}
+.sp-stats li{background:var(--surface);padding:16px 18px}
+.sp-stats b{font-size:44px;line-height:1;color:var(--pink)}
+.sp-stats small{margin-left:3px;font-size:14px;font-weight:700}
+.sp-stats span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink3)}
+.sp-nav{margin-top:18px}
+.sp-sec{margin:44px 0 0}
+.sp-sk{margin:0;font-family:var(--num);font-weight:600;font-size:14px;letter-spacing:.24em;color:var(--pink)}
+.sp-sec h2{font-size:26px;margin:0 0 12px;font-weight:900}
+.sp-sec h2 small{font-size:14px;font-weight:400;color:var(--ink3)}
+.sp-days{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sp-days li{display:flex;flex-direction:column;gap:2px;padding:16px;border:1px solid var(--line);border-top:3px solid var(--pink);border-radius:var(--card-r);background:var(--surface)}
+.sp-dn{font-family:var(--num);font-size:14px;letter-spacing:.14em;color:var(--pink)}
+.sp-days b{font-size:44px;line-height:1}
+.sp-wd{font-size:13px;color:var(--ink2)}
+.sp-dv{margin-top:6px;font-size:12.5px;color:var(--ink3)}
+.sp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sp-cards li{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
+.sp-big{font-size:13px;font-weight:700;color:var(--pink)}
+.sp-big b{font-family:var(--num);font-size:30px;line-height:1;margin-right:2px}
+.sp-nm{font-size:19px;font-weight:900}
+.sp-nm a{color:var(--ink);text-decoration:none}
+.sp-nm a:hover{color:var(--pink)}
+.sp-sub{font-size:12.5px;color:var(--ink3)}
+.sp-more{font-weight:700;color:var(--pink)}
+.sp-sec .photos{margin-top:0}
+.sp-note{margin-top:36px}
+@media (max-width:760px){.sp-stats{grid-template-columns:repeat(2,1fr)}.sp-days{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.sp-hero{min-height:520px}.sp-k{margin-top:80px}.sp-hero h1{font-size:44px}.sp-hero h1 span{font-size:17px;margin-left:8px}
+  .sp-date{font-size:34px}.sp-stats b,.sp-days b{font-size:36px}.sp-sec h2{font-size:22px}}
+"""
