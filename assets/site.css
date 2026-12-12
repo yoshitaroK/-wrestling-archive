@@ -1467,6 +1467,9 @@ table.champs td.none{color:var(--ink3)}
 .sp-seeds a{color:var(--ink);text-decoration:none}
 .sp-seeds a:hover{color:var(--pink)}
 .sp-seeds small{margin-left:6px;font-weight:400;font-size:11.5px;color:var(--ink3)}
+.sp-notes b{background:transparent !important;color:var(--pink) !important;font-size:16px}
+.sp-bd{display:inline-block;margin:2px 0 0 6px;padding:1px 7px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700;line-height:1.6;color:var(--sp-bg2,#000);background:var(--pink);text-decoration:none;vertical-align:1px}
+a.sp-bd{color:var(--sp-bg2,#000) !important}
 .sp-pdf{margin-top:auto;padding-top:4px;font-size:12.5px;font-weight:700;color:var(--pink);margin-right:12px;display:inline-block}
 .sp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .sp-cards li{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
