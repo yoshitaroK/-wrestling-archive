@@ -8,6 +8,13 @@ master_events.json(data.json の events)に入っている大会を月ごとの�
   3. どちらもないが公式の情報源URLがある → 公式サイト(別タブ)
   4. どれもない                         → リンクなし(名前だけ表示)
 events/ フォルダの中に作るので、自動更新の保存対象(update.yml)を変える必要はない。
+
+forecast_events.json(手で編集)の大会も並べる。
+  - kind "forecast": まだ正式に決まっていない国内大会の予想日程。「予想」の札と出典を出す。
+    同じ大会(series)・同じ年の開催回が master_events.json に入ったら(正式な日程が分かったら)出さない
+  - kind "intl"    : 国際大会(UWW発表の日程)。「国際大会」の札を出し、国際大会の動画ページへリンクする
+  - "month" だけの大会(日にちが未定)は、カレンダーのマスには出さず、その月の一覧の最後に「○月中」として出す
+  - 終わりの日が過ぎた大会は出さない
 """
 import hashlib
 import json
@@ -21,6 +28,8 @@ from i18n import L, U, N
 
 JST = timezone(timedelta(hours=9))
 SITE = "https://japanwrestlingchannel.com"
+FORECAST_FILE = "forecast_events.json"
+UWW_CATS = {"senior", "u23", "u20", "u17"}   # 国際大会の動画ページ(/uww/<区分>/)がある区分
 ICS_DIR = "/events/calendar/ics/"   # 「カレンダーに追加」用のファイル(.ics)を置く場所。ビルドのたびに作り直す
 
 
@@ -74,6 +83,74 @@ def add_buttons_html(gc, ic, e, cls="elink"):
     return (f'<a class="{cls} addcal" href="{e(gc)}" target="_blank" rel="noopener">{L("Google カレンダーに追加", "Add to Google Calendar")} ↗</a>'
             f'<a class="{cls} addcal" href="{e(ic)}" download>{L("iPhone・Outlook などに追加(.ics)", "Add to Apple / Outlook (.ics)")}</a>')
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
+MONTH_RE = re.compile(r"^(\d{4})-(\d{2})$")
+
+
+def load_forecast(root=None):
+    path = os.path.join(root or os.path.dirname(os.path.abspath(__file__)), FORECAST_FILE)
+    if not os.path.exists(path):
+        return {"sources": {}, "events": []}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def month_last_day(ym):
+    y, m = int(ym[:4]), int(ym[5:7])
+    nxt = datetime(y + (m == 12), m % 12 + 1, 1)
+    return (nxt - timedelta(days=1)).strftime("%Y-%m-%d")
+
+
+def forecast_entries(data, ctx, fc=None):
+    """forecast_events.json の大会をカレンダーの形にする"""
+    fc = fc if fc is not None else load_forecast()
+    S, today = ctx["S"], today_jst()
+    have = {(ev.get("series"), (ev.get("start") or "")[:4]) for ev in data["events"] if DATE_RE.match(ev.get("start") or "")}
+    out = []
+    for x in fc.get("events") or []:
+        k = x.get("kind")
+        if k not in ("forecast", "intl"):
+            continue
+        m = MONTH_RE.match(x.get("month") or "")
+        if m:
+            s, e = x["month"] + "-01", month_last_day(x["month"])
+        elif DATE_RE.match(x.get("start") or ""):
+            s, e = x["start"][:10], (x.get("end") or x["start"])[:10]
+        else:
+            continue
+        if e < today:
+            continue
+        ser = x.get("series") or ""
+        if k == "forecast" and ser and (ser, s[:4]) in have:
+            continue   # 正式な日程が master_events.json に入った
+        name = x.get("name") or ""
+        if i18n.en():
+            name = N(S.get(ser, {}).get("name") or name) if ser and S.get(ser, {}).get("name") else N(name)
+        url = ""
+        if k == "forecast" and ser and S.get(ser, {}).get("n"):
+            url = U(f"/events/{ser}/")
+        elif k == "intl":
+            cat = x.get("uww") or ""
+            url = U(f"/uww/{cat}/") if cat in UWW_CATS else ""
+        src = (fc.get("sources") or {}).get(x.get("source") or "", {})
+        if k == "forecast":
+            nt = L(f"予想:{src.get('site', '')}調べ" if src.get("site") else "予想", "Projected date (not yet announced)")
+            if x.get("official"):
+                nt += L("。" + x["official"], "; matches the Japan Wrestling Federation's announcement")
+        else:
+            nt = L("世界レスリング連合(UWW)発表の日程", "Dates announced by United World Wrestling")
+        item = {"n": name, "s": s, "e": e, "v": N(x.get("venue") or ""), "u": url, "x": False, "vid": False,
+                "st": "", "d": False, "fc": k, "nt": nt}
+        if m:
+            item["m"] = True
+        elif k == "intl":
+            item["gc"], item["ic"] = add_to_calendar(x.get("id") or (s + name), name, s, e, item["v"], url, ctx)
+        out.append(item)
+    return out
+
+
+def sort_key(x):
+    # 日にちが未定(○月中)の大会は、その月の最後に並べる
+    return (x["e"] if x.get("m") else x["s"], 1 if x.get("m") else 0, x["n"])
 
 
 def entries(data, ctx):
@@ -120,7 +197,8 @@ def entries(data, ctx):
         if x["e"] >= today and x["st"] not in ("cancelled", "postponed") and not x["d"]:
             x["gc"], x["ic"] = add_to_calendar(x["k"], x["n"], x["s"], x["e"], x["v"], x["u"], ctx)
         x.pop("k")
-    out.sort(key=lambda x: (x["s"], x["n"]))
+    out += forecast_entries(data, ctx)
+    out.sort(key=sort_key)
     return out
 
 
@@ -129,7 +207,9 @@ def month_url(start):
     return U("/events/calendar/") + "#" + start[:7] if DATE_RE.match(start or "") else ""
 
 
-def fmt_md(s, e):
+def fmt_md(s, e, month_only=False):
+    if month_only:
+        return L(f"{int(s[5:7])}月中", datetime.strptime(s, "%Y-%m-%d").strftime("%b") + " (TBA)")
     a = f"{int(s[5:7])}/{int(s[8:10])}"
     if e and e != s:
         b = f"{int(e[5:7])}/{int(e[8:10])}" if e[:7] != s[:7] else f"{int(e[8:10])}"
@@ -142,11 +222,13 @@ JS_TEXT = {
     "ja": {"ym": "{y}年{m}月", "wd": ["日", "月", "火", "水", "木", "金", "土"], "more": "ほか{n}件", "cell": "{m}月{d}日 大会{n}件",
            "day": "{m}月{d}日の大会", "month": "この月の大会({n}件)", "can": "中止", "vid": "動画あり", "sch": "予定", "up": "配信予定", "held": "開催済み",
            "derived": "(配信日)", "noday": "この日の大会はありません。", "nomonth": "この月に登録されている大会はありません。", "dash": "〜",
-           "gc": "＋ Google カレンダー", "ic": "＋ iPhone・Outlook など"},
+           "gc": "＋ Google カレンダー", "ic": "＋ iPhone・Outlook など",
+           "fc": "予想", "intl": "国際大会", "mo": "{m}月中"},
     "en": {"ym": "{M} {y}", "wd": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "more": "+{n} more", "cell": "{M} {d}: {n} tournaments",
            "day": "Tournaments on {M} {d}", "month": "Tournaments this month ({n})", "can": "Cancelled", "vid": "Videos", "sch": "Scheduled", "up": "Stream scheduled", "held": "Held",
            "derived": " (stream dates)", "noday": "No tournaments on this day.", "nomonth": "No tournaments listed for this month.", "dash": "–",
-           "gc": "+ Google Calendar", "ic": "+ Apple / Outlook"},
+           "gc": "+ Google Calendar", "ic": "+ Apple / Outlook",
+           "fc": "Projected", "intl": "International", "mo": "{M} (TBA)"},
 }
 
 
@@ -163,7 +245,7 @@ def calendar_page(data, ctx, bp):
     ld_events = [{"@type": "SportsEvent", "name": x["n"], "startDate": x["s"], "endDate": x["e"],
                   **({"location": {"@type": "Place", "name": x["v"]}} if x["v"] else {}),
                   **({"url": SITE + x["u"]} if x["u"] and not x["x"] else {})}
-                 for x in soon if not x["d"] and x["st"] != "cancelled"][:20]
+                 for x in soon if not x["d"] and x["st"] != "cancelled" and not x.get("fc")][:20]
     jsonld = {"@context": "https://schema.org", "@graph": [bp.breadcrumb_ld(crumbs),
               {"@type": "CollectionPage", "name": cal_t, "url": SITE + U(path), "hasPart": ld_events}]}
     h = bp.head(f"{cal_t}{L('|', ' | ')}{bp.site_name()}", desc, path, "", jsonld, ctx["css"])
@@ -174,7 +256,9 @@ def calendar_page(data, ctx, bp):
           f'<button type="button" class="cal-nav" id="cal-next" aria-label="{L("次の月", "Next month")}">›</button>'
           f'<button type="button" class="cal-today" id="cal-today">{L("今月", "This month")}</button></div>'
           f'<p class="cal-legend"><span class="lg vid">{L("動画あり", "Videos available")}</span><span class="lg held">{L("開催済み・動画なし", "Held / no videos")}</span>'
-          f'<span class="lg sch">{L("開催予定・動画なし", "Scheduled / no videos")}</span><span class="lg can">{L("中止", "Cancelled")}</span></p>'
+          f'<span class="lg sch">{L("開催予定・動画なし", "Scheduled / no videos")}</span><span class="lg can">{L("中止", "Cancelled")}</span>'
+          f'<span class="lg fc">{L("予想(正式発表前)", "Projected (not yet announced)")}</span><span class="lg intl">{L("国際大会", "International")}</span></p>'
+          + forecast_note(e) +
           '<div class="cal-grid" id="cal-grid" role="grid"></div>'
           f'<div class="cal-listhead"><h2 id="cal-listtitle">{L("この月の大会", "Tournaments this month")}</h2>'
           f'<button type="button" class="cal-all" id="cal-all" hidden>{L("月の大会をすべて表示", "Show the whole month")}</button></div>')
@@ -192,8 +276,27 @@ def calendar_page(data, ctx, bp):
     return path, h
 
 
+def forecast_note(e):
+    """「予想」「国際大会」の出典の説明(カレンダーの上に出す)"""
+    srcs = [v for v in (load_forecast().get("sources") or {}).values() if v.get("url")]
+    if not srcs:
+        return ""
+    links = L("、", ", ").join(
+        f'<a href="{e(v["url"])}" target="_blank" rel="noopener">{e(L(v.get("site", ""), v.get("site_en") or v.get("site", "")))}{L("「", " “")}{e(L(v.get("title", ""), v.get("title_en") or v.get("title", "")))}{L("」", "”")}'
+        f'{L("(", " (")}{e(v.get("published", ""))}) ↗</a>' for v in srcs)
+    return ('<p class="cal-note">' +
+            L(f"「予想」の大会は、{links}をもとにした予想の日程で、日本レスリング協会や各連盟の正式な発表ではありません。"
+              "正式な日程が分かると、カレンダーもその日程に切り替わります。日にちが決まっていない大会は、その月の一覧の最後に「○月中」として出しています。"
+              "「国際大会」は、同じ記事にある世界レスリング連合(UWW)発表の日程です。",
+              f"“Projected” tournaments use dates projected in {links}; they are not official announcements by the Japan Wrestling Federation. "
+              "Once official dates are known, the calendar switches to them. Tournaments without a fixed day are listed at the end of the month as “TBA”. "
+              "“International” tournaments use the United World Wrestling schedule given in the same article.") + "</p>")
+
+
 def kind(x):
-    """札の種類。中止 → 動画あり → 開催済み(動画なし) → 予定。assets/calendar.js の kind() と同じ決め方にする(Issue #163)"""
+    """札の種類。予想・国際大会 → 中止 → 動画あり → 開催済み(動画なし) → 予定。assets/calendar.js の kind() と同じ決め方にする(Issue #163)"""
+    if x.get("fc"):
+        return x["fc"] if x["fc"] == "intl" else "fc"
     if x["st"] == "cancelled":
         return "can"
     if x["vid"]:
@@ -210,10 +313,11 @@ def list_item(x, e):
         name = f'<a href="{e(x["u"])}"{tgt}>{name}{" ↗" if x["x"] else ""}</a>'
     note = f'<small>{JS_TEXT[i18n.LANG]["derived"]}</small>' if x["d"] else ""
     T = JS_TEXT[i18n.LANG]
+    nt = f'<small class="fcn">{e(x["nt"])}</small>' if x.get("nt") else ""
     add = (f'<span class="addc"><a href="{e(x["gc"])}" target="_blank" rel="noopener">{T["gc"]}</a>'
            f'<a href="{e(x["ic"])}" download>{T["ic"]}</a></span>') if x.get("gc") else ""
-    return (f'<li class="{cls}"><span class="cd">{e(fmt_md(x["s"], x["e"]))}{note}</span>'
-            f'<span class="cn">{name}<small>{e(x["v"])}</small>{add}</span><span class="cb">{badge}</span></li>')
+    return (f'<li class="{cls}"><span class="cd">{e(fmt_md(x["s"], x["e"], x.get("m")))}{note}</span>'
+            f'<span class="cn">{name}<small>{e(x["v"])}</small>{nt}{add}</span><span class="cb">{badge}</span></li>')
 
 
 CAL_CSS = """
@@ -266,6 +370,16 @@ CAL_CSS = """
 [data-theme="light"] .lg.can::before,[data-theme="light"] .dots i.can{background:#9a9aa3}[data-theme="light"] .chip.can{background:#6b6b75}
 .cal-list .can .cn{text-decoration:line-through;color:var(--ink3)}
 .cal-list .cal-empty{display:block;color:var(--ink3);padding:16px 4px}
+.lg.fc::before,.dots i.fc{background:transparent;box-shadow:inset 0 0 0 2px #5b8def;border-radius:2px}
+.lg.intl::before,.dots i.intl{background:#e0a33a}
+.chip.fc{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #5b8def;border:1px dashed #5b8def}
+.chip.intl{background:#8a5a12}
+.cal-list .fc .cb{background:transparent;color:#8fb0ff;box-shadow:inset 0 0 0 1px #5b8def}
+.cal-list .intl .cb{background:rgba(224,163,58,.16);color:#f0bd62}
+.cal-list .cn small.fcn{color:var(--ink3);font-size:11px}
+.cal-note{font-size:12px;color:var(--ink3);line-height:1.6;margin:0 0 12px}
+.cal-note a{color:var(--ink2)}
+[data-theme="light"] .cal-list .fc .cb{color:#1d4f91}[data-theme="light"] .cal-list .intl .cb{background:#fbefd9;color:#7a4a00}
 .cal-list .addc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .cal-list .addc a{font-size:12px;font-weight:700;color:var(--pink);border:1px solid var(--pink-line);border-radius:999px;padding:4px 10px;text-decoration:none}
 .cal-list .addc a:hover{border-color:var(--pink)}
@@ -278,7 +392,7 @@ CAL_CSS = """
 }
 """
 
-CAL_VER = "4"
+CAL_VER = "5"
 SCRIPT_TAG = f'<script src="/assets/calendar.js?v={CAL_VER}"></script>'
 
 CAL_JS = r"""(function(){
@@ -293,8 +407,9 @@ CAL_JS = r"""(function(){
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   var now = new Date(Date.now() + (9 * 60 + new Date().getTimezoneOffset()) * 60000); // 日本時間
   var today = ymd(now), cur, sel = null;
-  function kind(x){ return x.st === "cancelled" ? "can" : x.vid ? "vid" : x.st === "held" ? "held" : "sch"; }
-  function md(s, e){
+  function kind(x){ return x.fc ? (x.fc === "intl" ? "intl" : "fc") : x.st === "cancelled" ? "can" : x.vid ? "vid" : x.st === "held" ? "held" : "sch"; }
+  function md(s, e, mo){
+    if (mo) return t("mo", {m: +s.slice(5,7)});
     var a = (+s.slice(5,7)) + "/" + (+s.slice(8,10));
     if (e && e !== s) a += T.dash + (e.slice(0,7) !== s.slice(0,7) ? (+e.slice(5,7)) + "/" : "") + (+e.slice(8,10));
     return a;
@@ -303,7 +418,8 @@ CAL_JS = r"""(function(){
     if (!x.u) return inner;
     return '<a href="' + esc(x.u) + '"' + (x.x ? ' target="_blank" rel="noopener"' : '') + '>' + inner + (x.x ? ' ↗' : '') + '</a>';
   }
-  function onDay(d){ return EV.filter(function(x){ return x.s <= d && d <= x.e; }); }
+  // 日にちが未定(○月中)の大会はマスには出さず、月の一覧にだけ出す
+  function onDay(d){ return EV.filter(function(x){ return !x.m && x.s <= d && d <= x.e; }); }
   function render(){
     var y = cur.getFullYear(), m = cur.getMonth();
     title.textContent = t("ym", {y: y, m: m + 1});
@@ -340,8 +456,8 @@ CAL_JS = r"""(function(){
     allBtn.hidden = !sel;
     list.innerHTML = evs.length ? evs.map(function(x){
       var k = kind(x), badge = T[k === "sch" && x.up ? "up" : k];
-      return '<li class="' + k + '"><span class="cd">' + md(x.s, x.e) + (x.d ? '<small>' + T.derived + '</small>' : "") + '</span><span class="cn">' +
-             link(x, esc(x.n)) + '<small>' + esc(x.v) + '</small>' +
+      return '<li class="' + k + '"><span class="cd">' + md(x.s, x.e, x.m) + (x.d ? '<small>' + T.derived + '</small>' : "") + '</span><span class="cn">' +
+             link(x, esc(x.n)) + '<small>' + esc(x.v) + '</small>' + (x.nt ? '<small class="fcn">' + esc(x.nt) + '</small>' : '') +
              (x.gc ? '<span class="addc"><a href="' + esc(x.gc) + '" target="_blank" rel="noopener">' + T.gc + '</a><a href="' + esc(x.ic) + '" download>' + T.ic + '</a></span>' : '') +
              '</span><span class="cb">' + badge + '</span></li>';
     }).join("") : '<li class="cal-empty">' + (sel ? T.noday : T.nomonth) + '</li>';
