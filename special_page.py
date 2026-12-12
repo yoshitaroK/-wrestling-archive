@@ -267,7 +267,7 @@ def page(key, cfg, ctx, bp):
                       f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in semis[d]) + "</span>") if semis.get(d) else "")
                   + (('<span class="sp-fin"><em>決勝</em>' + " ".join(
                       f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in finals[d]) + "</span>") if finals.get(d) else "")
-                  + f'<span class="sp-dv">{(f"配信 {len(by_day[d])}本") if by_day.get(d) else "配信の予定は決まりしだい"}</span></li>')
+                  + (f'<span class="sp-dv">配信 {len(by_day[d])}本</span>' if by_day.get(d) else "") + "</li>")
         h += "</ol>"
         if tbd and finals:
             h += ('<p class="sp-fin sp-tbd"><em>決勝の日がまだ分からない階級</em>' + " ".join(
