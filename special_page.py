@@ -22,6 +22,10 @@ import players as P
 SPECIALS = {
     "tenno-cup-2026": {"event": "wre-2026-tenno-cup-1224", "title": "天皇杯 2026 特集", "worlds": "2026",
                        "hero": "tenno-cup-2025-16.jpg",
+                       # 「注目」の印(サイトの成績データに無いものだけ手で書く。出典を確かめたもの)。名前 → [(印, 出典URL)]
+                       "extra_badges": {"小野 正之助": [("世界王者 2024", "https://uww.org/article/world-championships-sadulaev-caps-golden-return-92kg-title")]},
+                       # 「注目」に出す成績:世界王者・パリ五輪代表・前回大会の優勝・この大会の前の明治杯の優勝(運営者の指示)
+                       "meiji": "meiji-cup",
                        "video": "/assets/video/tenno-cup-2026-pv.mp4", "poster": "/assets/video/tenno-cup-2026-pv.jpg"},
 }
 WEEK = "月火水木金土日"
@@ -86,6 +90,29 @@ def world_medalists(year, ctx):
     return sorted(out, key=lambda x: (x[1]["成績"], P.style_key(x[1].get("スタイル", "")), P.weight_key(x[1].get("階級", ""))))
 
 
+def badges(p, prev_id, meiji_id, e, weight=""):
+    """選手の「注目」の印。[(文字, 出典URL or "")]。世界王者(年)・パリ五輪代表(メダル)・前回大会の優勝・明治杯の優勝"""
+    out = []
+    worlds = sorted({r.get("開催年", "") for r in p["results"] if r.get("大会名") == "世界選手権" and r.get("成績") == "1位"})
+    if worlds:
+        out.append(("世界王者 " + "・".join(worlds), ""))
+    paris = [r for r in p["results"] if r.get("大会名") == "オリンピック(パリ)"]
+    if paris:
+        md = {"1位": "金", "2位": "銀", "3位": "銅"}.get(paris[0].get("成績", ""))
+        out.append(("パリ五輪 " + md if md else "パリ五輪代表", ""))
+    for eid, word in ((prev_id, "前回"), (meiji_id, "明治杯")):
+        won = [r for r in p["results"] if eid and r.get("開催回ID") == eid and r.get("成績") == "1位"]
+        if won:
+            w = won[0].get("階級", "")
+            out.append((f"{word} {w} 優勝" if w and w != weight else f"{word} 優勝", ""))
+    return out
+
+
+def badge_html(bs, e):
+    return "".join(f'<i class="sp-bd">{e(t)}</i>' if not u else
+                   f'<a class="sp-bd" href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in bs)
+
+
 def page(key, cfg, ctx, bp):
     import datetime
     import photo_gallery
@@ -119,6 +146,14 @@ def page(key, cfg, ctx, bp):
         if w.get("final"):
             finals[w["final"]].append(w)
     by_name = {P.pname(p).replace(" ", "").replace("\u3000", ""): p for p in ctx.get("players", [])}
+    meiji_ev = next((x for x in ctx["events_by_series"].get(cfg.get("meiji", ""), []) if x.get("year") == ev["year"]
+                     and (x.get("start") or "") < (ev.get("start") or "")), None)
+    prev_id, meiji_id = (prev_ev or {}).get("id"), (meiji_ev or {}).get("id")
+
+    def player_badges(name, weight=""):
+        p = by_name.get(name.replace(" ", ""))
+        bs = badges(p, prev_id, meiji_id, e, weight) if p else []
+        return p, bs + cfg.get("extra_badges", {}).get(name, [])
     st_list = streaks(ev, ctx)
     wm = world_medalists(cfg["worlds"], ctx)
     n_prev = sum(1 for _, ws in (prev[1] if prev else []) for _, xs in ws for x in xs if C.shown_winner(x, ctx)[0])
@@ -214,9 +249,9 @@ def page(key, cfg, ctx, bp):
                     if x.get("minor") or not x.get("name"):
                         seeds += f'<li><b class="num">{x["seed"]}</b><span>—</span></li>'
                         continue
-                    p = by_name.get(x["name"].replace(" ", ""))
+                    p, bs = player_badges(x["name"], w["weight"])
                     nm = f'<a href="{U("/players/" + p["id"] + "/")}">{e(x["name"])}</a>' if p else e(x["name"])
-                    seeds += f'<li><b class="num">{x["seed"]}</b><span>{nm}<small>{e(x.get("club", ""))}</small></span></li>'
+                    seeds += f'<li><b class="num">{x["seed"]}</b><span>{nm}<small>{e(x.get("club", ""))}</small>{badge_html(bs, e)}</span></li>'
                 meta = []
                 if w.get("entries"):
                     meta.append(f'{w["entries"]}人')
@@ -224,15 +259,26 @@ def page(key, cfg, ctx, bp):
                     meta.append("決勝 " + day_label(w["final"]))
                 if w.get("mat"):
                     meta.append(f'{w["mat"]}マット')
+                notes = ""
+                seeded = {x.get("name", "").replace(" ", "") for x in w.get("seeds", [])}
+                for x in w.get("entrants", []):
+                    if x["name"].replace(" ", "") in seeded:
+                        continue
+                    p, bs = player_badges(x["name"], w["weight"])
+                    if not bs:
+                        continue
+                    nm = f'<a href="{U("/players/" + p["id"] + "/")}">{e(x["name"])}</a>' if p else e(x["name"])
+                    notes += f'<li><b>★</b><span>{nm}<small>{e(x.get("club", ""))}</small>{badge_html(bs, e)}</span></li>'
                 h += (f'<li class="sp-w"><div class="sp-wh"><b class="num">{e(w["weight"][:-2])}<small>kg</small></b>'
                       f'<span>{e("・".join(meta))}</span></div>'
                       + (f'<p class="sp-sl">シード</p><ol class="sp-seeds">{seeds}</ol>' if seeds else '<p class="sp-sl">シードなし</p>')
+                      + (f'<p class="sp-sl">注目</p><ul class="sp-seeds sp-notes">{notes}</ul>' if notes else "")
                       + "".join(f'<a class="sp-pdf" href="{e(w[k])}" target="_blank" rel="noopener">{t} ↗</a>'
                                 for k, t in (("bracket_url", "組み合わせ表"), ("entry_url", "出場選手")) if w.get(k))
                       + "</li>")
             h += "</ul>"
         h += (f'<p class="hint">出場人数・シード・決勝の日とマットは、日本レスリング協会の大会ページ(<a href="{e(data["source"])}" target="_blank" rel="noopener">組み合わせ表・出場選手の一覧</a>)から'
-              f'{e(data.get("checked_on", ""))}に作りました。高校生以下の選手は名前を載せていません(—)。変更があれば協会の発表が正しいものです。</p></section>')
+              f'{e(data.get("checked_on", ""))}に作りました。「注目」は、出場する選手のうち世界王者・パリ五輪代表・前回の優勝者・明治杯の優勝者です(このサイトの成績データから。シードの選手は名前の横に印)。高校生以下の選手は名前を載せていません(—)。変更があれば協会の発表が正しいものです。</p></section>')
     # 連覇がかかる選手
     h += '<section class="sp-sec" id="sp-streak" aria-labelledby="sp-streak-h"><p class="sp-sk">DEFENDING CHAMPIONS</p><h2 id="sp-streak-h">連覇がかかる選手</h2>'
     if st_list:
@@ -357,6 +403,9 @@ SPECIAL_CSS = """
 .sp-seeds a{color:var(--ink);text-decoration:none}
 .sp-seeds a:hover{color:var(--pink)}
 .sp-seeds small{margin-left:6px;font-weight:400;font-size:11.5px;color:var(--ink3)}
+.sp-notes b{background:transparent !important;color:var(--pink) !important;font-size:16px}
+.sp-bd{display:inline-block;margin:2px 0 0 6px;padding:1px 7px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700;line-height:1.6;color:var(--sp-bg2,#000);background:var(--pink);text-decoration:none;vertical-align:1px}
+a.sp-bd{color:var(--sp-bg2,#000) !important}
 .sp-pdf{margin-top:auto;padding-top:4px;font-size:12.5px;font-weight:700;color:var(--pink);margin-right:12px;display:inline-block}
 .sp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .sp-cards li{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
