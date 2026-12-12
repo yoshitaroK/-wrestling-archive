@@ -116,6 +116,28 @@ def badges(p, prev_id, meiji_id, e, weight=""):
     return out
 
 
+def more_badges(p, ids, weight, year):
+    """シードがいない階級だけで使う、もう一段広い「注目」の印。[(文字, 出典URL or "", 段)]。段 2 が先、3 が後。
+    ids = {"prev": 前回の開催回ID, "prev2": 前々回の開催回ID, "meiji": この大会の前の明治杯の開催回ID, "prev2_year": 前々回の年}"""
+    out = []
+
+    def wl(r):
+        w = r.get("階級", "")
+        return f" {w}" if w and w != weight else ""
+    for r in p["results"]:
+        eid, rank, comp, y = r.get("開催回ID"), r.get("成績"), r.get("大会名"), r.get("開催年", "")
+        if eid and eid == ids.get("prev2") and rank == "1位":
+            out.append((f'{ids["prev2_year"]}年{wl(r)} 優勝', "", 2))
+        for key, word in (("prev", "前回"), ("meiji", "明治杯")):
+            if eid and eid == ids.get(key) and rank in ("2位", "3位"):
+                out.append((f"{word}{wl(r)} {rank}", "", 2 if rank == "2位" else 3))
+        if comp == "世界選手権" and y == str(year) and rank in ("2位", "3位"):
+            out.append((f"世界選手権 {'銀' if rank == '2位' else '銅'} {y}", "", 2))
+        if comp in ("アジア選手権", "U23世界選手権") and rank == "1位" and y >= str(year - 1):
+            out.append((f"{'アジア王者' if comp == 'アジア選手権' else 'U23世界王者'} {y}", "", 2))
+    return out
+
+
 def badge_html(bs, e):
     return "".join(f'<i class="sp-bd">{e(t)}</i>' if not u else
                    f'<a class="sp-bd" href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in bs)
@@ -170,6 +192,8 @@ def page(key, cfg, ctx, bp):
     meiji_ev = next((x for x in ctx["events_by_series"].get(cfg.get("meiji", ""), []) if x.get("year") == ev["year"]
                      and (x.get("start") or "") < (ev.get("start") or "")), None)
     prev_id, meiji_id = (prev_ev or {}).get("id"), (meiji_ev or {}).get("id")
+    prev2_ev = next((x for x in ctx["events_by_series"].get(ev["series"], []) if x.get("year") == prev_year - 1), None)
+    more_ids = {"prev": prev_id, "prev2": (prev2_ev or {}).get("id"), "meiji": meiji_id, "prev2_year": prev_year - 1}
 
     def player_badges(name, weight=""):
         p = by_name.get(name.replace(" ", ""))
@@ -292,27 +316,42 @@ def page(key, cfg, ctx, bp):
                     meta.append("組み合わせ表はまだ")
                 if w.get("mat"):
                     meta.append(f'{w["mat"]}マット')
-                notes = ""
+                # 注目:シードではない選手のうち、印(世界王者・パリ五輪・前回優勝・明治杯優勝)がある人。
+                # シードがいない階級は、もう一段広い印(more_badges)の人も足して、4人まで並べる(運営者の依頼 2026-12-13)
+                no_seed = not w.get("seeds")
+                picks = []
                 seeded = {x.get("name", "").replace(" ", "") for x in w.get("seeds", [])}
                 for x in w.get("entrants", []):
                     if x["name"].replace(" ", "") in seeded:
                         continue
                     p, bs = player_badges(x["name"], w["weight"])
+                    tier = 1 if bs else 9
+                    if no_seed and p:
+                        mb = more_badges(p, more_ids, w["weight"], ev["year"])
+                        if mb and not bs:
+                            tier = min(t for _, _, t in mb)
+                        bs = bs + [(t, u) for t, u, _ in mb]
                     if not bs:
                         continue
-                    bs = bs + also(x["name"], w)
+                    picks.append((tier, x, p, bs + also(x["name"], w)))
+                picks.sort(key=lambda t: t[0])
+                if no_seed:
+                    picks = [t for i, t in enumerate(picks) if t[0] == 1 or i < 4]
+                notes = ""
+                for _, x, p, bs in picks:
                     nm = f'<a href="{U("/players/" + p["id"] + "/")}">{e(x["name"])}</a>' if p else e(x["name"])
                     notes += f'<li><b>★</b><span>{nm}<small>{e(x.get("club", ""))}</small>{badge_html(bs, e)}</span></li>'
                 h += (f'<li class="sp-w"><div class="sp-wh"><b class="num">{e(w["weight"][:-2])}<small>kg</small></b>'
                       f'<span>{e("・".join(meta))}</span></div>'
-                      + (f'<p class="sp-sl">シード</p><ol class="sp-seeds">{seeds}</ol>' if seeds else '<p class="sp-sl">シードなし</p>')
+                      + (f'<p class="sp-sl">シード</p><ol class="sp-seeds">{seeds}</ol>' if seeds else
+                         '<p class="sp-sl">シードなし</p>' if w.get("bracket_url") else '<p class="sp-sl">シードは組み合わせ表が出てから</p>')
                       + (f'<p class="sp-sl">注目</p><ul class="sp-seeds sp-notes">{notes}</ul>' if notes else "")
                       + "".join(f'<a class="sp-pdf" href="{e(w[k])}" target="_blank" rel="noopener">{t} ↗</a>'
                                 for k, t in (("bracket_url", "組み合わせ表"), ("entry_url", "出場選手")) if w.get(k))
                       + "</li>")
             h += "</ul>"
         h += (f'<p class="hint">出場人数・シード・決勝の日とマットは、日本レスリング協会の大会ページ(<a href="{e(data["source"])}" target="_blank" rel="noopener">組み合わせ表・出場選手の一覧</a>)から'
-              f'{e(data.get("checked_on", ""))}に作りました。「注目」は、出場する選手のうち世界王者・パリ五輪代表・前回の優勝者・明治杯の優勝者です(このサイトの成績データから。シードの選手は名前の横に印)。「グレコ72kgにも出場」のような印は、出場選手の一覧で2つのスタイルに名前がある選手です。高校生以下の選手は名前を載せていません(—)。変更があれば協会の発表が正しいものです。</p></section>')
+              f'{e(data.get("checked_on", ""))}に作りました。「注目」は、出場する選手のうち世界王者・パリ五輪代表・前回の優勝者・明治杯の優勝者です(このサイトの成績データから。シードの選手は名前の横に印)。シードがいない階級は、前回・明治杯の2位と3位、前々回の優勝、その年の世界選手権のメダル、最近のアジア王者・U23世界王者も「注目」に入れて、4人まで並べています。「グレコ72kgにも出場」のような印は、出場選手の一覧で2つのスタイルに名前がある選手です。高校生以下の選手は名前を載せていません(—)。変更があれば協会の発表が正しいものです。</p></section>')
     # 連覇がかかる選手
     h += '<section class="sp-sec" id="sp-streak" aria-labelledby="sp-streak-h"><p class="sp-sk">DEFENDING CHAMPIONS</p><h2 id="sp-streak-h">連覇がかかる選手</h2>'
     if st_list:
