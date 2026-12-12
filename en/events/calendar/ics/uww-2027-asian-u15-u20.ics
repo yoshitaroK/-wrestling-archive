@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-asian-u15-u20@japanwrestlingchannel.com
+DTSTAMP:20270710T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270719
+SUMMARY:U15 and U20 Asian Championships
+LOCATION:Dushanbe\, Tajikistan
+URL:https://japanwrestlingchannel.com/en/uww/u20/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/u20/
+END:VEVENT
+END:VCALENDAR

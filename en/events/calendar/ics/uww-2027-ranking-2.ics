@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-ranking-2@japanwrestlingchannel.com
+DTSTAMP:20270531T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270607
+SUMMARY:Ranking Series 2
+LOCATION:Coralville\, USA
+URL:https://japanwrestlingchannel.com/en/uww/senior/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/senior/
+END:VEVENT
+END:VCALENDAR

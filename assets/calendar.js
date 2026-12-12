@@ -10,8 +10,9 @@
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   var now = new Date(Date.now() + (9 * 60 + new Date().getTimezoneOffset()) * 60000); // 日本時間
   var today = ymd(now), cur, sel = null;
-  function kind(x){ return x.st === "cancelled" ? "can" : x.vid ? "vid" : x.st === "held" ? "held" : "sch"; }
-  function md(s, e){
+  function kind(x){ return x.fc ? (x.fc === "intl" ? "intl" : "fc") : x.st === "cancelled" ? "can" : x.vid ? "vid" : x.st === "held" ? "held" : "sch"; }
+  function md(s, e, mo){
+    if (mo) return t("mo", {m: +s.slice(5,7)});
     var a = (+s.slice(5,7)) + "/" + (+s.slice(8,10));
     if (e && e !== s) a += T.dash + (e.slice(0,7) !== s.slice(0,7) ? (+e.slice(5,7)) + "/" : "") + (+e.slice(8,10));
     return a;
@@ -20,7 +21,8 @@
     if (!x.u) return inner;
     return '<a href="' + esc(x.u) + '"' + (x.x ? ' target="_blank" rel="noopener"' : '') + '>' + inner + (x.x ? ' ↗' : '') + '</a>';
   }
-  function onDay(d){ return EV.filter(function(x){ return x.s <= d && d <= x.e; }); }
+  // 日にちが未定(○月中)の大会はマスには出さず、月の一覧にだけ出す
+  function onDay(d){ return EV.filter(function(x){ return !x.m && x.s <= d && d <= x.e; }); }
   function render(){
     var y = cur.getFullYear(), m = cur.getMonth();
     title.textContent = t("ym", {y: y, m: m + 1});
@@ -57,8 +59,8 @@
     allBtn.hidden = !sel;
     list.innerHTML = evs.length ? evs.map(function(x){
       var k = kind(x), badge = T[k === "sch" && x.up ? "up" : k];
-      return '<li class="' + k + '"><span class="cd">' + md(x.s, x.e) + (x.d ? '<small>' + T.derived + '</small>' : "") + '</span><span class="cn">' +
-             link(x, esc(x.n)) + '<small>' + esc(x.v) + '</small>' +
+      return '<li class="' + k + '"><span class="cd">' + md(x.s, x.e, x.m) + (x.d ? '<small>' + T.derived + '</small>' : "") + '</span><span class="cn">' +
+             link(x, esc(x.n)) + '<small>' + esc(x.v) + '</small>' + (x.nt ? '<small class="fcn">' + esc(x.nt) + '</small>' : '') +
              (x.gc ? '<span class="addc"><a href="' + esc(x.gc) + '" target="_blank" rel="noopener">' + T.gc + '</a><a href="' + esc(x.ic) + '" download>' + T.ic + '</a></span>' : '') +
              '</span><span class="cb">' + badge + '</span></li>';
     }).join("") : '<li class="cal-empty">' + (sel ? T.noday : T.nomonth) + '</li>';

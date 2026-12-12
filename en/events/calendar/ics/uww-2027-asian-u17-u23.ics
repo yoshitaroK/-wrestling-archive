@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-asian-u17-u23@japanwrestlingchannel.com
+DTSTAMP:20270515T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270524
+SUMMARY:U17 and U23 Asian Championships
+LOCATION:Da Nang\, Vietnam
+URL:https://japanwrestlingchannel.com/en/uww/u23/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/u23/
+END:VEVENT
+END:VCALENDAR

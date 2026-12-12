@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-12T20:29:06+09:00",
+ "built_at": "2026-12-12T20:43:47+09:00",
  "as_of": "2026-12-12",
  "video_count": 3392,
  "raw_count": 3392,
@@ -339,7 +339,7 @@
  },
  "en": {
   "pages": 1858,
-  "names": 641,
+  "names": 666,
   "machine_translations": 3516,
   "missing_names": [
    "1偵戦大",

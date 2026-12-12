@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-ranking-1@japanwrestlingchannel.com
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270208
+SUMMARY:Ranking Series 1
+LOCATION:Zagreb\, Croatia
+URL:https://japanwrestlingchannel.com/en/uww/senior/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/senior/
+END:VEVENT
+END:VCALENDAR

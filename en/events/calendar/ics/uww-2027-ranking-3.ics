@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-ranking-3@japanwrestlingchannel.com
+DTSTAMP:20270719T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270726
+SUMMARY:Ranking Series 3
+LOCATION:Ulaanbaatar\, Mongolia
+URL:https://japanwrestlingchannel.com/en/uww/senior/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/senior/
+END:VEVENT
+END:VCALENDAR

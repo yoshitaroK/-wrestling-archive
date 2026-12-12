@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-world-u23@japanwrestlingchannel.com
+DTSTAMP:20271018T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271025
+SUMMARY:U23 World Championships
+LOCATION:Brașov\, Romania
+URL:https://japanwrestlingchannel.com/en/uww/u23/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/u23/
+END:VEVENT
+END:VCALENDAR

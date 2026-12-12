@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-world@japanwrestlingchannel.com
+DTSTAMP:20270911T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270920
+SUMMARY:World Championships
+LOCATION:Las Vegas\, USA
+URL:https://japanwrestlingchannel.com/en/uww/senior/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/senior/
+END:VEVENT
+END:VCALENDAR

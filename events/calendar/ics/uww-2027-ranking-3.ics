@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-ranking-3@japanwrestlingchannel.com
+DTSTAMP:20270719T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270726
+SUMMARY:第3回ランキング大会
+LOCATION:モンゴル・ウランバートル
+URL:https://japanwrestlingchannel.com/uww/senior/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/uww/
+ senior/
+END:VEVENT
+END:VCALENDAR

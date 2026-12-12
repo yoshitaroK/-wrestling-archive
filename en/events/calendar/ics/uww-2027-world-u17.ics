@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-world-u17@japanwrestlingchannel.com
+DTSTAMP:20270802T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270809
+SUMMARY:U17 World Championships
+LOCATION:Amman\, Jordan
+URL:https://japanwrestlingchannel.com/en/uww/u17/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/u17/
+END:VEVENT
+END:VCALENDAR

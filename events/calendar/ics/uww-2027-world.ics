@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-world@japanwrestlingchannel.com
+DTSTAMP:20270911T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270920
+SUMMARY:世界選手権
+LOCATION:アメリカ・ラスベガス
+URL:https://japanwrestlingchannel.com/uww/senior/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/uww/
+ senior/
+END:VEVENT
+END:VCALENDAR

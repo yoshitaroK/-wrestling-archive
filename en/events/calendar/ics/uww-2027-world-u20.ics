@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-world-u20@japanwrestlingchannel.com
+DTSTAMP:20270823T000000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270830
+SUMMARY:U20 World Championships
+LOCATION:Novi Sad\, Serbia
+URL:https://japanwrestlingchannel.com/en/uww/u20/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/uww/u20/
+END:VEVENT
+END:VCALENDAR

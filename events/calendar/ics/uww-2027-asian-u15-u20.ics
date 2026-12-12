@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-asian-u15-u20@japanwrestlingchannel.com
+DTSTAMP:20270710T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270719
+SUMMARY:U15・U20アジア選手権
+LOCATION:タジキスタン・ドゥシャンベ
+URL:https://japanwrestlingchannel.com/uww/u20/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/uww/
+ u20/
+END:VEVENT
+END:VCALENDAR

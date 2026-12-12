@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-asian-u17-u23@japanwrestlingchannel.com
+DTSTAMP:20270515T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270524
+SUMMARY:U17・U23アジア選手権
+LOCATION:ベトナム・ダナン
+URL:https://japanwrestlingchannel.com/uww/u23/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/uww/
+ u23/
+END:VEVENT
+END:VCALENDAR

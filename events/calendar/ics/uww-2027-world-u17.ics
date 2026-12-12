@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uww-2027-world-u17@japanwrestlingchannel.com
+DTSTAMP:20270802T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270809
+SUMMARY:U17世界選手権
+LOCATION:ヨルダン・アンマン
+URL:https://japanwrestlingchannel.com/uww/u17/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/uww/
+ u17/
+END:VEVENT
+END:VCALENDAR
