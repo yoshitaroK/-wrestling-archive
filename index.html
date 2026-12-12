@@ -495,6 +495,8 @@ html.intro .jhero-img.yt.on{animation:none}
 .feat .fm{margin-top:14px;font-size:15px}
 .feat .fm .num{font-size:24px}
 .feat .cta,.feat .cta2{border-radius:999px;padding:13px 26px;font-size:15px}
+/* 特集ページがある回の一番目のボタン(top.js の showFeature)。ほかのボタンより大きくして押しやすく */
+.feat .cta.cta-sp{padding:17px 38px;font-size:18px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 /* 検索・絞り込みをしているときは、特集と上の帯をしまって結果をすぐ見せる(top.js が html に nohero を付ける) */
 html.nohero .jhero,html.nohero .tstrip{display:none}
 html.nohero.overlay .top.see-through{background:rgba(11,11,14,.96);border-bottom-color:rgba(255,255,255,.08);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
@@ -563,6 +565,7 @@ html.nohero.overlay .top.see-through{background:rgba(11,11,14,.96);border-bottom
   .feat .fm{font-size:13px}
   .feat .fm .num{font-size:19px}
   .feat .cta,.feat .cta2{padding:11px 20px;font-size:14px}
+  .feat .cta.cta-sp{flex:1 1 100%;justify-content:center;padding:15px 20px;font-size:16.5px}
   .sband .wrap{padding-top:12px;padding-bottom:12px}
   .sband .searchrow{flex-basis:100%}
   .qchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;min-width:0;max-width:100vw}

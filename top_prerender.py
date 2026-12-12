@@ -216,6 +216,12 @@ class _Top:
                 if not used.get(i) and h.get("href") in keys:
                     used[i] = 1
                     return h
+            # その回の写真が無ければ、同じ大会の別の年(前回など)の写真を使う。top.js の photoFor も同じにする
+            pre = self.U('/photos/' + e["series"] + '/')
+            for i, h in enumerate(self.HERO):
+                if not used.get(i) and (h.get("href") or '').startswith(pre):
+                    used[i] = 1
+                    return h
             return None
 
         def ev_slide(e, kind):
@@ -312,10 +318,13 @@ class _Top:
         box = ('<div class="feat-main" aria-live="polite"><div class="fkick"><span class="badge-l' + (' live' if f["kind"] == 'live' else '') + '">' +
                L('<span class="en" aria-hidden="true">' + self.FEAT_EN[f["kind"]] + '</span>', '') + t[0] + '</span>' +
                (('<span class="fcd">' + L(f"あと<b>{dn}</b>日", f"<b>{dn}</b> {'day' if dn == 1 else 'days'} to go") + '</span>') if dn > 0 else '') + '</div>' +
-               '<a class="fn" href="' + esc(f["href"]) + '">' + ((esc(f["short"]) + ' <span class="fy">' + esc(f["year"]) + '</span>') if f.get("short") else esc(f["name"])) + '</a>' +
+               '<a class="fn" href="' + esc(f.get("special") or f["href"]) + '">' + ((esc(f["short"]) + ' <span class="fy">' + esc(f["year"]) + '</span>') if f.get("short") else esc(f["name"])) + '</a>' +
                (('<div class="foff">' + esc(f["off"]) + '</div>') if f.get("off") and f["off"] != f.get("short") else '') +
                ('<div class="fm">' + f["meta"] + '</div>' if f.get("meta") else '') +
-               ('<div class="ctas"><a class="cta" href="' + esc(f["ext"]) + '" target="_blank" rel="noopener">' + (esc(f["extLabel"]) + 'を見る' if i18n.LANG == 'ja' and f.get("extLabel") else t[1]) + ' ↗</a><a class="cta2" href="' + esc(f.get("special") or f["href"]) + '">' + ('特集ページへ' if f.get("special") else L('大会ページへ', 'Tournament page')) + '</a></div>'
+               # 特集ページがある回は、特集ページへのボタンを大きく一番前に出し、公式サイトは2つ目に回す(top.js の showFeature と同じ)
+               ('<div class="ctas"><a class="cta cta-sp" href="' + esc(f["special"]) + '">特集ページを見る</a><a class="cta2" href="' + esc(f["ext"]) + '" target="_blank" rel="noopener">' + (esc(f["extLabel"]) + 'を見る' if f.get("extLabel") else t[1]) + ' ↗</a></div>'
+                if f.get("ext") and f.get("special") else
+                '<div class="ctas"><a class="cta" href="' + esc(f["ext"]) + '" target="_blank" rel="noopener">' + (esc(f["extLabel"]) + 'を見る' if i18n.LANG == 'ja' and f.get("extLabel") else t[1]) + ' ↗</a><a class="cta2" href="' + esc(f["href"]) + '">' + L('大会ページへ', 'Tournament page') + '</a></div>'
                 if f.get("ext") else '<a class="cta" href="' + esc(f["href"]) + '" tabindex="-1">' + t[1] + '</a>') + '</div>' +
                '<div class="fside">' + (('<a class="fposter" href="' + esc(f["href"]) + '" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/' + esc(f["vid"]) + '/maxresdefault.jpg" alt="" referrerpolicy="no-referrer" data-thumb></a>') if yt else '') +
                ('<div class="fnav"><button type="button" class="fb" data-feat="-1" aria-label="' + L('前の特集', 'Previous') + '">‹</button><div class="fdots">' +

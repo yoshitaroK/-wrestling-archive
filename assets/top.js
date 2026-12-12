@@ -337,8 +337,11 @@ function buildFeature(){
   var used = {};
   // 大会の写真(hero.json に載っている写真だけ)があればそれを、なければ試合動画のサムネイルを背景にする
   function photoFor(e){
-    var keys = [PAGES[e.id] ? U('/photos/'+PAGES[e.id]+'/') : '', U('/photos/'+e.series+'/')];
-    for(var i=0;i<HERO.length;i++) if(!used[i] && keys.indexOf(HERO[i].href)>=0){ used[i]=1; return HERO[i]; }
+    var keys = [PAGES[e.id] ? U('/photos/'+PAGES[e.id]+'/') : '', U('/photos/'+e.series+'/')], i;
+    for(i=0;i<HERO.length;i++) if(!used[i] && keys.indexOf(HERO[i].href)>=0){ used[i]=1; return HERO[i]; }
+    // その回の写真が無ければ、同じ大会の別の年(前回など)の写真を使う。top_prerender.py の photo_for も同じにする
+    var pre = U('/photos/'+e.series+'/');
+    for(i=0;i<HERO.length;i++) if(!used[i] && HERO[i].href.indexOf(pre)===0){ used[i]=1; return HERO[i]; }
     return null;
   }
   function evSlide(e, kind){
@@ -397,10 +400,12 @@ function showFeature(i){
   var dn = (f.kind==='soon'||f.kind==='upcoming') ? daysTo(f.start) : 0, yt = !f.art && !f.photo && !!f.vid;
   box.innerHTML = '<div class="feat-main" aria-live="polite"><div class="fkick"><span class="badge-l'+(f.kind==='live'?' live':'')+'">'+L('<span class="en" aria-hidden="true">'+FEAT_EN[f.kind]+'</span>','')+t[0]+'</span>'+
     (dn>0 ? '<span class="fcd">'+L('あと<b>'+dn+'</b>日','<b>'+dn+'</b> '+(dn===1?'day':'days')+' to go')+'</span>' : '')+'</div>'+
-    '<a class="fn" href="'+esc(f.href)+'">'+(f.short ? esc(f.short)+' <span class="fy">'+esc(f.year)+'</span>' : esc(f.name))+'</a>'+
+    '<a class="fn" href="'+esc(f.special||f.href)+'">'+(f.short ? esc(f.short)+' <span class="fy">'+esc(f.year)+'</span>' : esc(f.name))+'</a>'+
     (f.off && f.off!==f.short ? '<div class="foff">'+esc(f.off)+'</div>' : '')+
     (f.meta?'<div class="fm">'+f.meta+'</div>':'')+
-    (f.ext ? '<div class="ctas"><a class="cta" href="'+esc(f.ext)+'" target="_blank" rel="noopener">'+(LANG==='ja' && f.extLabel ? esc(f.extLabel)+'を見る' : t[1])+' ↗</a><a class="cta2" href="'+esc(f.special||f.href)+'">'+(f.special?'特集ページへ':L('大会ページへ','Tournament page'))+'</a></div>'
+    // 特集ページがある回は、特集ページへのボタンを大きく一番前に出し、公式サイトは2つ目に回す
+    (f.ext && f.special ? '<div class="ctas"><a class="cta cta-sp" href="'+esc(f.special)+'">特集ページを見る</a><a class="cta2" href="'+esc(f.ext)+'" target="_blank" rel="noopener">'+(f.extLabel ? esc(f.extLabel)+'を見る' : t[1])+' ↗</a></div>'
+     : f.ext ? '<div class="ctas"><a class="cta" href="'+esc(f.ext)+'" target="_blank" rel="noopener">'+(LANG==='ja' && f.extLabel ? esc(f.extLabel)+'を見る' : t[1])+' ↗</a><a class="cta2" href="'+esc(f.href)+'">'+L('大会ページへ','Tournament page')+'</a></div>'
            : '<a class="cta" href="'+esc(f.href)+'" tabindex="-1">'+t[1]+'</a>')+'</div>'+
     // 背景が動画の絵(文字入りのことが多い)のときは、背景はぼかして暗くし、絵そのものは横に小さく出す(yt)
     '<div class="fside">'+(yt ? '<a class="fposter" href="'+esc(f.href)+'" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/'+encodeURIComponent(f.vid)+'/maxresdefault.jpg" alt="" referrerpolicy="no-referrer" data-thumb></a>' : '')+
