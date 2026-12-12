@@ -17,12 +17,25 @@ from i18n import N, U
 import champions as C
 import players as P
 
+# 出場人数・シード・日程は special_data/<名前>.json(高校・中学の選手の名前は入れていない)。
 # 特設ページ:名前(URL)→ 開催回ID・見出し・世界選手権の年・頭に敷く前回大会の写真(大人の選手が写っているもの)
 SPECIALS = {
     "tenno-cup-2026": {"event": "wre-2026-tenno-cup-1224", "title": "天皇杯 2026 特集", "worlds": "2026",
                        "hero": "tenno-cup-2025-16.jpg"},
 }
 WEEK = "月火水木金土日"
+SHORT = {"フリースタイル": "フリー", "グレコローマン": "グレコ", "女子": "女子"}
+
+
+def load_data(ctx, key):
+    """special_data/<名前>.json(出場人数・シード・日程。_work/special/ のスクリプトで協会の PDF から作る)。無ければ None"""
+    import json
+    import os
+    path = os.path.join(ctx.get("root") or ".", "special_data", key + ".json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def day_label(d):
@@ -98,6 +111,13 @@ def page(key, cfg, ctx, bp):
     prev_path = f"/events/{ctx['slugs'][prev_ev['id']]}/" if prev_ev and prev_ev["id"] in ctx["slugs"] else ""
     photos = ctx.get("photos_by_page", {}).get(prev_path) or []
     hero_ph = next((p for p in photos if p["file"] == cfg.get("hero")), photos[0] if photos else None)
+    data = load_data(ctx, key)
+    ws = data["weights"] if data else []
+    finals = defaultdict(list)
+    for w in ws:
+        if w.get("final"):
+            finals[w["final"]].append(w)
+    by_name = {P.pname(p).replace(" ", "").replace("\u3000", ""): p for p in ctx.get("players", [])}
     st_list = streaks(ev, ctx)
     wm = world_medalists(cfg["worlds"], ctx)
     n_prev = sum(1 for _, ws in (prev[1] if prev else []) for _, xs in ws for x in xs if C.shown_winner(x, ctx)[0])
@@ -136,11 +156,12 @@ def page(key, cfg, ctx, bp):
           "p.innerHTML=d>0?'開幕まで あと<b class=\"num\">'+d+'</b>日':(t<=en?'<b>開催中</b>':'大会は終わりました');p.hidden=false;})();</script>")
     h += '<main id="content" class="wrap page sp">'
     # 数字の帯
-    stats = [(len(days), "日間", "大会の日数"), (n_prev, "人", f"前回({prev_year}年)の王者"),
-             (len(st_list), "人", "連覇がかかる選手"), (len(wm), "人", f"{cfg['worlds']}年 世界のメダリスト")]
+    n_entry = sum(w.get("entries") or 0 for w in ws)
+    stats = [(len(days), "日間", "大会の日数")] + ([(n_entry, "人", f"出場({len(ws)}階級)")] if n_entry else []) + [(n_prev, "人", f"前回({prev_year}年)の王者"),
+             (len(st_list), "人", "連覇がかかる選手")] + ([] if n_entry else [(len(wm), "人", f"{cfg['worlds']}年 世界のメダリスト")])
     h += '<ul class="sp-stats">' + "".join(
         f'<li><b class="num">{n}</b><small>{u}</small><span>{e(t)}</span></li>' for n, u, t in stats) + "</ul>"
-    nav = [("日程・配信", "sp-live"), ("連覇がかかる選手", "sp-streak"), ("世界で戦った選手", "sp-world"),
+    nav = [("日程・配信", "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [("連覇がかかる選手", "sp-streak"), ("世界で戦った選手", "sp-world"),
            ("前回の優勝者", "champions"), ("前回大会の写真", "sp-photos")]
     h += '<nav class="px-jump sp-nav" aria-label="ページ内の移動">' + "".join(f'<a href="#{i}">{t}</a>' for t, i in nav) + "</nav>"
     # 日程・配信
@@ -155,11 +176,14 @@ def page(key, cfg, ctx, bp):
             y, m, dd = d.split("-")
             h += (f'<li><span class="sp-dn">DAY {i + 1}</span><b class="num">{int(m)}.{int(dd)}</b>'
                   f'<span class="sp-wd">{WEEK[datetime.date.fromisoformat(d).weekday()]}曜日</span>'
-                  f'<span class="sp-dv">{(f"配信 {len(by_day[d])}本") if by_day.get(d) else "配信の予定は決まりしだい"}</span></li>')
+                  + (('<span class="sp-fin"><em>決勝</em>' + " ".join(
+                      f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in finals[d]) + "</span>") if finals.get(d) else "")
+                  + f'<span class="sp-dv">{(f"配信 {len(by_day[d])}本") if by_day.get(d) else "配信の予定は決まりしだい"}</span></li>')
         h += "</ol>"
     if vids:
         h += bp.vgroup("配信", f"{len(vids)}本", vids, gid="sp-v")
-    h += '<p class="hint">各日のスタイル・階級の割り当ては、日本レスリング協会の発表を見てください。</p></section>'
+    h += ('<p class="hint">' + ("各階級は2日間で行い、1日目に準決勝まで、2日目に敗者復活戦と決勝を行います。決勝の日は協会の組み合わせ表から。"
+          if finals else "") + "日程の変更など正式な情報は、日本レスリング協会の発表を見てください。</p></section>")
     # 結果(速報)とニュース
     if ctx.get("event_results", {}).get(ev["id"]) and ev_href:
         h += (f'<section class="sp-sec"><p class="sp-sk">RESULTS</p><h2>結果(速報)</h2>'
@@ -168,6 +192,40 @@ def page(key, cfg, ctx, bp):
     if arts:
         import news
         h += news.event_section(arts, e)
+    # 階級ガイド(出場人数・決勝の日とマット・シード)
+    if ws:
+        h += ('<section class="sp-sec" id="sp-weights" aria-labelledby="sp-weights-h"><p class="sp-sk">WEIGHT CLASSES</p>'
+              f'<h2 id="sp-weights-h">階級ガイド <small>{len(ws)}階級・{n_entry}人</small></h2>')
+        for st in ("フリースタイル", "グレコローマン", "女子"):
+            sw = [w for w in ws if w["style"] == st]
+            if not sw:
+                continue
+            h += f'<h3 class="sp-st">{e(N(st))}</h3><ul class="sp-wg">'
+            for w in sw:
+                seeds = ""
+                for x in w.get("seeds", []):
+                    if x.get("minor") or not x.get("name"):
+                        seeds += f'<li><b class="num">{x["seed"]}</b><span>—</span></li>'
+                        continue
+                    p = by_name.get(x["name"].replace(" ", ""))
+                    nm = f'<a href="{U("/players/" + p["id"] + "/")}">{e(x["name"])}</a>' if p else e(x["name"])
+                    seeds += f'<li><b class="num">{x["seed"]}</b><span>{nm}<small>{e(x.get("club", ""))}</small></span></li>'
+                meta = []
+                if w.get("entries"):
+                    meta.append(f'{w["entries"]}人')
+                if w.get("final"):
+                    meta.append("決勝 " + day_label(w["final"]))
+                if w.get("mat"):
+                    meta.append(f'{w["mat"]}マット')
+                h += (f'<li class="sp-w"><div class="sp-wh"><b class="num">{e(w["weight"][:-2])}<small>kg</small></b>'
+                      f'<span>{e("・".join(meta))}</span></div>'
+                      + (f'<p class="sp-sl">シード</p><ol class="sp-seeds">{seeds}</ol>' if seeds else '<p class="sp-sl">シードなし</p>')
+                      + "".join(f'<a class="sp-pdf" href="{e(w[k])}" target="_blank" rel="noopener">{t} ↗</a>'
+                                for k, t in (("bracket_url", "組み合わせ表"), ("entry_url", "出場選手")) if w.get(k))
+                      + "</li>")
+            h += "</ul>"
+        h += (f'<p class="hint">出場人数・シード・決勝の日とマットは、日本レスリング協会の大会ページ(<a href="{e(data["source"])}" target="_blank" rel="noopener">組み合わせ表・出場選手の一覧</a>)から'
+              f'{e(data.get("checked_on", ""))}に作りました。高校生以下の選手は名前を載せていません(—)。変更があれば協会の発表が正しいものです。</p></section>')
     # 連覇がかかる選手
     h += '<section class="sp-sec" id="sp-streak" aria-labelledby="sp-streak-h"><p class="sp-sk">DEFENDING CHAMPIONS</p><h2 id="sp-streak-h">連覇がかかる選手</h2>'
     if st_list:
@@ -259,6 +317,25 @@ SPECIAL_CSS = """
 .sp-days b{font-size:44px;line-height:1}
 .sp-wd{font-size:13px;color:var(--ink2)}
 .sp-dv{margin-top:6px;font-size:12.5px;color:var(--ink3)}
+.sp-fin{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.sp-fin em{font-style:normal;font-size:11px;font-weight:700;color:var(--pink);margin-right:2px;align-self:center}
+.sp-fin i{font-style:normal;font-size:12px;font-weight:700;padding:2px 7px;border:1px solid var(--line-hi);border-radius:999px}
+.sp-st{margin:18px 0 8px;font-size:17px}
+.sp-wg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sp-w{display:flex;flex-direction:column;padding:14px 16px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
+.sp-wh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sp-wh b{font-size:38px;line-height:1;color:var(--pink)}
+.sp-wh b small{font-size:15px;margin-left:2px}
+.sp-wh span{font-size:12px;color:var(--ink3);text-align:right}
+.sp-sl{margin:8px 0 4px;font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.1em}
+.sp-seeds{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}
+.sp-seeds li{display:flex;gap:8px;align-items:baseline}
+.sp-seeds b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--pink-fill);color:#fff;font-size:15px}
+.sp-seeds span{font-weight:700;font-size:14.5px}
+.sp-seeds a{color:var(--ink);text-decoration:none}
+.sp-seeds a:hover{color:var(--pink)}
+.sp-seeds small{margin-left:6px;font-weight:400;font-size:11.5px;color:var(--ink3)}
+.sp-pdf{margin-top:auto;padding-top:4px;font-size:12.5px;font-weight:700;color:var(--pink);margin-right:12px;display:inline-block}
 .sp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .sp-cards li{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
 .sp-big{font-size:13px;font-weight:700;color:var(--pink)}
