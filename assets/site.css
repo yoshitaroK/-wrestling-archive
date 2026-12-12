@@ -1479,6 +1479,7 @@ table.champs td.none{color:var(--ink3)}
 .sp-more{font-weight:700;color:var(--pink)}
 .sp-sec .photos{margin-top:0}
 .sp-note{margin-top:36px}
+.sp-pv video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--card-r);background:#000}
 @media (max-width:760px){.sp-stats{grid-template-columns:repeat(2,1fr)}.sp-days{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.sp-hero{min-height:520px}.sp-k{margin-top:80px}.sp-hero h1{font-size:44px}.sp-hero h1 span{font-size:17px;margin-left:8px}
   .sp-date{font-size:34px}.sp-stats b,.sp-days b{font-size:36px}.sp-sec h2{font-size:22px}}
