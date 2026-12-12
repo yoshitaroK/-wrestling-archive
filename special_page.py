@@ -32,6 +32,14 @@ WEEK = "月火水木金土日"
 SHORT = {"フリースタイル": "フリー", "グレコローマン": "グレコ", "女子": "女子"}
 
 
+def for_event(event_id):
+    """その開催回の特設ページ (URL, 見出し)。無ければ None(開催回ページ・大会ページから特設ページへのリンクに使う)"""
+    for key, cfg in SPECIALS.items():
+        if cfg["event"] == event_id:
+            return f"/special/{key}/", cfg["title"]
+    return None
+
+
 def load_data(ctx, key):
     """special_data/<名前>.json(出場人数・シード・日程。_work/special/ のスクリプトで協会の PDF から作る)。無ければ None"""
     import json
@@ -141,10 +149,23 @@ def page(key, cfg, ctx, bp):
     hero_ph = next((p for p in photos if p["file"] == cfg.get("hero")), photos[0] if photos else None)
     data = load_data(ctx, key)
     ws = data["weights"] if data else []
-    finals = defaultdict(list)
+    finals, semis = defaultdict(list), defaultdict(list)
     for w in ws:
         if w.get("final"):
             finals[w["final"]].append(w)
+        if w.get("semi"):
+            semis[w["semi"]].append(w)
+    # 決勝の日が分からない階級(組み合わせ表がまだ無い・表の日付が大会の期間から外れている・総当たりの表で日付を読み取っていない)
+    tbd = [w for w in ws if not w.get("final")]
+    # 両方のスタイルに出る選手(出場選手の一覧で、2つ以上のスタイルに名前がある大人の選手)。名前(空白なし)→ [(スタイル, 階級)]
+    styles_of = defaultdict(list)
+    for w in ws:
+        for x in w.get("entrants", []):
+            styles_of[x["name"].replace(" ", "")].append((w["style"], w["weight"]))
+
+    def also(name, w):
+        """ほかのスタイルにも出る選手の印。[("グレコ72kgにも出場", "")]"""
+        return [(f"{SHORT[st]}{wt}にも出場", "") for st, wt in styles_of.get(name.replace(" ", ""), []) if st != w["style"]]
     by_name = {P.pname(p).replace(" ", "").replace("\u3000", ""): p for p in ctx.get("players", [])}
     meiji_ev = next((x for x in ctx["events_by_series"].get(cfg.get("meiji", ""), []) if x.get("year") == ev["year"]
                      and (x.get("start") or "") < (ev.get("start") or "")), None)
@@ -218,13 +239,20 @@ def page(key, cfg, ctx, bp):
             y, m, dd = d.split("-")
             h += (f'<li><span class="sp-dn">DAY {i + 1}</span><b class="num">{int(m)}.{int(dd)}</b>'
                   f'<span class="sp-wd">{WEEK[datetime.date.fromisoformat(d).weekday()]}曜日</span>'
+                  + (('<span class="sp-fin sp-semi"><em>準決勝まで</em>' + " ".join(
+                      f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in semis[d]) + "</span>") if semis.get(d) else "")
                   + (('<span class="sp-fin"><em>決勝</em>' + " ".join(
                       f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in finals[d]) + "</span>") if finals.get(d) else "")
                   + f'<span class="sp-dv">{(f"配信 {len(by_day[d])}本") if by_day.get(d) else "配信の予定は決まりしだい"}</span></li>')
         h += "</ol>"
+        if tbd and finals:
+            h += ('<p class="sp-fin sp-tbd"><em>決勝の日がまだ分からない階級</em>' + " ".join(
+                f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in tbd) + "</p>"
+                '<p class="hint">組み合わせ表がまだ出ていないか、表から日付を確かめられない階級です。'
+                '分かりしだい載せます。それまでは日本レスリング協会の組み合わせ表を見てください。</p>')
     if vids:
         h += bp.vgroup("配信", f"{len(vids)}本", vids, gid="sp-v")
-    h += ('<p class="hint">' + ("各階級は2日間で行い、1日目に準決勝まで、2日目に敗者復活戦と決勝を行います。決勝の日は協会の組み合わせ表から。"
+    h += ('<p class="hint">' + ("多くの階級は2日間で行い、1日目に準決勝まで、2日目に敗者復活戦と決勝を行います。準決勝と決勝の日は協会の組み合わせ表から。"
           if finals else "") + "日程の変更など正式な情報は、日本レスリング協会の発表を見てください。</p></section>")
     # 結果(速報)とニュース
     if ctx.get("event_results", {}).get(ev["id"]) and ev_href:
@@ -250,6 +278,7 @@ def page(key, cfg, ctx, bp):
                         seeds += f'<li><b class="num">{x["seed"]}</b><span>—</span></li>'
                         continue
                     p, bs = player_badges(x["name"], w["weight"])
+                    bs = bs + also(x["name"], w)
                     nm = f'<a href="{U("/players/" + p["id"] + "/")}">{e(x["name"])}</a>' if p else e(x["name"])
                     seeds += f'<li><b class="num">{x["seed"]}</b><span>{nm}<small>{e(x.get("club", ""))}</small>{badge_html(bs, e)}</span></li>'
                 meta = []
@@ -257,6 +286,10 @@ def page(key, cfg, ctx, bp):
                     meta.append(f'{w["entries"]}人')
                 if w.get("final"):
                     meta.append("決勝 " + day_label(w["final"]))
+                elif w.get("bracket_url"):
+                    meta.append("決勝の日は組み合わせ表で")
+                else:
+                    meta.append("組み合わせ表はまだ")
                 if w.get("mat"):
                     meta.append(f'{w["mat"]}マット')
                 notes = ""
@@ -267,6 +300,7 @@ def page(key, cfg, ctx, bp):
                     p, bs = player_badges(x["name"], w["weight"])
                     if not bs:
                         continue
+                    bs = bs + also(x["name"], w)
                     nm = f'<a href="{U("/players/" + p["id"] + "/")}">{e(x["name"])}</a>' if p else e(x["name"])
                     notes += f'<li><b>★</b><span>{nm}<small>{e(x.get("club", ""))}</small>{badge_html(bs, e)}</span></li>'
                 h += (f'<li class="sp-w"><div class="sp-wh"><b class="num">{e(w["weight"][:-2])}<small>kg</small></b>'
@@ -278,7 +312,7 @@ def page(key, cfg, ctx, bp):
                       + "</li>")
             h += "</ul>"
         h += (f'<p class="hint">出場人数・シード・決勝の日とマットは、日本レスリング協会の大会ページ(<a href="{e(data["source"])}" target="_blank" rel="noopener">組み合わせ表・出場選手の一覧</a>)から'
-              f'{e(data.get("checked_on", ""))}に作りました。「注目」は、出場する選手のうち世界王者・パリ五輪代表・前回の優勝者・明治杯の優勝者です(このサイトの成績データから。シードの選手は名前の横に印)。高校生以下の選手は名前を載せていません(—)。変更があれば協会の発表が正しいものです。</p></section>')
+              f'{e(data.get("checked_on", ""))}に作りました。「注目」は、出場する選手のうち世界王者・パリ五輪代表・前回の優勝者・明治杯の優勝者です(このサイトの成績データから。シードの選手は名前の横に印)。「グレコ72kgにも出場」のような印は、出場選手の一覧で2つのスタイルに名前がある選手です。高校生以下の選手は名前を載せていません(—)。変更があれば協会の発表が正しいものです。</p></section>')
     # 連覇がかかる選手
     h += '<section class="sp-sec" id="sp-streak" aria-labelledby="sp-streak-h"><p class="sp-sk">DEFENDING CHAMPIONS</p><h2 id="sp-streak-h">連覇がかかる選手</h2>'
     if st_list:
@@ -387,6 +421,8 @@ SPECIAL_CSS = """
 .sp-dv{margin-top:6px;font-size:12.5px;color:var(--ink3)}
 .sp-fin{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .sp-fin em{font-style:normal;font-size:11px;font-weight:700;color:var(--pink);margin-right:2px;align-self:center}
+.sp-semi em{color:var(--ink3)}
+.sp-tbd{margin:0 0 6px}
 .sp-fin i{font-style:normal;font-size:12px;font-weight:700;padding:2px 7px;border:1px solid var(--line-hi);border-radius:999px}
 .sp-st{margin:18px 0 8px;font-size:17px}
 .sp-wg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
