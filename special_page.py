@@ -5,7 +5,7 @@
   - 日程・会場・大会の案内(日本レスリング協会の大会ページ)と、開催回ページへのリンク
   - 前回の優勝者(歴代優勝者の表 ctx["champions"] から。名前を載せない人の決まりも同じ)
   - 連覇がかかる選手(前回の優勝者のうち、同じ大会で続けて優勝している人)
-  - 世界で戦った選手(その年の世界選手権でメダルを取った、選手ページがある人。出場するとは書かない)
+  - 世界選手権メダリスト(その年の世界選手権でメダルを取った、選手ページがある人。出場するとは書かない)
   - 試合の配信(日ごと)、結果(速報)とニュース(あれば)、歴代優勝者へのリンク
 高校生以下の選手は、選手ページへのリンクも見出しも出さない(名前は歴代優勝者の表と同じく「—」)。
 新しい大会の特設ページは SPECIALS に1行足す。PR ムービーは assets/video/ に置き、SPECIALS の video・poster に書く。
@@ -157,7 +157,7 @@ def page(key, cfg, ctx, bp):
     st_list = streaks(ev, ctx)
     wm = world_medalists(cfg["worlds"], ctx)
     n_prev = sum(1 for _, ws in (prev[1] if prev else []) for _, xs in ws for x in xs if C.shown_winner(x, ctx)[0])
-    desc = (f"{N(ev.get('name') or s['name'])}({when}・{venue})の特集。前回の優勝者、連覇がかかる選手、世界で戦った選手、"
+    desc = (f"{N(ev.get('name') or s['name'])}({when}・{venue})の特集。前回の優勝者、連覇がかかる選手、世界選手権メダリスト、"
             "前回大会の写真、試合の配信と結果を Japan Wrestling Channel がまとめています。")
     crumbs = [("トップ", "/"), ("大会一覧", "/events/"), (N(s["name"]), f"/events/{s['id']}/"), (title, None)]
     jsonld = {"@context": "https://schema.org", "@graph": [bp.breadcrumb_ld(crumbs), {
@@ -203,7 +203,7 @@ def page(key, cfg, ctx, bp):
               f'<video controls playsinline preload="none" poster="{e(cfg.get("poster", ""))}" width="1920" height="1080">'
               f'<source src="{e(cfg["video"])}" type="video/mp4"></video>'
               '<p class="hint">Japan Wrestling Channel が作った告知映像です(写真は Japan Wrestling Channel 撮影・音はオリジナル)。</p></section>')
-    nav = [("日程・配信", "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [("連覇がかかる選手", "sp-streak"), ("世界で戦った選手", "sp-world"),
+    nav = [("日程・配信", "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [("連覇がかかる選手", "sp-streak"), ("世界選手権メダリスト", "sp-world"),
            ("前回の優勝者", "champions"), ("前回大会の写真", "sp-photos")]
     h += '<nav class="px-jump sp-nav" aria-label="ページ内の移動">' + "".join(f'<a href="#{i}">{t}</a>' for t, i in nav) + "</nav>"
     # 日程・配信
@@ -293,10 +293,10 @@ def page(key, cfg, ctx, bp):
         h += '<p class="hint">前回の優勝者で、続けて優勝している選手はいません。</p>'
     h += ('<p class="hint">前回の優勝者のうち、同じスタイルで続けて優勝している選手です(階級は変わっていることがあります)。'
           '出場するかどうかは、日本レスリング協会の発表を見てください。</p></section>')
-    # 世界で戦った選手
+    # 世界選手権メダリスト
     if wm:
         rk = {"1位": "金", "2位": "銀", "3位": "銅"}
-        h += (f'<section class="sp-sec" id="sp-world" aria-labelledby="sp-world-h"><p class="sp-sk">WORLD MEDALISTS</p><h2 id="sp-world-h">世界で戦った選手</h2>'
+        h += (f'<section class="sp-sec" id="sp-world" aria-labelledby="sp-world-h"><p class="sp-sk">WORLD MEDALISTS</p><h2 id="sp-world-h">世界選手権メダリスト <small>{cfg["worlds"]}年</small></h2>'
               f'<p class="hint">{cfg["worlds"]}年の世界選手権でメダルを取った日本の選手です(世界レスリング連合の公式結果から)。'
               'この大会に出場するかどうかは、日本レスリング協会の発表を見てください。</p><ul class="sp-cards">')
         for p, r in wm:
