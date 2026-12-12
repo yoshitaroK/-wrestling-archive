@@ -1,0 +1,56 @@
+{
+  "_説明": "手で編集。大会カレンダー(/events/calendar/)に出す、まだ正式に決まっていない大会の予想日程と、国際大会の日程。書き方は README の「大会カレンダーの予想日程・国際大会」を見てください。",
+  "sources": {
+    "spirits-2027": {
+      "site": "レスリング・スピリッツ",
+      "site_en": "Wrestling Spirits",
+      "title": "2027年主要大会予定(国内・国際)",
+      "title_en": "Major tournament schedule for 2027 (Japan and international)",
+      "url": "https://wrestling-spirits.jp/2026/11/08/297882/",
+      "published": "2026-11-08",
+      "checked_on": "2026-12-12",
+      "note": "国内大会はレスリング・スピリッツの調べで、日本レスリング協会や各連盟の発表ではない。国際大会は世界レスリング連合(UWW)の発表による日程"
+    }
+  },
+  "events": [
+    {"id": "fc-2027-kids-senbatsu", "kind": "forecast", "series": "kids-senbatsu", "name": "フォーデイズ・カップ全国少年少女選抜選手権", "start": "2027-01-23", "end": "2027-01-24", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-u13", "kind": "forecast", "series": "u13", "name": "U13ジャパンオープン", "month": "2027-02", "venue": "", "source": "spirits-2027"},
+    {"id": "fc-2027-highschool-senbatsu", "kind": "forecast", "series": "highschool-senbatsu", "name": "風間杯全国高校選抜大会", "start": "2027-03-27", "end": "2027-03-29", "venue": "新潟・新潟市", "source": "spirits-2027", "official": "日本レスリング協会の発表と同じ日程"},
+    {"id": "fc-2027-age-group", "kind": "forecast", "series": "", "name": "U15・U17・U20・U23全日本選手権(大会名未定)", "start": "2027-04-10", "end": "2027-04-11", "venue": "東京・代々木競技場第1体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-masters", "kind": "forecast", "series": "masters", "name": "全日本マスターズ選手権", "start": "2027-05-09", "end": "2027-05-09", "venue": "東京・青少年総合センター", "source": "spirits-2027", "official": "日本レスリング協会の発表と同じ日程"},
+    {"id": "fc-2027-meiji-cup", "kind": "forecast", "series": "meiji-cup", "name": "明治杯全日本選抜選手権", "start": "2027-05-13", "end": "2027-05-16", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-west-spring-league", "kind": "forecast", "series": "west-spring-league", "name": "西日本学生春季リーグ戦", "month": "2027-05", "venue": "", "source": "spirits-2027"},
+    {"id": "fc-2027-east-league", "kind": "forecast", "series": "east-league", "name": "東日本学生リーグ戦", "start": "2027-06-09", "end": "2027-06-11", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-juniorhigh", "kind": "forecast", "series": "juniorhigh", "name": "沼尻杯全国中学生選手権", "start": "2027-06-12", "end": "2027-06-13", "venue": "茨城・水戸市", "source": "spirits-2027"},
+    {"id": "fc-2027-west-rookie", "kind": "forecast", "series": "west-rookie", "name": "西日本学生新人選手権", "month": "2027-07", "venue": "", "source": "spirits-2027"},
+    {"id": "fc-2027-east-spring", "kind": "forecast", "series": "east-spring", "name": "東日本学生選手権・春季", "start": "2027-07-12", "end": "2027-07-14", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-shakaijin", "kind": "forecast", "series": "shakaijin", "name": "全日本社会人選手権", "start": "2027-07-17", "end": "2027-07-18", "venue": "埼玉・富士見市", "source": "spirits-2027"},
+    {"id": "fc-2027-kids", "kind": "forecast", "series": "kids", "name": "全国少年少女選手権", "month": "2027-07", "venue": "東京・代々木競技場第1体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-interhigh", "kind": "forecast", "series": "interhigh", "name": "インターハイ", "start": "2027-07-30", "end": "2027-08-02", "venue": "山梨・甲府市", "source": "spirits-2027"},
+    {"id": "fc-2027-highschool-greco", "kind": "forecast", "series": "highschool-greco", "name": "全国高校生グレコローマン選手権", "start": "2027-08-13", "end": "2027-08-15", "venue": "J-COM末広体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-intercollegiate", "kind": "forecast", "series": "intercollegiate", "name": "全日本学生選手権", "start": "2027-08-19", "end": "2027-08-22", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-west-championship", "kind": "forecast", "series": "west-championship", "name": "西日本学生選手権", "month": "2027-09", "venue": "", "source": "spirits-2027"},
+    {"id": "fc-2027-kokutai", "kind": "forecast", "series": "kokutai", "name": "国民スポーツ大会", "start": "2027-10-02", "end": "2027-10-05", "venue": "宮崎・日南市", "source": "spirits-2027"},
+    {"id": "fc-2027-university-greco", "kind": "forecast", "series": "university-greco", "name": "全日本大学グレコローマン選手権", "start": "2027-10-14", "end": "2027-10-15", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-women-open", "kind": "forecast", "series": "women-open", "name": "フォーデイズ杯全日本女子オープン選手権", "start": "2027-10-16", "end": "2027-10-17", "venue": "静岡・焼津市", "source": "spirits-2027"},
+    {"id": "fc-2027-shakaijin-open", "kind": "forecast", "series": "shakaijin-open", "name": "全国社会人オープン選手権", "start": "2027-10-30", "end": "2027-10-31", "venue": "埼玉・富士見市", "source": "spirits-2027"},
+    {"id": "fc-2027-university-championship", "kind": "forecast", "series": "university-championship", "name": "全日本大学選手権", "month": "2027-11", "venue": "", "source": "spirits-2027"},
+    {"id": "fc-2027-east-women-league", "kind": "forecast", "series": "east-women-league", "name": "東日本女子大学リーグ戦", "month": "2027-11", "venue": "", "source": "spirits-2027"},
+    {"id": "fc-2027-juniorhigh-senbatsu", "kind": "forecast", "series": "juniorhigh-senbatsu", "name": "全国中学選抜U15選手権", "start": "2027-11-20", "end": "2027-11-21", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-east-autumn", "kind": "forecast", "series": "east-autumn", "name": "東日本学生選手権・秋季", "start": "2027-11-22", "end": "2027-11-24", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+    {"id": "fc-2027-west-autumn-league", "kind": "forecast", "series": "west-autumn-league", "name": "西日本学生秋季リーグ戦", "month": "2027-11", "venue": "", "source": "spirits-2027"},
+    {"id": "fc-2027-tenno-cup", "kind": "forecast", "series": "tenno-cup", "name": "天皇杯全日本選手権", "start": "2027-12-16", "end": "2027-12-19", "venue": "東京・駒沢体育館", "source": "spirits-2027"},
+
+    {"id": "uww-2027-ranking-1", "kind": "intl", "uww": "senior", "name": "第1回ランキング大会", "start": "2027-02-01", "end": "2027-02-07", "venue": "クロアチア・ザグレブ", "source": "spirits-2027"},
+    {"id": "uww-2027-asian", "kind": "intl", "uww": "senior", "name": "アジア選手権", "start": "2027-03-30", "end": "2027-04-04", "venue": "ヨルダン・アンマン(候補地)", "source": "spirits-2027"},
+    {"id": "uww-2027-asian-u17-u23", "kind": "intl", "uww": "u23", "name": "U17・U23アジア選手権", "start": "2027-05-15", "end": "2027-05-23", "venue": "ベトナム・ダナン", "source": "spirits-2027"},
+    {"id": "uww-2027-ranking-2", "kind": "intl", "uww": "senior", "name": "第2回ランキング大会", "start": "2027-05-31", "end": "2027-06-06", "venue": "アメリカ・コーラルビル", "source": "spirits-2027"},
+    {"id": "uww-2027-asian-u15-u20", "kind": "intl", "uww": "u20", "name": "U15・U20アジア選手権", "start": "2027-07-10", "end": "2027-07-18", "venue": "タジキスタン・ドゥシャンベ", "source": "spirits-2027"},
+    {"id": "uww-2027-ranking-3", "kind": "intl", "uww": "senior", "name": "第3回ランキング大会", "start": "2027-07-19", "end": "2027-07-25", "venue": "モンゴル・ウランバートル", "source": "spirits-2027"},
+    {"id": "uww-2027-world-u17", "kind": "intl", "uww": "u17", "name": "U17世界選手権", "start": "2027-08-02", "end": "2027-08-08", "venue": "ヨルダン・アンマン", "source": "spirits-2027"},
+    {"id": "uww-2027-world-u20", "kind": "intl", "uww": "u20", "name": "U20世界選手権", "start": "2027-08-23", "end": "2027-08-29", "venue": "セルビア・ノビサド", "source": "spirits-2027"},
+    {"id": "uww-2027-world", "kind": "intl", "uww": "senior", "name": "世界選手権", "start": "2027-09-11", "end": "2027-09-19", "venue": "アメリカ・ラスベガス", "source": "spirits-2027"},
+    {"id": "uww-2027-world-veterans", "kind": "intl", "uww": "", "name": "世界ベテランズ選手権", "start": "2027-10-05", "end": "2027-10-10", "venue": "クロアチア・ポレチュ", "source": "spirits-2027"},
+    {"id": "uww-2027-world-u23", "kind": "intl", "uww": "u23", "name": "U23世界選手権", "start": "2027-10-18", "end": "2027-10-24", "venue": "ルーマニア・ブラソフ", "source": "spirits-2027"}
+  ]
+}
