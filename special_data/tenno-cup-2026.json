@@ -1,7 +1,7 @@
 {
  "about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。高校・中学に所属する選手の名前は入れていない",
  "source": "https://www.japan-wrestling.jp/competition/2026/7553",
- "checked_on": "2026-12-12",
+ "checked_on": "2026-12-13",
  "weights": [
   {
    "style": "フリースタイル",
@@ -1988,6 +1988,31 @@
    "weight": "57kg",
    "entries": 15,
    "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition32.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_57_bracket.pdf",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "藤波 朱理",
+     "club": "株式会社レスター"
+    },
+    {
+     "seed": 2,
+     "name": "永本 聖奈",
+     "club": "株式会社アイシン"
+    },
+    {
+     "seed": 3,
+     "name": "山口 夏月",
+     "club": "自衛隊体育学校"
+    },
+    {
+     "seed": 4,
+     "name": "徳原 姫花",
+     "club": "自衛隊体育学校"
+    }
+   ],
    "entrants": [
     {
      "name": "藤波 朱理",
@@ -2186,6 +2211,21 @@
    "weight": "65kg",
    "entries": 13,
    "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition35.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_65_bracket.pdf",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "元木 日陽里",
+     "club": "育英大学"
+    },
+    {
+     "seed": 2,
+     "name": "小原 春佳",
+     "club": "法政大学"
+    }
+   ],
    "entrants": [
     {
      "name": "元木 日陽里",
@@ -2336,6 +2376,26 @@
    "weight": "76kg",
    "entries": 10,
    "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition38.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_76_bracket.pdf",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
+   "seeds": [
+    {
+     "seed": 1,
+     "name": "松雪 泰葉",
+     "club": "株式会社ジェイテクト"
+    },
+    {
+     "seed": 2,
+     "name": "吉武 まひろ",
+     "club": "長崎県レスリング協会"
+    },
+    {
+     "seed": 3,
+     "name": "池畑 菜々",
+     "club": "育英大学"
+    }
+   ],
    "entrants": [
     {
      "name": "松雪 泰葉",
