@@ -1428,7 +1428,6 @@ table.champs td.none{color:var(--ink3)}
   color-scheme:dark}
 .sp-zone{background:var(--sp-bg);color:var(--ink);overflow-x:clip}
 .sp-zone a{color:var(--sp-gold-hi)}
-.sp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* 頭:前回大会の写真を画面いっぱいに敷き、大会名と年を大きく */
 .sp-hero{position:relative;overflow:hidden;background:var(--sp-bg2);color:#fff;min-height:min(88vh,860px);display:flex;align-items:flex-end}
@@ -1436,11 +1435,12 @@ table.champs td.none{color:var(--ink3)}
 .sp-shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--sp-bg) 0%,rgba(11,16,48,.88) 30%,rgba(11,16,48,.3) 66%,rgba(7,10,32,.55) 100%),linear-gradient(90deg,rgba(7,10,32,.7) 0%,rgba(7,10,32,0) 62%)}
 .sp-hin{position:relative;width:100%;padding-top:12px;padding-bottom:0}
 .sp-hero .crumbs,.sp-hero .crumbs a{color:rgba(255,255,255,.75)}
-.sp-k{margin:min(20vh,170px) 0 14px;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--sp-gold)}
-.sp-k span{margin-left:14px;padding-left:14px;border-left:1px solid rgba(217,180,91,.6);color:rgba(255,255,255,.85);font-weight:500;letter-spacing:.04em}
-.sp-hero h1{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .16em;line-height:.9;font-weight:900;color:#fff}
-.sp-hero h1 .jp{font-size:clamp(60px,11.5vw,160px);letter-spacing:-.02em}
-.sp-hero h1 .yr{font-family:var(--num);font-weight:600;font-size:clamp(80px,15vw,210px);line-height:.78;color:var(--sp-gold)}
+.sp-k{margin:min(20vh,170px) 0 8px;font-family:var(--num);font-weight:600;font-size:clamp(15px,1.6vw,20px);letter-spacing:.32em;color:var(--sp-gold)}
+.sp-hero h1{margin:0;font-size:clamp(46px,8vw,104px);line-height:1.05;font-weight:900;letter-spacing:.02em;text-shadow:none;
+  background:linear-gradient(180deg,#fff 0%,var(--sp-gold-hi) 55%,var(--sp-gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-hero h1 span{display:inline-block;margin-left:.3em;padding:.06em .5em;font-size:.34em;line-height:1.3;vertical-align:middle;letter-spacing:.1em;
+  border-radius:4px;background:var(--sp-gold);color:var(--sp-bg2);-webkit-text-fill-color:var(--sp-bg2)}
+.sp-n{margin:12px 0 0;font-size:15px;font-weight:700;color:rgba(255,255,255,.88)}
 .sp-date{margin:22px 0 0;font-family:var(--num);font-size:clamp(40px,5.4vw,66px);line-height:1;letter-spacing:.02em}
 .sp-date i{font-style:normal;color:var(--sp-gold);margin:0 .14em}
 .sp-where{margin:8px 0 0;font-size:15px;color:rgba(255,255,255,.85)}
@@ -1498,7 +1498,7 @@ table.champs td.none{color:var(--ink3)}
 /* 階級ガイド:箱をやめて、線で区切った2列 */
 .sp-st{display:table;margin:40px 0 0;padding-bottom:8px;font-size:22px;font-weight:900;border-bottom:2px solid var(--sp-gold)}
 .sp-wg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
-.sp-w{display:flex;flex-direction:column;padding:26px 0;border-top:1px solid var(--line)}
+.sp-w{display:block;padding:26px 0;border-top:1px solid var(--line)}
 .sp-st+.sp-wg .sp-w:nth-child(-n+2){border-top:0}
 .sp-wh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
 .sp-wh b{font-size:64px;line-height:.85;color:var(--sp-gold)}
@@ -1553,8 +1553,9 @@ a.sp-bd:hover{text-decoration:underline}
 }
 @media (max-width:640px){
   .sp-hero{min-height:max(640px,92vh)}
-  .sp-k{margin-top:90px;font-size:12.5px}
-  .sp-k span{display:block;margin:6px 0 0;padding:0;border:0}
+  .sp-k{margin-top:90px}
+  .sp-hero h1 span{font-size:.4em;margin-left:.25em}
+  .sp-n{font-size:13.5px}
   .sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sp-stats li:nth-child(odd){padding-left:0;border-left:0}
   .sp-stats li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
@@ -1563,7 +1564,7 @@ a.sp-bd:hover{text-decoration:underline}
   .sp-days li{grid-template-columns:minmax(0,1fr);gap:12px;padding:24px 0}
   .sp-dl{display:flex;align-items:baseline;gap:14px}
   .sp-wd{margin:0}
-  .sp-fin i{font-size:22px;margin-right:12px}
+  .sp-fin:not(.sp-semi) i{font-size:22px;margin-right:12px}
   .sp-wh b{font-size:54px}
   .sp-big b{font-size:72px}
   .sp .pgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory}
