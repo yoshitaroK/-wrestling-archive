@@ -221,8 +221,6 @@ def page(key, cfg, ctx, bp):
     n_entry = sum(w.get("entries") or 0 for w in ws)
     stats = [(len(days), "日間", "大会の日数")] + ([(n_entry, "人", f"出場({len(ws)}階級)")] if n_entry else []) + [(n_prev, "人", f"前回({prev_year}年)の王者"),
              (len(st_list), "人", "連覇がかかる選手")] + ([] if n_entry else [(len(wm), "人", f"{cfg['worlds']}年 世界のメダリスト")])
-    h += '<ul class="sp-stats">' + "".join(
-        f'<li><b class="num">{n}</b><small>{u}</small><span>{e(t)}</span></li>' for n, u, t in stats) + "</ul>"
     h += (f'<section class="sp-hero sp-theme" aria-labelledby="sp-h1">{bg}<div class="sp-shade"></div><div class="wrap sp-hin">'
           + bp.breadcrumb_html(crumbs)
           # 見出しのテロップ(SPECIAL FEATURE・金の大会名・「特集」の札)は運営者が気に入っている形(2026-12-13)
@@ -491,7 +489,7 @@ SPECIAL_CSS = """
 /* 階級ガイド:箱をやめて、線で区切った2列 */
 .sp-st{display:table;margin:40px 0 0;padding-bottom:8px;font-size:22px;font-weight:900;border-bottom:2px solid var(--sp-gold)}
 .sp-wg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
-.sp-w{display:flex;flex-direction:column;padding:26px 0;border-top:1px solid var(--line)}
+.sp-w{display:block;padding:26px 0;border-top:1px solid var(--line)}
 .sp-st+.sp-wg .sp-w:nth-child(-n+2){border-top:0}
 .sp-wh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
 .sp-wh b{font-size:64px;line-height:.85;color:var(--sp-gold)}
@@ -557,7 +555,7 @@ a.sp-bd:hover{text-decoration:underline}
   .sp-days li{grid-template-columns:minmax(0,1fr);gap:12px;padding:24px 0}
   .sp-dl{display:flex;align-items:baseline;gap:14px}
   .sp-wd{margin:0}
-  .sp-fin i{font-size:22px;margin-right:12px}
+  .sp-fin:not(.sp-semi) i{font-size:22px;margin-right:12px}
   .sp-wh b{font-size:54px}
   .sp-big b{font-size:72px}
   .sp .pgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory}
