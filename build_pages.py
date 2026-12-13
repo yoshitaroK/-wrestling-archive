@@ -776,20 +776,19 @@ def event_page(ev, ctx):
             (fmt_range(ev.get("start"), ev.get("end")) if ev.get("start") and not ev.get("derived") else ""),
             venue if not ev.get("derived") else "", status_label().get(status, "")), sys.modules[__name__])
     h = head(title, desc, path, og, jsonld, ctx["css"])
-    # 特設ページがある回(日本語版だけ)は、特設ページと同じ紺と金の作り:前回大会の写真を頭に敷き、欄も同じ見た目にする(2026-12-13)
+    # 特設ページがある回(日本語版だけ)は、作りはほかの回と同じまま、色だけ特設ページと同じ紺と金にする(2026-12-14 運営者の依頼)
     spt = None
     if not i18n.en():
         import special_page
         spt = special_page.event_theme(ev["id"], ctx)
     if spt:
-        h += '<div class="sp-zone sp-theme"><main id="content" class="wrap page sp evsp">'
+        h += '<div class="sp-zone sp-theme"><main id="content" class="wrap page evsp">' + breadcrumb_html(crumbs)
     else:
         h += '<main id="content" class="wrap page">' + breadcrumb_html(crumbs)
     sl = status_label()
     badge = f'<span class="badge {e(status)}">{e(sl[status])}</span>' if status in sl else ""
     # ページの頭(#314):細い英字と大会(シリーズ)へのリンク → 大きい題 → 最初の段落 → 要点の箱 → ボタン → ページ内の移動
     h += ('<header class="ev-hero">'
-          + (breadcrumb_html(crumbs) if spt else "")
           + f'<p class="ev-eyebrow"><span class="ev-en" aria-hidden="true">TOURNAMENT</span><a href="{U(spath)}">{e(series_name(s))}</a></p>')
     h += f'<h1>{e(name)} <span class="yr-h">{e(year_label(ev["year"]))}</span>{badge}</h1>'
     h += '<p class="lead">' + e(lead).replace("[[W]]", '<a href="#winners">').replace("[[/W]]", "</a>") + "</p>"
@@ -823,10 +822,6 @@ def event_page(ev, ctx):
                 (f'<a href="{U("/events/" + slugs[x["id"]] + "/")}">{e(sib_name(x))}</a>' if x["id"] in slugs
                  else e(sib_name(x))) for x in sib), "full")
     h += "</dl>"
-    # 紺と金の作りの回は、特設ページへの入口を金の大きいボタンにして、要点のすぐ下に置く
-    if spt:
-        sp = special_page.for_event(ev["id"])
-        h += f'<div class="sp-ctas"><a class="cta" href="{U(sp[0])}">{e(sp[1])}を見る</a></div>'
     # 大会の公式サイト・結果など(overrides.json の event_links)と、日本レスリング協会の大会ページ(結果が載る)
     links = [(x["url"], (LINK_LABELS_EN[x["label"]] if x["label"] in LINK_LABELS_EN else N(x["label"])) if i18n.en() else x["label"])
              for x in ev.get("links") or []]
@@ -842,7 +837,7 @@ def event_page(ev, ctx):
     if not i18n.en():
         import special_page
         sp = special_page.for_event(ev["id"])
-        if sp and not spt:
+        if sp:
             h += f'<p class="elinks"><a class="elink primary" href="{U(sp[0])}">{e(sp[1])}を見る →</a></p>'
     # これから開催される大会は「カレンダーに追加」
     import calendar_page
