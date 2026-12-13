@@ -186,6 +186,22 @@ html.overlay .top.see-through{background:transparent;border-bottom-color:transpa
 .pcards a:hover{border-color:var(--line-hi);background:var(--surface-2)}
 .pcards .pn{font-weight:700;font-size:15px}
 .pcards .pk,.pcards .pcl{font-size:12.5px;color:var(--ink3)}
+.fcards{display:grid;gap:10px}
+.fcard{padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:var(--card-r);background:var(--surface)}
+.fcard h2{margin:0;font-size:19px;line-height:1.4}
+.fcard h2 a{color:var(--ink);text-decoration:none}
+.fcard h2 a:hover{text-decoration:underline}
+.fcm{margin:2px 0 0;font-size:12.5px;color:var(--ink3)}
+.fck{margin:8px 0 0;font-size:14.5px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.fck .num{font-family:var(--num);font-size:21px;font-weight:600;color:var(--ink);line-height:1}
+.fck .sep{color:var(--line-hi)}
+.fcbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fcb{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink);font-size:13.5px;font-weight:700;text-decoration:none}
+.fcb:hover{background:var(--surface-2)}
+.fcb.primary{background:var(--pink-fill);border-color:var(--pink-fill);color:#fff}
+.fcb.primary:hover{background:var(--pink-fill);filter:brightness(1.12)}
+.fca{margin:12px 0 0;font-size:13px;color:var(--ink3)}
+.fca a{color:var(--ink2)}
 .rsgrp{margin-top:10px}
 .rsgrp h3{margin:0 0 4px;font-size:15px}
 .rsgrp h3 a{color:var(--ink)}
