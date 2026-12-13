@@ -789,7 +789,7 @@ def event_page(ev, ctx):
     badge = f'<span class="badge {e(status)}">{e(sl[status])}</span>' if status in sl else ""
     # ページの頭(#314):細い英字と大会(シリーズ)へのリンク → 大きい題 → 最初の段落 → 要点の箱 → ボタン → ページ内の移動
     h += ('<header class="ev-hero">'
-          + ((spt["img"] + '<div class="sp-shade"></div>' + breadcrumb_html(crumbs)) if spt else "")
+          + (breadcrumb_html(crumbs) if spt else "")
           + f'<p class="ev-eyebrow"><span class="ev-en" aria-hidden="true">TOURNAMENT</span><a href="{U(spath)}">{e(series_name(s))}</a></p>')
     h += f'<h1>{e(name)} <span class="yr-h">{e(year_label(ev["year"]))}</span>{badge}</h1>'
     h += '<p class="lead">' + e(lead).replace("[[W]]", '<a href="#winners">').replace("[[/W]]", "</a>") + "</p>"
@@ -892,8 +892,6 @@ def event_page(ev, ctx):
     if len(jump) > 1:
         h += (f'<nav class="ev-jump" aria-label="{L("このページの内容", "On this page")}">' + "".join(
             f'<a href="{a}">{t}{(" <b>" + n + "</b>") if n else ""}</a>' for a, t, n in jump) + "</nav>")
-    if spt and spt["credit"]:
-        h += f'<p class="sp-cr">{e(spt["credit"])}</p>'
     h += "</header>"
 
     # 掲載している優勝者と入賞者の欄(頭のすぐ下。#314)。開催前の回は前回の優勝者
