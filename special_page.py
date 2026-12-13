@@ -217,11 +217,6 @@ def page(key, cfg, ctx, bp):
           f'{(" width=" + chr(34) + str(hero_ph["fw"]) + chr(34) + " height=" + chr(34) + str(hero_ph["fh"]) + chr(34)) if hero_ph.get("fw") else ""}>'
           if hero_ph else "")
     big = (f'{e(days[0][5:].replace("-", "."))}<i>—</i>{e(days[-1][5:].replace("-", "."))}') if days else ""
-    # 見出しの文字:「天皇杯 2026 特集」→ 大会名「天皇杯」と年「2026」を分け、年は金の数字で大きく出す
-    base = title.replace(" 特集", "")
-    nm_jp, _, nm_yr = base.rpartition(" ")
-    if not (nm_yr.isdigit() and nm_jp):
-        nm_jp, nm_yr = base, ""
     # 数字の帯(頭の写真の下の段に入れる)
     n_entry = sum(w.get("entries") or 0 for w in ws)
     stats = [(len(days), "日間", "大会の日数")] + ([(n_entry, "人", f"出場({len(ws)}階級)")] if n_entry else []) + [(n_prev, "人", f"前回({prev_year}年)の王者"),
@@ -230,9 +225,9 @@ def page(key, cfg, ctx, bp):
         f'<li><b class="num">{n}</b><small>{u}</small><span>{e(t)}</span></li>' for n, u, t in stats) + "</ul>"
     h += (f'<section class="sp-hero sp-theme" aria-labelledby="sp-h1">{bg}<div class="sp-shade"></div><div class="wrap sp-hin">'
           + bp.breadcrumb_html(crumbs)
-          + f'<p class="sp-k">特集<span>{e(N(ev.get("name") or ""))}</span></p>'
-          f'<h1 id="sp-h1"><span class="jp">{e(nm_jp)}</span>'
-          + (f'<span class="yr num">{e(nm_yr)}</span>' if nm_yr else "") + '<span class="sp-vh"> 特集</span></h1>'
+          # 見出しのテロップ(SPECIAL FEATURE・金の大会名・「特集」の札)は運営者が気に入っている形(2026-12-13)
+          + f'<p class="sp-k">SPECIAL FEATURE</p><h1 id="sp-h1">{e(title.replace(" 特集", ""))}<span>特集</span></h1>'
+          f'<p class="sp-n">{e(N(ev.get("name") or ""))}</p>'
           f'<p class="sp-date"><span class="num">{big}</span></p>'
           f'<p class="sp-where">{e(when)}{(" ・ " + e(venue)) if venue else ""}</p>'
           f'<p class="sp-cd" data-start="{e(ev.get("start") or "")}" data-end="{e(ev.get("end") or "")}" hidden></p>'
@@ -426,7 +421,6 @@ SPECIAL_CSS = """
   color-scheme:dark}
 .sp-zone{background:var(--sp-bg);color:var(--ink);overflow-x:clip}
 .sp-zone a{color:var(--sp-gold-hi)}
-.sp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* 頭:前回大会の写真を画面いっぱいに敷き、大会名と年を大きく */
 .sp-hero{position:relative;overflow:hidden;background:var(--sp-bg2);color:#fff;min-height:min(88vh,860px);display:flex;align-items:flex-end}
@@ -434,11 +428,12 @@ SPECIAL_CSS = """
 .sp-shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--sp-bg) 0%,rgba(11,16,48,.88) 30%,rgba(11,16,48,.3) 66%,rgba(7,10,32,.55) 100%),linear-gradient(90deg,rgba(7,10,32,.7) 0%,rgba(7,10,32,0) 62%)}
 .sp-hin{position:relative;width:100%;padding-top:12px;padding-bottom:0}
 .sp-hero .crumbs,.sp-hero .crumbs a{color:rgba(255,255,255,.75)}
-.sp-k{margin:min(20vh,170px) 0 14px;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--sp-gold)}
-.sp-k span{margin-left:14px;padding-left:14px;border-left:1px solid rgba(217,180,91,.6);color:rgba(255,255,255,.85);font-weight:500;letter-spacing:.04em}
-.sp-hero h1{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .16em;line-height:.9;font-weight:900;color:#fff}
-.sp-hero h1 .jp{font-size:clamp(60px,11.5vw,160px);letter-spacing:-.02em}
-.sp-hero h1 .yr{font-family:var(--num);font-weight:600;font-size:clamp(80px,15vw,210px);line-height:.78;color:var(--sp-gold)}
+.sp-k{margin:min(20vh,170px) 0 8px;font-family:var(--num);font-weight:600;font-size:clamp(15px,1.6vw,20px);letter-spacing:.32em;color:var(--sp-gold)}
+.sp-hero h1{margin:0;font-size:clamp(46px,8vw,104px);line-height:1.05;font-weight:900;letter-spacing:.02em;text-shadow:none;
+  background:linear-gradient(180deg,#fff 0%,var(--sp-gold-hi) 55%,var(--sp-gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-hero h1 span{display:inline-block;margin-left:.3em;padding:.06em .5em;font-size:.34em;line-height:1.3;vertical-align:middle;letter-spacing:.1em;
+  border-radius:4px;background:var(--sp-gold);color:var(--sp-bg2);-webkit-text-fill-color:var(--sp-bg2)}
+.sp-n{margin:12px 0 0;font-size:15px;font-weight:700;color:rgba(255,255,255,.88)}
 .sp-date{margin:22px 0 0;font-family:var(--num);font-size:clamp(40px,5.4vw,66px);line-height:1;letter-spacing:.02em}
 .sp-date i{font-style:normal;color:var(--sp-gold);margin:0 .14em}
 .sp-where{margin:8px 0 0;font-size:15px;color:rgba(255,255,255,.85)}
@@ -551,8 +546,9 @@ a.sp-bd:hover{text-decoration:underline}
 }
 @media (max-width:640px){
   .sp-hero{min-height:max(640px,92vh)}
-  .sp-k{margin-top:90px;font-size:12.5px}
-  .sp-k span{display:block;margin:6px 0 0;padding:0;border:0}
+  .sp-k{margin-top:90px}
+  .sp-hero h1 span{font-size:.4em;margin-left:.25em}
+  .sp-n{font-size:13.5px}
   .sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sp-stats li:nth-child(odd){padding-left:0;border-left:0}
   .sp-stats li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
