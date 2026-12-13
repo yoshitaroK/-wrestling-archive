@@ -1573,14 +1573,13 @@ a.sp-bd:hover{text-decoration:underline}
 /* 特設ページがある開催回のページ(天皇杯 2026 など)を、特設ページと同じ紺と金の作りに(build_pages の event_page。2026-12-13) */
 .evsp{--grad-a:var(--sp-gold-hi);--grad-b:var(--sp-gold)}
 .page.evsp{padding-top:0}
-.evsp .ev-hero{position:relative;margin:0;padding:12px 0 0;min-height:min(78vh,760px);display:flex;flex-direction:column;justify-content:flex-end;background:none;border:0;border-radius:0;overflow:visible;color:#fff}
+.evsp .ev-hero{position:relative;margin:0;padding:12px 0 0;display:flex;flex-direction:column;background:none;border:0;border-radius:0;overflow:visible;color:#fff}
 .evsp .ev-hero::before{content:none}
 .evsp .ev-hero .sp-bg,.evsp .ev-hero .sp-shade{position:absolute;top:0;bottom:0;left:50%;width:100vw;height:100%;transform:translateX(-50%)}
 .evsp .ev-hero .sp-bg{object-fit:cover;object-position:center 30%}
 .evsp .ev-hero>*:not(.sp-bg):not(.sp-shade){position:relative}
-.evsp .ev-hero .crumbs-row{margin-bottom:auto}
 .evsp .ev-hero .crumbs,.evsp .ev-hero .crumbs a{color:rgba(255,255,255,.75)}
-.evsp .ev-eyebrow{margin:min(16vh,140px) 0 10px;gap:4px 16px}
+.evsp .ev-eyebrow{margin:36px 0 10px;gap:4px 16px}
 .evsp .ev-eyebrow .ev-en{font-size:clamp(15px,1.6vw,20px);letter-spacing:.32em;color:var(--sp-gold)}
 .evsp .ev-eyebrow a{color:#fff}
 .evsp .ev-eyebrow a::after{color:var(--sp-gold)}
@@ -1614,8 +1613,7 @@ a.sp-bd:hover{text-decoration:underline}
 .evsp .more-box{margin-top:32px;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
 .evsp .tosearch-line{padding-bottom:48px}
 @media (max-width:640px){
-  .evsp .ev-hero{min-height:max(620px,90vh)}
-  .evsp .ev-eyebrow{margin-top:80px}
+  .evsp .ev-eyebrow{margin-top:24px}
   .evsp .ev-hero h1 .badge{font-size:11.5px}
   .evsp .ev-key{gap:0 24px}
   .evsp .ev-k,.evsp .ev-k.w{flex-basis:100%}
