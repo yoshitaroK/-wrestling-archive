@@ -133,7 +133,13 @@ def write(root, data, ctx, faq, news_articles, report):
     news = [] if en else [{"u": f"/news/{a['slug']}/", "t": a.get("title", ""), "l": a.get("lead", ""), "d": a.get("date", ""),
                            "c": a.get("category", ""), "g": a.get("tags", [])} for a in news_articles]
     faq_rows = [{"q": q, "a": a} for q, a, _ in faq]  # 検索では /faq/ へリンクする
-    doc = {"news": news, "res": res, "faq": faq_rows, "syn": synonyms(root)}
+    # 開催回ごとに、開催回ページに「入賞者」の欄(w)・写真(p)があるか。トップの検索で、検索した大会・年の案内(大会結果・写真のボタン)に使う
+    slugs, pbp, ev_flags = ctx.get("slugs") or {}, ctx.get("photos_by_page") or {}, {}
+    for eid, slug in slugs.items():
+        f = ("w" if ctx.get("winners", {}).get(eid) else "") + ("p" if pbp.get(f"/events/{slug}/") else "")
+        if f:
+            ev_flags[eid] = f
+    doc = {"news": news, "res": res, "faq": faq_rows, "syn": synonyms(root), "ev": ev_flags}
     os.makedirs(os.path.join(root, "assets"), exist_ok=True)
     name = "search-en.json" if en else "search.json"
     with open(os.path.join(root, "assets", name), "w", encoding="utf-8") as f:

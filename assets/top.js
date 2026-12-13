@@ -630,7 +630,7 @@ function videoHits(){
   V.forEach(function(v){
     if(seen[v.id]) return;
     var ev = v.e && E[v.e], se = S[v.s || (ev && ev.series)];
-    var ok = toks.every(function(t){ return hasTok(v.key, t) || (/^(19|20)\d{2}$/.test(t) && ev && String(ev.year)===t); });
+    var ok = toks.every(function(t){ return tokIn(v.key, t, se) || (/^(19|20)\d{2}$/.test(t) && ev && String(ev.year)===t); });
     if(!ok || !vidOk(v)) return;
     if(st.c && !(se && se.groups.indexOf(st.c)>=0)) return;
     if(st.sc && !(se && se.scope===st.sc)) return;
@@ -726,18 +726,27 @@ function loadSearch(){
         o.key = skey([ev.name, N(ev.name), se.name, N(se.name)].concat(se.aliases||[], [ev.year, r[1], r[8]||'', r[2], r[3], r[3]==='1位'?'優勝':'', r[4], r[10]||'', r[5], r[6]]).join(' '));
         return o;
       }),
-      faq: (d.faq||[]).map(function(f){ f.key = skey(f.q+' '+f.a); return f; })
+      faq: (d.faq||[]).map(function(f){ f.key = skey(f.q+' '+f.a); return f; }),
+      ev: d.ev || {}
     };
     if(st.q && READY) render();
-  }).catch(function(){ SX = {news:[], res:[], faq:[]}; });
+  }).catch(function(){ SX = {news:[], res:[], faq:[], ev:{}}; });
 }
 // 検索語 t(skey 済み)が key に入っているか。言い換えがある言葉は、どれか1つが入っていればよい
 function hasTok(key, t){ var vs = SYN[t] || [t]; for(var i=0;i<vs.length;i++){ if(key.indexOf(vs[i])>=0) return true; } return false; }
+// 動画・結果の行で使う hasTok。言い換え(検索語そのものではない言葉)で当たったときは、その動画・結果の大会(se)が
+// 言い換えの組の大会のときだけ数える。「天皇杯」の言い換え「全日本選手権大会」が「U17,U20全日本選手権大会」(JOC杯)に当たって、
+// 別の大会の動画が混ざらないように
+function tokIn(key, t, se){
+  if(key.indexOf(t)>=0) return true;
+  var vs = SYN[t]; if(!vs || !hasTok(key, t)) return false;
+  return !!(se && se.keys && se.keys.some(function(k){ return vs.indexOf(k)>=0; }));
+}
 function sxHits(kind){
   if(!st.q) return [];
   if(!SX){ loadSearch(); return []; }
   var toks = st.q.split(/\s+/).map(skey).filter(Boolean); if(!toks.length) return [];
-  return SX[kind].filter(function(x){ return toks.every(function(t){ return hasTok(x.key, t); }); });
+  return SX[kind].filter(function(x){ return toks.every(function(t){ return kind==='res' ? tokIn(x.key, t, x.se) : hasTok(x.key, t); }); });
 }
 function resultsSection(rs){
   if(!rs.length) return '';
@@ -799,6 +808,7 @@ function render(){
   document.documentElement.classList.toggle('nohero', !!(anyFilter || st.s));
   document.getElementById('status').hidden = !(anyFilter || st.s || legacyNote);
   if(!anyFilter && !st.s){ document.getElementById('main').innerHTML = renderShelves(); afterRender(); return; }
+  if(st.q && !st.s) h += focusSection(list);
   h += playerSection(ph);
   h += resultsSection(rh);
   h += newsSection(nh);
@@ -830,6 +840,36 @@ function render(){
   if(!st.q && !st.s) h += looseSection();
   document.getElementById('main').innerHTML = h;
   afterRender();
+}
+// 検索語に年が入っていて(「天皇杯 2025」)、大会が3件以下に絞れたときは、その年の開催回を一番上に案内する。
+// 大会全体の本数(過去の回も含む)と、その回の本数・動画の種類が混ざって見えないように、その回の内訳を先に出す
+function focusSection(list){
+  var y = effYear(); if(!y || !list.length || list.length>3) return '';
+  var evs = [];
+  list.forEach(function(it){ it.s.events.forEach(function(e){
+    if(String(e.year)===y && e.status!=='cancelled' && (e.n>0 || PAGES[e.id] || (e.links && e.links.length))) evs.push(e);
+  }); });
+  if(!evs.length || evs.length>3) return '';
+  var fl = (SX && SX.ev) || {};
+  return '<section class="section psec fcards" aria-label="'+L(y+'年の開催回','Editions in '+y)+'">'+evs.map(function(e){
+    var se = S[e.series], vs = (byEvent[e.id]||[]).filter(vidOk), c = kindCounts(vs), pg = eventPage(e.id);
+    var nm = L(e.year+'年 '+(se?se.name:e.name), N(se?se.name:e.name)+' '+e.year);
+    var parts = [L('試合映像 ','Match streams ')+'<b class="num">'+(c.match||0)+'</b>'+L('本',''), L('インタビュー ','Interviews ')+'<b class="num">'+(c.interview||0)+'</b>'+L('本','')];
+    if(c.announcement) parts.push(L('告知・抽選会 ','Announcements ')+'<b class="num">'+c.announcement+'</b>'+L('本',''));
+    if(c.other) parts.push(L('その他 ','Other ')+'<b class="num">'+c.other+'</b>'+L('本',''));
+    var btn = [];
+    if(pg && fl[e.id] && fl[e.id].indexOf('w')>=0) btn.push('<a class="fcb" href="'+esc(pg)+'#winners">'+L('大会結果','Results')+'</a>');
+    else if(e.links && e.links.length) btn.push('<a class="fcb" href="'+esc(e.links[0].url)+'" target="_blank" rel="noopener">'+(LANG==='ja' ? esc(e.links[0].label) : L('','Results'))+' ↗</a>');
+    if(pg && fl[e.id] && fl[e.id].indexOf('p')>=0) btn.push('<a class="fcb" href="'+esc(pg)+'#photos">'+L('写真','Photos')+'</a>');
+    if(vs.length) btn.push('<a class="fcb primary" href="'+esc(pg ? pg+'#videos' : linkTo(e.series, e.id))+'">'+L('動画を見る','Watch videos')+'</a>');
+    var sp = se && seriesPage(se.id), others = se ? se.n - (e.n||0) : 0;
+    return '<div class="fcard"><h2>'+(pg ? '<a href="'+esc(pg)+'">'+esc(nm)+'</a>' : esc(nm))+(e.status==='scheduled' ? ' <span class="badge">'+L('開催予定','Upcoming')+'</span>' : '')+'</h2>'+
+      '<p class="fcm">'+esc(fmtRange(e.start, e.end))+(e.venue ? ' ・ '+esc(N(e.venue)) : '')+'</p>'+
+      '<p class="fck">'+(vs.length ? parts.join('<span class="sep" aria-hidden="true">|</span>') : L('この回の動画はまだありません','No videos for this edition yet'))+'</p>'+
+      (btn.length ? '<div class="fcbs">'+btn.join('')+'</div>' : '')+
+      (se && others>0 ? '<p class="fca">'+(sp ? '<a href="'+esc(sp)+'">' : '')+L('過去の大会を含めると '+se.n+'本', se.n+' videos across all editions')+(sp ? ' ›</a>' : '')+'</p>' : '')+
+      '</div>';
+  }).join('')+'</section>';
 }
 function currentConditions(){
   var c = [];
