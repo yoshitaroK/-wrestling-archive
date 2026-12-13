@@ -40,6 +40,31 @@ def for_event(event_id):
     return None
 
 
+def hero_photo(cfg, ev, ctx):
+    """頭に敷く前回大会の写真(写真ページに載せているもの)と前回の年。写真が無ければ (None, 年)"""
+    prev = C.previous_winners(ev, ctx)
+    prev_year = prev[0] if prev else ev["year"] - 1
+    prev_ev = next((x for x in ctx["events_by_series"].get(ev["series"], []) if x.get("year") == prev_year), None)
+    prev_path = f"/events/{ctx['slugs'][prev_ev['id']]}/" if prev_ev and prev_ev["id"] in ctx["slugs"] else ""
+    photos = ctx.get("photos_by_page", {}).get(prev_path) or []
+    return next((p for p in photos if p["file"] == cfg.get("hero")), photos[0] if photos else None), prev_year
+
+
+def event_theme(event_id, ctx):
+    """特設ページがある開催回のページを、特設ページと同じ紺と金の作りにするための情報(写真の img と出典)。無ければ None"""
+    import photo_gallery
+    cfg = next((c for c in SPECIALS.values() if c["event"] == event_id), None)
+    ev = ctx["events_by_id"].get(event_id) if cfg else None
+    if not ev:
+        return None
+    ph, year = hero_photo(cfg, ev, ctx)
+    import html
+    img = (f'<img class="sp-bg" src="{html.escape(ph["full"])}" alt="" decoding="async" fetchpriority="high"'
+           + (f' width="{ph["fw"]}" height="{ph["fh"]}"' if ph.get("fw") else "") + ">") if ph else ""
+    credit = f'写真:{year}年の大会 {photo_gallery.credit_text(ph["credit"])}' if ph else ""
+    return {"img": img, "credit": credit}
+
+
 def load_data(ctx, key):
     """special_data/<名前>.json(出場人数・シード・日程。_work/special/ のスクリプトで協会の PDF から作る)。無ければ None"""
     import json
@@ -168,7 +193,7 @@ def page(key, cfg, ctx, bp):
     prev_ev = next((x for x in ctx["events_by_series"].get(ev["series"], []) if x.get("year") == prev_year), None)
     prev_path = f"/events/{ctx['slugs'][prev_ev['id']]}/" if prev_ev and prev_ev["id"] in ctx["slugs"] else ""
     photos = ctx.get("photos_by_page", {}).get(prev_path) or []
-    hero_ph = next((p for p in photos if p["file"] == cfg.get("hero")), photos[0] if photos else None)
+    hero_ph, _ = hero_photo(cfg, ev, ctx)
     data = load_data(ctx, key)
     ws = data["weights"] if data else []
     finals, semis = defaultdict(list), defaultdict(list)
@@ -560,5 +585,57 @@ a.sp-bd:hover{text-decoration:underline}
   .sp-big b{font-size:72px}
   .sp .pgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory}
   .sp .pgrid li{scroll-snap-align:start}
+}
+/* 特設ページがある開催回のページ(天皇杯 2026 など)を、特設ページと同じ紺と金の作りに(build_pages の event_page。2026-12-13) */
+.evsp{--grad-a:var(--sp-gold-hi);--grad-b:var(--sp-gold)}
+.page.evsp{padding-top:0}
+.evsp .ev-hero{position:relative;margin:0;padding:12px 0 0;min-height:min(78vh,760px);display:flex;flex-direction:column;justify-content:flex-end;background:none;border:0;border-radius:0;overflow:visible;color:#fff}
+.evsp .ev-hero::before{content:none}
+.evsp .ev-hero .sp-bg,.evsp .ev-hero .sp-shade{position:absolute;top:0;bottom:0;left:50%;width:100vw;height:100%;transform:translateX(-50%)}
+.evsp .ev-hero .sp-bg{object-fit:cover;object-position:center 30%}
+.evsp .ev-hero>*:not(.sp-bg):not(.sp-shade){position:relative}
+.evsp .ev-hero .crumbs-row{margin-bottom:auto}
+.evsp .ev-hero .crumbs,.evsp .ev-hero .crumbs a{color:rgba(255,255,255,.75)}
+.evsp .ev-eyebrow{margin:min(16vh,140px) 0 10px;gap:4px 16px}
+.evsp .ev-eyebrow .ev-en{font-size:clamp(15px,1.6vw,20px);letter-spacing:.32em;color:var(--sp-gold)}
+.evsp .ev-eyebrow a{color:#fff}
+.evsp .ev-eyebrow a::after{color:var(--sp-gold)}
+.evsp .ev-hero h1{margin:0 0 18px;max-width:22em;font-size:clamp(30px,4.6vw,58px);font-weight:900;line-height:1.18;letter-spacing:.01em;color:#fff}
+.evsp .ev-hero h1 .yr-h{display:inline-block;font-size:1.12em;background:linear-gradient(180deg,#fff 0%,var(--sp-gold-hi) 55%,var(--sp-gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.evsp .ev-hero h1 .badge{display:inline-block;margin-left:.5em;padding:.2em .7em;font-size:13px;font-weight:900;line-height:1.3;letter-spacing:.12em;vertical-align:.5em;border-radius:4px;background:var(--sp-gold);color:var(--sp-bg2);border:0}
+.evsp .ev-hero .lead{max-width:42em;font-size:15.5px;line-height:1.85;color:rgba(255,255,255,.86)}
+.evsp .ev-hero .lead a{color:var(--sp-gold-hi)}
+.evsp .ev-key{display:flex;flex-wrap:wrap;gap:0 40px;margin:32px 0 0;background:none;border:0;border-top:2px solid var(--sp-gold);border-radius:0;overflow:visible}
+.evsp .ev-k{flex:1 1 200px;padding:16px 0 18px;background:none;border-bottom:1px solid rgba(255,255,255,.12)}
+.evsp .ev-k.w{flex-basis:320px}
+.evsp .ev-k dt{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--sp-gold)}
+.evsp .ev-k dd{margin-top:6px;font-size:19px;font-weight:900;color:#fff}
+.evsp .ev-k dd .calm{margin-left:6px;color:var(--sp-gold-hi);text-decoration:underline;text-underline-offset:3px}
+.evsp .ev-hero .sp-ctas{margin-top:30px}
+.evsp .elinks{gap:10px 28px;margin:18px 0 0}
+.evsp .elink,.evsp .elink.primary{padding:10px 0 2px;border:0;border-bottom:1px solid rgba(255,255,255,.45);border-radius:0;background:none;color:#fff;font-size:14.5px}
+.evsp .elink:hover,.evsp .elink:focus-visible{border-color:var(--sp-gold);color:var(--sp-gold-hi);filter:none}
+.evsp .ev-jump{gap:0 28px;margin:36px 0 0;padding:0;border-bottom:1px solid rgba(255,255,255,.16);scrollbar-width:none}
+.evsp .ev-jump a{min-height:54px;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:rgba(255,255,255,.8);font-size:14px;font-weight:700}
+.evsp .ev-jump a b{color:var(--sp-gold)}
+.evsp .ev-jump a:hover,.evsp .ev-jump a:focus-visible{border-color:var(--sp-gold);color:#fff}
+.evsp .ev-hero .sp-cr{padding:14px 0 18px}
+.evsp .ev-champs{margin-top:0}
+.evsp .rail{margin:0;padding:40px 0;border-top:1px solid var(--line)}
+.evsp .yr .y{color:var(--ink2)}
+.evsp .related{margin:0;padding:56px 0;background:var(--sp-bg2);box-shadow:0 0 0 100vmax var(--sp-bg2);clip-path:inset(0 -100vmax)}
+.evsp .related h2{margin:0 0 22px;font-size:clamp(28px,3.6vw,44px);font-weight:900}
+.evsp .related h3{color:var(--sp-gold);letter-spacing:.06em}
+.evsp .related li{border-color:var(--line)}
+.evsp .more-box{margin-top:32px;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.evsp .tosearch-line{padding-bottom:48px}
+@media (max-width:640px){
+  .evsp .ev-hero{min-height:max(620px,90vh)}
+  .evsp .ev-eyebrow{margin-top:80px}
+  .evsp .ev-hero h1 .badge{font-size:11.5px}
+  .evsp .ev-key{gap:0 24px}
+  .evsp .ev-k,.evsp .ev-k.w{flex-basis:100%}
+  .evsp .ev-k:not(.w){flex-basis:calc(50% - 12px)}
+  .evsp .ev-hero .sp-ctas .cta{width:100%;justify-content:center;padding:0 36px 0 24px}
 }
 """
