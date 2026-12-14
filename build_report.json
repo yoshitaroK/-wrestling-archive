@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-14T01:27:07+09:00",
+ "built_at": "2026-12-14T16:12:16+09:00",
  "as_of": "2026-12-14",
  "video_count": 3392,
  "raw_count": 3392,
@@ -98,7 +98,7 @@
   "video_links": 1107,
   "event_results": 719,
   "event_results_linked": 340,
-  "uww_video_links": 1966,
+  "uww_video_links": 1969,
   "og_cards": {
    "events-ja": {
     "made": 0,
@@ -240,7 +240,7 @@
  "news": {
   "errors": [],
   "warnings": [],
-  "articles": 49
+  "articles": 50
  },
  "books": {
   "errors": [],
@@ -249,7 +249,7 @@
  },
  "search": {
   "ja": {
-   "news": 49,
+   "news": 50,
    "results": 260,
    "results_excluded": 459,
    "results_linked": 233,
