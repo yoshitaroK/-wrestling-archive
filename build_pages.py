@@ -2217,9 +2217,29 @@ For questions about how information is handled, or for removal and correction re
 """
 
 
+def watchable_counts(data):
+    """いま見られる動画の本数(今は llms.txt・llms-full.txt が使う)。配信前の枠(vs=upcoming)は別に数える。
+    data.json の n(開催回・大会の本数)には配信前の枠も入っているので、本数を数えるところはここに寄せる
+    (HTML のページの本数も、あとで別の issue で同じ関数に寄せる予定)。
+    見られなくなった動画(unavailable)はどちらにも入れない(ページの「配信予定」「現在YouTubeで見られません」の札と同じ区別)。
+    返すのは {"all": 見られる本数, "ev": 開催回ID→本数, "ev_up": 開催回ID→配信予定の本数, "s": 大会ID→本数, "s_up": 大会ID→配信予定の本数}"""
+    vids = data.get("videos", [])
+    ok = [v for v in vids if v.get("vs") not in ("upcoming", "unavailable")]
+    up = [v for v in vids if v.get("vs") == "upcoming"]
+    return {"all": len(ok),
+            "ev": Counter(v["e"] for v in ok if v.get("e")), "ev_up": Counter(v["e"] for v in up if v.get("e")),
+            "s": Counter(v["s"] for v in ok if v.get("s")), "s_up": Counter(v["s"] for v in up if v.get("s"))}
+
+
+def llms_n(n, n_up):
+    """「動画6本」「動画0本・配信予定4本」の形"""
+    return f"動画{n}本" + (f"・配信予定{n_up}本" if n_up else "")
+
+
 def llms_txt(data, series_list, ctx):
     """AI(ChatGPT・Claude・Perplexityなど)向けに、サイトの概要と主なページを平文でまとめる"""
-    n_videos = len(data.get("videos", []))
+    cnt = watchable_counts(data)
+    n_videos = cnt["all"]
     lines = [
         f"# {SITE_NAME}(Japan Wrestling Channel アーカイブ)",
         "",
@@ -2252,10 +2272,11 @@ def llms_txt(data, series_list, ctx):
         "## 大会(大会ごとのページ。各ページから開催回ごとのページへ移れます)",
     ]
     for x in series_list:
-        evs = [v for v in ctx["events_by_series"].get(x["id"], []) if v.get("n")]
+        # 年の幅は、見られる動画がある開催回から(配信前の枠しか無い回は入れない)
+        evs = [v for v in ctx["events_by_series"].get(x["id"], []) if cnt["ev"][v["id"]]]
         yrs = [v["year"] for v in evs]
         span = (f"{min(yrs)}年" if min(yrs) == max(yrs) else f"{min(yrs)}〜{max(yrs)}年") if yrs else ""
-        lines.append(f"- [{x['name']}]({SITE}/events/{x['id']}/): {span} 動画{x.get('n', 0)}本")
+        lines.append(f"- [{x['name']}]({SITE}/events/{x['id']}/): " + (f"{span} " if span else "") + llms_n(cnt["s"][x["id"]], cnt["s_up"][x["id"]]))
     return "\n".join(lines) + "\n"
 
 
@@ -2316,7 +2337,9 @@ def llms_uww_medals(ev, ctx):
 
 def llms_full_txt(data, series_list, ctx):
     """llms.txt の詳しい版。大会ごとに、開催回の開催日・会場・動画の本数・ページのURLを並べる"""
-    lines = [llms_txt(data, series_list, ctx).rstrip("\n"), "", "## 開催回の一覧(新しい順)", ""]
+    lines = [llms_txt(data, series_list, ctx).rstrip("\n"), "", "## 開催回の一覧(新しい順)",
+             "日付は公式の開催日です。公式の開催日を確認中の回は「動画の配信日」と書いています。動画の本数は、いま見られる動画の数です(配信前の枠は「配信予定」として別に数えます)。", ""]
+    cnt = watchable_counts(data)
     winners = llms_winners(data, ctx)
     for x in series_list:
         lines.append(f"### {x['name']}")
@@ -2325,9 +2348,12 @@ def llms_full_txt(data, series_list, ctx):
             if v["id"] not in ctx["slugs"]:
                 continue
             when = "中止" if v.get("status") == "cancelled" else (fmt_range(v.get("start"), v.get("end")) if v.get("start") else "日付未確認")
+            if v.get("derived") and v.get("start") and v.get("status") != "cancelled":
+                # 日付が推定(動画の配信日から作った日付)の回は、開催回のページと同じく「配信日」と書く
+                when = f"動画の配信日 {when}(公式の開催日は確認中)"
             if v.get("status") == "scheduled":
                 when += "(予定)"
-            parts = [when] + ([v["venue"]] if v.get("venue") and not v.get("derived") else []) + [f"動画{v.get('n', 0)}本"]
+            parts = [when] + ([v["venue"]] if v.get("venue") and not v.get("derived") else []) + [llms_n(cnt["ev"][v["id"]], cnt["ev_up"][v["id"]])]
             if f"/events/{ctx['slugs'][v['id']]}/" in ctx.get("photo_paths", ()):
                 parts.append("写真あり")
             lines.append(f"- [{v.get('official_name') or v['name']}]({SITE}/events/{ctx['slugs'][v['id']]}/): " + "・".join(parts))
