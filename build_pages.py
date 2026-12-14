@@ -2335,6 +2335,20 @@ def llms_uww_medals(ev, ctx):
             + " / ".join(f"{label[k]}{len(medals[k])} " + "、".join(medals[k]) for k in ("1位", "2位", "3位") if medals[k]))
 
 
+def llms_uww_videos(ev, series_id, ctx):
+    """llms-full.txt のオリンピック・世界選手権の回に足す「国際大会の動画(UWW)」の1行。無ければ空文字。
+    本数とリンク先は uww_page.year_link と同じ(ページに載せている動画だけ・シニア・同じ年・大会名が完全一致)。
+    選手名と動画の題名は書かない"""
+    import uww_page
+    ev_ja = {"x-olympics": "オリンピック", "x-world-championships": "世界選手権"}[series_id]
+    got = uww_page.year_link(ctx.get("root") or ".", ctx, str(ev["year"]), ev=ev_ja)
+    if not got:
+        return ""
+    href, n = got
+    return (f"  - 国際大会の動画(世界レスリング連合 UWW の公式 YouTube。日本人選手が出ている動画): "
+            f"[{ev['year']}年 国際大会の動画(シニア)]({SITE}{href}) {ev_ja} {n}本")
+
+
 def llms_full_txt(data, series_list, ctx):
     """llms.txt の詳しい版。大会ごとに、開催回の開催日・会場・動画の本数・ページのURLを並べる"""
     lines = [llms_txt(data, series_list, ctx).rstrip("\n"), "", "## 開催回の一覧(新しい順)",
@@ -2367,6 +2381,9 @@ def llms_full_txt(data, series_list, ctx):
                 medal_line = llms_uww_medals(v, ctx)
                 if medal_line:
                     lines.append(medal_line)
+                uww_line = llms_uww_videos(v, x["id"], ctx)
+                if uww_line:
+                    lines.append(uww_line)
             for a in ctx.get("news_by_event", {}).get(v["id"], []):
                 lines.append(f"  - ニュース: [{a['title']}]({SITE}/news/{a['slug']}/)")
         lines.append("")

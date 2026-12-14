@@ -195,12 +195,13 @@ def year_href(cat, y, kept):
     return U(f"/uww/{cat}/") + f"#y{y}" if y in kept else U(f"/uww/{cat}/{y}/")
 
 
-def year_link(root, ctx, y, cat="senior"):
+def year_link(root, ctx, y, cat="senior", ev=None):
     """ほかのページ(海外ニュースの記事など)から「その年の国際大会の動画」へのリンク先と本数。
     /uww/senior/ の新しい年はまとめページの中(#y2026)、古い年は年ページ(/uww/senior/2024/)。
-    year_href と同じ作り方なので、年ページに分かれたら自動で付け替わる。その年の動画が無ければ None"""
+    year_href と同じ作り方なので、年ページに分かれたら自動で付け替わる。その年の動画が無ければ None。
+    ev(「世界選手権」など。EVENTS の日本語名と完全一致)を渡すと、本数はその大会の動画だけを数える(リンク先は同じ年のページ)"""
     data = load(root, ctx)
-    vids = [v for v in data.get(cat, []) if v["y"] == y]
+    vids = [v for v in data.get(cat, []) if v["y"] == y and (ev is None or v["ev"] == ev)]
     if not vids:
         return None
     if cat not in SPLIT_CATS:
