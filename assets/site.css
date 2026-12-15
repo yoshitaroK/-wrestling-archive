@@ -1029,7 +1029,7 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
 .px-tb{display:flex;flex-direction:column;min-width:0}
 .px-tn{font-size:14.5px;font-weight:700;line-height:1.45}
 .px-tw{font-size:12px;color:var(--ink3)}
-/* 選手一覧:オリンピック・世界選手権に出た選手、所属のチップ */
+/* 選手一覧:オリンピック・世界選手権の代表選手、所属のチップ */
 .psearch input{padding:15px 18px;border-color:var(--line-hi);border-radius:12px}
 .px-feat{margin:22px 0 0}
 .px-feat h2,.px-clubs h2{margin:0 0 4px}
