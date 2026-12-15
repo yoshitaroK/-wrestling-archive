@@ -1,7 +1,7 @@
 {
  "about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。高校・中学に所属する選手の名前は入れていない",
  "source": "https://www.japan-wrestling.jp/competition/2026/7553",
- "checked_on": "2026-12-13",
+ "checked_on": "2026-12-15",
  "weights": [
   {
    "style": "フリースタイル",
@@ -210,7 +210,7 @@
    "entrants": [
     {
      "name": "清岡 幸大郎",
-     "club": "株式会社カクシングループ"
+     "club": "カクシングループ"
     },
     {
      "name": "田南部 魁星",
@@ -293,7 +293,7 @@
     {
      "seed": 1,
      "name": "清岡 幸大郎",
-     "club": "株式会社カクシングループ"
+     "club": "カクシングループ"
     },
     {
      "seed": 2,
@@ -1728,6 +1728,8 @@
    ],
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_130_bracket.pdf",
    "mat": "A",
+   "semi": "2026-12-24",
+   "final": "2026-12-25",
    "seeds": [
     {
      "seed": 1,
@@ -1988,7 +1990,8 @@
    "weight": "57kg",
    "entries": 15,
    "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition32.pdf",
-   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_57_bracket.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_57_bracket-1.pdf",
+   "mat": "C",
    "semi": "2026-12-26",
    "final": "2026-12-27",
    "seeds": [
@@ -2159,7 +2162,7 @@
    "entrants": [
     {
      "name": "尾﨑 野乃香",
-     "club": "慶應義塾大学"
+     "club": "DM三井製糖株式会社"
     },
     {
      "name": "尾西 桜",
@@ -2188,11 +2191,13 @@
    ],
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_62_bracket.pdf",
    "mat": "B",
+   "semi": "2026-12-26",
+   "final": "2026-12-27",
    "seeds": [
     {
      "seed": 1,
      "name": "尾﨑 野乃香",
-     "club": "慶應義塾大学"
+     "club": "DM三井製糖株式会社"
     },
     {
      "seed": 2,
@@ -2211,7 +2216,8 @@
    "weight": "65kg",
    "entries": 13,
    "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition35.pdf",
-   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_65_bracket.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_65_bracket-1.pdf",
+   "mat": "B",
    "semi": "2026-12-24",
    "final": "2026-12-25",
    "seeds": [
@@ -2302,6 +2308,8 @@
    ],
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_68_bracket.pdf",
    "mat": "C",
+   "semi": "2026-12-25",
+   "final": "2026-12-26",
    "seeds": [
     {
      "seed": 1,
@@ -2376,7 +2384,8 @@
    "weight": "76kg",
    "entries": 10,
    "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition38.pdf",
-   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_76_bracket.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_76_bracket-1.pdf",
+   "mat": "B",
    "semi": "2026-12-25",
    "final": "2026-12-26",
    "seeds": [

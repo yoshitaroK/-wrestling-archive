@@ -20,6 +20,10 @@ TITLE_STYLE = {"フリースタイル": "フリースタイル", "グレコロ�
 SCHOOL = re.compile(r"(高等学校|高校|中学|中等教育|高専)")
 SEED = "①②③④⑤⑥⑦⑧"
 DAYS = {"24", "25", "26", "27"}
+# 組み合わせ表から日付が読めない階級は、大会要項(261224_competition09.pdf「4. 競技日程」)の A・B・C 日程で入れる
+SCHEDULE = {("グレコローマン", "130"): ("24", "25"), ("女子", "62"): ("26", "27"), ("女子", "68"): ("25", "26")}
+# 所属の直し(運営者の確認による)
+FIX_CLUB = {"清岡 幸大郎": "カクシングループ", "尾﨑 野乃香": "DM三井製糖株式会社"}
 
 
 def text(path):
@@ -40,12 +44,13 @@ def main(d):
         key = (TITLE_STYLE[m.group(1)], m.group(2))
         rows = re.findall(r"^\s*\d+\s+(\S+(?: \S+)?)\s{2,}(.+?)\s*$", t.split("所 属", 1)[-1], re.M)
         weights[key] = {"style": key[0], "weight": key[1] + "kg", "entries": len(rows), "entry_url": BASE + f"12/261224_competition{i:02d}.pdf"}
+        rows = [(nm, FIX_CLUB.get(nm, club)) for nm, club in rows]
         clubs[key] = {nm.replace(" ", ""): club for nm, club in rows}
         # 出場する大人の選手(高校・中学の所属の人は入れない)。特設ページの「注目」を選ぶのに使う
         weights[key]["entrants"] = [{"name": nm, "club": club} for nm, club in rows if not SCHOOL.search(club)]
     # 組み合わせ表
     for f in sorted(os.listdir(d)):
-        m = re.match(r"2026Ecup_(FS|GR|WW)_(\d+)_bracket\.pdf$", f)
+        m = re.match(r"2026Ecup_(FS|GR|WW)_(\d+)_bracket(?:-\d+)?\.pdf$", f)
         if not m:
             continue
         key = (STYLE[m.group(1)], m.group(2))
@@ -60,6 +65,8 @@ def main(d):
         fin = re.findall(r"決勝\s*12月(\d+)日", head)
         if semi and fin and semi.group(1) in DAYS and fin[-1] in DAYS and semi.group(1) != fin[-1]:
             w["semi"], w["final"] = f"2026-12-{semi.group(1)}", f"2026-12-{fin[-1]}"
+        elif key in SCHEDULE:
+            w["semi"], w["final"] = (f"2026-12-{x}" for x in SCHEDULE[key])
         lines = t.splitlines()
         seeds = []
         for i, line in enumerate(lines):
