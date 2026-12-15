@@ -22,6 +22,9 @@ import players as P
 SPECIALS = {
     "tenno-cup-2026": {"event": "wre-2026-tenno-cup-1224", "title": "天皇杯 2026 特集", "worlds": "2026",
                        "hero": "tenno-cup-2025-16.jpg",
+                       # 頭に敷く写真を写真ページ以外から使うとき(運営者が送った写真。2026-12-15)。hero より優先する
+                       "hero_file": {"full": "/assets/special/tenno-cup-2026-hero.jpg", "fw": 1600, "fh": 1201,
+                                     "credit": "撮影:Kotone Narikuni"},
                        # 「注目」の印(サイトの成績データに無いものだけ手で書く。出典を確かめたもの)。名前 → [(印, 出典URL)]
                        "extra_badges": {"小野 正之助": [("世界王者 2024", "https://uww.org/article/world-championships-sadulaev-caps-golden-return-92kg-title")]},
                        # 「注目」に出す成績:世界王者・パリ五輪代表・前回大会の優勝・この大会の前の明治杯の優勝(運営者の指示)
@@ -46,13 +49,23 @@ def hero_photo(cfg, ev, ctx):
     prev_year = prev[0] if prev else ev["year"] - 1
     prev_ev = next((x for x in ctx["events_by_series"].get(ev["series"], []) if x.get("year") == prev_year), None)
     prev_path = f"/events/{ctx['slugs'][prev_ev['id']]}/" if prev_ev and prev_ev["id"] in ctx["slugs"] else ""
+    if cfg.get("hero_file"):
+        return cfg["hero_file"], prev_year
     photos = ctx.get("photos_by_page", {}).get(prev_path) or []
     return next((p for p in photos if p["file"] == cfg.get("hero")), photos[0] if photos else None), prev_year
 
 
+def hero_credit(cfg, ph, year):
+    """頭の写真の出典の文。前回大会の写真なら「写真:2025年の大会 撮影:…」、送ってもらった写真なら撮影者だけ"""
+    import photo_gallery
+    if not ph:
+        return ""
+    c = photo_gallery.credit_text(ph["credit"])
+    return c if cfg.get("hero_file") else f"写真:{year}年の大会 {c}"
+
+
 def event_theme(event_id, ctx):
     """特設ページがある開催回のページを、特設ページと同じ紺と金の作りにするための情報(写真の img と出典)。無ければ None"""
-    import photo_gallery
     cfg = next((c for c in SPECIALS.values() if c["event"] == event_id), None)
     ev = ctx["events_by_id"].get(event_id) if cfg else None
     if not ev:
@@ -61,7 +74,7 @@ def event_theme(event_id, ctx):
     import html
     img = (f'<img class="sp-bg" src="{html.escape(ph["full"])}" alt="" decoding="async" fetchpriority="high"'
            + (f' width="{ph["fw"]}" height="{ph["fh"]}"' if ph.get("fw") else "") + ">") if ph else ""
-    credit = f'写真:{year}年の大会 {photo_gallery.credit_text(ph["credit"])}' if ph else ""
+    credit = hero_credit(cfg, ph, year)
     return {"img": img, "credit": credit}
 
 
@@ -260,7 +273,7 @@ def page(key, cfg, ctx, bp):
           + "</div>"
           + '<ul class="sp-stats">' + "".join(
               f'<li><b class="num">{n}</b><small>{u}</small><span>{e(t)}</span></li>' for n, u, t in stats) + "</ul>"
-          + (f'<p class="sp-cr">写真:{prev_year}年の大会 {e(photo_gallery.credit_text(hero_ph["credit"]))}</p>' if hero_ph else "")
+          + (f'<p class="sp-cr">{e(hero_credit(cfg, hero_ph, prev_year))}</p>' if hero_ph else "")
           + "</div></section>")
     # 開幕までの日数(JavaScript がある時だけ。日本時間で数える)
     h += ("<script>(function(){var p=document.querySelector('.sp-cd');if(!p)return;"

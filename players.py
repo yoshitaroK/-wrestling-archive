@@ -697,7 +697,7 @@ MEDAL = {"1位": ("金メダル", "Gold"), "2位": ("銀メダル", "Silver"), "
 
 
 def featured_html(players, e):
-    """選手一覧の「オリンピック・世界選手権に出た選手」。成績データ(世界レスリング連合 UWW の公式結果から足したもの)に
+    """選手一覧の「オリンピック・世界選手権の代表選手」。成績データ(世界レスリング連合 UWW の公式結果から足したもの)に
     その大会の成績がある人だけを出す。players は公開している大人の選手だけ(load で is_adult() を通った人)なので、
     高校生以下の選手はここにも出ない"""
     def place(r):
@@ -742,7 +742,7 @@ def featured_html(players, e):
     if len(games) > 3:  # 大会が多いときは最初と最後の年だけ(2016年までは Olympedia のメダリストだけ)
         first, last = (re.search(r"\d{4}", OLYMPICS[games[i]][1]).group() for i in (0, -1))
         games_ja, games_en = f"{first}〜{last}年。2016年まではメダリストだけ", f"{first}–{last}; medalists only up to 2016"
-    h = (f'<section class="px-feat" aria-labelledby="px-feat-h"><h2 id="px-feat-h">{L("オリンピック・世界選手権に出た選手", "Olympic and World Championships wrestlers")}</h2>'
+    h = (f'<section class="px-feat" aria-labelledby="px-feat-h"><h2 id="px-feat-h">{L("オリンピック・世界選手権の代表選手", "Olympic and World Championships wrestlers")}</h2>'
          '<p class="hint">' + L(
              f"このサイトに成績を載せている大会(オリンピック:{games_ja}、世界選手権:{span}年)に出た選手です。世界レスリング連合(UWW)の公式結果と、2016年までのオリンピックのメダリストは Olympedia によります。掲載していない選手もいます。",
              f"Wrestlers who competed at the events listed on this site (Olympic Games: {games_en}; World Championships: {span}), from the official results of United World Wrestling (UWW) and, for Olympic medalists up to 2016, Olympedia. Some wrestlers are not listed.") + "</p>")
@@ -1257,7 +1257,7 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
 .px-tb{display:flex;flex-direction:column;min-width:0}
 .px-tn{font-size:14.5px;font-weight:700;line-height:1.45}
 .px-tw{font-size:12px;color:var(--ink3)}
-/* 選手一覧:オリンピック・世界選手権に出た選手、所属のチップ */
+/* 選手一覧:オリンピック・世界選手権の代表選手、所属のチップ */
 .psearch input{padding:15px 18px;border-color:var(--line-hi);border-radius:12px}
 .px-feat{margin:22px 0 0}
 .px-feat h2,.px-clubs h2{margin:0 0 4px}
