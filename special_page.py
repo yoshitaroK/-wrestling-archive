@@ -582,6 +582,8 @@ a.sp-bd:hover{text-decoration:underline}
 }
 @media (max-width:640px){
   .sp-hero{min-height:max(640px,92vh)}
+  /* スマホでは頭の写真を全面に敷くと2人が大きく切れるので、上に幅いっぱいで敷き(高さは幅の1.15倍)、下は紺に溶かす(2026-12-15 運営者の依頼「もう少し引き気味に」) */
+  .sp-bg{bottom:auto;height:115vw;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
   .sp-k{margin-top:90px}
   .sp-hero h1 span{font-size:.4em;margin-left:.25em}
   .sp-n{font-size:13.5px}
