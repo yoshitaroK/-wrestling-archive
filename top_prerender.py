@@ -162,6 +162,9 @@ def _js_sort(items, before):
 
 # 特集の「最近開催された大会」に出す大会の、動画の本数の下限(assets/top.js の HERO_MIN_N と同じ)
 HERO_MIN_N = 3
+# 上の帯のカウントダウンに出す大会(assets/top.js の CD_MIN_N・CD_DAYS と同じ数):収録した動画がこの本数以上の大会を、開催のこの日数前から最終日まで
+CD_MIN_N = 100
+CD_DAYS = 14
 
 class _Top:
     def __init__(self, data, slugs, hero, rules, names, now):
@@ -465,28 +468,32 @@ class _Top:
         h += '<p class="allbtn"><a href="' + self.U('/events/') + '">' + L(f'すべての大会を見る <b class="num">{n_ser}</b>大会', f'See all <b class="num">{n_ser}</b> tournaments') + '</a></p>'
         return h if k[0] else None
 
-    # ---- 上の細い帯(renderStrip と同じ HTML) ----
+    # ---- 上の帯:大きい大会のカウントダウン(top.js の renderStrip・cdHtml と同じ HTML) ----
     def strip_html(self):
         today = self.today
+        sp_map = self.R.get("FEAT_SPECIAL", {})
 
-        def d2(iso):
-            p = iso[:10].split('-')
-            return p[1] + '.' + p[2]
-
-        def item(e, kind):
+        def big(e):
             s = self.S.get(e["series"])
-            lab = {'live': 'LIVE', 'next': 'NEXT', 'res': 'RESULT'}[kind]
-            href = self.event_page(e["id"]) or (self.link_to(e["series"], e["id"]) if kind == 'res' else self.U('/events/calendar/'))
-            return ('<a class="ts ' + kind + '" href="' + esc(href) + '"><span class="ts-k"><i>' + lab + '</i>' + d2(e["start"]) +
-                    ((' – ' + d2(e["end"])) if e.get("end") and e["end"] != e["start"] else '') + '</span><span class="ts-t">' + esc(self.N(s["name"] if s else e.get("name"))) + '</span></a>')
-        ok = lambda e: e.get("start") and e.get("status") not in ('cancelled', 'postponed')
-        E = self.d.get("events", [])
-        live = [e for e in E if ok(e) and e["start"] <= today and (e.get("end") or e["start"]) >= today]
-        nxt = _js_sort([e for e in E if ok(e) and e["start"] > today], lambda a, b: not (a["start"] < b["start"]))[:1 if live else 2]
-        res = _js_sort([e for e in E if ok(e) and (e.get("end") or e["start"]) < today and (e.get("n", 0) > 0 or (e.get("links") and e["id"] in self.PAGES))],
-                       lambda a, b: a["start"] < b["start"])[:4]
-        h = ''.join([item(e, 'live') for e in live] + [item(e, 'next') for e in nxt] + [item(e, 'res') for e in res])
-        return '<div class="wrap">' + h + '</div>' if h else None
+            return e.get("start") and e.get("status") not in ('cancelled', 'postponed') and ((s and s.get("n", 0) >= CD_MIN_N) or sp_map.get(e["id"]))
+        c = _js_sort([e for e in self.d.get("events", []) if big(e) and (e.get("end") or e["start"]) >= today and self.days_to(e["start"]) <= CD_DAYS],
+                     lambda a, b: not (a["start"] < b["start"]))
+        if not c:
+            return None
+        e = c[0]
+        s = self.S.get(e["series"])
+        name = self.N(s["name"] if s else e.get("name"))
+        dn = self.days_to(e["start"])
+        live = dn <= 0
+        sp = sp_map.get(e["id"]) if i18n.LANG == 'ja' else None
+        href = sp or self.event_page(e["id"]) or self.U('/events/calendar/')
+        if live:
+            when = L('きょう開幕', 'Starts today') if dn == 0 else L(f'開催中・{1 - dn}日目', f'Day {1 - dn} now on')
+        else:
+            when = L('あす開幕', 'Starts tomorrow') if dn == 1 else L(f'まで あと<b>{dn}</b>日', f'in <b>{dn}</b> days')
+        btn = '特集ページ' if sp else (L('配信・結果', 'Streams & results') if live else L('配信予定', 'Stream schedule'))
+        return ('<div class="wrap"><a class="tcd' + (' live' if live else '') + '" href="' + esc(href) + '"><span class="tcd-k">' + ('LIVE' if live else 'COUNTDOWN') +
+                '</span><span class="tcd-n">' + esc(name) + '</span><span class="tcd-c">' + when + '</span><span class="tcd-b">' + btn + ' ›</span></a></div>')
 
     def years(self):
         """開催年の選択肢(renderControls の f-year。動画のある開催回の年、新しい順)"""
