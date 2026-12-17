@@ -223,12 +223,14 @@ JS_TEXT = {
            "day": "{m}月{d}日の大会", "month": "この月の大会({n}件)", "can": "中止", "vid": "動画あり", "sch": "予定", "up": "配信予定", "held": "開催済み",
            "derived": "(配信日)", "noday": "この日の大会はありません。", "nomonth": "この月に登録されている大会はありません。", "dash": "〜",
            "gc": "＋ Google カレンダー", "ic": "＋ iPhone・Outlook など",
-           "fc": "予想", "intl": "国際大会", "mo": "{m}月中"},
+           "fc": "予想", "intl": "国際大会", "mo": "{m}月中",
+           "live": "開催中", "soonnone": "この週の大会はありません。", "this": "今週", "next": "来週", "soonh": "今週・来週の大会"},
     "en": {"ym": "{M} {y}", "wd": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "more": "+{n} more", "cell": "{M} {d}: {n} tournaments",
            "day": "Tournaments on {M} {d}", "month": "Tournaments this month ({n})", "can": "Cancelled", "vid": "Videos", "sch": "Scheduled", "up": "Stream scheduled", "held": "Held",
            "derived": " (stream dates)", "noday": "No tournaments on this day.", "nomonth": "No tournaments listed for this month.", "dash": "–",
            "gc": "+ Google Calendar", "ic": "+ Apple / Outlook",
-           "fc": "Projected", "intl": "International", "mo": "{M} (TBA)"},
+           "fc": "Projected", "intl": "International", "mo": "{M} (TBA)",
+           "live": "On now", "soonnone": "No tournaments this week.", "this": "This week", "next": "Next week", "soonh": "This week and next"},
 }
 
 
@@ -251,6 +253,8 @@ def calendar_page(data, ctx, bp):
     h = bp.head(f"{cal_t}{L('|', ' | ')}{bp.site_name()}", desc, path, "", jsonld, ctx["css"])
     h += '<main id="content" class="wrap page cal">' + bp.breadcrumb_html(crumbs)
     h += f'<h1>{cal_t}</h1><p class="lead">{e(desc)}</p>'
+    # 今週・来週の大会(2026-12。トップの上の帯をやめた代わりに、近い大会はここで一覧にする)。assets/calendar.js が今日の日付で描き直す
+    h += f'<section class="cal-soon" id="cal-soon" aria-labelledby="cal-soon-h">{soon_html(items, today, e)}</section>'
     h += (f'<div class="cal-bar"><button type="button" class="cal-nav" id="cal-prev" aria-label="{L("前の月", "Previous month")}">‹</button>'
           '<h2 id="cal-title" aria-live="polite"></h2>'
           f'<button type="button" class="cal-nav" id="cal-next" aria-label="{L("次の月", "Next month")}">›</button>'
@@ -274,6 +278,59 @@ def calendar_page(data, ctx, bp):
     h += '<script type="application/json" id="cal-ev">' + json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
     h += SCRIPT_TAG + bp.footer(ctx["as_of"])
     return path, h
+
+
+def week_ranges(today):
+    """今週と来週(カレンダーと同じく日曜はじまり)の (はじめ, おわり)"""
+    d = datetime.strptime(today, "%Y-%m-%d")
+    sun = d - timedelta(days=(d.weekday() + 1) % 7)
+    f = lambda x: x.strftime("%Y-%m-%d")
+    return [(f(sun), f(sun + timedelta(days=6))), (f(sun + timedelta(days=7)), f(sun + timedelta(days=13)))]
+
+
+def soon_rows(items, today):
+    """今週・来週の大会。[(見出し, はじめ, おわり, [大会…]), …]。日にち未定(○月中)・中止・もう終わった大会は出さない。
+    assets/calendar.js の soon() と同じ決め方にする"""
+    out = []
+    for i, (a, b) in enumerate(week_ranges(today)):
+        label = L("今週", "This week") if i == 0 else L("来週", "Next week")
+        # 今週から続いている大会は、来週の欄にはもう一度出さない
+        evs = [x for x in items if not x.get("m") and x["st"] != "cancelled" and x["e"] >= today and x["s"] <= b and x["e"] >= a
+               and not (i == 1 and x["s"] < a)]
+        out.append((label, a, b, evs))
+    return out
+
+
+def soon_html(items, today, e):
+    T = JS_TEXT[i18n.LANG]
+    h = f'<h2 id="cal-soon-h">{L("今週・来週の大会", "This week and next")}</h2>'
+    for label, a, b, evs in soon_rows(items, today):
+        h += f'<h3>{label}<small>{e(fmt_md(a, b))}</small></h3>'
+        if not evs:
+            h += f'<p class="cs-empty">{T["soonnone"]}</p>'
+            continue
+        h += '<ul class="cs-list">'
+        for x in evs:
+            h += soon_item(x, today, e)
+        h += '</ul>'
+    return h
+
+
+def soon_item(x, today, e):
+    T = JS_TEXT[i18n.LANG]
+    live = x["s"] <= today <= x["e"]
+    k = kind(x)
+    badge = T["live"] if live else T["up" if k == "sch" and x.get("up") else k]
+    wd = T["wd"][(datetime.strptime(x["s"], "%Y-%m-%d").weekday() + 1) % 7]
+    inner = (f'<span class="cs-d"><b>{int(x["s"][5:7])}/{int(x["s"][8:10])}</b><i>{wd}</i>'
+             + (f'<small>{T["dash"]}{e(fmt_md(x["e"], x["e"]))}</small>' if x["e"] != x["s"] else '') + '</span>'
+             f'<span class="cs-n">{e(x["n"])}{" ↗" if x["x"] else ""}<small>{e(x["v"])}</small></span>'
+             f'<span class="cs-b">{badge}</span>')
+    cls = "cs " + ("live" if live else k)
+    if x["u"]:
+        tgt = ' target="_blank" rel="noopener"' if x["x"] else ""
+        return f'<li><a class="{cls}" href="{e(x["u"])}"{tgt}>{inner}</a></li>'
+    return f'<li><div class="{cls}">{inner}</div></li>'
 
 
 def forecast_note(e):
@@ -383,6 +440,34 @@ CAL_CSS = """
 .cal-list .addc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .cal-list .addc a{font-size:12px;font-weight:700;color:var(--pink);border:1px solid var(--pink-line);border-radius:999px;padding:4px 10px;text-decoration:none}
 .cal-list .addc a:hover{border-color:var(--pink)}
+/* 今週・来週の大会(2026-12。トップの上の帯の代わり) */
+.cal-soon{margin:18px 0 26px;padding:18px 18px 8px;border:1px solid var(--line);border-top:3px solid var(--pink-fill);border-radius:12px;background:var(--surface)}
+.cal-soon h2{margin:0 0 4px;font-size:20px;font-weight:900}
+.cal-soon h3{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:14px;font-weight:700;color:var(--pink)}
+.cal-soon h3 small{font-size:12px;font-weight:500;color:var(--ink3)}
+.cs-list{list-style:none;margin:0;padding:0}
+.cs{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+a.cs:hover .cs-n{color:var(--pink)}
+.cs-d{display:flex;flex-direction:column;line-height:1.15}
+.cs-d b{font-family:var(--num);font-weight:600;font-size:24px;letter-spacing:.02em}
+.cs-d i{font-style:normal;font-size:11px;color:var(--ink3)}
+.cs-d small{font-size:11px;color:var(--ink3)}
+.cs-n{font-size:15px;font-weight:700;line-height:1.45}
+.cs-n small{display:block;font-size:12px;font-weight:400;color:var(--ink3)}
+.cs-b{font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap;background:var(--surface-2);color:var(--ink2)}
+.cs.vid .cs-b{background:var(--pink-tint);color:var(--pink)}
+.cs.sch .cs-b{background:rgba(91,141,239,.16);color:#8fb0ff}
+.cs.live .cs-b{background:var(--pink-fill);color:#fff}
+.cs.fc .cs-b{background:transparent;color:#8fb0ff;box-shadow:inset 0 0 0 1px #5b8def}
+.cs.intl .cs-b{background:rgba(224,163,58,.16);color:#f0bd62}
+.cs-empty{margin:0;padding:10px 2px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+[data-theme="light"] .cs.sch .cs-b{background:#e7effa;color:#1d4f91}[data-theme="light"] .cs.intl .cs-b{background:#fbefd9;color:#7a4a00}
+@media (max-width:640px){
+  .cal-soon{padding:14px 12px 4px}
+  .cs{grid-template-columns:54px minmax(0,1fr);gap:4px 10px}
+  .cs-d{grid-row:1/3}
+  .cs-b{justify-self:start}
+}
 @media (max-width:640px){
   .cal-grid .day{min-height:54px;align-items:center}
   .cal-grid .chip,.cal-grid .cal-more{display:none}
@@ -392,7 +477,7 @@ CAL_CSS = """
 }
 """
 
-CAL_VER = "5"
+CAL_VER = "6"
 SCRIPT_TAG = f'<script src="/assets/calendar.js?v={CAL_VER}"></script>'
 
 CAL_JS = r"""(function(){
@@ -462,6 +547,29 @@ CAL_JS = r"""(function(){
              '</span><span class="cb">' + badge + '</span></li>';
     }).join("") : '<li class="cal-empty">' + (sel ? T.noday : T.nomonth) + '</li>';
   }
+  // 今週・来週の大会(calendar_page.py の soon_rows・soon_item と同じ形)。書き込んだ日と今日が違っても、今日の日付で描き直す
+  function soonItem(x){
+    var live = x.s <= today && today <= x.e, k = kind(x), badge = live ? T.live : T[k === "sch" && x.up ? "up" : k];
+    var d = new Date(+x.s.slice(0,4), +x.s.slice(5,7) - 1, +x.s.slice(8,10));
+    var inner = '<span class="cs-d"><b>' + (+x.s.slice(5,7)) + '/' + (+x.s.slice(8,10)) + '</b><i>' + T.wd[d.getDay()] + '</i>' +
+      (x.e !== x.s ? '<small>' + T.dash + (+x.e.slice(5,7)) + '/' + (+x.e.slice(8,10)) + '</small>' : '') + '</span>' +
+      '<span class="cs-n">' + esc(x.n) + (x.x ? ' ↗' : '') + '<small>' + esc(x.v) + '</small></span><span class="cs-b">' + badge + '</span>';
+    var cls = "cs " + (live ? "live" : k);
+    return x.u ? '<li><a class="' + cls + '" href="' + esc(x.u) + '"' + (x.x ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a></li>'
+               : '<li><div class="' + cls + '">' + inner + '</div></li>';
+  }
+  function renderSoon(){
+    var box = document.getElementById("cal-soon"); if (!box) return;
+    var sun = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay()), h = '<h2 id="cal-soon-h">' + T.soonh + '</h2>';
+    [0, 1].forEach(function(i){
+      var a = ymd(new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + 7 * i)), b = ymd(new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + 7 * i + 6));
+      var evs = EV.filter(function(x){ return !x.m && x.st !== "cancelled" && x.e >= today && x.s <= b && x.e >= a && !(i === 1 && x.s < a); });
+      h += '<h3>' + (i ? T.next : T["this"]) + '<small>' + md(a, b) + '</small></h3>' +
+           (evs.length ? '<ul class="cs-list">' + evs.map(soonItem).join("") + '</ul>' : '<p class="cs-empty">' + T.soonnone + '</p>');
+    });
+    box.innerHTML = h;
+  }
+  renderSoon();
   grid.addEventListener("click", function(ev){
     if (ev.target.closest("a")) return;
     var c = ev.target.closest(".day"); if (!c || c.classList.contains("out")) return;
