@@ -947,6 +947,9 @@ def event_page(ev, ctx):
         h += vgroup(kind_label(k), n_videos(len(lst)), lst, gid=k)
     if vids:
         h += "</div>"
+    # オリンピック・世界選手権の回は、その年の国際大会の動画(UWW の公式 YouTube。/uww/senior/)への案内(#470)。
+    # リンク先と本数は llms-full.txt と同じ uww_page.year_link(シニア・同じ年・大会名が完全一致)。動画が無い年は出さない。選手名は書かない
+    h += uww_year_box(ev, s, ctx, has_vids=bool(vids))
     # 写真は動画の後ろ(多くの人は試合を見に来るので、スクロールせずに動画にたどり着けるように。動画が無い回は、ここが最初の欄になる)
     if gallery:
         h += f'<div class="ev-anchor" id="photos">{gallery}</div>'
@@ -1054,6 +1057,24 @@ def info_details(ev):
     if not rows:
         return ""
     return f'<details class="more-box info" id="sources"><summary>{L("大会情報・出典を詳しく見る", "Event details and sources")}</summary><dl class="facts">' + "".join(rows) + "</dl></details>"
+
+
+def uww_year_box(ev, s, ctx, has_vids=False):
+    """開催回ページの「国際大会の動画」の案内(オリンピック・世界選手権の回だけ。#470)。無ければ空文字。
+    has_vids:このページに配信動画の欄があるか(あるときだけ「上の配信動画とは別に数えています」と書く)"""
+    names = {"x-olympics": ("オリンピック", "Olympic Games"), "x-world-championships": ("世界選手権", "World Championships")}
+    if s.get("id") not in names:
+        return ""
+    import uww_page
+    ja, en = names[s["id"]]
+    got = uww_page.year_link(ctx.get("root") or ".", ctx, str(ev["year"]), ev=ja)
+    if not got:
+        return ""
+    href, n = got
+    text = L(f"{ev['year']}年 {ja}の動画(UWW){n}本", f"{ev['year']} {en} videos (UWW): {n}")
+    return (f'<section class="section" id="uww-videos"><h2 class="vh">{L("国際大会の動画", "International videos")}</h2>'
+            f'<p class="hint">{L("世界レスリング連合(UWW)の公式 YouTube にある、日本人選手が出ている動画です" + ("(上の配信動画とは別に数えています)。" if has_vids else "。"), "Videos featuring Japanese wrestlers from the official YouTube channel of United World Wrestling (UWW)" + (", counted separately from the videos above." if has_vids else "."))}</p>'
+            f'<p class="elinks"><a class="elink" href="{e(href)}">{e(text)} →</a></p></section>')
 
 
 def year_rail(s, current_id, ctx):
@@ -2973,7 +2994,7 @@ def build(root=HERE, inline_css=False, only=None):
                gallery=lambda path, title: photo_gallery.gallery_html(photos_by_page.get(path), e, title, path,
                                                                      U(photo_gallery.photo_path(path)) if photos_by_page.get(path) else None),
                photo_paths=set(photos_by_page) | set(photo_gallery.ALBUMS),
-               photos_by_page=photos_by_page)  # photos_by_page は特設ページ(special_page.py)の「前回大会の写真」で使う
+               photos_by_page=photos_by_page, root=root)  # photos_by_page は特設ページ(special_page.py)の「前回大会の写真」で使う
 
     import players
     import calendar_page
