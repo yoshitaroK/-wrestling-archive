@@ -257,7 +257,11 @@ def page(key, cfg, ctx, bp):
     big = (f'{e(days[0][5:].replace("-", "."))}<i>—</i>{e(days[-1][5:].replace("-", "."))}') if days else ""
     # 数字の帯(頭の写真の下の段に入れる)
     n_entry = sum(w.get("entries") or 0 for w in ws)
-    stats = [(len(days), "日間", "大会の日数")] + ([(n_entry, "人", f"出場({len(ws)}階級)")] if n_entry else []) + [(n_prev, "人", f"前回({prev_year}年)の王者"),
+    # フリースタイルとグレコローマンの両方に出る選手の数(高校生も数える。データに数が無ければ大人の選手だけで数える)
+    n_both = data.get("both_styles") if data and data.get("both_styles") is not None else sum(
+        1 for xs in styles_of.values() if {"フリースタイル", "グレコローマン"} <= {st for st, _ in xs})
+    stats = [(len(days), "日間", "大会の日数")] + ([(n_entry, "人", f"出場({len(ws)}階級)")] if n_entry else []) + (
+             [(n_both, "人", "両スタイルに出場")] if n_entry else [(n_prev, "人", f"前回({prev_year}年)の王者")]) + [
              (len(st_list), "人", "連覇がかかる選手")] + ([] if n_entry else [(len(wm), "人", f"{cfg['worlds']}年 世界のメダリスト")])
     h += (f'<section class="sp-hero sp-theme" aria-labelledby="sp-h1">{bg}<div class="sp-shade"></div><div class="wrap sp-hin">'
           + bp.breadcrumb_html(crumbs)

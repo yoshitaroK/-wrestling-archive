@@ -2,6 +2,7 @@
  "about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。高校・中学に所属する選手の名前は入れていない",
  "source": "https://www.japan-wrestling.jp/competition/2026/7553",
  "checked_on": "2026-12-15",
+ "both_styles": 27,
  "weights": [
   {
    "style": "フリースタイル",
