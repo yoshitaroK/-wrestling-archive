@@ -65,6 +65,29 @@
              '</span><span class="cb">' + badge + '</span></li>';
     }).join("") : '<li class="cal-empty">' + (sel ? T.noday : T.nomonth) + '</li>';
   }
+  // 今週・来週の大会(calendar_page.py の soon_rows・soon_item と同じ形)。書き込んだ日と今日が違っても、今日の日付で描き直す
+  function soonItem(x){
+    var live = x.s <= today && today <= x.e, k = kind(x), badge = live ? T.live : T[k === "sch" && x.up ? "up" : k];
+    var d = new Date(+x.s.slice(0,4), +x.s.slice(5,7) - 1, +x.s.slice(8,10));
+    var inner = '<span class="cs-d"><b>' + (+x.s.slice(5,7)) + '/' + (+x.s.slice(8,10)) + '</b><i>' + T.wd[d.getDay()] + '</i>' +
+      (x.e !== x.s ? '<small>' + T.dash + (+x.e.slice(5,7)) + '/' + (+x.e.slice(8,10)) + '</small>' : '') + '</span>' +
+      '<span class="cs-n">' + esc(x.n) + (x.x ? ' ↗' : '') + '<small>' + esc(x.v) + '</small></span><span class="cs-b">' + badge + '</span>';
+    var cls = "cs " + (live ? "live" : k);
+    return x.u ? '<li><a class="' + cls + '" href="' + esc(x.u) + '"' + (x.x ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a></li>'
+               : '<li><div class="' + cls + '">' + inner + '</div></li>';
+  }
+  function renderSoon(){
+    var box = document.getElementById("cal-soon"); if (!box) return;
+    var sun = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay()), h = '<h2 id="cal-soon-h">' + T.soonh + '</h2>';
+    [0, 1].forEach(function(i){
+      var a = ymd(new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + 7 * i)), b = ymd(new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + 7 * i + 6));
+      var evs = EV.filter(function(x){ return !x.m && x.st !== "cancelled" && x.e >= today && x.s <= b && x.e >= a && !(i === 1 && x.s < a); });
+      h += '<h3>' + (i ? T.next : T["this"]) + '<small>' + md(a, b) + '</small></h3>' +
+           (evs.length ? '<ul class="cs-list">' + evs.map(soonItem).join("") + '</ul>' : '<p class="cs-empty">' + T.soonnone + '</p>');
+    });
+    box.innerHTML = h;
+  }
+  renderSoon();
   grid.addEventListener("click", function(ev){
     if (ev.target.closest("a")) return;
     var c = ev.target.closest(".day"); if (!c || c.classList.contains("out")) return;
