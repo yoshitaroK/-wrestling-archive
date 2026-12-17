@@ -76,11 +76,14 @@ def main(d):
                 club = clubs.get(key, {}).get(name.replace(" ", ""), "")
                 seeds.append({"seed": SEED.index(sm.group(1)) + 1, **({"minor": True} if SCHOOL.search(club) else {"name": name, "club": club})})
         w["seeds"] = sorted(seeds, key=lambda x: x["seed"])
+    # フリースタイルとグレコローマンの両方に出る選手の数(高校生も数える。名前は残さず、数だけ)
+    names = {st: {nm for (s2, _), c in clubs.items() if s2 == st for nm in c} for st in ("フリースタイル", "グレコローマン")}
+    both = len(names["フリースタイル"] & names["グレコローマン"])
     order = {"フリースタイル": 0, "グレコローマン": 1, "女子": 2}
     out = sorted(weights.values(), key=lambda w: (order[w["style"]], int(w["weight"][:-2])))
     data = {"about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。"
                      "高校・中学に所属する選手の名前は入れていない",
-            "source": "https://www.japan-wrestling.jp/competition/2026/7553", "checked_on": "2026-12-12", "weights": out}
+            "source": "https://www.japan-wrestling.jp/competition/2026/7553", "checked_on": "2026-12-12", "both_styles": both, "weights": out}
     os.makedirs("special_data", exist_ok=True)
     with open("special_data/tenno-cup-2026.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
