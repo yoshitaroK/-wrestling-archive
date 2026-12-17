@@ -474,30 +474,6 @@ function newsBlock(){
     '<span class="tn-c">'+esc(a.category)+'・'+day(a.date)+'</span><span class="tn-t">'+esc(a.title)+'</span><span class="tn-l">'+esc(a.lead)+'</span></a>'+
     '<ol class="tn-rank">'+ns.slice(1,6).map(function(x){ return '<li><a href="/news/'+esc(x.slug)+'/"><span class="tn-d" aria-hidden="true">'+x.date.slice(5).replace('-','.')+'</span><span class="tn-c">'+esc(x.category)+'<span class="sr">・'+day(x.date)+'</span></span><span class="tn-t">'+esc(x.title)+'</span></a></li>'; }).join('')+'</ol></div></section>';
 }
-// いちばん上の帯:大きい大会のカウントダウン(2026-12。前の NEXT・RESULT の帯は「いらない」と言われたので作り替えた)。
-// 大きい大会 = このサイトに収録した動画が CD_MIN_N 本以上ある大会(天皇杯・明治杯・インカレ・全国中学 など)か、特集ページがある開催回。
-// 開催の CD_DAYS 日前から最終日まで、近い1件だけを出す。当てはまる大会が無い日は帯ごと出さない(中身を空にすると CSS の :empty で消える)。
-// top_prerender.py の strip_html も同じ決め方にする
-var CD_MIN_N = 100, CD_DAYS = 14;
-function cdDays(a, b){ return Math.round((Date.parse(b+'T00:00:00Z') - Date.parse(a+'T00:00:00Z')) / 864e5); }
-function renderStrip(){
-  var box = document.getElementById('tstrip'); if(!box) return;
-  var today = jstDate(new Date().toISOString());
-  var big = function(e){ return e.start && e.status!=='cancelled' && e.status!=='postponed' && ((S[e.series] && S[e.series].n>=CD_MIN_N) || FEAT_SPECIAL[e.id]); };
-  var c = DATA.events.filter(function(e){ return big(e) && (e.end||e.start)>=today && cdDays(today, e.start)<=CD_DAYS; })
-    .sort(function(a,b){ return a.start<b.start?-1:1; })[0];
-  box.innerHTML = c ? '<div class="wrap">'+cdHtml(c, today)+'</div>' : '';
-}
-function cdHtml(e, today){
-  var s = S[e.series], name = N(s ? s.name : e.name), dn = cdDays(today, e.start), live = dn <= 0;
-  var sp = LANG==='ja' && FEAT_SPECIAL[e.id];
-  var href = sp || eventPage(e.id) || U('/events/calendar/');
-  var when = live ? (dn===0 ? L('きょう開幕','Starts today') : L('開催中・'+(1-dn)+'日目','Day '+(1-dn)+' now on'))
-                  : (dn===1 ? L('あす開幕','Starts tomorrow') : L('まで あと<b>'+dn+'</b>日','in <b>'+dn+'</b> days'));
-  var btn = sp ? '特集ページ' : (live ? L('配信・結果','Streams & results') : L('配信予定','Stream schedule'));
-  return '<a class="tcd'+(live?' live':'')+'" href="'+esc(href)+'"><span class="tcd-k">'+(live?'LIVE':'COUNTDOWN')+'</span><span class="tcd-n">'+esc(name)+'</span>'+
-    '<span class="tcd-c">'+when+'</span><span class="tcd-b">'+btn+' ›</span></a>';
-}
 function videoRow(v, showBasis){
   var meta = [];
   if(v.ch) meta.push('<span class="chlabel">'+esc(N(v.ch))+'</span>');
@@ -979,14 +955,12 @@ if(PRE && !window.__DATA__ && blankUrl && PRE.today === jstDate(new Date().toISO
   LITE = true;
   FEAT = PRE.feat || []; showFeature(0);
   document.getElementById('feat').removeAttribute('data-wait');
-  if(PRE.stripEmpty) document.getElementById('tstrip').innerHTML = '';
   renderControlsLite();
   afterRenderLite();
 } else {
   if(!(await loadData())) return;
   readHash();
   if(st.s) pendingScroll = 's-'+st.s;
-  renderStrip();
   FEAT = buildFeature(); showFeature(0);
   document.getElementById('feat').removeAttribute('data-wait');
   render();

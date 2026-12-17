@@ -12,7 +12,7 @@
   元のファイル(PR で直す index.html)では、この間は空の形(DEFAULT)にしておく。en_index.py は英語版を作る前に strip() で空の形に戻す。
 - 高校生以下の選手の決まり:書き込むのは top.js が描くのと同じものだけ(大会名・日付・会場・本数・リンク、「最近追加した動画」「技術動画」の
   動画の題名、最新ニュースの見出し)。選手の名前を足したり、選手ページへのリンクを足したりはしない。動画の題名は大会ページにも同じものが出ている。
-- トップを軽くする(Issue #368):トップの列はすべて(renderShelves と同じ)、上の細い帯(renderStrip)、データ更新の行(build-info)、
+- トップを軽くする(Issue #368):トップの列はすべて(renderShelves と同じ)、データ更新の行(build-info)、
   特集の全件と開催年の選択肢(<script type="application/json" id="top-pre">)も書き込む。top.js はこれがあれば data.json(約1.5MB)を
   最初は読まず、検索・絞り込みを使ったときに読む。書き込みに失敗したときは top-pre を空にするので、top.js は今までどおり data.json を読む。
 """
@@ -44,9 +44,8 @@ _SPOTS = {
     "asof": re.compile(r'(<span id="master-asof">)[^<]*(</span>)'),
     "build": re.compile(r'(<p id="build-info">)[^<]*(</p>)'),
 }
-# 中に HTML を書き込む場所(上の細い帯)。空の形は「中身なし」(en_index.py の PAIRS と同じ行に戻る)
+# 中に HTML を書き込む場所(id の付いた要素の中身を入れ替える)。上の細い帯をやめたので、今は無い
 _HTML_SPOTS = {
-    "strip": re.compile(r'(<nav class="tstrip" id="tstrip" aria-label="[^"]*">).*?(</nav>)', re.S),
 }
 
 
@@ -162,9 +161,6 @@ def _js_sort(items, before):
 
 # 特集の「最近開催された大会」に出す大会の、動画の本数の下限(assets/top.js の HERO_MIN_N と同じ)
 HERO_MIN_N = 3
-# 上の帯のカウントダウンに出す大会(assets/top.js の CD_MIN_N・CD_DAYS と同じ数):収録した動画がこの本数以上の大会を、開催のこの日数前から最終日まで
-CD_MIN_N = 100
-CD_DAYS = 14
 
 class _Top:
     def __init__(self, data, slugs, hero, rules, names, now):
@@ -468,33 +464,6 @@ class _Top:
         h += '<p class="allbtn"><a href="' + self.U('/events/') + '">' + L(f'すべての大会を見る <b class="num">{n_ser}</b>大会', f'See all <b class="num">{n_ser}</b> tournaments') + '</a></p>'
         return h if k[0] else None
 
-    # ---- 上の帯:大きい大会のカウントダウン(top.js の renderStrip・cdHtml と同じ HTML) ----
-    def strip_html(self):
-        today = self.today
-        sp_map = self.R.get("FEAT_SPECIAL", {})
-
-        def big(e):
-            s = self.S.get(e["series"])
-            return e.get("start") and e.get("status") not in ('cancelled', 'postponed') and ((s and s.get("n", 0) >= CD_MIN_N) or sp_map.get(e["id"]))
-        c = _js_sort([e for e in self.d.get("events", []) if big(e) and (e.get("end") or e["start"]) >= today and self.days_to(e["start"]) <= CD_DAYS],
-                     lambda a, b: not (a["start"] < b["start"]))
-        if not c:
-            return None
-        e = c[0]
-        s = self.S.get(e["series"])
-        name = self.N(s["name"] if s else e.get("name"))
-        dn = self.days_to(e["start"])
-        live = dn <= 0
-        sp = sp_map.get(e["id"]) if i18n.LANG == 'ja' else None
-        href = sp or self.event_page(e["id"]) or self.U('/events/calendar/')
-        if live:
-            when = L('きょう開幕', 'Starts today') if dn == 0 else L(f'開催中・{1 - dn}日目', f'Day {1 - dn} now on')
-        else:
-            when = L('あす開幕', 'Starts tomorrow') if dn == 1 else L(f'まで あと<b>{dn}</b>日', f'in <b>{dn}</b> days')
-        btn = '特集ページ' if sp else (L('配信・結果', 'Streams & results') if live else L('配信予定', 'Stream schedule'))
-        return ('<div class="wrap"><a class="tcd' + (' live' if live else '') + '" href="' + esc(href) + '"><span class="tcd-k">' + ('LIVE' if live else 'COUNTDOWN') +
-                '</span><span class="tcd-n">' + esc(name) + '</span><span class="tcd-c">' + when + '</span><span class="tcd-b">' + btn + ' ›</span></a></div>')
-
     def years(self):
         """開催年の選択肢(renderControls の f-year。動画のある開催回の年、新しい順)"""
         return sorted({str(e["year"]) for e in self.d.get("events", []) if e.get("n", 0) > 0}, reverse=True)
@@ -552,9 +521,6 @@ def render(data, slugs, hero, rules, now=None, home=None, uww_n=0):
     if sh:
         # トップの列は全部(top.js の renderShelves と同じ。最新ニュースは「最近開催された大会」の列のすぐ後ろ、日本語版だけ)
         parts["main"] = sh
-    strip_h = t.strip_html()
-    if strip_h:
-        parts["strip"] = strip_h
     # 収録本数(top.js の afterRender と同じ:動画の本数+国際大会の動画の本数)と、照合用の大会データの時点
     n = len(data.get("videos", [])) + (uww_n or 0)
     if n:
@@ -571,7 +537,7 @@ def render(data, slugs, hero, rules, now=None, home=None, uww_n=0):
     # top.js が data.json を読まずに最初の画面を動かすための中身(特集の全件・開催年の選択肢・作った日)。
     # トップの列と特集が両方そろったときだけ書く(どちらかが欠けたら、top.js は今までどおり data.json を読む)
     if sh and fh and parts.get("stat") and parts.get("build"):
-        pre = {"today": t.today, "iso": t.today_iso, "feat": feat, "years": t.years(), "stripEmpty": not strip_h}
+        pre = {"today": t.today, "iso": t.today_iso, "feat": feat, "years": t.years()}
         parts["json"] = ('<script type="application/json" id="top-pre">' +
                          json.dumps(pre, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>')
     return parts
