@@ -900,12 +900,12 @@ a.sx-next:hover{border-color:var(--line-hi);border-left-color:var(--pink);backgr
 .soon h1{margin-top:4px}
 .soon .soon-when{font-size:22px;font-weight:700;color:var(--pink);margin:0 0 10px}
 .soon .soon-list{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;max-width:640px}
-.soon .soon-list li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:10px;padding:12px 16px}
+.soon .soon-list li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .soon .soon-list b{display:block;font-size:16px}
 .soon .soon-list span{font-size:13px;color:var(--ink3)}
 .soon .soon-note{font-size:14px;color:var(--ink2)}
 .pl-news{list-style:none;padding:0;margin:10px 0 18px;display:grid;gap:8px;max-width:760px}
-.pl-news li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:10px;padding:10px 14px}
+.pl-news li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .pl-news a{display:block;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.5}
 .pl-news a:hover{color:var(--pink)}
 .pl-news small{display:block;margin-top:2px;font-size:12px;color:var(--ink3)}
@@ -995,7 +995,7 @@ table.results td a{padding:5px 0}
 .px-jump a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700}
 .px-jump a::after{content:"↓";margin-left:6px;font-weight:400;color:var(--pink)}
 .px-jump a:hover{border-color:var(--pink);color:var(--pink)}
-#p-results,#p-videos,#p-news{scroll-margin-top:84px}
+#p-latest,#p-results,#p-videos,#p-news{scroll-margin-top:84px}
 /* 順位の印:1位は赤の塗り、2・3位は枠、ほかは文字だけ */
 .px-rk{display:inline-block;min-width:46px;padding:0 10px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:700;line-height:22px;text-align:center;white-space:nowrap}
 .px-rk.px-rk1,table.results td b.px-rk1{background:var(--pink-fill);border-color:var(--pink-fill);color:#fff}
@@ -1055,6 +1055,65 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
   .px-fn{font-size:15px}
   table.results td.px-y{font-size:19px}
   table.results td.px-same{color:var(--ink)}
+}
+/* 選手ページの頭(案3):いつも黒地。斜めの赤い帯、後ろに大きな名字のローマ字(線だけ)、所属と階級は札。
+   一覧ページの .px-hero は変えない。明るいテーマでも黒地のままなので、文字の色は白で決め打ち */
+.px-hero.px-hero3{padding:76px 30px 26px;border:0;border-radius:14px;background:var(--navy);color:var(--on-navy)}
+.px-hero.px-hero3::before{content:none}
+.px-band{position:absolute;left:0;right:0;top:30px;height:104px;background:var(--pink-fill);clip-path:polygon(0 38px,100% 0,100% 66px,0 104px)}
+.px-ghost{position:absolute;right:-6px;top:-6px;font-family:var(--num);font-weight:600;font-size:clamp(104px,17vw,180px);line-height:1;letter-spacing:.02em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);white-space:nowrap;pointer-events:none;user-select:none}
+.px-hero3>:not(.px-band):not(.px-ghost){position:relative}
+.px-hero3 .px-k{font-size:20px;letter-spacing:.2em;color:#fff}
+.page .px-hero3 h1{font-size:clamp(36px,6vw,56px);line-height:1.2;margin:0 0 24px;color:#fff}
+.page .px-hero3 h1 .kana{color:rgba(255,255,255,.72)}
+.px-hero3 .px-facts{gap:8px;margin:0 0 14px}
+.px-hero3 .px-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.px-hero3 .px-facts div{padding:6px 16px;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;color:#fff}
+.px-hero3 .px-facts .px-f-cls{background:#fff;border-color:#fff;color:#0b0b0e}
+.px-hero3 .px-facts small{color:inherit;opacity:.72}
+.px-hero3 .olys .oly.wc{color:#fff;border-color:rgba(255,255,255,.6)}
+.px-hero3 .olys .oly.wc::before{background:#fff}
+/* 欄の見出し:大きな英字(Teko)に日本語を添える */
+.page h2.px-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:36px 0 12px}
+.px-h-en{font-family:var(--num);font-weight:600;font-size:34px;line-height:1;letter-spacing:.06em;color:var(--ink)}
+.px-h-ja{font-size:14px;font-weight:700;color:var(--ink3)}
+.px-tag{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--pink-line);border-radius:4px;font-size:12px;font-weight:700;line-height:20px;color:var(--pink);vertical-align:2px}
+/* 最新の成績:中継の字幕のような帯 */
+.px-lt-ev{margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.5}
+.px-lt-ev a{color:var(--ink)}
+.px-lt-y{margin-right:10px;font-family:var(--num);font-weight:600;font-size:24px;line-height:1;color:var(--pink)}
+.px-latest{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:640px}
+.px-latest li{display:grid;grid-template-columns:96px minmax(0,1fr);min-height:52px}
+.px-lt-rk{display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;letter-spacing:.04em}
+.px-lt-rk.px-rk1{background:var(--pink-fill);color:#fff}
+.px-lt-rk.px-rk3{border:2px solid var(--pink-fill);color:var(--pink)}
+.px-lt-rk.px-rkn{background:var(--surface-2);color:var(--ink2)}
+.px-lt-d{display:flex;align-items:center;padding:10px 16px;background:var(--surface-2);font-size:15px;font-weight:700;color:var(--ink)}
+/* これまでの成績:年ごとの縦の年表 */
+.px-tl{list-style:none;margin:16px 0 0;padding:0;max-width:760px}
+.px-tl-g{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 18px}
+.page .px-tl-y{margin:0;font-family:var(--num);font-weight:600;font-size:30px;line-height:1.1;color:var(--line-hi)}
+.page .px-tl-g:first-child .px-tl-y{color:var(--pink)}
+.px-tl-g ol{list-style:none;margin:0;padding:0 0 10px 22px;border-left:2px solid var(--line)}
+.px-tl-i{position:relative;padding:4px 0 14px}
+.px-tl-i::before{content:"";position:absolute;left:-30px;top:10px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--line-hi);border:3px solid var(--bg)}
+.px-tl-i.px-rk1::before{background:var(--pink-fill)}
+.px-tl-i.px-rk3::before{background:var(--bg);border:3px solid var(--pink-fill)}
+.px-tl-n{display:block;font-size:15px;font-weight:700;line-height:1.5}
+.px-tl-n a{color:var(--ink)}
+.px-tl-d{display:block;margin-top:2px;font-size:14px;color:var(--ink2)}
+.px-tl-d b{color:var(--ink)}
+.px-tl-i.px-rk1 .px-tl-d b{color:var(--pink)}
+.px-tl-src{margin-left:10px;font-size:13px;color:var(--ink3)}
+@media(max-width:600px){
+  .px-hero.px-hero3{padding:68px 20px 20px;border-radius:12px}
+  .px-band{top:26px;height:92px;clip-path:polygon(0 30px,100% 0,100% 62px,0 92px)}
+  .px-hero3 .px-k{font-size:17px}
+  .px-h-en{font-size:30px}
+  .px-latest li{grid-template-columns:80px minmax(0,1fr)}
+  .px-tl-g{grid-template-columns:1fr}
+  .page .px-tl-y{margin:0 0 6px}
 }
 
 .cal{padding-bottom:40px}
