@@ -1,7 +1,7 @@
 {
  "about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。高校・中学に所属する選手の名前は入れていない",
  "source": "https://www.japan-wrestling.jp/competition/2026/7553",
- "checked_on": "2026-12-15",
+ "checked_on": "2026-12-18",
  "both_styles": 27,
  "weights": [
   {
@@ -284,6 +284,10 @@
     {
      "name": "上村 律心",
      "club": "専修大学"
+    },
+    {
+     "name": "中村 勇士",
+     "club": "松江工業高校教員"
     }
    ],
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_65_bracket.pdf",
@@ -311,7 +315,7 @@
   {
    "style": "フリースタイル",
    "weight": "70kg",
-   "entries": 18,
+   "entries": 19,
    "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition12.pdf",
    "entrants": [
     {
@@ -373,6 +377,10 @@
     {
      "name": "久田 虎徹",
      "club": "山梨学院大学"
+    },
+    {
+     "name": "白崎 誠也",
+     "club": "国士舘大学(職員)"
     }
    ],
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_70_bracket.pdf",
@@ -545,6 +553,10 @@
     {
      "name": "茂野 颯良",
      "club": "大阪体育大学"
+    },
+    {
+     "name": "北村 公平",
+     "club": "京都八幡高校教諭"
     }
    ],
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_79_bracket.pdf",
@@ -852,6 +864,10 @@
     {
      "name": "山本 侑季",
      "club": "国士舘大学"
+    },
+    {
+     "name": "小林 奎太",
+     "club": "長野県小諸義塾高等学校・教諭"
     }
    ],
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_125_bracket.pdf",
@@ -1725,6 +1741,10 @@
     {
      "name": "山本 侑季",
      "club": "国士舘大学"
+    },
+    {
+     "name": "岩澤 歩",
+     "club": "宮崎工業高校教職員"
     }
    ],
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_GR_130_bracket.pdf",
@@ -2190,7 +2210,7 @@
      "club": "東洋大学"
     }
    ],
-   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_62_bracket.pdf",
+   "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_WW_62_bracket_2.pdf",
    "mat": "B",
    "semi": "2026-12-26",
    "final": "2026-12-27",
