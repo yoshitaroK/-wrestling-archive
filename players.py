@@ -527,6 +527,122 @@ def awards(p, ctx, bp, limit=10):
     return out
 
 
+def speed_by_player(root, data, ctx):
+    """結果(速報)の行を、結びついた選手ごとに {選手ID: [行]}。選手ページの「最新の成績」と年表に出す。
+    大人の大会の回だけ。高校・中学の所属や、未成年と同じ名前の行は入れない(検索欄と同じ search_index の決まり)。
+    選手(公開・大人)に結びついた行だけなので、名前を出しても検索欄より広がらない"""
+    import search_index
+    minors = search_index.minor_names(root)
+    adult = search_index.adult_events(data)
+    out = defaultdict(list)
+    for eid, rows in ctx.get("event_results", {}).items():
+        if eid not in adult:
+            continue
+        for r in rows:
+            p, club, div = r.get("player"), norm(r.get("所属") or ""), (r.get("種別") or "").strip()
+            # 部は検索欄と同じ ADULT_DIVISIONS に、大学の新人戦の部(「新人戦・男子フリースタイルA」など)を足したもの
+            if not p or (div not in search_index.ADULT_DIVISIONS and not div.startswith("新人戦")) \
+                    or same_name(r.get("氏名", "")) in minors or search_index.SCHOOL_CLUB_RE.search(club) \
+                    or any(w in club for w in search_index.YOUTH_CLUB_WORDS):
+                continue
+            out[p["id"]].append(r)
+    return out
+
+
+def career_items(p, ctx, bp):
+    """選手ページの成績を新しい順に [dict]。player_results.csv の成績と、まだそこに入っていない大会の結果(速報)。
+    同じ開催回が両方にあるときは player_results.csv(確定した入賞者一覧)だけを使う"""
+    ev_by = ctx["events_by_id"]
+    items = []
+    for r in p["results"]:
+        ev = ev_by.get(r.get("開催回ID", "")) or {}
+        items.append({"year": r.get("開催年", ""), "start": ev.get("start") or "", "eid": r.get("開催回ID", ""),
+                      "name": tournament_name(r, ctx, bp), "style": N(r.get("スタイル", "")), "weight": weight(r),
+                      "place": r.get("成績", ""), "src": r.get("出典URL", ""), "speed": False})
+    done = {r.get("開催回ID") for r in p["results"] if r.get("開催回ID")}
+    for r in ctx.get("speed_by_player", {}).get(p["id"], []):
+        ev = ev_by.get(r["開催回ID"])
+        if not ev or r["開催回ID"] in done:
+            continue
+        d = (r.get("種別") or "").strip()
+        items.append({"year": (ev.get("start") or "")[:4], "start": ev.get("start") or "", "eid": r["開催回ID"],
+                      "name": bp.event_name(ev, ctx["S"].get(ev["series"], {"id": ev["series"], "name": ev["name"]})),
+                      "style": L(d, division_en(d)), "weight": (r.get("階級") or "").strip(),
+                      "place": (r.get("成績") or "").strip(), "src": r.get("出典URL", ""), "speed": True})
+    # 新しい大会から。同じ大会の中では良い順位から
+    items.sort(key=lambda x: int(m.group(1)) if (m := RANK_RE.fullmatch(x["place"])) else 99)
+    items.sort(key=lambda x: (x["year"], x["start"]), reverse=True)
+    return items
+
+
+def division_en(d):
+    """結果(速報)の部の英語。「新人戦・男子フリースタイルA」→「Rookie division: Men's freestyle A」"""
+    import search_index
+    names = {**search_index.DIVISION_EN, **DIVISION_EN}
+    rookie = d.startswith("新人戦・")
+    rest = d[4:] if rookie else d
+    m = re.fullmatch(r"(.*?)([A-Z]?)", rest)
+    base, letter = (m.group(1), m.group(2)) if m and m.group(1) in names else (rest, "")
+    en = names.get(base, base) + (f" {letter}" if letter else "")
+    return f"Rookie division: {en}" if rookie else en
+
+
+def place_word(v):
+    """順位の札の文字。日本語版は1位を「優勝」、英語版は 1st・2nd・3rd"""
+    return L("優勝", "1st") if v == "1位" else rank(v)
+
+
+def place_class(v):
+    """順位の印のクラス:1位は赤の塗り、2・3位は赤い枠、ほかは灰色"""
+    m = RANK_RE.fullmatch(v or "")
+    return "px-rk1" if m and m.group(1) == "1" else "px-rk3" if m and m.group(1) in ("2", "3") else "px-rkn"
+
+
+def sec_h(en, ja, hid, e):
+    """選手ページの欄の見出し。日本語版は大きな英字(Teko)に日本語を添える。英語版は英語だけ"""
+    if i18n.en():
+        return f'<h2 class="px-h" id="{hid}">{e(ja)}</h2>'
+    return f'<h2 class="px-h" id="{hid}"><span class="px-h-en" aria-hidden="true">{e(en)}</span><span class="px-h-ja">{e(ja)}</span></h2>'
+
+
+def event_link(it, ctx, e):
+    eid = it["eid"]
+    if eid and eid in ctx["slugs"]:
+        return f'<a href="{U("/events/" + ctx["slugs"][eid] + "/")}">{e(it["name"] or eid)}</a>'
+    return e(it["name"])
+
+
+def latest_html(items, ctx, e):
+    """「最新の成績」:いちばん新しい大会の成績を、中継の字幕のような帯で(1大会分)"""
+    if not items:
+        return ""
+    first = items[0]
+    rows = [it for it in items if (it["eid"] or it["name"]) == (first["eid"] or first["name"])]
+    speed = any(it["speed"] for it in rows)
+    head = (f'<p class="px-lt-ev"><span class="px-lt-y">{e(first["year"])}</span>{event_link(first, ctx, e)}'
+            + (f'<span class="px-tag">{L("速報", "Live")}</span>' if speed else "") + "</p>")
+    bars = "".join(
+        f'<li><span class="px-lt-rk {place_class(it["place"])}">{e(place_word(it["place"]))}</span>'
+        f'<span class="px-lt-d">{e(" ".join(x for x in (it["style"], it["weight"]) if x))}</span></li>' for it in rows)
+    return f'<section class="px-sec" aria-labelledby="p-latest">{sec_h("LATEST", L("最新の成績", "Latest results"), "p-latest", e)}{head}<ul class="px-latest">{bars}</ul></section>'
+
+
+def timeline_html(items, ctx, e):
+    """「これまでの成績」:年ごとの縦の年表。点は 1位=赤丸、2・3位=赤い輪、ほか=灰色"""
+    out, year = "", None
+    for it in items:
+        if it["year"] != year:
+            out += ("</ol></li>" if year is not None else "") + f'<li class="px-tl-g"><h3 class="px-tl-y">{e(it["year"])}</h3><ol>'
+            year = it["year"]
+        src = (f' <a class="px-tl-src" href="{e(it["src"])}" target="_blank" rel="noopener">{L("出典", "Source")}</a>'
+               if it["src"].startswith("http") else "")
+        tag = f'<span class="px-tag">{L("速報", "Live")}</span>' if it["speed"] else ""
+        cls = " ".join(x for x in (it["style"], it["weight"]) if x)
+        out += (f'<li class="px-tl-i {place_class(it["place"])}"><span class="px-tl-n">{event_link(it, ctx, e)}{tag}</span>'
+                f'<span class="px-tl-d">{e(cls)}{"・" if cls else ""}<b>{e(place_word(it["place"]))}</b>{src}</span></li>')
+    return f'<ol class="px-tl">{out}</ol></li></ol>' if out else ""
+
+
 def player_page(p, ctx, bp, card=""):
     e, SITE = bp.e, bp.SITE
     path = f"/players/{p['id']}/"
@@ -610,39 +726,40 @@ def player_page(p, ctx, bp, card=""):
     else:
         jsub = p["kana"] or (p["roman"] if p["roman_ok"] else "")
         sub = f' <small class="kana">{e(jsub)}</small>' if jsub else ""
-    # 頭:細い英字+大きな名前+所属・階級+代表の印+数字の帯(#320)
-    h += f'<header class="px-hero"><p class="px-k" aria-hidden="true">ATHLETE</p><h1>{e(name)}{sub}</h1>'
-    facts = f'<div><dt>{L("所属", "Club / school")}</dt><dd>{e(club)}</dd></div>' if club else ""
+    # 頭:斜めの赤い帯+後ろに大きな名字のローマ字+ローマ字の名前+大きな名前+所属・階級の札+代表の印
+    # ローマ字は、読みがなから作った人・確かめた人だけ(漢字から自動で作ったものは読みが違うことがある)。英語版は名前そのもの
+    roman = (p["roman"] or "").strip() if i18n.en() or p["roman_ok"] or p["kana"] else ""
+    ghost = roman.split()[-1].upper() if roman else ""
+    h += (f'<header class="px-hero px-hero3"><span class="px-band" aria-hidden="true"></span>'
+          + (f'<span class="px-ghost" aria-hidden="true">{e(ghost)}</span>' if ghost else "")
+          + f'<p class="px-k" aria-hidden="true">{e(roman.upper() if roman else "ATHLETE")}</p><h1>{e(name)}{sub}</h1>')
+    facts = f'<div class="px-f-club"><dt>{L("所属", "Club / school")}</dt><dd>{e(club)}</dd></div>' if club else ""
     last = latest_result(p, ctx)
     if last and last.get("階級"):
         # 階級はいちばん新しい成績のもの。いつの成績かを添える(今の階級とは限らないため)
         wcls = " ".join(x for x in (N(last.get("スタイル", "").replace("新人戦", "").strip()), weight(last)) if x)
         when = L(f"{last.get('開催年', '')}年の成績", f"as of {last.get('開催年', '')}") if last.get("開催年") else ""
-        facts += f'<div><dt>{L("階級", "Class")}</dt><dd>{e(wcls)}{(" <small>" + e(when) + "</small>") if when else ""}</dd></div>'
+        facts += f'<div class="px-f-cls"><dt>{L("階級", "Class")}</dt><dd>{e(wcls)}{(" <small>" + e(when) + "</small>") if when else ""}</dd></div>'
     if facts:
         h += f'<dl class="px-facts">{facts}</dl>'
     badges = badges_html(p)
     if badges:
         h += f'<p class="olys">{badges}</p>'
-    st = player_stats(p, nu)
-    if st:
-        # 数字は載せている成績・動画から数えたものだけ。生涯の成績と読まれないように注を付ける
-        h += stats_html(st, e) + '<p class="px-note">' + L(
-            "数字は、このサイトに掲載している大会成績・動画から数えたものです(すべての大会の成績ではありません)。",
-            "Counted from the results and videos listed on this site, not a complete career record.") + "</p>"
+    # 数字の帯(優勝・入賞の回数)はやめた:大きな数字だけが目立つと、生涯の成績のように読まれるため
     h += "</header>"
     h += f'<p class="lead">{e(desc)}</p>'
     arts = ctx.get("news_by_player", {}).get(p["id"], []) if not i18n.en() else []
-    rows = result_rows(p, ctx, bp)
+    items = career_items(p, ctx, bp)
     # ページ内の移動(欄が2つ以上あるときだけ)
-    jump = ([(L("大会成績", "Results"), "p-results")] if rows else []) + ([(L("試合動画", "Match videos"), "p-videos")] if p["videos"] else []) \
+    jump = ([(L("最新の成績", "Latest"), "p-latest"), (L("これまでの成績", "Career"), "p-results")] if items else []) + ([(L("試合動画", "Match videos"), "p-videos")] if p["videos"] else []) \
         + ([(L("国際大会の動画", "International videos"), "uww")] if uww else []) + ([("ニュース", "p-news")] if arts else [])
     if len(jump) > 1:
         h += (f'<nav class="px-jump" aria-label="{L("ページ内の移動", "On this page")}">'
               + "".join(f'<a href="#{i}">{e(t)}</a>' for t, i in jump) + "</nav>")
-    if rows:
-        h += (f'<h2 id="p-results">{L("大会成績", "Tournament results")}</h2>' + top_results(p, ctx, bp) + f'<div class="rtable"><table class="results"><thead><tr><th>{L("年", "Year")}</th><th>{L("大会", "Tournament")}</th>'
-              f'<th>{L("スタイル", "Style")}</th><th>{L("階級", "Weight")}</th><th>{L("成績", "Result")}</th><th></th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+    if items:
+        h += latest_html(items, ctx, e)
+        h += (f'<section class="px-sec" aria-labelledby="p-results">{sec_h("CAREER", L("これまでの成績", "Career results"), "p-results", e)}'
+              + top_results(p, ctx, bp) + timeline_html(items, ctx, e) + "</section>")
         h += '<p class="hint">'
         if not all(is_uww(r) for r in p["results"]):  # 国際大会の成績だけの人(昔のオリンピックのメダリストなど)には出さない
             h += L("成績は日本レスリング協会が公開している入賞者一覧から作っています。所属は大会のときのものです。",
@@ -654,6 +771,9 @@ def player_page(p, ctx, bp, card=""):
         if any(r.get("出典URL", "").startswith(OLYMPEDIA) for r in p["results"]):
             h += L("2016年までのオリンピックの成績は Olympedia(オリンピックの記録のデータベース)によります。",
                    " Olympic results up to 2016 are from Olympedia, the database of Olympic history.")
+        if any(it["speed"] for it in items):
+            h += L("「速報」の印は、このサイトの大会速報から載せた成績です(協会の入賞者一覧に入ると、そちらに置き換わります)。",
+                   " Results marked Live come from this site's live tournament results and are replaced once the federation's list is out.")
         h += "</p>"
     if p["videos"]:
         h += bp.vgroup(L("試合動画", "Match videos"), L(f"{nv}本・タイトルに選手名を含む動画", f"{i18n.plural(nv, 'video')} whose title contains the player's name"), p["videos"], gid="p-videos")
@@ -661,7 +781,7 @@ def player_page(p, ctx, bp, card=""):
         h += uww_videos_html(p, uww, bp)
     if arts:
         import news
-        h += ('<h2 id="p-news">この選手が出てくるニュース</h2><ul class="pl-news">' + "".join(
+        h += (sec_h("NEWS", "この選手が出てくるニュース", "p-news", e) + '<ul class="pl-news">' + "".join(
             f'<li><a href="{U("/news/" + a["slug"] + "/")}">{e(a["title"])}</a><small>{e(news.fmt_day(a["date"]))}</small></li>' for a in arts) + "</ul>")
     import books
     h += books.player_section(p, ctx, bp)
@@ -1145,12 +1265,12 @@ PLAYER_CSS = """
 .soon h1{margin-top:4px}
 .soon .soon-when{font-size:22px;font-weight:700;color:var(--pink);margin:0 0 10px}
 .soon .soon-list{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;max-width:640px}
-.soon .soon-list li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:10px;padding:12px 16px}
+.soon .soon-list li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .soon .soon-list b{display:block;font-size:16px}
 .soon .soon-list span{font-size:13px;color:var(--ink3)}
 .soon .soon-note{font-size:14px;color:var(--ink2)}
 .pl-news{list-style:none;padding:0;margin:10px 0 18px;display:grid;gap:8px;max-width:760px}
-.pl-news li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:10px;padding:10px 14px}
+.pl-news li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .pl-news a{display:block;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.5}
 .pl-news a:hover{color:var(--pink)}
 .pl-news small{display:block;margin-top:2px;font-size:12px;color:var(--ink3)}
@@ -1240,7 +1360,7 @@ table.results td a{padding:5px 0}
 .px-jump a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700}
 .px-jump a::after{content:"↓";margin-left:6px;font-weight:400;color:var(--pink)}
 .px-jump a:hover{border-color:var(--pink);color:var(--pink)}
-#p-results,#p-videos,#p-news{scroll-margin-top:84px}
+#p-latest,#p-results,#p-videos,#p-news{scroll-margin-top:84px}
 /* 順位の印:1位は赤の塗り、2・3位は枠、ほかは文字だけ */
 .px-rk{display:inline-block;min-width:46px;padding:0 10px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:700;line-height:22px;text-align:center;white-space:nowrap}
 .px-rk.px-rk1,table.results td b.px-rk1{background:var(--pink-fill);border-color:var(--pink-fill);color:#fff}
@@ -1301,6 +1421,65 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
   table.results td.px-y{font-size:19px}
   table.results td.px-same{color:var(--ink)}
 }
+/* 選手ページの頭(案3):いつも黒地。斜めの赤い帯、後ろに大きな名字のローマ字(線だけ)、所属と階級は札。
+   一覧ページの .px-hero は変えない。明るいテーマでも黒地のままなので、文字の色は白で決め打ち */
+.px-hero.px-hero3{padding:76px 30px 26px;border:0;border-radius:14px;background:var(--navy);color:var(--on-navy)}
+.px-hero.px-hero3::before{content:none}
+.px-band{position:absolute;left:0;right:0;top:30px;height:104px;background:var(--pink-fill);clip-path:polygon(0 38px,100% 0,100% 66px,0 104px)}
+.px-ghost{position:absolute;right:-6px;top:-6px;font-family:var(--num);font-weight:600;font-size:clamp(104px,17vw,180px);line-height:1;letter-spacing:.02em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);white-space:nowrap;pointer-events:none;user-select:none}
+.px-hero3>:not(.px-band):not(.px-ghost){position:relative}
+.px-hero3 .px-k{font-size:20px;letter-spacing:.2em;color:#fff}
+.page .px-hero3 h1{font-size:clamp(36px,6vw,56px);line-height:1.2;margin:0 0 24px;color:#fff}
+.page .px-hero3 h1 .kana{color:rgba(255,255,255,.72)}
+.px-hero3 .px-facts{gap:8px;margin:0 0 14px}
+.px-hero3 .px-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.px-hero3 .px-facts div{padding:6px 16px;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;color:#fff}
+.px-hero3 .px-facts .px-f-cls{background:#fff;border-color:#fff;color:#0b0b0e}
+.px-hero3 .px-facts small{color:inherit;opacity:.72}
+.px-hero3 .olys .oly.wc{color:#fff;border-color:rgba(255,255,255,.6)}
+.px-hero3 .olys .oly.wc::before{background:#fff}
+/* 欄の見出し:大きな英字(Teko)に日本語を添える */
+.page h2.px-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:36px 0 12px}
+.px-h-en{font-family:var(--num);font-weight:600;font-size:34px;line-height:1;letter-spacing:.06em;color:var(--ink)}
+.px-h-ja{font-size:14px;font-weight:700;color:var(--ink3)}
+.px-tag{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--pink-line);border-radius:4px;font-size:12px;font-weight:700;line-height:20px;color:var(--pink);vertical-align:2px}
+/* 最新の成績:中継の字幕のような帯 */
+.px-lt-ev{margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.5}
+.px-lt-ev a{color:var(--ink)}
+.px-lt-y{margin-right:10px;font-family:var(--num);font-weight:600;font-size:24px;line-height:1;color:var(--pink)}
+.px-latest{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:640px}
+.px-latest li{display:grid;grid-template-columns:96px minmax(0,1fr);min-height:52px}
+.px-lt-rk{display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;letter-spacing:.04em}
+.px-lt-rk.px-rk1{background:var(--pink-fill);color:#fff}
+.px-lt-rk.px-rk3{border:2px solid var(--pink-fill);color:var(--pink)}
+.px-lt-rk.px-rkn{background:var(--surface-2);color:var(--ink2)}
+.px-lt-d{display:flex;align-items:center;padding:10px 16px;background:var(--surface-2);font-size:15px;font-weight:700;color:var(--ink)}
+/* これまでの成績:年ごとの縦の年表 */
+.px-tl{list-style:none;margin:16px 0 0;padding:0;max-width:760px}
+.px-tl-g{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 18px}
+.page .px-tl-y{margin:0;font-family:var(--num);font-weight:600;font-size:30px;line-height:1.1;color:var(--line-hi)}
+.page .px-tl-g:first-child .px-tl-y{color:var(--pink)}
+.px-tl-g ol{list-style:none;margin:0;padding:0 0 10px 22px;border-left:2px solid var(--line)}
+.px-tl-i{position:relative;padding:4px 0 14px}
+.px-tl-i::before{content:"";position:absolute;left:-30px;top:10px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--line-hi);border:3px solid var(--bg)}
+.px-tl-i.px-rk1::before{background:var(--pink-fill)}
+.px-tl-i.px-rk3::before{background:var(--bg);border:3px solid var(--pink-fill)}
+.px-tl-n{display:block;font-size:15px;font-weight:700;line-height:1.5}
+.px-tl-n a{color:var(--ink)}
+.px-tl-d{display:block;margin-top:2px;font-size:14px;color:var(--ink2)}
+.px-tl-d b{color:var(--ink)}
+.px-tl-i.px-rk1 .px-tl-d b{color:var(--pink)}
+.px-tl-src{margin-left:10px;font-size:13px;color:var(--ink3)}
+@media(max-width:600px){
+  .px-hero.px-hero3{padding:68px 20px 20px;border-radius:12px}
+  .px-band{top:26px;height:92px;clip-path:polygon(0 30px,100% 0,100% 62px,0 92px)}
+  .px-hero3 .px-k{font-size:17px}
+  .px-h-en{font-size:30px}
+  .px-latest li{grid-template-columns:80px minmax(0,1fr)}
+  .px-tl-g{grid-template-columns:1fr}
+  .page .px-tl-y{margin:0 0 6px}
+}
 """
 
 
@@ -1330,6 +1509,7 @@ def prepare(root, data, ctx):
     ctx["uww_by_player"] = uww
     report["uww_video_links"] = sum(len(x) for x in uww.values())
     ctx["events_by_id"] = {ev["id"]: ev for ev in data.get("events", [])}
+    ctx["speed_by_player"] = speed_by_player(root, data, ctx)
     write_search_index(root, players)
     return report
 
