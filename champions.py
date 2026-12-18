@@ -206,6 +206,14 @@ def years_text(years):
     return f"{ys[0]}〜{ys[-1]}年({len(ys)}年分)"
 
 
+def years_short(years):
+    """題名・説明文用の年の書き方。かっこを入れない(例「1934〜2025年」「2024・2025年」)。本文の years_text は変えない"""
+    ys = sorted(set(years))
+    if len(ys) <= 4:
+        return "・".join(str(y) for y in ys) + "年"
+    return f"{ys[0]}〜{ys[-1]}年"
+
+
 def all_years(t):
     return sorted({y for st in t.values() for y in st})
 
@@ -380,8 +388,11 @@ def series_page(s, t, src, hist, ctx, bp):
     years = all_years(t)
     span = span_text(years)
     crumbs = [(L("トップ", "Home"), "/"), (L("歴代優勝者", "Past champions"), "/champions/"), (name, None)]
-    title = L(f"{name} 歴代優勝者({span})|{bp.SITE_NAME}", f"{name} – Past Champions ({span}) | {bp.site_name()}")
-    desc = L(f"{name}の歴代優勝者を、スタイル・階級ごとに年別にまとめた表({span})。選手名から選手ページへ移れます。",
+    # 日本語版の題名・説明文は、かっこが二重にならないように(「(1934〜2025年(89年分))」にしない)。年数は説明文に一度だけ書く
+    short = years_short(years)
+    cover = short + (f"の{len(set(years))}年分" if len(set(years)) > 4 else "")
+    title = L(f"{name} 歴代優勝者 {short}|{bp.SITE_NAME}", f"{name} – Past Champions ({span}) | {bp.site_name()}")
+    desc = L(f"{name}のレスリング歴代優勝者を、スタイル・階級ごとに年別にまとめた表({cover})。選手名から選手ページへ移れます。",
              f"Past champions of the {name} by style, weight class and year ({span}). Names link to player pages.")
     page = {"@type": "WebPage", "name": L(f"{name} 歴代優勝者", f"{name} – Past Champions"), "url": bp.SITE + U(path),
             "inLanguage": L("ja", "en"), "description": desc, "publisher": {"@id": bp.ORG_ID}}
