@@ -3095,7 +3095,8 @@ def build(root=HERE, inline_css=False, only=None):
             # 選手ページ(players.csv / player_results.csv があるときだけ作られる)
             pages.extend(players.build(root, data, ctx, me))
             # 歴代優勝者のページ(/champions/)。日本語版と英語版(英語版の名前はローマ字が確かな人だけ。#76)
-            pages.extend((path, doc, data.get("as_of")) for path, doc in champions.build(ctx, me))
+            # lastmod は書かない(表がいつ変わったかの記録が無いため。毎日の更新日にしない。#433。構造化データの dateModified と同じ扱い)
+            pages.extend((path, doc, None) for path, doc in champions.build(ctx, me))
             # 大会の特設ページ(/special/)。日本語版だけ(special_page.py)
             import special_page
             pages.extend((path, doc, data.get("as_of")) for path, doc in special_page.build(ctx, me))
