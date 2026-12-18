@@ -18,12 +18,20 @@ BASE = "https://www.japan-wrestling.jp/wp-content/uploads/2026/"
 STYLE = {"FS": "フリースタイル", "GR": "グレコローマン", "WW": "女子"}
 TITLE_STYLE = {"フリースタイル": "フリースタイル", "グレコローマン": "グレコローマン", "女子": "女子"}
 SCHOOL = re.compile(r"(高等学校|高校|中学|中等教育|高専)")
+# 学校の先生・職員は大人なので、名前を載せる(「松江工業高校教員」「京都八幡高校教諭」「宮崎工業高校教職員」など)
+STAFF = re.compile(r"(教員|教諭|教職員|職員)")
 SEED = "①②③④⑤⑥⑦⑧"
 DAYS = {"24", "25", "26", "27"}
 # 組み合わせ表から日付が読めない階級は、大会要項(261224_competition09.pdf「4. 競技日程」)の A・B・C 日程で入れる
 SCHEDULE = {("グレコローマン", "130"): ("24", "25"), ("女子", "62"): ("26", "27"), ("女子", "68"): ("25", "26")}
+# 組み合わせ表にはいるが、出場選手の一覧に載っていない選手(遅れて追加された人)。所属は組み合わせ表とこのサイトの成績から
+EXTRA = {("フリースタイル", "70"): [("白崎 誠也", "国士舘大学(職員)")]}
 # 所属の直し(運営者の確認による)
 FIX_CLUB = {"清岡 幸大郎": "カクシングループ", "尾﨑 野乃香": "DM三井製糖株式会社"}
+
+
+def minor(club):
+    return bool(SCHOOL.search(club)) and not STAFF.search(club)
 
 
 def text(path):
@@ -44,13 +52,14 @@ def main(d):
         key = (TITLE_STYLE[m.group(1)], m.group(2))
         rows = re.findall(r"^\s*\d+\s+(\S+(?: \S+)?)\s{2,}(.+?)\s*$", t.split("所 属", 1)[-1], re.M)
         weights[key] = {"style": key[0], "weight": key[1] + "kg", "entries": len(rows), "entry_url": BASE + f"12/261224_competition{i:02d}.pdf"}
-        rows = [(nm, FIX_CLUB.get(nm, club)) for nm, club in rows]
+        rows = [(nm, FIX_CLUB.get(nm, club)) for nm, club in rows] + EXTRA.get(key, [])
+        weights[key]["entries"] = len(rows)
         clubs[key] = {nm.replace(" ", ""): club for nm, club in rows}
         # 出場する大人の選手(高校・中学の所属の人は入れない)。特設ページの「注目」を選ぶのに使う
-        weights[key]["entrants"] = [{"name": nm, "club": club} for nm, club in rows if not SCHOOL.search(club)]
+        weights[key]["entrants"] = [{"name": nm, "club": club} for nm, club in rows if not minor(club)]
     # 組み合わせ表
     for f in sorted(os.listdir(d)):
-        m = re.match(r"2026Ecup_(FS|GR|WW)_(\d+)_bracket(?:-\d+)?\.pdf$", f)
+        m = re.match(r"2026Ecup_(FS|GR|WW)_(\d+)_bracket(?:[-_]\d+)?\.pdf$", f)
         if not m:
             continue
         key = (STYLE[m.group(1)], m.group(2))
@@ -74,7 +83,7 @@ def main(d):
                 # 所属は出場選手の一覧から取る(組み合わせ表は書き方がまちまちなため)
                 name = sm.group(2).strip()
                 club = clubs.get(key, {}).get(name.replace(" ", ""), "")
-                seeds.append({"seed": SEED.index(sm.group(1)) + 1, **({"minor": True} if SCHOOL.search(club) else {"name": name, "club": club})})
+                seeds.append({"seed": SEED.index(sm.group(1)) + 1, **({"minor": True} if minor(club) else {"name": name, "club": club})})
         w["seeds"] = sorted(seeds, key=lambda x: x["seed"])
     # フリースタイルとグレコローマンの両方に出る選手の数(高校生も数える。名前は残さず、数だけ)
     names = {st: {nm for (s2, _), c in clubs.items() if s2 == st for nm in c} for st in ("フリースタイル", "グレコローマン")}
@@ -83,7 +92,7 @@ def main(d):
     out = sorted(weights.values(), key=lambda w: (order[w["style"]], int(w["weight"][:-2])))
     data = {"about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。"
                      "高校・中学に所属する選手の名前は入れていない",
-            "source": "https://www.japan-wrestling.jp/competition/2026/7553", "checked_on": "2026-12-12", "both_styles": both, "weights": out}
+            "source": "https://www.japan-wrestling.jp/competition/2026/7553", "checked_on": "2026-12-18", "both_styles": both, "weights": out}
     os.makedirs("special_data", exist_ok=True)
     with open("special_data/tenno-cup-2026.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
