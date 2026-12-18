@@ -408,6 +408,12 @@ def player_section(p, ctx, bp):
         f'<li><a href="{U("/books/" + b["isbn"] + "/")}">{cover_html(b, e)}<span class="bk-t">{e(b["title"])}</span></a></li>' for b in lst) + "</ul>")
 
 
+def ok_day(d, ctx):
+    """sitemap の lastmod に使える日付か(YYYY-MM-DD の形で、毎日の更新日 as_of より後でない)"""
+    as_of = (ctx.get("as_of") or "")[:10]
+    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or "")) and (not as_of or d <= as_of)
+
+
 def build(root, ctx, bp, report):
     """書籍のページ [(path, html, lastmod)]。日本語版だけ"""
     if i18n.en():
@@ -451,7 +457,7 @@ def build(root, ctx, bp, report):
         h += "</main>" + bp.footer(ctx["as_of"])
         # sitemap の lastmod は books.json に手で書いた added だけ。ブクログの本棚だけの本(added は本棚を読んだ日で毎日変わる)と、
         # added の無い本は書かない(表紙・紹介文は一度取れば変わらないため。毎日の更新日にしない。#433)
-        pages.append((path, h, (b["added"] if b["order"] < 0 else "") or None))
+        pages.append((path, h, (b["added"] if b["order"] < 0 and ok_day(b["added"], ctx) else "") or None))
 
     # 本棚(一覧)。棚(category)ごとに表紙を並べる
     path = "/books/"
@@ -481,8 +487,7 @@ def build(root, ctx, bp, report):
     h += "</main>" + bp.footer(ctx["as_of"])
     # 本棚の lastmod は、手で足した本の added と、ブクログの本棚が最後に変わった日のいちばん新しい日。無ければ書かない(#433)
     days = [b["added"] for b in books if b["order"] < 0] + [ctx.get("books_shelf_changed") or ""]
-    as_of = (ctx.get("as_of") or "")[:10]
-    pages.append((path, h, max((d for d in days if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or "") and (not as_of or d <= as_of)), default="") or None))
+    pages.append((path, h, max((d for d in days if ok_day(d, ctx)), default="") or None))
     return pages
 
 
