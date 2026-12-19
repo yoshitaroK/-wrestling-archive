@@ -1,6 +1,6 @@
 # レスリング配信アーカイブ(Japan Wrestling Channel アーカイブ)
 
-> YouTubeで公開されている日本のレスリング大会の配信・動画3,386本を、大会名・開催年・日程ごとに整理した Japan Wrestling Channel 公式のアーカイブです。動画はサイト内の YouTube プレーヤーで再生できます。大会の開催日・会場は照合用の大会データに基づきます。
+> YouTubeで公開されている日本のレスリング大会の配信・動画3,348本を、大会名・開催年・日程ごとに整理した Japan Wrestling Channel 公式のアーカイブです。動画はサイト内の YouTube プレーヤーで再生できます。大会の開催日・会場は照合用の大会データに基づきます。
 
 - サイト: https://japanwrestlingchannel.com/
 - データ更新日: 2026年12月19日
@@ -75,9 +75,9 @@
 - [U23日本代表選考会・U23全日本選手権](https://japanwrestlingchannel.com/events/u23-selection/): 2023年 動画2本
 - [ジュニアクイーンズカップ](https://japanwrestlingchannel.com/events/queens-cup/): 2016〜2023年 動画41本
 - [関西オープン合宿](https://japanwrestlingchannel.com/events/x-kansai-camp/): 2023年 動画4本
-- [U13ジャパンオープン・レスリングトーナメント](https://japanwrestlingchannel.com/events/u13/): 2023年 動画15本
-- [新宿ライオンズ杯](https://japanwrestlingchannel.com/events/x-shinjuku-lions/): 2022年 動画20本
-- [全国少年少女選抜選手権](https://japanwrestlingchannel.com/events/kids-senbatsu/): 2023年 動画4本
+- [U13ジャパンオープン・レスリングトーナメント](https://japanwrestlingchannel.com/events/u13/): 動画0本
+- [新宿ライオンズ杯](https://japanwrestlingchannel.com/events/x-shinjuku-lions/): 動画0本
+- [全国少年少女選抜選手権](https://japanwrestlingchannel.com/events/kids-senbatsu/): 動画0本
 - [近畿少年少女選手権・兵庫県ジュニアオープン](https://japanwrestlingchannel.com/events/x-kinki-kids/): 2022年 動画4本
 - [野田オープン大会](https://japanwrestlingchannel.com/events/x-noda-open/): 2022年 動画42本
 - [全国少年少女選手権](https://japanwrestlingchannel.com/events/kids/): 2022年 動画25本
@@ -532,15 +532,15 @@
 
 ### U13ジャパンオープン・レスリングトーナメント
 - 大会ページ: https://japanwrestlingchannel.com/events/u13/
-- [U13ジャパン・オープン・トーナメント](https://japanwrestlingchannel.com/events/u13/2023/): 2023年2月25日〜26日・東京・板橋区立植村記念加賀スポーツセンター・動画15本
+- [U13ジャパン・オープン・トーナメント](https://japanwrestlingchannel.com/events/u13/2023/): 2023年2月25日〜26日・東京・板橋区立植村記念加賀スポーツセンター・動画0本
 
 ### 新宿ライオンズ杯
 - 大会ページ: https://japanwrestlingchannel.com/events/x-shinjuku-lions/
-- [新宿ライオンズ杯](https://japanwrestlingchannel.com/events/x-shinjuku-lions/2022/): 2023年2月11日・東京・新宿スポーツセンター・動画20本
+- [新宿ライオンズ杯](https://japanwrestlingchannel.com/events/x-shinjuku-lions/2022/): 2023年2月11日・東京・新宿スポーツセンター・動画0本
 
 ### 全国少年少女選抜選手権
 - 大会ページ: https://japanwrestlingchannel.com/events/kids-senbatsu/
-- [全国少年少女選抜選手権](https://japanwrestlingchannel.com/events/kids-senbatsu/2023/): 2023年1月28日〜29日・東京・板橋区立植村記念加賀スポーツセンター・動画4本
+- [全国少年少女選抜選手権](https://japanwrestlingchannel.com/events/kids-senbatsu/2023/): 2023年1月28日〜29日・東京・板橋区立植村記念加賀スポーツセンター・動画0本
 
 ### 近畿少年少女選手権・兵庫県ジュニアオープン
 - 大会ページ: https://japanwrestlingchannel.com/events/x-kinki-kids/
