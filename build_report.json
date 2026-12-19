@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-19T19:06:02+09:00",
+ "built_at": "2026-12-19T19:09:23+09:00",
  "as_of": "2026-12-19",
  "video_count": 3393,
  "raw_count": 3393,
@@ -28,9 +28,9 @@
   "wre-2026-other-d6636195-0930"
  ],
  "events_with_videos": 221,
- "previous_video_count": 3392,
+ "previous_video_count": 3393,
  "missing_from_previous": [],
- "new_since_previous": 1,
+ "new_since_previous": 0,
  "unavailable_now": [
   "xKG3ZxG6klM",
   "x1DJCCY2U1Q"
@@ -39,9 +39,9 @@
  "translation": {
   "total": 3517,
   "translated": 3517,
-  "new": 1,
+  "new": 0,
   "pending": 0,
-  "chars_used": 9,
+  "chars_used": 0,
   "error": "",
   "name_fixed": 0,
   "name_suspects": 8,
@@ -240,7 +240,7 @@
  "news": {
   "errors": [],
   "warnings": [],
-  "articles": 53
+  "articles": 54
  },
  "books": {
   "errors": [],
@@ -249,7 +249,7 @@
  },
  "search": {
   "ja": {
-   "news": 53,
+   "news": 54,
    "results": 260,
    "results_excluded": 459,
    "results_linked": 233,
