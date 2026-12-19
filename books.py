@@ -216,8 +216,14 @@ def fetch(root="."):
             items = fetch_shelf(shelf, requests, report)
             isbns = [x["isbn"] for x in items]
             if isbns or not shelf_list(cache):
-                cache["_shelf"] = {"url": shelf, "isbns": isbns, "fetched": datetime.date.today().isoformat(),
-                                   "items": {x["isbn"]: {k: v for k, v in x.items() if k != "isbn" and v} for x in items if x.get("title")}}
+                today = datetime.date.today().isoformat()
+                # changed は本棚の本(並び順も)が前回と変わった日。本棚のページの sitemap の lastmod に使う(毎日の日付にしない。#433)。
+                # 比べるのは本棚が読めた日だけ。変わっていなければ前回の changed をそのまま残す(無ければ書かない)
+                old = cache.get("_shelf") or {}
+                changed = today if isbns != shelf_list(cache) else old.get("changed")
+                cache["_shelf"] = dict({"url": shelf, "isbns": isbns, "fetched": today},
+                                       **({"changed": changed} if changed else {}),
+                                       items={x["isbn"]: {k: v for k, v in x.items() if k != "isbn" and v} for x in items if x.get("title")})
             report["shelf"] = len(isbns)
         except Exception as ex:
             report["shelf_error"] = str(ex)
@@ -279,6 +285,8 @@ def load(root, ctx, report):
     out, seen = [], set()
     listed = {book_isbn(b) for b in raw.get("books", [])}
     fetched = (cache.get("_shelf") or {}).get("fetched") or ""
+    # 本棚の本が最後に変わった日(本棚のページの sitemap の lastmod。記録が無ければ "")
+    ctx["books_shelf_changed"] = (cache.get("_shelf") or {}).get("changed") or ""
     # ブクログの本棚にだけある本(本棚の並び順を保つため、新しい順の日付を少しずつずらす)
     extra = [{"isbn": x, "category": SHELF_CATEGORY, "added": fetched, "_order": k} for k, x in enumerate(shelf_list(cache)) if x not in listed]
     for i, b in enumerate(list(raw.get("books", [])) + extra, 1):
@@ -400,6 +408,12 @@ def player_section(p, ctx, bp):
         f'<li><a href="{U("/books/" + b["isbn"] + "/")}">{cover_html(b, e)}<span class="bk-t">{e(b["title"])}</span></a></li>' for b in lst) + "</ul>")
 
 
+def ok_day(d, ctx):
+    """sitemap の lastmod に使える日付か(YYYY-MM-DD の形で、毎日の更新日 as_of より後でない)"""
+    as_of = (ctx.get("as_of") or "")[:10]
+    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or "")) and (not as_of or d <= as_of)
+
+
 def build(root, ctx, bp, report):
     """書籍のページ [(path, html, lastmod)]。日本語版だけ"""
     if i18n.en():
@@ -441,7 +455,9 @@ def build(root, ctx, bp, report):
             h += '<section class="section"><h2>この本に関係する選手</h2><ul class="bk-players">' + "".join(
                 f'<li><a href="{U("/players/" + p["id"] + "/")}">{e(p["name"])}</a></li>' for p in b["players"]) + "</ul></section>"
         h += "</main>" + bp.footer(ctx["as_of"])
-        pages.append((path, h, b["added"] or ctx["as_of"]))
+        # sitemap の lastmod は books.json に手で書いた added だけ。ブクログの本棚だけの本(added は本棚を読んだ日で毎日変わる)と、
+        # added の無い本は書かない(表紙・紹介文は一度取れば変わらないため。毎日の更新日にしない。#433)
+        pages.append((path, h, (b["added"] if b["order"] < 0 and ok_day(b["added"], ctx) else "") or None))
 
     # 本棚(一覧)。棚(category)ごとに表紙を並べる
     path = "/books/"
@@ -469,7 +485,9 @@ def build(root, ctx, bp, report):
                   f'<span class="bk-t">{e(b["title"])}</span><span class="bk-a">{e(b["authors"])}</span></a></li>')
         h += "</ul></section>"
     h += "</main>" + bp.footer(ctx["as_of"])
-    pages.append((path, h, ctx["as_of"]))
+    # 本棚の lastmod は、手で足した本の added と、ブクログの本棚が最後に変わった日のいちばん新しい日。無ければ書かない(#433)
+    days = [b["added"] for b in books if b["order"] < 0] + [ctx.get("books_shelf_changed") or ""]
+    pages.append((path, h, max((d for d in days if ok_day(d, ctx)), default="") or None))
     return pages
 
 
