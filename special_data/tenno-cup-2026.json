@@ -1,7 +1,7 @@
 {
  "about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。高校・中学に所属する選手の名前は入れていない",
  "source": "https://www.japan-wrestling.jp/competition/2026/7553",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "both_styles": 27,
  "weights": [
   {
@@ -315,7 +315,7 @@
   {
    "style": "フリースタイル",
    "weight": "70kg",
-   "entries": 19,
+   "entries": 18,
    "entry_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/261224_competition12.pdf",
    "entrants": [
     {
@@ -377,12 +377,9 @@
     {
      "name": "久田 虎徹",
      "club": "山梨学院大学"
-    },
-    {
-     "name": "白崎 誠也",
-     "club": "国士舘大学(職員)"
     }
    ],
+   "note": "日本レスリング協会が12月18日に、組み合わせの抽選をやり直すと発表しました(参加の申込がない選手が抽選に入っていたため。再抽選は12月20日の予定)。新しい組み合わせ表が出るまで、下の「組み合わせ表」は前のものです。",
    "bracket_url": "https://www.japan-wrestling.jp/wp-content/uploads/2026/12/2026Ecup_FS_70_bracket.pdf",
    "mat": "C",
    "semi": "2026-12-24",

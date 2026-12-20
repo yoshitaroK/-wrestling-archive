@@ -386,6 +386,7 @@ def page(key, cfg, ctx, bp):
                     notes += f'<li><b>★</b><span>{nm}<small>{e(x.get("club", ""))}</small>{badge_html(bs, e)}</span></li>'
                 h += (f'<li class="sp-w"><div class="sp-wh"><b class="num">{e(w["weight"][:-2])}<small>kg</small></b>'
                       f'<span>{e("・".join(meta))}</span></div>'
+                      + (f'<p class="sp-wn">{e(w["note"])}</p>' if w.get("note") else "")
                       + (f'<p class="sp-sl">シード</p><ol class="sp-seeds">{seeds}</ol>' if seeds else
                          '<p class="sp-sl">シードなし</p>' if w.get("bracket_url") else '<p class="sp-sl">シードは組み合わせ表が出てから</p>')
                       + (f'<p class="sp-sl">注目</p><ul class="sp-seeds sp-notes">{notes}</ul>' if notes else "")
@@ -537,6 +538,7 @@ SPECIAL_CSS = """
 .sp-wh b{font-size:64px;line-height:.85;color:var(--sp-gold)}
 .sp-wh b small{font-size:18px;margin-left:3px}
 .sp-wh span{font-size:12.5px;color:var(--ink3);text-align:right}
+.sp-wn{margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--sp-gold);font-size:13px;line-height:1.6;color:var(--ink2)}
 .sp-sl{margin:14px 0 6px;font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.16em}
 .sp-seeds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sp-seeds li{display:flex;gap:12px;align-items:baseline}
