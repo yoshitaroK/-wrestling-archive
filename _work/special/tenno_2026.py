@@ -24,8 +24,12 @@ SEED = "①②③④⑤⑥⑦⑧"
 DAYS = {"24", "25", "26", "27"}
 # 組み合わせ表から日付が読めない階級は、大会要項(261224_competition09.pdf「4. 競技日程」)の A・B・C 日程で入れる
 SCHEDULE = {("グレコローマン", "130"): ("24", "25"), ("女子", "62"): ("26", "27"), ("女子", "68"): ("25", "26")}
-# 組み合わせ表にはいるが、出場選手の一覧に載っていない選手(遅れて追加された人)。所属は組み合わせ表とこのサイトの成績から
-EXTRA = {("フリースタイル", "70"): [("白崎 誠也", "国士舘大学(職員)")]}
+# 組み合わせ表にはいるが、出場選手の一覧に載っていない選手。
+# (フリー70kgの白崎 誠也さんを入れていたが、協会が 2026-12-18 に「申込のない選手を抽選に入れていた」と発表し、
+#  12/20 に再抽選。出場選手の一覧の18人が正しいので外した)
+EXTRA = {}
+# 階級ごとのお知らせ(特設ページの階級ガイドに出す)
+NOTE = {("フリースタイル", "70"): "日本レスリング協会が12月18日に、組み合わせの抽選をやり直すと発表しました(参加の申込がない選手が抽選に入っていたため。再抽選は12月20日の予定)。新しい組み合わせ表が出るまで、下の「組み合わせ表」は前のものです。"}
 # 所属の直し(運営者の確認による)
 FIX_CLUB = {"清岡 幸大郎": "カクシングループ", "尾﨑 野乃香": "DM三井製糖株式会社"}
 
@@ -57,6 +61,8 @@ def main(d):
         clubs[key] = {nm.replace(" ", ""): club for nm, club in rows}
         # 出場する大人の選手(高校・中学の所属の人は入れない)。特設ページの「注目」を選ぶのに使う
         weights[key]["entrants"] = [{"name": nm, "club": club} for nm, club in rows if not minor(club)]
+        if key in NOTE:
+            weights[key]["note"] = NOTE[key]
     # 組み合わせ表
     for f in sorted(os.listdir(d)):
         m = re.match(r"2026Ecup_(FS|GR|WW)_(\d+)_bracket(?:[-_]\d+)?\.pdf$", f)
@@ -92,7 +98,7 @@ def main(d):
     out = sorted(weights.values(), key=lambda w: (order[w["style"]], int(w["weight"][:-2])))
     data = {"about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。"
                      "高校・中学に所属する選手の名前は入れていない",
-            "source": "https://www.japan-wrestling.jp/competition/2026/7553", "checked_on": "2026-12-18", "both_styles": both, "weights": out}
+            "source": "https://www.japan-wrestling.jp/competition/2026/7553", "checked_on": "2026-12-20", "both_styles": both, "weights": out}
     os.makedirs("special_data", exist_ok=True)
     with open("special_data/tenno-cup-2026.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
