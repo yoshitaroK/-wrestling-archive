@@ -240,14 +240,48 @@ def page(key, cfg, ctx, bp):
     st_list = streaks(ev, ctx)
     wm = world_medalists(cfg["worlds"], ctx)
     n_prev = sum(1 for _, ws in (prev[1] if prev else []) for _, xs in ws for x in xs if C.shown_winner(x, ctx)[0])
+    # 本文の最初の一文(リード)。誰が・いつ・どこで・何人を、この文だけで読めるように書く(#487)。
+    # 開催前・開催中・終了後の言い方はビルドした日(as_of)で決める。人数は協会の発表と確かめた日を添え、古くなっても誤りにならないようにする
+    n_entry = sum(w.get("entries") or 0 for w in ws)
+    today = (ctx.get("as_of") or "")[:10]
+    lead = ""
+    if days:
+        ename = N(ev.get("official_name") or ev.get("name") or s["name"])
+        span = f"{days[0][:4]}年{day_label(days[0])}〜{day_label(days[-1])}"
+        where = f"に{venue}で" if venue else "に"
+        if today and today > days[-1]:
+            lead = f"{ename}は、{span}{where}行われました。"
+        elif today and today >= days[0]:
+            lead = f"{ename}は、{span}{where}行われています。"
+        else:
+            lead = f"{ename}は、{span}{where}行われます。"
+        if n_entry:
+            chk = ""
+            if data.get("checked_on"):
+                cm, cd = map(int, data["checked_on"][5:10].split("-"))
+                chk = f"、{cm}月{cd}日確認"
+            lead += f"エントリーは{len(ws)}階級・{n_entry}人です(日本レスリング協会の発表{chk})。"
+        if today and today >= days[0] and ctx.get("event_results", {}).get(ev["id"]) and ev_href:
+            lead += "結果は開催回ページの「結果(速報)」に載せています。"
     desc = (f"{N(ev.get('name') or s['name'])}({when}・{venue})の特集。前回の優勝者、連覇がかかる選手、世界選手権メダリスト、"
             "前回大会の写真、試合の配信と結果を Japan Wrestling Channel がまとめています。")
     crumbs = [("トップ", "/"), ("大会一覧", "/events/"), (N(s["name"]), f"/events/{s['id']}/"), (title, None)]
-    jsonld = {"@context": "https://schema.org", "@graph": [bp.breadcrumb_ld(crumbs), {
-        "@type": "SportsEvent", "name": N(ev.get("name") or s["name"]), "sport": "Wrestling",
-        "startDate": ev.get("start"), "endDate": ev.get("end"), "url": bp.SITE + U(path),
-        "eventStatus": "https://schema.org/EventScheduled",
-        "location": {"@type": "Place", "name": venue, "address": {"@type": "PostalAddress", "addressCountry": "JP"}}}]}
+    # 大会そのものは開催回ページの SportsEvent と同じもの(@id・url・name をそろえる)。
+    # このページは WebPage として、about でその大会を指す(mainEntityOfPage は使わない。開催回ページと競わないように。#487)
+    sev = {"@type": "SportsEvent", "name": N(ev.get("name") or s["name"]), "sport": "Wrestling",
+           "startDate": ev.get("start"), "endDate": ev.get("end"), "url": bp.SITE + U(path),
+           "eventStatus": "https://schema.org/EventScheduled",
+           "location": {"@type": "Place", "name": venue, "address": {"@type": "PostalAddress", "addressCountry": "JP"}}}
+    if slug:
+        ev_url = bp.SITE + U(f"/events/{slug}/")
+        sev.update({"@id": ev_url + "#event", "url": ev_url, "name": f"{bp.event_name(ev, s)} {ev['year']}"})
+    if lead:
+        sev["description"] = lead
+    graph = [bp.breadcrumb_ld(crumbs)]
+    if slug:
+        graph.append({"@type": "WebPage", "@id": bp.SITE + U(path), "url": bp.SITE + U(path), "name": f"{title}|{bp.SITE_NAME}",
+                      "inLanguage": "ja", "about": {"@id": sev["@id"]}})
+    jsonld = {"@context": "https://schema.org", "@graph": graph + [sev]}
     og = (bp.SITE + hero_ph["full"]) if hero_ph else ""
     h = bp.head(f"{title}|{bp.SITE_NAME}", desc, path, og, jsonld, ctx["css"], alternates=False)
     # 頭:前回大会の写真を全面に敷き、大会名・日程・開幕までの日数を大きく出す(ワールドカップの特設サイトのような入口)
@@ -256,7 +290,6 @@ def page(key, cfg, ctx, bp):
           if hero_ph else "")
     big = (f'{e(days[0][5:].replace("-", "."))}<i>—</i>{e(days[-1][5:].replace("-", "."))}') if days else ""
     # 数字の帯(頭の写真の下の段に入れる)
-    n_entry = sum(w.get("entries") or 0 for w in ws)
     # フリースタイルとグレコローマンの両方に出る選手の数(高校生も数える。データに数が無ければ大人の選手だけで数える)
     n_both = data.get("both_styles") if data and data.get("both_styles") is not None else sum(
         1 for xs in styles_of.values() if {"フリースタイル", "グレコローマン"} <= {st for st, _ in xs})
@@ -285,6 +318,8 @@ def page(key, cfg, ctx, bp):
           "var d=Math.round((Date.parse(s)-Date.parse(t))/864e5);"
           "p.innerHTML=d>0?'開幕まで あと<b class=\"num\">'+d+'</b>日':(t<=en?'<b>開催中</b>':'大会は終わりました');p.hidden=false;})();</script>")
     h += '<div class="sp-zone sp-theme"><main id="content" class="wrap page sp">'
+    if lead:
+        h += f'<p class="sp-lead">{e(lead)}</p>'
     # PR ムービー(Japan Wrestling Channel が作った告知映像。写真は自分たちで撮ったもの・音はオリジナル)
     if cfg.get("video"):
         h += ('<section class="sp-sec sp-pv sp-alt" aria-labelledby="sp-pv-h"><h2 id="sp-pv-h">PR ムービー</h2>'
@@ -499,7 +534,7 @@ SPECIAL_CSS = """
 .sp-alt{background:var(--sp-bg2);box-shadow:0 0 0 100vmax var(--sp-bg2);clip-path:inset(0 -100vmax)}
 .sp-sec h2,.sp #ev-news h2,.page.sp .wc-head h2{margin:0 0 22px;padding:0;border:0;font-size:clamp(34px,5.4vw,68px);line-height:1.04;font-weight:900;letter-spacing:-.01em}
 .sp-sec h2 small,.page.sp .wc-head h2 small{margin-left:10px;font-family:var(--num);font-size:.42em;font-weight:600;letter-spacing:.02em;color:var(--sp-gold)}
-.sp-lead{margin:-8px 0 28px;max-width:40em;font-size:16px;line-height:1.8;color:var(--ink2)}
+.sp-lead{margin:24px 0 8px;max-width:40em;font-size:16px;line-height:1.8;color:var(--ink2)}
 .sp .hint{color:var(--ink3)}
 
 /* ページ内の移動:文字だけの帯 */
