@@ -269,8 +269,9 @@ def page(key, cfg, ctx, bp):
     # 大会そのものは開催回ページの SportsEvent と同じもの(@id・url・name をそろえる)。
     # このページは WebPage として、about でその大会を指す(mainEntityOfPage は使わない。開催回ページと競わないように。#487)
     sev = {"@type": "SportsEvent", "name": N(ev.get("name") or s["name"]), "sport": "Wrestling",
-           "startDate": ev.get("start"), "endDate": ev.get("end"), "url": bp.SITE + U(path),
-           "eventStatus": "https://schema.org/EventScheduled",
+           "startDate": ev.get("start"), "endDate": ev.get("end") or ev.get("start"), "url": bp.SITE + U(path),
+           # 中止・延期のときは開催回ページと同じく EventCancelled・EventPostponed(同じ @id で食い違わないように)
+           "eventStatus": "https://schema.org/" + bp.SCHEMA_STATUS.get(bp.view_status(ev), "EventScheduled"),
            "location": {"@type": "Place", "name": venue, "address": {"@type": "PostalAddress", "addressCountry": "JP"}}}
     if slug:
         ev_url = bp.SITE + U(f"/events/{slug}/")
