@@ -21,7 +21,7 @@ if(want('G1')){
  const rg=X.glow([.75,.03,.06],{p:2.0});rg.scale.set(90,60,1);rg.position.z=-22;
  [rg,mk,mk2,fr,edge,sh,b0,b1,kn,tm,pf,cu].forEach((m,i)=>{m.renderOrder=i;sc.add(m);});
  const o=X.ortho();const cs=[];const str=['決','勝','が','、','始','ま','る','。'];const sz=[232,232,150,150,232,150,150,150];let x=0;for(let i=0;i<str.length;i++){const m=X.label(await X.text(str[i],{font:X.FONT.min,weight:900,size:sz[i]}));m.adv=(str[i]==='、'||str[i]==='。')?sz[i]*.55:sz[i]*.98;m.bx=x+m.adv/2;m.bl=str[i]==='、'?-sz[i]*.36:str[i]==='。'?-sz[i]*.34:(232-sz[i])*-.36;if('、。'.includes(str[i]))m.bx=x+m.pw/2-4;x+=m.adv;cs.push(m);o.add(m);}const totW=x;
- const dk=X.photo(ct,{});
+ const dk=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,uniforms:{op:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float op;void main(){gl_FragColor=vec4(0.,0.,0.,op*smoothstep(1.,.0,v.y)*smoothstep(1.02,.55,v.x));}'}));dk.scale.set(VW,520,1);dk.position.set(0,-VH/2+260,0);dk.renderOrder=-1;o.add(dk);
  X.addShot({name:'G1',t0:16.5,t1:18.0,sub:1.2,shut:1,draw(t,lt,u){
   const p=E.outExpo(lin(.02,.62,lt)),q=E.outCubic(lin(.0,1.4,lt)),w=E.inCubic(lin(1.22,1.5,lt));
   const yaw=lerp(0,.52,p)-.10*lin(.4,1.5,lt)-w*1.0,pit=lerp(0,.10,p),d=lerp(23.5,34.5,p)-1.8*lin(.4,1.5,lt)-10*w;cam.position.set(Math.sin(yaw)*d+w*10,Math.sin(pit)*d,Math.cos(yaw)*d);const s=X.shake(t);cam.up.set(s.r*2-.03*p-w*.3,1,0);cam.lookAt(lerp(0,-1.6,p)+s.x*.014+w*8,lerp(oy*0,-.6,p)+s.y*.014,2*p);
@@ -29,19 +29,20 @@ if(want('G1')){
   const pr=.02+lin(0,1.5,lt)*.05;const L=FW-2.4;b1.scale.x=L*pr;b1.position.x=-L/2+L*pr/2;kn.position.set(-L/2+L*pr,-FH/2+1.25,.03);
   mk.position.x=-30*lt;mk2.position.x=30*lt-10;rg.material.uniforms.op.value=.55;fr.material.uniforms.gain.value=lerp(1.2,.42,p);fr.material.uniforms.lod.value=lerp(.01,2.6,p);
   X.draw(sc,cam);
-  const k=.98,ox=-900,oyy=-352;cs.forEach((m,i)=>{const at=.1875+i*.0469*(1),a=E.outExpo(lin(at,at+.30,lt)),h=lt>at?1:0;X.put(m,ox+m.bx*k,oyy+m.bl+60*(1-a),k*(1+.5*(1-a)));m.material.uniforms.op.value=h*Math.min(1,a*1.4)*(1-w);});X.applyShake(o.cam,t,.7);X.draw(o,o.cam);},
+  const k=.98,ox=-900,oyy=-352;dk.material.uniforms.op.value=.78*ss(.15,.5,lt)*(1-w);cs.forEach((m,i)=>{const at=.1875+i*.0469*(1),a=E.outExpo(lin(at,at+.30,lt)),h=lt>at?1:0;X.put(m,ox+m.bx*k,oyy+m.bl+60*(1-a),k*(1+.5*(1-a)));m.material.uniforms.op.value=h*Math.min(1,a*1.4)*(1-w);});X.applyShake(o.cam,t,.7);X.draw(o,o.cam);},
   post:(t,lt)=>({bloom:.26,hal:.06,vig:.45,grain:.05,ca:.003+.016*Math.exp(-lt*7),exposure:1+1.8*Math.exp(-lt*13),flash:.75*Math.exp(-lt*22),zb:.12*Math.exp(-lt*9)+.10*E.inCubic(lin(1.25,1.5,lt)),dist:-.06*Math.exp(-lt*8),con:1.1})});
 }
 if(want('G2')){
- // 組・崩・投・勝
- const C=[{k:'組',e:'TIE UP',id:100,bg:[.86,.86,.85],ink:[.012,.012,.016],h:1.16,x:-10,y:-40},{k:'崩',e:'BREAK',id:92,bg:[.66,.010,.028],ink:[.012,.0,.004],h:.92,x:20,y:-90},{k:'投',e:'THROW',id:165,bg:[.006,.006,.009],ink:[.92,.92,.92],h:1.14,x:0,y:0},{k:'勝',e:'WIN',id:168,bg:[.92,.90,.88],ink:[.72,.010,.03],h:1.24,x:40,y:-130}];
+ // 組・崩・投・勝(漢字がまず出て、16分音符おくれて選手が飛び込む)
+ const C=[{k:'組',e:'TIE UP',id:100,bg:[.86,.86,.85],ink:[.012,.012,.016],h:1.02,x:380,y:-60,kx:-400,ky:10},{k:'崩',e:'BREAK DOWN',id:92,bg:[.62,.010,.026],ink:[.010,.0,.004],h:.70,x:-330,y:-196,kx:360,ky:20},{k:'投',e:'THROW',id:165,bg:[.006,.006,.009],ink:[.92,.92,.92],h:1.10,x:330,y:-6,kx:-370,ky:10},{k:'勝',e:'WIN',id:168,bg:[.92,.90,.88],ink:[.72,.010,.03],h:1.20,x:-380,y:-120,kx:370,ky:10}];
  const o=X.ortho(),bg=X.solid([1,1,1]);bg.scale.set(VW*1.3,VH*1.3,1);bg.renderOrder=0;o.add(bg);
- for(const c of C){c.km=X.label(await X.text(c.k,{font:X.FONT.min,weight:900,size:1180,res:.9}));c.em=X.label(await X.text(c.e,{font:X.FONT.num,weight:700,size:150,ls:.02}));const tx=await X.img(`img/cut/${c.id}.png`);c.m=X.photo(tx,{sat:1.05,con:1.2,gain:1.25});c.s=X.photo(tx,{fill:[0,0,0],fillK:1,lod:3.5});c.km.renderOrder=1;c.s.renderOrder=2;c.m.renderOrder=3;c.em.renderOrder=4;o.add(c.km,c.s,c.m,c.em);}
- X.addShot({name:'G2',t0:18.0,t1:19.5,draw(t,lt){const i=clamp(Math.floor(lt/B),0,3),bt=lt-i*B,c=C[i],d=i%2?1:-1;C.forEach((q,j)=>{for(const m of [q.km,q.s,q.m,q.em])m.visible=j===i;});
-  bg.material.color.setRGB(...c.bg);const a=Math.exp(-bt*16);X.put(c.km,d*(60*a+16*bt/B),0,1.10+.30*a+.05*bt/B);c.km.material.uniforms.c1.value.setRGB(...c.ink);c.km.rotation.z=d*.03*a;
-  const h=VH*c.h*(1+.22*a+.05*bt/B);c.m.scale.set(h*c.m.asp,h,1);c.m.position.set(c.x-d*(90*a+12*bt/B),c.y,0);c.m.rotation.z=-d*(.035*a);c.s.scale.copy(c.m.scale);c.s.position.set(c.m.position.x-34,c.y-30,0);c.s.rotation.z=c.m.rotation.z;c.s.material.uniforms.op.value=.5;
-  X.put(c.em,d>0?-VW/2+60+c.em.pw/2:VW/2-60-c.em.pw/2,-VH/2+110,1);c.em.position.x+=d*40*a;c.em.material.uniforms.c1.value.setRGB(...c.ink);X.applyShake(o.cam,t,1.1);X.draw(o,o.cam);},
-  post:(t,lt)=>{const bt=lt%B;return{bloom:.10,vig:.28,grain:.06,ca:.003+.018*Math.exp(-bt*15),exposure:1+.9*Math.exp(-bt*26),dist:-.07*Math.exp(-bt*12),con:1.12};}});
+ for(const c of C){c.km=X.label(await X.text(c.k,{font:X.FONT.min,weight:900,size:1080,res:.95}));c.em=X.label(await X.text(c.e,{font:X.FONT.num,weight:700,size:120,ls:.03}));const tx=await X.img(`img/cut/${c.id}.png`);c.m=X.photo(tx,{sat:1.05,con:1.2,gain:1.25});c.s=X.photo(tx,{fill:[0,0,0],fillK:1,lod:3.5});c.km.renderOrder=1;c.s.renderOrder=2;c.m.renderOrder=3;c.em.renderOrder=4;o.add(c.km,c.s,c.m,c.em);}
+ X.addShot({name:'G2',t0:18.0,t1:19.5,draw(t,lt){const i=clamp(Math.floor(lt/B),0,3),bt=lt-i*B,c=C[i],d=c.x>0?1:-1;C.forEach((q,j)=>{for(const m of [q.km,q.s,q.m,q.em])m.visible=j===i;});
+  const D4=B/4,ct=bt-D4,a=Math.exp(-bt*20),p=E.outExpo(lin(D4*.55,D4*.55+.20,bt)),b=ct>0?Math.exp(-ct*14):1;                       // p:選手が入ってくる度合い
+  bg.material.color.setRGB(...c.bg);X.put(c.km,lerp(0,c.kx,p)+0,c.ky,lerp(1.16,1.0,p)+.34*a+.04*bt/B);c.km.material.uniforms.c1.value.setRGB(...c.ink);c.km.rotation.z=-d*.03*a;
+  const h=VH*c.h*(1+.30*(1-p)+.05*bt/B);c.m.scale.set(h*c.m.asp,h,1);c.m.position.set(c.x+d*(1500*(1-p)-14*bt/B),c.y,0);c.m.rotation.z=-d*.10*(1-p);c.s.scale.copy(c.m.scale);c.s.position.set(c.m.position.x-d*30,c.y-30,0);c.s.rotation.z=c.m.rotation.z;c.s.material.uniforms.op.value=.45;
+  c.em.visible=false;X.applyShake(o.cam,t,1.0);X.draw(o,o.cam);},
+  post:(t,lt)=>{const bt=lt%B,ct=bt-B/4;return{bloom:.10,vig:.28,grain:.06,ca:.003+.012*Math.exp(-bt*18)+(ct>0?.010*Math.exp(-ct*16):0),exposure:1+.35*Math.exp(-bt*26),dist:-.05*Math.exp(-bt*12),con:1.12};}});
 }
 if(want('G3')){
  // 影のレスラーのまわりを、本物の成績の行が回る
@@ -63,7 +64,7 @@ if(want('G3')){
 if(want('G4')){
  // 勝った日も、負けた日も。(影絵。顔は見せない)
  const w=await X.img('img/cut/305.png'),l=await X.img('img/cut/140.png');const o=X.ortho();
- const mk=(t,rim,rc)=>X.photo(t,{sat:.0,con:1.1,gain:.02,rim,rimC:rc});const mw=mk(w,[-20,-30,3.6,2.0],[1,.80,.50]),mw2=X.photo(w,{sat:0,gain:0,rim:[24,-22,2.4,2.2],rimC:[1,.62,.30],add:true}),ml=mk(l,[-22,-26,2.6,2.0],[.45,.75,1]),ml2=X.photo(l,{sat:0,gain:0,rim:[16,-26,1.5,2.4],rimC:[.35,.6,1],add:true});
+ const mk=(t,rim,rc)=>X.photo(t,{sat:.0,con:1.1,gain:.004,rim,rimC:rc});const mw=mk(w,[-20,-30,3.6,2.0],[1,.80,.50]),mw2=X.photo(w,{sat:0,gain:0,rim:[24,-22,2.4,2.2],rimC:[1,.62,.30],add:true}),ml=mk(l,[-22,-26,2.6,2.0],[.45,.75,1]),ml2=X.photo(l,{sat:0,gain:0,rim:[16,-26,1.5,2.4],rimC:[.35,.6,1],add:true});
  const g1=X.glow([1,.62,.28],{p:1.5}),g2=X.glow([1,.86,.62],{p:3.2}),h1=X.glow([.10,.30,.55],{p:1.5}),h2=X.glow([.35,.65,.95],{p:3.0});
  const ray=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,blending:T.AdditiveBlending,uniforms:{t:{value:0},c:{value:new T.Color(1,.7,.4)},o:{value:new T.Vector2(.5,.95)},op:{value:1},asp:{value:VW/VH}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'precision highp float;varying vec2 v;uniform vec2 o;uniform float t,op,asp;uniform vec3 c;float h(float n){return fract(sin(n*91.7)*43758.5);}float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f);}void main(){vec2 d=(v-o)*vec2(asp,1.);float a=atan(d.x,-d.y),r=length(d);float k=n1(a*9.+t*.35)*n1(a*23.-t*.5)*1.7+n1(a*5.-t*.2)*.35;gl_FragColor=vec4(c*k*exp(-r*1.15)*op,1.);}'}));ray.scale.set(VW,VH,1);
  const fl=X.solid([0,0,0]);const t1=X.label(await X.vtext(['勝った日も、'],{size:138})),t2=X.label(await X.vtext(['負けた日も。'],{size:138}));

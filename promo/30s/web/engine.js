@@ -116,7 +116,7 @@ export function glow(c=[1,1,1],o={}){const m=new T.Mesh(plane,new T.ShaderMateri
 export function ortho(){const s=new T.Scene(),c=new T.OrthographicCamera(-VW/2,VW/2,VH/2,-VH/2,-2000,2000);s.cam=c;return s;}
 export function order(...ms){ms.forEach((m,i)=>{m.renderOrder=i;});}
 // ---------- 衝撃のゆれ ----------
-export const HITS=[];                             // [秒, 強さ]
+export const HITS=[[0,.35],[1.5,.7],[1.875,.6],[2.25,.6],[2.625,.7],[3,.8],[3.375,.6],[3.75,.7],[4.5,1],[5.475,.35],[5.625,.35],[5.75,.35],[5.873,.4],[6,1.1],[7.125,.8],[7.5,.35],[7.875,.35],[8.25,.4],[8.625,.4],[9,1.2],[10.125,1],[11.625,.7],[12,.8],[13.5,.9],[16.5,1.3],[18,.9],[18.375,.9],[18.75,.9],[19.125,1],[19.5,.9],[24,.8],[25.5,1.8],[28.5,.25]]; // [秒, 強さ]
 export function shake(t,o={}){let x=0,y=0,r=0;for(const [h,a] of HITS){const d=t-h;if(d<0||d>1.2)continue;const k=a*Math.exp(-d*(o.k||9));x+=k*noise(d*26,h*3+1);y+=k*noise(d*26,h*3+2);r+=k*noise(d*20,h*3+3);}return{x:x*34,y:y*34,r:r*.012};}
 export function applyShake(cam,t,m=1){const s=shake(t);cam.position.x=s.x*m;cam.position.y=s.y*m;cam.rotation.z=s.r*m;}
 // ---------- 数字(等幅) ----------
