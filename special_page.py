@@ -290,13 +290,16 @@ def page(key, cfg, ctx, bp):
           f'{(" width=" + chr(34) + str(hero_ph["fw"]) + chr(34) + " height=" + chr(34) + str(hero_ph["fh"]) + chr(34)) if hero_ph.get("fw") else ""}>'
           if hero_ph else "")
     big = (f'{e(days[0][5:].replace("-", "."))}<i>—</i>{e(days[-1][5:].replace("-", "."))}') if days else ""
+    # 大会が終わったあと(ビルドした日 as_of が最終日より後)は、「連覇がかかる」「出場するかどうかは」を過去の言い方にする
+    ended = bool(days) and (ctx.get("as_of") or "")[:10] > days[-1]
+    st_label = "連覇に挑んだ選手" if ended else "連覇がかかる選手"
     # 数字の帯(頭の写真の下の段に入れる)
     # フリースタイルとグレコローマンの両方に出る選手の数(高校生も数える。データに数が無ければ大人の選手だけで数える)
     n_both = data.get("both_styles") if data and data.get("both_styles") is not None else sum(
         1 for xs in styles_of.values() if {"フリースタイル", "グレコローマン"} <= {st for st, _ in xs})
     stats = [(len(days), "日間", "大会の日数")] + ([(n_entry, "人", f"出場({len(ws)}階級)")] if n_entry else []) + (
              [(n_both, "人", "両スタイルに出場")] if n_entry else [(n_prev, "人", f"前回({prev_year}年)の王者")]) + [
-             (len(st_list), "人", "連覇がかかる選手")] + ([] if n_entry else [(len(wm), "人", f"{cfg['worlds']}年 世界のメダリスト")])
+             (len(st_list), "人", st_label)] + ([] if n_entry else [(len(wm), "人", f"{cfg['worlds']}年 世界のメダリスト")])
     h += (f'<section class="sp-hero sp-theme" aria-labelledby="sp-h1">{bg}<div class="sp-shade"></div><div class="wrap sp-hin">'
           + bp.breadcrumb_html(crumbs)
           # 見出しのテロップ(SPECIAL FEATURE・金の大会名・「特集」の札)は運営者が気に入っている形(2026-12-13)
@@ -327,7 +330,7 @@ def page(key, cfg, ctx, bp):
               f'<video controls playsinline preload="none" poster="{e(cfg.get("poster", ""))}" width="1920" height="1080">'
               f'<source src="{e(cfg["video"])}" type="video/mp4"></video>'
               '<p class="hint">Japan Wrestling Channel が作った告知映像です(写真は Japan Wrestling Channel 撮影・音はオリジナル)。</p></section>')
-    nav = [("日程・配信", "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [("連覇がかかる選手", "sp-streak"), ("世界選手権メダリスト", "sp-world"),
+    nav = [("日程・配信", "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [(st_label, "sp-streak"), ("世界選手権メダリスト", "sp-world"),
            ("前回の優勝者", "champions"), ("前回大会の写真", "sp-photos")]
     h += '<nav class="px-jump sp-nav" aria-label="ページ内の移動">' + "".join(f'<a href="#{i}">{t}</a>' for t, i in nav) + "</nav>"
     # 日程・配信
@@ -433,25 +436,27 @@ def page(key, cfg, ctx, bp):
         h += (f'<p class="hint">出場人数・シード・決勝の日とマットは、日本レスリング協会の大会ページ(<a href="{e(data["source"])}" target="_blank" rel="noopener">組み合わせ表・出場選手の一覧</a>)から'
               f'{e(data.get("checked_on", ""))}に作りました。「注目」は、出場する選手のうち世界王者・パリ五輪代表・前回の優勝者・明治杯の優勝者です(このサイトの成績データから。シードの選手は名前の横に印)。シードがいない階級は、前回・明治杯の2位と3位、前々回の優勝、その年の世界選手権のメダル、最近のアジア王者・U23世界王者も「注目」に入れて、4人まで並べています。「グレコ72kgにも出場」のような印は、出場選手の一覧で2つのスタイルに名前がある選手です。高校生以下の選手は名前を載せていません(—)。変更があれば協会の発表が正しいものです。</p></section>')
     # 連覇がかかる選手
-    h += '<section class="sp-sec" id="sp-streak" aria-labelledby="sp-streak-h"><h2 id="sp-streak-h">連覇がかかる選手</h2>'
+    h += f'<section class="sp-sec" id="sp-streak" aria-labelledby="sp-streak-h"><h2 id="sp-streak-h">{st_label}</h2>'
     if st_list:
         h += '<ul class="sp-cards">'
         for st, wcls, w, n in st_list:
             name, club = C.shown_winner(w, ctx)
             nm = f'<a href="{U("/players/" + w["id"] + "/")}">{e(name)}</a>' if w["id"] else e(name)
-            h += (f'<li><span class="sp-big"><b class="num">{n + 1}</b>連覇へ</span><span class="sp-nm">{nm}</span>'
-                  f'<span class="sp-sub">{e(N(st))} {e(C.wname(wcls))}・いま{n}連覇中{("・" + e(club)) if club else ""}</span></li>')
+            h += (f'<li><span class="sp-big"><b class="num">{n + 1}</b>{"連覇に挑戦" if ended else "連覇へ"}</span><span class="sp-nm">{nm}</span>'
+                  f'<span class="sp-sub">{e(N(st))} {e(C.wname(wcls))}・{"大会前まで" if ended else "いま"}{n}連覇{"" if ended else "中"}{("・" + e(club)) if club else ""}</span></li>')
         h += "</ul>"
     else:
         h += '<p class="hint">前回の優勝者で、続けて優勝している選手はいません。</p>'
     h += ('<p class="hint">前回の優勝者のうち、同じスタイルで続けて優勝している選手です(階級は変わっていることがあります)。'
-          '出場するかどうかは、日本レスリング協会の発表を見てください。</p></section>')
+          + ('出場したかどうかと結果は、開催回ページや日本レスリング協会の発表を見てください。' if ended
+             else '出場するかどうかは、日本レスリング協会の発表を見てください。') + '</p></section>')
     # 世界選手権メダリスト
     if wm:
         rk = {"1位": "金", "2位": "銀", "3位": "銅"}
         h += (f'<section class="sp-sec sp-alt" id="sp-world" aria-labelledby="sp-world-h"><h2 id="sp-world-h">世界選手権メダリスト <small>{cfg["worlds"]}年</small></h2>'
               f'<p class="hint">{cfg["worlds"]}年の世界選手権でメダルを取った日本の選手です(世界レスリング連合の公式結果から)。'
-              'この大会に出場するかどうかは、日本レスリング協会の発表を見てください。</p><ul class="sp-cards">')
+              + ('この大会に出場したかどうかと結果は、開催回ページや日本レスリング協会の発表を見てください。' if ended
+                 else 'この大会に出場するかどうかは、日本レスリング協会の発表を見てください。') + '</p><ul class="sp-cards">')
         for p, r in wm:
             h += (f'<li><span class="sp-big"><b class="sp-m{r["成績"][0]}">{rk[r["成績"]]}</b>世界選手権</span>'
                   f'<span class="sp-nm"><a href="{U("/players/" + p["id"] + "/")}">{e(P.pname(p))}</a></span>'
