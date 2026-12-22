@@ -917,7 +917,7 @@ a.sx-next:hover{border-color:var(--line-hi);border-left-color:var(--pink);backgr
 /* 世界選手権・U23 は白抜き(オリンピックを目立たせる)。紺の枠は黒テーマで見えにくいので、テーマごとに色が変わる --st-plan を使う */
 .olys .oly.wc{color:var(--ink);background:transparent;border:1.5px solid var(--st-plan)}
 .olys .oly.wc::before{background:var(--st-plan)}
-#plist .olym{display:inline-block;vertical-align:2px;margin-left:6px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:18px;
+#plist .olym,#phits .olym{display:inline-block;vertical-align:2px;margin-left:6px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:18px;
   color:#fff;background:linear-gradient(90deg,var(--grad-a),var(--grad-b));border:1px solid var(--pink);white-space:nowrap}
 .psearch{margin:8px 0 6px}
 .psearch input{width:100%;box-sizing:border-box;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -932,9 +932,7 @@ a.sx-next:hover{border-color:var(--line-hi);border-left-color:var(--pink);backgr
 .pgroup summary:hover .pg-n{color:var(--pink)}
 .pgroup .pg-c{font-size:13px;font-weight:500;color:var(--ink3)}
 .pgroup ol{margin:0 0 14px}
-#plist{margin-top:10px}
-#plist .occ a{grid-template-columns:1fr auto}
-.pgroup[hidden],#plist li[hidden]{display:none}
+#plist .occ a,#phits a{grid-template-columns:1fr auto}
 .optout{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
 table.winners{border-collapse:collapse;width:100%;font-size:14px}
 table.winners th{width:64px;padding:8px 10px 8px 0;text-align:left;vertical-align:top;color:var(--ink3);font-weight:500;white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -1019,7 +1017,8 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
 .px-feat .hint{margin:0 0 4px}
 .px-feat h3{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px;font-size:15px}
 .px-feat h3 small{font-weight:400;font-size:12px;color:var(--ink3)}
-.px-fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.px-fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.px-fl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .px-fl a{display:flex;flex-direction:column;height:100%;padding:11px 14px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}
 .px-fl a:hover{border-color:var(--line-hi);background:var(--surface-2)}
 .px-fn{font-size:16px;font-weight:700;line-height:1.45}
@@ -1034,13 +1033,40 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
 .px-more .hint{margin:0 14px 8px}
 .px-more .px-fl{padding:0 12px 12px}
 .px-clubs{margin:30px 0 0}
-.px-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.px-chips a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:5px 14px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700}
-.px-chips a span{padding-top:2px;font-family:var(--num);font-weight:600;font-size:17px;line-height:1;color:var(--pink)}
-.px-chips a:hover{border-color:var(--pink)}
+/* 人数の少ない所属をまとめてたたむ欄 */
+.pmore{border-bottom:1px solid var(--line)}
+.pmore>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 4px;box-sizing:border-box;cursor:pointer;list-style:none;font-size:16px;font-weight:700}
+.pmore>summary::-webkit-details-marker{display:none}
+.pmore>summary::after{content:"+";margin-left:auto;flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink2);font-size:20px;font-weight:400;line-height:1}
+.pmore[open]>summary::after{content:"−";color:var(--pink);border-color:var(--pink)}
+.pmore>summary small{font-size:13px;font-weight:500;color:var(--ink3)}
+.pmore .pgroup{margin-left:14px}
+.pmore .pgroup:last-child{border-bottom:0}
+/* 選手一覧:スタイルと階級で探す。JavaScript が無いと動かないので、そのときは出さない */
+.pfilter{margin:14px 0 0}
+.pf-h{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.pf-row{display:flex;flex-wrap:wrap;gap:8px}
+.pf-row[hidden]{display:none}
+.pf-w{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.pf-row button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 14px;border:1px solid var(--line-hi);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pf-row button span{padding-top:2px;font-family:var(--num);font-weight:600;font-size:17px;line-height:1;color:var(--pink)}
+.pf-row button:hover{border-color:var(--pink)}
+.pf-row button[aria-pressed="true"]{background:var(--pink-fill);border-color:var(--pink-fill);color:#fff}
+.pf-row button[aria-pressed="true"]::before{content:"✓"}
+.pf-row button[aria-pressed="true"] span{color:#fff}
+.page .pf-n{margin:10px 0 0}
+.pfound{margin-top:14px}
+.pfound[hidden],.pfound button[hidden]{display:none}
+.pfound button{font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pfound button:not(.primary){background:transparent}
+#phits{margin-top:10px}
+.pmore>.occ{margin-bottom:14px}
+@media(scripting:none){.pfilter{display:none}}
+/* スマートフォンでは階級の人数を省いて、結果が早く見えるようにする(選んだあとの人数は検索欄の下に出る) */
+@media(max-width:600px){.pf-w button{padding:5px 12px}.pf-w button span{display:none}}
 .pgroup{scroll-margin-top:84px}
-/* 検索欄に文字があるあいだは、上の列とチップを隠して、結果がすぐ下に来るようにする(:has() が使えないブラウザでは出たまま) */
-.psearch:has(input:not(:placeholder-shown))~.px-feat,.psearch:has(input:not(:placeholder-shown))~.px-clubs .px-chips{display:none}
+/* 検索・階級で絞っているあいだは、下の欄を隠して結果だけを出す(px-on は assets/site.js が付ける) */
+.px-on .px-feat,.px-on .px-clubs{display:none}
 @media(max-width:600px){
   .px-hero{padding:20px 18px 18px 20px;border-radius:12px}
   .px-facts{font-size:14.5px}

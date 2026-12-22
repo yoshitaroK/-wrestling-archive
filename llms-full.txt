@@ -23,7 +23,7 @@
 - [プライバシーポリシー](https://japanwrestlingchannel.com/privacy/)
 
 ## 特集(大きな大会の特設ページ。日程・会場・出場人数・前回の優勝者・配信をまとめています)
-- [天皇杯 2026 特集](https://japanwrestlingchannel.com/special/tenno-cup-2026/): 令和8年度 天皇杯全日本レスリング選手権大会・2026年12月24日〜27日(予定)・東京・駒沢オリンピック公園総合運動場体育館・30階級に466人がエントリー(日本レスリング協会の発表、2026-12-20 確認)・開催回ページ: https://japanwrestlingchannel.com/events/tenno-cup/2026/
+- [天皇杯 2026 特集](https://japanwrestlingchannel.com/special/tenno-cup-2026/): 令和8年度 天皇杯全日本レスリング選手権大会・2026年12月24日〜27日(予定)・東京・駒沢オリンピック公園総合運動場体育館・30階級に466人がエントリー(日本レスリング協会の発表、2026-12-22 確認)・開催回ページ: https://japanwrestlingchannel.com/events/tenno-cup/2026/
 
 ## 詳しい一覧
 - [llms-full.txt](https://japanwrestlingchannel.com/llms-full.txt): すべての大会の開催回(開催日・会場・動画の本数・ページのURL)、主な大会の歴代優勝者(いちばん新しい年の階級別の優勝者)、ニュース記事(日付・見出し・要旨)、選手(所属・主な成績・ページのURL)、国際大会の動画(年代・年ごとのページと大会名・本数)、技術動画(区分・チャンネルごとのページ)、書籍(書名・著者・出版社)の一覧
