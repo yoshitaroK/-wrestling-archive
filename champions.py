@@ -474,6 +474,11 @@ def index_page(listed, ctx, bp):
                 desc, path, "", jsonld, ctx["css"])
     h += '<main id="content" class="wrap page">' + bp.breadcrumb_html(crumbs) + f'<h1>{L("歴代優勝者", "Past champions")}</h1>'
     h += f'<p class="lead">{e(desc)}{L("大会名を押すと、その大会の歴代優勝者の表が開きます。", " Choose a tournament to open its table of champions.")}</p>'
+    # 国内の大会だけのページなので、オリンピックのメダリストは別のページ(olympics_page.py。#361)へ案内する
+    import olympics_page
+    oly = olympics_page.link_html(ctx, cls="", short=True)
+    if oly:
+        h += f'<p class="champ-link om-enter">{oly}</p>'
     if en:
         h += en_note(path, e)
     h += '<ol class="occ slist-static champ-list">'
