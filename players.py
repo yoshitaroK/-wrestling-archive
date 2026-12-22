@@ -811,8 +811,13 @@ def uww_videos_html(p, vids, bp):
             f'</section>')
 
 
-# 選手一覧の「所属から探す」に出すチップの数(人数の多い所属から)
-CLUB_CHIPS = 12
+# 選手一覧の「所属から探す」で、最初から1行ずつ出す所属の数(人数の多い所属から)。
+# 残りは「CLUB_MID 人以上」と「それより少ない所属」の2つにたたむ(リンクは HTML に全員分残る)
+CLUB_TOP = 12
+CLUB_MID = 3
+# 選手一覧の「スタイルと階級で探す」。記号は assets/site.js の検索と、アドレスの #c=F65 で使う
+STYLE_KEYS = [("F", "フリースタイル", "フリー", "Freestyle"), ("G", "グレコローマン", "グレコ", "Greco-Roman"), ("W", "女子", "女子", "Women's")]
+CLASS_YEARS = 2   # 階級のボタンに出すのは、いちばん新しい年から数えてこの年数のあいだに成績がある階級だけ(今は無い昔の階級を出さない)
 MEDAL = {"1位": ("金メダル", "Gold"), "2位": ("銀メダル", "Silver"), "3位": ("銅メダル", "Bronze")}
 
 
@@ -866,6 +871,9 @@ def featured_html(players, e):
          '<p class="hint">' + L(
              f"このサイトに成績を載せている大会(オリンピック:{games_ja}、世界選手権:{span}年)に出た選手です。世界レスリング連合(UWW)の公式結果と、2016年までのオリンピックのメダリストは Olympedia によります。掲載していない選手もいます。",
              f"Wrestlers who competed at the events listed on this site (Olympic Games: {games_en}; World Championships: {span}), from the official results of United World Wrestling (UWW) and, for Olympic medalists up to 2016, Olympedia. Some wrestlers are not listed.") + "</p>")
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "olympics_page.py")):  # メダリストのページ(#417)ができてから
+        medal_t = L("オリンピックの日本人メダリスト一覧(1924〜2024年)", "Japan's Olympic wrestling medalists (1924–2024)")
+        h += f'<p class="elinks"><a class="elink" href="{U("/olympics/")}">{e(medal_t)}</a></p>'
     if oly:
         h += (f'<h3>{L("オリンピック", "Olympic Games")}<small>{L(f"{len(oly)}人", i18n.plural(len(oly), "wrestler"))}</small></h3>'
               f'<ul class="px-fl">{"".join(x[1] for x in oly[:OLY_FIRST])}</ul>')
@@ -881,6 +889,46 @@ def featured_html(players, e):
     return h + "</section>"
 
 
+def class_keys(p):
+    """選手一覧で階級から探すための (年, ["F65", …])。いちばん新しい年の成績にある階級だけ。
+    「〇kg」の階級とスタイルが両方ある行だけを使い、推測で埋めない。同じ年に2つの階級で出た人は両方に入る。
+    その年の行に kg の階級が無い人(昔の「フェザー級」など)は空"""
+    yrs = [int(r["開催年"]) for r in p["results"] if str(r.get("開催年", "")).isdigit()]
+    if not yrs:
+        return "", []
+    year, out = str(max(yrs)), set()
+    for r in p["results"]:
+        w = re.fullmatch(r"(\d+)kg", r.get("階級", "") or "")
+        style = re.sub(r"^新人戦\s*", "", r.get("スタイル", "") or "")
+        k = next((k for k, ja, *_ in STYLE_KEYS if ja == style), "")
+        if str(r.get("開催年", "")) == year and w and k:
+            out.add(k + w.group(1))
+    return year, sorted(out, key=lambda c: (c[0], int(c[1:])))
+
+
+def class_filter_html(players, e):
+    """選手一覧の「スタイルと階級で探す」。押したあとの動きは assets/site.js(JavaScript が無いときは CSS で隠す)。
+    階級はスタイルとの組で絞る(男子の65kgと女子の65kgを混ぜない)"""
+    keys = [class_keys(p) for p in players]
+    years = [int(y) for y, _ in keys if y]
+    if not years:
+        return ""
+    recent = {c for y, cls in keys if y and int(y) > max(years) - CLASS_YEARS for c in cls}
+    count = Counter(c for _, cls in keys for c in cls if c in recent)
+    who = Counter(k for _, cls in keys for k in {c[0] for c in cls})
+    h = (f'<div class="pfilter" id="pfilter"><p class="pf-h" id="pf-h">{L("スタイルと階級で探す", "Browse by style and weight class")}</p>'
+         '<div class="pf-row" role="group" aria-labelledby="pf-h">')
+    h += "".join(f'<button type="button" data-c="{k}" aria-pressed="false">{L(short, en)}<span>{who[k]}</span></button>'
+                 for k, _, short, en in STYLE_KEYS if who[k]) + "</div>"
+    for k, ja, _, en in STYLE_KEYS:
+        ws = sorted((c for c in count if c[0] == k), key=lambda c: int(c[1:]))
+        if ws:
+            h += (f'<div class="pf-row pf-w" data-s="{k}" role="group" aria-label="{e(L(ja + "の階級", en + " weight classes"))}" hidden>'
+                  + "".join(f'<button type="button" data-c="{c}" aria-pressed="false">{c[1:]}{L("kg", " kg")}<span>{count[c]}</span></button>' for c in ws) + "</div>")
+    return h + ('<p class="hint pf-n" hidden>' + L("階級は、このサイトにある成績のうち、いちばん新しい年のものです(今の階級とちがうことがあります)。",
+                                                  "Weight classes are from each wrestler's most recent year of results on this site and may differ from their current class.") + "</p></div>")
+
+
 def index_page(players, ctx, bp):
     e, SITE = bp.e, bp.SITE
     path = "/players/"
@@ -890,8 +938,8 @@ def index_page(players, ctx, bp):
     for p in players:
         groups[p["club"]].append(p)
     order = sorted(groups, key=lambda c: (-len(groups[c]), c == "", norm(c)))
-    desc = L(f"掲載している選手{len(players)}人の一覧。名前や所属で検索でき、選手ごとの大会成績と試合動画を見られます。",
-             f"{i18n.plural(len(players), 'player')} listed. Search by name or club to see each player's tournament results and match videos.")
+    desc = L(f"掲載している選手{len(players)}人の一覧。名前・所属・階級で探せて、選手ごとの大会成績と試合動画を見られます。",
+             f"{i18n.plural(len(players), 'player')} listed. Search by name, club or weight class to see each player's tournament results and match videos.")
     # description はページに見えている説明の文と同じ。dateModified は書かない(sitemap.xml の lastmod は毎朝の更新日で、
     # 一覧の中身が変わった日ではないため。champions.py の Dataset と同じ考え方。#346)
     jsonld = {"@context": "https://schema.org", "@graph": [bp.breadcrumb_ld(crumbs), {
@@ -910,34 +958,57 @@ def index_page(players, ctx, bp):
     h += (f'<div class="psearch"><input type="search" id="pq" placeholder="{L("選手名・所属で検索", "Search by name or club")}" '
           f'aria-label="{L("選手名・所属で検索", "Search by name or club")}" autocomplete="off"><p class="pcount" id="pcount" aria-live="polite" '
           f'data-all="{L("全{n}人", "{n} players")}" data-hit="{L("{n}人が見つかりました", "{n} found")}" data-none="{L("見つかりませんでした", "No players found")}"></p></div>')
+    h += class_filter_html(players, e)
+    # 検索・階級で絞った結果を並べる場所(assets/site.js が #plist の行をここに写す。JavaScript が無いときは空のまま)
+    h += (f'<div class="pfound" id="pfound" hidden><p class="elinks"><button type="button" class="elink" id="pclear">{L("絞り込みを消す", "Clear filters")} ×</button></p>'
+          f'<ol class="occ slist-static" id="phits"></ol>'
+          f'<p class="elinks"><button type="button" class="elink primary" id="pmorebtn">{L("もっと見る", "Show more")}</button></p></div>')
     h += featured_html(players, e)
-    # 人数の多い所属へ跳ぶチップ(押すと、下の所属の欄が開く。開くのは assets/site.js の「# で開く」しくみ)
-    top = [c for c in order if c][:CLUB_CHIPS]
-    h += f'<section class="px-clubs"><h2>{L("所属から探す", "Browse by club / school")}</h2>'
-    if len(top) > 1:
-        h += (f'<nav class="px-chips" aria-label="{L("人数の多い所属", "Largest clubs")}">' + "".join(
-            f'<a href="#pg-{order.index(c) + 1}">{e(N(c))}<span>{len(groups[c])}</span></a>' for c in top) + "</nav>")
-    h += "</section>"
-    h += '<div id="plist">'
-    for gi, c in enumerate(order, 1):
+    # 所属ごとの一覧。人数の多い所属は1行ずつ、残りは2つにたたむ。検索・階級で絞っているあいだは、この欄ごと隠す
+    names = {k: L(ja, en) for k, ja, _, en in STYLE_KEYS}
+
+    def row(p, club=False):
+        key = " ".join(norm(x).lower() for x in [p["name"], p["roman"], p["kana"], p["club"], N(p["club"]) if i18n.en() else ""] if x)
+        year, cls = class_keys(p)
+        nr, nv = len(p["results"]), len(p["videos"])
+        # 階級には必ず年を添える(昔の階級を今の階級と読まれないように)
+        text = L("・", ", ").join(f"{names[k]} " + L("・", "/").join(c[1:] for c in cls if c[0] == k) + L("kg", " kg")
+                                  for k in names if any(c[0] == k for c in cls))
+        # 日本語版では、確かめていないローマ字は出さない(英語版は名前そのものがローマ字)
+        kana = (p["kana"] or (p["roman"] if p["roman_ok"] else "")) if not i18n.en() else ""
+        lines = ([("ov pc", N(p["club"]))] if club else []) + [("ov", kana), ("ov", text + L(f"({year}年)", f" ({year})") if text else "")]
+        stat = L(f"大会成績{nr}件", i18n.plural(nr, "result")) + (L(f"・動画{nv}本", f" · {i18n.plural(nv, 'video')}") if nv else "")
+        # 一覧ではオリンピックの印だけ、1つ出す(世界選手権・U23 は選手ページだけ)
+        oly = (f' <span class="olym">{L("オリンピック代表", "Olympian")}</span>'
+               if any(r.get("大会名", "") in OLYMPICS for r in p["results"]) else "")
+        return (f'<li data-k="{e(key)}" data-y="{year}" data-r="{nr}" data-c="{" ".join(cls)}"><a href="{U("/players/" + p["id"] + "/")}">'
+                f'<span class="ob"><span class="od sname">{e(pname(p))}{oly}</span>'
+                + "".join(f'<span class="{c}">{e(t)}</span>' for c, t in lines if t) + f'</span><span class="on">{e(stat)}</span></a></li>')
+
+    def group(c):
         ps = sorted(groups[c], key=lambda p: (-len(p["results"]), norm(p["roman"] or p["name"])))
         cname = N(c) or L("所属なし", "No club listed")
-        # 所属ごとに1行にたたむ。押すと開き、検索したときは当てはまる選手がいる所属だけ開く
-        h += (f'<details class="pgroup" id="pg-{gi}"><summary><span class="pg-n">{e(cname)}</span>'
-              f'<span class="pg-c">{L(f"{len(ps)}人", i18n.plural(len(ps), "player"))}</span></summary><ol class="occ slist-static">')
-        for p in ps:
-            key = " ".join(norm(x).lower() for x in [p["name"], p["roman"], p["kana"], p["club"], N(p["club"]) if i18n.en() else ""] if x)
-            # 日本語版では、確かめていないローマ字は出さない(英語版は名前そのものがローマ字)
-            sub = (p["kana"] or (p["roman"] if p["roman_ok"] else "")) if not i18n.en() else ""
-            nr, nv = len(p["results"]), len(p["videos"])
-            stat = L(f"大会成績{nr}件", i18n.plural(nr, "result")) + (L(f"・動画{nv}本", f" · {i18n.plural(nv, 'video')}") if nv else "")
-            # 一覧ではオリンピックの印だけ、1つ出す(世界選手権・U23 は選手ページだけ)
-            oly = (f' <span class="olym">{L("オリンピック代表", "Olympian")}</span>'
-                   if any(r.get("大会名", "") in OLYMPICS for r in p["results"]) else "")
-            h += (f'<li data-k="{e(key)}"><a href="{U("/players/" + p["id"] + "/")}"><span class="ob"><span class="od sname">{e(pname(p))}{oly}</span>'
-                  f'<span class="ov">{e(sub)}</span></span><span class="on">{e(stat)}</span></a></li>')
-        h += "</ol></details>"
-    h += "</div>"
+        return (f'<details class="pgroup" id="pg-{order.index(c) + 1}"><summary><span class="pg-n">{e(cname)}</span>'
+                f'<span class="pg-c">{L(f"{len(ps)}人", i18n.plural(len(ps), "player"))}</span></summary><ol class="occ slist-static">'
+                + "".join(row(p) for p in ps) + "</ol></details>")
+
+    named = [c for c in order if c]
+    top, rest = named[:CLUB_TOP], named[CLUB_TOP:]
+    mid = [c for c in rest if len(groups[c]) >= CLUB_MID] + ([""] if groups.get("") else [])
+    small = [c for c in rest if len(groups[c]) < CLUB_MID]
+    h += (f'<section class="px-clubs" id="plist"><h2>{L("所属から探す", "Browse by club / school")}</h2>'
+          + "".join(group(c) for c in top))
+    if mid:
+        n = sum(len(groups[c]) for c in mid)
+        h += (f'<details class="pmore"><summary>{L("ほかの大学・チーム", "More clubs and schools")}'
+              f'<small>{L(f"{len(mid)}か所・{n}人", f"{len(mid)} clubs, {n} players")}</small></summary>'
+              + "".join(group(c) for c in mid) + "</details>")
+    if small:
+        ps = [p for c in sorted(small, key=norm) for p in sorted(groups[c], key=lambda p: norm(p["roman"] or p["name"]))]
+        h += (f'<details class="pmore"><summary>{L(f"掲載が{CLUB_MID - 1}人までの所属", f"Clubs with 1–{CLUB_MID - 1} players")}'
+              f'<small>{L(f"{len(small)}か所・{len(ps)}人", f"{len(small)} clubs, {len(ps)} players")}</small></summary>'
+              f'<ol class="occ slist-static">{"".join(row(p, club=True) for p in ps)}</ol></details>')
+    h += "</section>"
     h += '<p class="hint">' + L("日本レスリング協会が公開している、大人の大会(天皇杯・明治杯・全日本社会人・大学の大会など)の入賞者一覧から作っています。",
                                 "Compiled from the medalist lists the Japan Wrestling Federation publishes for senior tournaments (Emperor's Cup, Meiji Cup, university championships and more).")
     h += L("英語版の選手名は、大会のエントリーリストの読みがなからローマ字にしています。読みがなが分からない人は、漢字から機械で読みを推測しています。",
@@ -1282,7 +1353,7 @@ PLAYER_CSS = """
 /* 世界選手権・U23 は白抜き(オリンピックを目立たせる)。紺の枠は黒テーマで見えにくいので、テーマごとに色が変わる --st-plan を使う */
 .olys .oly.wc{color:var(--ink);background:transparent;border:1.5px solid var(--st-plan)}
 .olys .oly.wc::before{background:var(--st-plan)}
-#plist .olym{display:inline-block;vertical-align:2px;margin-left:6px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:18px;
+#plist .olym,#phits .olym{display:inline-block;vertical-align:2px;margin-left:6px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:18px;
   color:#fff;background:linear-gradient(90deg,var(--grad-a),var(--grad-b));border:1px solid var(--pink);white-space:nowrap}
 .psearch{margin:8px 0 6px}
 .psearch input{width:100%;box-sizing:border-box;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -1297,9 +1368,7 @@ PLAYER_CSS = """
 .pgroup summary:hover .pg-n{color:var(--pink)}
 .pgroup .pg-c{font-size:13px;font-weight:500;color:var(--ink3)}
 .pgroup ol{margin:0 0 14px}
-#plist{margin-top:10px}
-#plist .occ a{grid-template-columns:1fr auto}
-.pgroup[hidden],#plist li[hidden]{display:none}
+#plist .occ a,#phits a{grid-template-columns:1fr auto}
 .optout{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
 table.winners{border-collapse:collapse;width:100%;font-size:14px}
 table.winners th{width:64px;padding:8px 10px 8px 0;text-align:left;vertical-align:top;color:var(--ink3);font-weight:500;white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -1384,7 +1453,8 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
 .px-feat .hint{margin:0 0 4px}
 .px-feat h3{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px;font-size:15px}
 .px-feat h3 small{font-weight:400;font-size:12px;color:var(--ink3)}
-.px-fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.px-fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.px-fl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .px-fl a{display:flex;flex-direction:column;height:100%;padding:11px 14px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}
 .px-fl a:hover{border-color:var(--line-hi);background:var(--surface-2)}
 .px-fn{font-size:16px;font-weight:700;line-height:1.45}
@@ -1399,13 +1469,40 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
 .px-more .hint{margin:0 14px 8px}
 .px-more .px-fl{padding:0 12px 12px}
 .px-clubs{margin:30px 0 0}
-.px-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.px-chips a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:5px 14px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700}
-.px-chips a span{padding-top:2px;font-family:var(--num);font-weight:600;font-size:17px;line-height:1;color:var(--pink)}
-.px-chips a:hover{border-color:var(--pink)}
+/* 人数の少ない所属をまとめてたたむ欄 */
+.pmore{border-bottom:1px solid var(--line)}
+.pmore>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 4px;box-sizing:border-box;cursor:pointer;list-style:none;font-size:16px;font-weight:700}
+.pmore>summary::-webkit-details-marker{display:none}
+.pmore>summary::after{content:"+";margin-left:auto;flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink2);font-size:20px;font-weight:400;line-height:1}
+.pmore[open]>summary::after{content:"−";color:var(--pink);border-color:var(--pink)}
+.pmore>summary small{font-size:13px;font-weight:500;color:var(--ink3)}
+.pmore .pgroup{margin-left:14px}
+.pmore .pgroup:last-child{border-bottom:0}
+/* 選手一覧:スタイルと階級で探す。JavaScript が無いと動かないので、そのときは出さない */
+.pfilter{margin:14px 0 0}
+.pf-h{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.pf-row{display:flex;flex-wrap:wrap;gap:8px}
+.pf-row[hidden]{display:none}
+.pf-w{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.pf-row button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 14px;border:1px solid var(--line-hi);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pf-row button span{padding-top:2px;font-family:var(--num);font-weight:600;font-size:17px;line-height:1;color:var(--pink)}
+.pf-row button:hover{border-color:var(--pink)}
+.pf-row button[aria-pressed="true"]{background:var(--pink-fill);border-color:var(--pink-fill);color:#fff}
+.pf-row button[aria-pressed="true"]::before{content:"✓"}
+.pf-row button[aria-pressed="true"] span{color:#fff}
+.page .pf-n{margin:10px 0 0}
+.pfound{margin-top:14px}
+.pfound[hidden],.pfound button[hidden]{display:none}
+.pfound button{font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pfound button:not(.primary){background:transparent}
+#phits{margin-top:10px}
+.pmore>.occ{margin-bottom:14px}
+@media(scripting:none){.pfilter{display:none}}
+/* スマートフォンでは階級の人数を省いて、結果が早く見えるようにする(選んだあとの人数は検索欄の下に出る) */
+@media(max-width:600px){.pf-w button{padding:5px 12px}.pf-w button span{display:none}}
 .pgroup{scroll-margin-top:84px}
-/* 検索欄に文字があるあいだは、上の列とチップを隠して、結果がすぐ下に来るようにする(:has() が使えないブラウザでは出たまま) */
-.psearch:has(input:not(:placeholder-shown))~.px-feat,.psearch:has(input:not(:placeholder-shown))~.px-clubs .px-chips{display:none}
+/* 検索・階級で絞っているあいだは、下の欄を隠して結果だけを出す(px-on は assets/site.js が付ける) */
+.px-on .px-feat,.px-on .px-clubs{display:none}
 @media(max-width:600px){
   .px-hero{padding:20px 18px 18px 20px;border-radius:12px}
   .px-facts{font-size:14.5px}

@@ -34,7 +34,7 @@ assets/site.js(defer で読み込む)には、ページを読み終えてから�
 - 選手ページの国際大会の動画を、何本かずつのページに分ける(<section data-per>)
 - 写真の拡大表示(<dialog class="plb">)と「写真をもっと見る」ボタン
 - アドレスの # が閉じた欄(<details id>。開催回ページの #winners など)を指すときは、その欄を開く
-- 選手一覧の検索欄(#pq)。ひらがなはカタカナに、名前の異体字(髙・﨑・德)はふつうの字にしてくらべる
+- 選手一覧の検索欄(#pq)と「スタイルと階級で探す」(#pfilter)。結果は #phits に1つの列で並べる。ひらがなはカタカナに、名前の異体字(髙・﨑・德)はふつうの字にしてくらべる
 
 - build_pages.py が assets/head.js に書き出し、すべてのページの <head> から読み込む。
   色の切り替えが画面に出る前に終わるよう、defer や async は付けない
@@ -46,7 +46,7 @@ assets/site.js(defer で読み込む)には、ページを読み終えてから�
 import os
 
 HEAD_VER = "9"
-SITE_VER = "4"
+SITE_VER = "5"
 CONTACT_VER = "1"
 
 
@@ -237,29 +237,61 @@ each('dialog.plb',function(d){
   d.addEventListener('close',function(){im.removeAttribute('src');});
 });
 (function(){
-function op(){var d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'});}}
+function op(){var d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){for(var x=d;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;d.scrollIntoView({block:'start'});}}
 op();window.addEventListener('hashchange',op);
 })();
 (function(){
 var q=document.getElementById('pq'),c=document.getElementById('pcount');
 if(!q||!c)return;
-var items=[].slice.call(document.querySelectorAll('#plist li')),groups=[].slice.call(document.querySelectorAll('#plist .pgroup'));
+var items=[].slice.call(document.querySelectorAll('#plist li')),found=document.getElementById('pfound'),out=document.getElementById('phits'),
+  mb=document.getElementById('pmorebtn'),cb=document.getElementById('pclear'),box=document.getElementById('pfilter'),main=document.getElementById('content');
+if(!found||!out||!mb||!cb||!main)return;
+var btns=box?[].slice.call(box.querySelectorAll('button')):[],cls='',hits=[],shown=0,STEP=50;
 function n(s){
   s=(s||'').replace(/\u309b/g,'\u3099').replace(/\u309c/g,'\u309a').normalize('NFKC').toLowerCase();
   s=s.replace(/[\u3041-\u3096]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
   s=s.replace(/[\u9ad9\ufa11\u5fb7]/g,function(c){return {'\u9ad9':'\u9ad8','\ufa11':'\u5d0e','\u5fb7':'\u5fb3'}[c];});
   return s.replace(/[\s\u30fb\uff65]/g,'');
 }
-items.forEach(function(li){li._k=n(li.getAttribute('data-k'));});
-function run(){
-  var t=n(q.value),hit=0;
-  items.forEach(function(li){var ok=!t||li._k.indexOf(t)>=0;li.hidden=!ok;if(ok)hit++;});
-  groups.forEach(function(g){var has=!!g.querySelector('li:not([hidden])');g.hidden=!has;if(t)g.open=has;else if(q._was)g.open=false;});
-  q._was=!!t;
-  c.textContent=t?(hit?c.dataset.hit.replace('{n}',hit):c.dataset.none):c.dataset.all.replace('{n}',items.length);
-  try{history.replaceState(null,'',t?'#q='+encodeURIComponent(q.value):location.pathname);}catch(x){}
+items.forEach(function(li,i){li._k=n(li.getAttribute('data-k'));li._i=i;li._y=+li.getAttribute('data-y')||0;li._r=+li.getAttribute('data-r')||0;});
+// 絞った結果は、所属ごとでなく1つの列にする。行は #plist から写し、所属の名前を足す
+function add(){
+  hits.slice(shown,shown+STEP).forEach(function(li){
+    var r=li.cloneNode(true),g=li.closest('.pgroup'),b=r.querySelector('.ob');
+    if(g&&b){
+      var s=document.createElement('span');s.className='ov pc';s.textContent=g.querySelector('.pg-n').textContent;
+      b.insertBefore(s,b.children[1]||null);
+    }
+    out.appendChild(r);
+  });
+  shown=Math.min(shown+STEP,hits.length);
+  mb.hidden=shown>=hits.length;
 }
-var m=/[#&]q=([^&]*)/.exec(location.hash);if(m){try{q.value=decodeURIComponent(m[1]);}catch(x){}}
+function has(li){return (' '+(li.getAttribute('data-c')||'')+' ').indexOf(' '+cls+(cls.length>1?' ':''))>=0;}
+function run(){
+  var t=n(q.value),on=!!(t||cls);
+  hits=on?items.filter(function(li){return (!t||li._k.indexOf(t)>=0)&&(!cls||has(li));}):[];
+  hits.sort(function(a,b){return b._y-a._y||b._r-a._r||a._i-b._i;});
+  out.textContent='';shown=0;add();
+  found.hidden=!on;main.classList.toggle('px-on',on);
+  btns.forEach(function(b){var k=b.getAttribute('data-c');b.setAttribute('aria-pressed',String(k===cls||(k.length===1&&k===cls.charAt(0))));});
+  if(box){
+    [].forEach.call(box.querySelectorAll('.pf-w'),function(w){w.hidden=w.getAttribute('data-s')!==cls.charAt(0);});
+    box.querySelector('.pf-n').hidden=!cls;
+  }
+  c.textContent=on?(hits.length?c.dataset.hit.replace('{n}',hits.length):c.dataset.none):c.dataset.all.replace('{n}',items.length);
+  var a=[];if(t)a.push('q='+encodeURIComponent(q.value));if(cls)a.push('c='+cls);
+  try{history.replaceState(null,'',a.length?'#'+a.join('&'):location.pathname);}catch(x){}
+}
+btns.forEach(function(b){b.addEventListener('click',function(){
+  var k=b.getAttribute('data-c');
+  cls=k.length===1?(cls.charAt(0)===k?'':k):(cls===k?k.charAt(0):k);run();
+});});
+mb.addEventListener('click',function(){var i=shown;add();var x=out.children[i];if(x)x.querySelector('a').focus();});
+cb.addEventListener('click',function(){q.value='';cls='';run();q.focus();});
+// アドレスの #q=(言葉)・#c=(スタイルと階級)。階級はボタンにあるものだけ受け付ける
+var h=location.hash,m=/[#&]q=([^&]*)/.exec(h);if(m){try{q.value=decodeURIComponent(m[1]);}catch(x){}}
+m=/[#&]c=([FGW]\d*)/.exec(h);if(m&&btns.some(function(b){return b.getAttribute('data-c')===m[1];}))cls=m[1];
 q.addEventListener('input',run);run();
 })();
 })();
