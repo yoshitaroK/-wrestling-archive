@@ -1,0 +1,5 @@
+import {createRequire} from 'module';const require=createRequire('/usr/lib/node_modules/');let pw;try{pw=require('playwright')}catch{pw=(await import('module')).createRequire(import.meta.url)('playwright')}
+import http from 'http';import fs from 'fs';import path from 'path';
+const root=process.cwd()+'/web';const srv=http.createServer((q,s)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)){s.writeHead(404);return s.end()}s.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':'application/octet-stream'});fs.createReadStream(f).pipe(s)}).listen(8901);
+const b=await pw.chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl']});const p=await b.newPage();p.on('console',m=>console.log('>',m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://localhost:8901/bench.html');await p.waitForFunction('window.INFO',null,{timeout:60000});console.log(await p.evaluate('INFO'));await b.close();srv.close();

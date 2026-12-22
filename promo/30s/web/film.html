@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel=stylesheet href=fonts/teko/600.css><link rel=stylesheet href=fonts/teko/700.css><link rel=stylesheet href=fonts/teko/500.css>
+<link rel=stylesheet href=fonts/noto-serif-jp/900.css><link rel=stylesheet href=fonts/noto-serif-jp/700.css>
+<link rel=stylesheet href=fonts/noto-sans-jp/900.css><link rel=stylesheet href=fonts/noto-sans-jp/700.css><link rel=stylesheet href=fonts/noto-sans-jp/500.css>
+<style>body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id=c></canvas>
+<script type=module>
+import * as X from './engine.js';
+const Q=new URLSearchParams(location.search),only=(Q.get('only')||'').split(',').filter(Boolean);
+window.X=X;
+try{
+ const D=await (await fetch('data.json')).json();
+ const files=['shotA.js','shotC.js','shotD.js','shotF.js','shotG.js','shotH.js'];
+ for(const f of files){const r=await fetch(f,{method:'HEAD'});if(!r.ok)continue;const m=await import('./'+f);await m.default(X,D,n=>!only.length||only.some(o=>n.startsWith(o)));}
+ window.SHOTS=X.shots.map(s=>({name:s.name,t0:s.t0,t1:s.t1}));
+ window.frame=async(t,sub)=>{const a=performance.now();X.renderAt(t,sub||X.SUB);const b=X.grab();const c=performance.now();await fetch('/frame?t='+t,{method:'POST',body:b});return [c-a,performance.now()-c];};
+ window.READY=1;
+}catch(e){console.log('INIT '+(e.stack||e));window.READY=-1;}
+</script></body></html>
