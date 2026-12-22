@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-22T14:18:33+09:00",
+ "built_at": "2026-12-22T17:09:33+09:00",
  "as_of": "2026-12-22",
  "video_count": 3393,
  "raw_count": 3393,
@@ -8,12 +8,12 @@
   "derived": 306,
   "unmatched": 192,
   "livedate": 178,
-  "matched": 2452,
-  "manual": 43,
+  "matched": 2451,
+  "manual": 44,
   "candidate": 193,
   "series_only": 29
  },
- "overrides_applied": 43,
+ "overrides_applied": 44,
  "master_events": 445,
  "derived_events": 44,
  "event_dates_applied": [
@@ -99,6 +99,14 @@
   "event_results": 719,
   "event_results_linked": 340,
   "uww_video_links": 1970,
+  "result_videos": {
+   "class_rows": 496,
+   "player_rows": 829,
+   "name_mismatch": [
+    "5c4-ZjTmaB0 2025年文部科学大臣杯UNIVASカップ全日本学生選手権 【GR130kg級】決勝バトバヤル・ナムバルダグワ(育英大)○[2-0]●アビレイ・ソビィット(山梨学院大)"
+   ],
+   "uww_rows": 65
+  },
   "og_cards": {
    "events-ja": {
     "made": 0,

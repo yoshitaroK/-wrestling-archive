@@ -866,6 +866,24 @@ a.sx-next:hover{border-color:var(--line-hi);border-left-color:var(--pink);backgr
 /* スタイルが1つだけの回は、階級を横に並べる */
 .wc-cols.one .wc-col ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:28px}
 .ev-champs .more-box{margin-top:12px}
+/* 結果と動画をつなぐボタン(#364。優勝者の表・選手の年表・「階級から探す」。video_titles.py) */
+.wc-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
+.vgos{display:flex;flex-wrap:wrap;gap:6px}
+.vgo{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:34px;box-sizing:border-box;padding:4px 12px;border:1px solid var(--pink-line);border-radius:999px;background:var(--bg2);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap}
+.vgo:hover{border-color:var(--pink)}
+.vgo-i{color:var(--pink);font-size:10px}
+.vgo-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.v .vk{margin:0 0 2px;font-size:13px;font-weight:700;line-height:1.5;color:var(--pink)}
+.cidx{margin:12px 0 0;padding:12px 14px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r)}
+.page .cidx h3{margin:0 0 8px;font-size:15px;font-weight:700}
+.cidx h3 small{margin-left:8px;font-size:12px;font-weight:400;color:var(--ink3)}
+.cidx dl{display:grid;gap:8px;margin:0}
+.cidx dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:center}
+.cidx dt{font-size:13px;font-weight:700;color:var(--ink2)}
+.cidx dd{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.cidx dd a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:36px;box-sizing:border-box;padding:2px 8px;border:1px solid var(--line-hi);border-radius:999px;background:var(--bg2);color:var(--ink);font-family:var(--num);font-weight:600;font-size:18px;line-height:1.2;text-decoration:none}
+.cidx dd a small{margin-left:1px;font-size:13px;color:var(--ink3)}
+.cidx dd a:hover{border-color:var(--pink)}
 @media (max-width:760px){
   .ev-hero{padding:16px 14px 14px;border-radius:10px}
   .page .ev-hero h1{font-size:24px}
@@ -892,6 +910,16 @@ a.sx-next:hover{border-color:var(--line-hi);border-left-color:var(--pink);backgr
   .wc-col li:nth-child(-n+2){border-top:0}
   .wc-w{font-size:15.5px}
   .wc-n small{display:block;margin-left:0;line-height:1.35}
+  .wc-cols.wc-v .wc-col ul{grid-template-columns:minmax(0,1fr)}
+  .wc-cols.wc-v .wc-col li:nth-child(2){border-top:1px solid var(--line)}
+  .wc-cols.wc-v .wc-col li{align-items:center}
+  .wc-v .wc-p{gap:4px 6px}
+  .wc-v .vgos{gap:4px}
+  .vgo{min-height:40px;padding:4px 10px;font-size:12px;gap:4px}
+  .cidx{padding:12px}
+  .cidx dl{gap:12px}
+  .cidx dl>div{grid-template-columns:minmax(0,1fr)}
+  .cidx dd a{min-width:48px;min-height:42px}
 }
 
 .soon{padding-bottom:48px}
@@ -1131,6 +1159,8 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
 .px-tl-d{display:block;margin-top:2px;font-size:14px;color:var(--ink2)}
 .px-tl-d b{color:var(--ink)}
 .px-tl-i.px-rk1 .px-tl-d b{color:var(--pink)}
+.px-tl-i .vgos{margin-top:7px}
+.px-lt-d{flex-wrap:wrap;gap:6px 14px}
 .px-tl-src{margin-left:10px;font-size:13px;color:var(--ink3)}
 @media(max-width:600px){
   .px-hero.px-hero3{padding:68px 20px 20px;border-radius:12px}
