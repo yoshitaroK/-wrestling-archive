@@ -246,6 +246,8 @@ def link(players, videos, exclude=frozenset()):
                     continue
             elif r["round"] == "final" and place not in ("1位", "2位"):
                 continue
+            elif r["round"] == "third" and place not in ("3位", "4位", "5位"):   # 負けた人は4位か5位(大会による)
+                continue
             _add(by_player, (p["id"], eid, st, w), v)
             if place == "1位" and sum(pl == "1位" for _, pl in rows[(eid, st, w)]) == 1:
                 _add(by_class, (eid, st, w), v)
