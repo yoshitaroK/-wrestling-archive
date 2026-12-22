@@ -21,16 +21,17 @@ def shape(k,x):
     if k=='bs': x=x-lp(x,50,1)*.25+np.tanh(bp(x,120,700,1)*2.5)*.22
     return x
 stem={k:np.zeros((2,N)) for k in KEYS+('wet',)}
-for s in SEG:
+SG=[1,1,1,1,1,1,1.03,.84,1,1.08]                                                              # 場面ごとの大きさ(最後のロゴがいちばん大きくなるように)
+for s,sg in zip(SEG,SG):
     n=s['n'];i=s['i'];e=int((s['b']-s['a'])*SR);t=np.maximum(0,np.arange(n)-e)/SR;dk=duck[i:i+n]
     fd=np.exp(-t*s['kd']);fw=np.where(np.arange(n)<e,1,s['fl']+(1-s['fl'])*np.exp(-t*60))*np.exp(-t*s['kw'])
     if s['b']<DUR: z=int(.3*SR);fd[-z:]*=np.linspace(1,0,z);fw[-z:]*=np.linspace(1,0,z)
     for k in KEYS:
         x=s['bus'][k].astype(float)
-        if np.abs(x).max()>0: stem[k][:,i:i+n]+=shape(k,x)*fd*(1-DK[k]+DK[k]*dk)*LV[k]
+        if np.abs(x).max()>0: stem[k][:,i:i+n]+=shape(k,x)*fd*(1-DK[k]+DK[k]*dk)*LV[k]*sg
     for k in WET:
         h,r_,g=WET[k];x=s['snd'][k]
-        if np.abs(x).max()>0: stem['wet'][:,i:i+n]+=verb(hp(x.astype(float),h),r_)[:,:n]*fw*g*(.62+.38*dk)
+        if np.abs(x).max()>0: stem['wet'][:,i:i+n]+=verb(hp(x.astype(float),h),r_)[:,:n]*fw*g*(.62+.38*dk)*sg
 mix=hp(sum(stem.values()),28)
 # 高さのつり合いを、手本の形(低音が太く、上へ向かってなだらかに下がる)に寄せる
 C=np.array([42,85,170,340,680,1360,2720,5440,10880]);TG=np.array([-7.5,-5.0,-7.6,-9.6,-11.4,-13.2,-15.2,-18.4,-22.5])

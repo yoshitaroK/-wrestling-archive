@@ -16,7 +16,7 @@ const mt=new T.ShaderMaterial({transparent:true,uniforms:{map:{value:ui},foc:{va
 const pl=new T.Mesh(new T.PlaneGeometry(PW/S0,PH/S0,1,1),mt);pl.frustumCulled=false;sc.add(pl);
 const bx=(254-PW/2)/S0,by=(PH/2-rowY(RI))/S0;
 const ring=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,blending:T.AdditiveBlending,uniforms:{r:{value:.5},w:{value:.05},op:{value:0},f:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float r,w,op,f;void main(){float d=length(v);float a=smoothstep(w,w*.3,abs(d-r))+f*smoothstep(r,r*.7,d);gl_FragColor=vec4(vec3(1.)*a*op,1.);}'}));ring.position.set(bx,by,.05);ring.renderOrder=5;sc.add(ring);
-const o=X.ortho(),t1=X.label(await X.vtext(['結果を','押せば、'],{size:132,gap:1.42,drop:[0,.9]}));o.add(t1);const gl=X.glow([.8,.05,.07],{p:2.8});const og=X.ortho();og.add(gl);
+const o=X.ortho(),t1=X.label(await X.vtext(['結果を','押せば、'],{size:132,gap:1.42,drop:[0,.9]}));const lg=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,uniforms:{op:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float op;void main(){gl_FragColor=vec4(0.,0.,0.,op*smoothstep(1.,.45,v.x));}'}));lg.scale.set(980,VH,1);lg.position.set(-VW/2+490,0,0);lg.renderOrder=-1;o.add(lg,t1);const gl=X.glow([.8,.05,.07],{p:2.8});const og=X.ortho();og.add(gl);
 const camP=X.pchip([15.0,15.45,16.0,16.32,16.5],[0,.42,.93,1,1.012]);
 const TAP=43.5*B;
 X.addShot({name:'F',t0:15.0,t1:16.5,sub:1.2,shut:.9,draw(t,lt,u){
@@ -27,6 +27,6 @@ X.addShot({name:'F',t0:15.0,t1:16.5,sub:1.2,shut:.9,draw(t,lt,u){
  const pr=t>=TAP?1:0,pk=pr?Math.exp(-(t-TAP)*14):0;mt.uniforms.press.value=pr?1:0;mt.uniforms.dim.value=lerp(.42,.10,pr*.7+.3*ss(16,16.3,t));
  const rs=t<TAP?lerp(5.2,2.1,E.outCubic(lin(16.02,TAP,t))):2.1+E.outExpo(lin(TAP,16.5,t))*9;ring.scale.setScalar(rs);ring.material.uniforms.r.value=t<TAP?.62:.86;ring.material.uniforms.w.value=t<TAP?.05:.10*(1-lin(TAP,16.5,t))+.01;ring.material.uniforms.f.value=t<TAP?.14:0;ring.material.uniforms.op.value=t<TAP?ss(16.0,16.12,t)*.95:1.3*(1-lin(TAP,16.5,t));
  gl.scale.set(1700,1200,1);gl.position.set(380,0,0);gl.material.uniforms.op.value=.05+.30*pr*(.4+.6*pk);X.draw(og,og.cam);X.draw(sc,cam);
- X.put(t1,-640,-6,1);const w=t1.material.uniforms;w.wipe.value.set(0,E.outCubic(lin(15.12,15.75,t)),1,0);w.soft.value=.12;w.op.value=t<15.13?0:1;X.draw(o,o.cam);},
+ lg.material.uniforms.op.value=.92*ss(15.12,15.42,t);X.put(t1,-640,-6,1);const w=t1.material.uniforms;w.wipe.value.set(0,E.outCubic(lin(15.34,15.86,t)),1,0);w.soft.value=.12;w.op.value=t<15.35?0:1;X.draw(o,o.cam);},
  post:(t,lt)=>({bloom:.24,hal:.05,vig:.5,grain:.045,ca:.0015+(t>=TAP?.012*Math.exp(-(t-TAP)*16):0),exposure:lerp(.0,1,ss(0,.12,lt))*(1+(t>=TAP?.6*Math.exp(-(t-TAP)*20):0)),con:1.06})});
 }

@@ -196,6 +196,14 @@ def crowd(d,n=70,seed=0,rise=.12,k=.9):
         base=r.uniform(170,520);f=base*(1+.22*np.sin(2*np.pi*r.uniform(.3,1.1)*t+r.random()*6)*r.random()+.05*np.sin(2*np.pi*r.uniform(4,7)*t))*(1+.5*np.exp(-t*3)*r.uniform(-.4,.4));x=saw(f,ph=r.random())*.7+r.standard_normal(L)*.5
         am=np.clip(.6+.6*np.sin(2*np.pi*r.uniform(.4,1.6)*t+r.random()*6),0,1);F=[(a*r.uniform(.9,1.15),b*1.4,g) for a,b,g in V[i%3]];o+=pan(formant(x,F)*am*r.uniform(.5,1.1),r.uniform(-1,1))
     nz=np.stack([bp(r.standard_normal(L),500,3200,1) for _ in range(2)])*2.2;o=o/np.sqrt(n)*3+nz*.35;return fade(o*np.clip(t/rise,0,1)*np.exp(-t*k),.005,.3)
+def shout(d=.30,n=56,seed=0,lift=1.0):
+    """大勢の「ヘイッ!」というかけ声"""
+    r=np.random.default_rng(seed+171);L=int((d+.12)*SR);t=np.arange(L)/SR;o=np.zeros((2,L))
+    for i in range(n):
+        b=r.uniform(125,205) if i%3 else r.uniform(230,340);f=b*lift*(1+.16*np.exp(-((t-.05)/.05)**2)-.22*np.clip(t/d,0,1)**1.5+.012*np.sin(2*np.pi*r.uniform(5,8)*t));sh=int(abs(r.normal(0,.010))*SR);x=saw(f,ph=r.random())+r.standard_normal(L)*(.9*np.exp(-t*60)+.10)
+        e=np.clip(t/.018,0,1)*np.where(t>d*.55,np.exp(-(t-d*.55)*18),1);k=r.uniform(.92,1.12);a=np.clip(t/(d*.8),0,1);y=formant(x,[(610*k,140,1.0),(1750*k,220,.62),(2600*k,300,.42),(3600*k,400,.2)])*(1-a)+formant(x,[(420*k,120,1.0),(2050*k,240,.55),(2750*k,300,.4),(3700*k,400,.2)])*a
+        y=np.concatenate([np.zeros(sh),(y*e)[:L-sh]]);o+=pan(y*r.uniform(.5,1.1),r.uniform(-1,1))
+    return fade(np.tanh(o/np.sqrt(n)*2.2)*.8,.002,.03)
 def debris(d,n,dens,seed=0,fr=(2200,9500)):
     """こまかい板がぶつかる音。dens(u) = 時間ごとの多さ"""
     r=np.random.default_rng(seed+151);L=int(d*SR);o=np.zeros((2,L+4000));C=[]
@@ -231,4 +239,4 @@ def cached(f):
         if os.path.exists(p): return np.load(p).astype(float)
         y=f(*a,**k);os.makedirs(CACHE,exist_ok=True);np.save(p,np.asarray(y,np.float32));return y
     return w
-for _n in ('choir','strings','brass','braam','spic','piano','bass','crowd','crash','whoosh','suck','riser','pitchriser','taikos','taiko','blast','metal'): globals()[_n]=cached(globals()[_n])
+for _n in ('choir','strings','brass','braam','spic','piano','bass','crowd','crash','whoosh','suck','riser','pitchriser','taikos','taiko','blast','metal','shout'): globals()[_n]=cached(globals()[_n])

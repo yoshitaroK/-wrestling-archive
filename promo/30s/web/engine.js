@@ -61,9 +61,9 @@ export function draw(scene,cam,o={}){            // カメラに 1/N 画素の�
  if(cam.isPerspectiveCamera){e[8]+=jit.x*2/W;e[9]+=jit.y*2/H;}else{e[12]+=jit.x*2/W;e[13]+=jit.y*2/H;}
  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();R.render(scene,cam);}
 export function renderAt(t,N=SUB){
- const s=shotAt(t),n=Math.max(1,Math.round(N*(s.sub||1)));
+ const s=shotAt(t),n=Math.max(1,Math.round(N*(typeof s.sub==='function'?s.sub(t-s.t0):s.sub||1)));
  R.setRenderTarget(rtA);R.setClearColor(0,1);R.clear(true,false,false);
- for(let i=0;i<n;i++){let ts=t+(n>1?((i+.5)/n-.5)*SHUT/FPS*(typeof s.shut==='function'?s.shut(t):s.shut??1):0);ts=clamp(ts,s.t0+1e-5,s.t1-1e-5);
+ for(let i=0;i<n;i++){let ts=t+(n>1?((i+.5)/n-.5)*SHUT/FPS*(typeof s.shut==='function'?s.shut(t):s.shut??1):0);{let a=s.t0,b=s.t1;if(s.cuts)for(const c of s.cuts){if(c<=t+1e-6)a=Math.max(a,c);else b=Math.min(b,c);}ts=clamp(ts,a+1e-5,b-1e-5);}
   jit.set(n>1?HALT(i+1,2)-.5:0,n>1?HALT(i+1,3)-.5:0);CUR.t=ts;CUR.i=i;CUR.n=n;CUR.tf=t;clearS();s.draw(ts,ts-s.t0,(ts-s.t0)/(s.t1-s.t0));mAdd.uniforms.k.value=1/n;blit(mAdd,rtA);}
  const P={...POST0,...(s.post?s.post(t,t-s.t0,(t-s.t0)/(s.t1-s.t0)):{})};
  let src=rtA;for(let i=0;i<bl.length;i++){mDown.uniforms.t.value=src.texture;mDown.uniforms.p.value.set(1/src.width,1/src.height);mDown.uniforms.th.value=i?0:P.th;blit(mDown,bl[i].d);src=bl[i].d;}

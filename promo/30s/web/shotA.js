@@ -33,30 +33,30 @@ if(want('A2')){
  const o=X.ortho(),bg=X.solid([0,0,0]);bg.scale.set(VW*1.3,VH*1.3,1);const dg=await X.Digits.make({size:1330,ro:1,mat:{}});
  const cs=[];for(const c of C){const tx=await X.img(`img/cut/${c[0]}.png`);const m=X.photo(tx,{sat:.06,keepRed:1.15,con:1.35,gain:1.35,mid:.2});const sh=X.photo(tx,{fill:[0,0,0],fillK:1});cs.push([m,sh,c]);m.visible=sh.visible=false;sh.renderOrder=2;m.renderOrder=3;o.add(sh,m);}
  const v1=await X.vtext(['試合は、','6分で終わる。'],{size:92,gap:1.38,drop:[0,1.15]}),tA=X.label(v1);tA.renderOrder=9;o.add(bg,dg.grp,tA);bg.renderOrder=0;
- X.addShot({name:'A2',t0:1.5,t1:3.0,draw(t,lt){const i=clamp(Math.floor(lt/B),0,3),bt=lt-i*B,[,,c]=cs[i];
+ X.addShot({name:'A2',t0:1.5,t1:3.0,cuts:[1.875,2.25,2.625],draw(t,lt){const i=clamp(Math.floor(lt/B),0,3),bt=lt-i*B,[,,c]=cs[i];
   cs.forEach(([m,sh],j)=>{m.visible=sh.visible=j===i;});const [m,sh]=cs[i];
   bg.material.color.setRGB(...c[4]);dg.set(clock(X.CUR.tf),{track:-10});dg.grp.scale.set(1.02+.05*bt/B,(1.02+.05*bt/B)*1.2,1);dg.grp.position.set(0,0,0);dg.ms.forEach(q=>{q.material.uniforms.c1.value.setRGB(...c[5]);q.renderOrder=1;});
   const kick=1+.16*Math.exp(-bt*17)+.05*bt/B,h=VH*c[1]*kick,dir=i%2?1:-1;m.scale.set(h*m.asp,h,1);m.position.set(c[2]+dir*46*Math.exp(-bt*15)-dir*10*bt/B,c[3],0);m.rotation.z=dir*.02*Math.exp(-bt*12);
   sh.scale.set(h*m.asp*1.012,h*1.012,1);sh.position.set(m.position.x+(i%2?-26:26),c[3]-22,0);sh.rotation.z=m.rotation.z;sh.material.uniforms.op.value=.55;
   X.put(tA,i===3?690:690,2,1);tA.material.uniforms.c1.value.setRGB(...(i===3?[.8,.01,.03]:[1,1,1]));tA.visible=false;
   X.applyShake(o.cam,t,1);X.draw(o,o.cam);},
-  post:(t,lt)=>{const bt=lt%B;return{bloom:.10,vig:.3,grain:.07,exposure:1+1.1*Math.exp(-bt*26),ca:.003+.016*Math.exp(-bt*16),lb:.13,con:1.12,dist:-.05*Math.exp(-bt*14)};}});
+  post:(t,lt)=>{const bt=lt%B;return{bloom:.10,vig:.3,grain:.07,exposure:1+.45*Math.exp(-bt*26),ca:.003+.016*Math.exp(-bt*16),lb:.13,con:1.12,dist:-.05*Math.exp(-bt*14)};}});
 }
 if(want('A3')){
  // 数字の形の窓から、投げ技がつぎつぎに見える
- const F=['p72','p104','p92','p116','p130','p165'];const ts=[];for(const f of F)ts.push(await X.img(`img/${f}.jpg`));
+ const F=['p72','p104','p92','p171','p130','p165'];const ts=[];for(const f of F)ts.push(await X.img(`img/${f}.jpg`));
  const o=X.ortho(),bg=X.solid([0,0,0]);bg.scale.set(VW*1.3,VH*1.3,1);const dg=await X.Digits.make({size:1330,ro:1,mat:{win:ts[0]}});o.add(bg,dg.grp);
  const o2=X.ortho(),full=ts.map(t=>X.photo(t,{sat:.95,con:1.22,gain:1.0}));full.forEach(m=>{m.visible=false;o2.add(m);});
- X.addShot({name:'A3',t0:3.0,t1:4.125,draw(t,lt){const h=B/2,i=clamp(Math.floor(lt/h),0,5),bt=lt-i*h,tx=ts[i];
+ X.addShot({name:'A3',t0:3.0,t1:4.125,cuts:[3.1875,3.375,3.5625,3.75,3.9375],draw(t,lt){const h=B/2,i=clamp(Math.floor(lt/h),0,5),bt=lt-i*h,tx=ts[i];
   if(i%2===0){dg.set(clock(X.CUR.tf),{track:-26});const s=1.06+lt*.10;dg.grp.scale.set(s,s*1.46,1);const inv=i===4;bg.material.color.setRGB(...(inv?[.75,.01,.03]:[0,0,0]));
    dg.ms.forEach(m=>{const u=m.material.uniforms;u.win.value=tx;u.winK.value=1;const a=tx.w/tx.h,va=VW/VH,z=.86-bt*.5;u.wt.value.set(a>va?va/a*z:z,a>va?z:a/va*z,0,.03);u.sat.value=1.0;u.con.value=1.18;u.gain.value=1.25;});
    X.applyShake(o.cam,t,1);X.draw(o,o.cam);}
   else{full.forEach((m,j)=>{m.visible=j===i;});X.cover(full[i],1.12+.10*Math.exp(-bt*18)+bt*.35,0,-10,(i%4===1?1:-1)*.03*Math.exp(-bt*10));X.applyShake(o2.cam,t,1);X.draw(o2,o2.cam);}},
-  post:(t,lt)=>{const bt=lt%(B/2);return{bloom:.14,vig:.4,grain:.065,exposure:1+1.2*Math.exp(-bt*30),ca:.004+.014*Math.exp(-bt*18),lb:.13,con:1.1,zb:.05*Math.exp(-bt*20)};}});
+  post:(t,lt)=>{const bt=lt%(B/2);return{bloom:.14,vig:.4,grain:.065,exposure:1+.25*Math.exp(-bt*30),ca:.004+.014*Math.exp(-bt*18),lb:.13,con:1.1,zb:.05*Math.exp(-bt*20)};}});
 }
 if(want('A4')){
  const tx=await X.img('img/p46.jpg'),o=X.ortho(),m=X.photo(tx,{sat:.05,keepRed:1.2,con:1.3,gain:1.5,mid:.12});const dg=await X.Digits.make({size:330,ro:3,mat:{}});o.add(m,dg.grp);
- X.addShot({name:'A4',t0:4.125,t1:4.5,draw(t,lt,u){X.cover(m,1.04+.10*Math.exp(-lt*14)+.03*u,0,-150);const n=Math.min(3,Math.floor(lt/(B/4)));dg.set('0:0'+(3-n));dg.grp.position.set(0,262,0);const bt=lt-n*B/4;dg.grp.scale.setScalar(1+.18*Math.exp(-bt*30));dg.ms.forEach(q=>{q.material.uniforms.c1.value.setRGB(1,.03,.05);q.renderOrder=3;});X.applyShake(o.cam,t);X.draw(o,o.cam);},
+ X.addShot({name:'A4',t0:4.125,t1:4.5,cuts:[4.21875,4.3125,4.40625],draw(t,lt,u){X.cover(m,1.04+.10*Math.exp(-lt*14)+.03*u,0,-150);const n=Math.min(3,Math.floor(lt/(B/4)));dg.set('0:0'+(3-n));dg.grp.position.set(0,262,0);const bt=lt-n*B/4;dg.grp.scale.setScalar(1+.18*Math.exp(-bt*30));dg.ms.forEach(q=>{q.material.uniforms.c1.value.setRGB(1,.03,.05);q.renderOrder=3;});X.applyShake(o.cam,t);X.draw(o,o.cam);},
   post:(t,lt)=>({bloom:.22,vig:.55,grain:.07,exposure:1+1.1*Math.exp(-lt*22),ca:.004+.012*Math.exp(-lt*12),lb:.13,con:1.12})});
 }
 if(want('B')){

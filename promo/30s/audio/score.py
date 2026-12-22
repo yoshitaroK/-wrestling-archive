@@ -36,7 +36,7 @@ def IMP(t,g=1.0,size=1.0,m=28,v=0):
     """大きな衝撃:低い落ち+太鼓+ノイズ+金属"""
     KICKS.append((t,1.3*g));put('im',once(('sd',size),lambda:subdrop(1.2+1.0*size,104,m2f(m) if m2f(m)<44 else m2f(m-12),2.6-.9*size)),t,.62*g)
     put('im',once('ik',lambda:kick(.6,45,1.4,3.5)),t,.70*g,room=.2);put('im',once(('it',v),lambda:taikos(52,8,.008,2.0,1.4,v+20)),t,.75*g,hall=.38,arena=.15*size)
-    put('im',once(('bl',size),lambda:blast(1.3+.9*size,3.4-1.0*size,6500,150)),t,.42*g,hall=.25);put('im',once(('mt',v),lambda:metal(m2f(m+24),1.8,2.8,v)),t,.12*g,-.1,hall=.5)
+    put('im',once(('bl',size),lambda:blast(.7+1.1*size,max(1.4,7.0-2.9*size),6500,150)),t,.42*g,hall=.25);put('im',once(('mt',v),lambda:metal(m2f(m+24),1.8,2.8,v)),t,.12*g,-.1,hall=.5)
 def TICK(t,g=1.0,hi=True,p=0): put('fx',once(('tk',hi),lambda:tick(2750 if hi else 2050,.05,150,820 if hi else 610)),t,.40*g,p,room=.22,hall=.05)
 
 # ---------- 和音 ----------
@@ -151,6 +151,7 @@ for i,(ch,mm) in enumerate((('Am',69),('Bm',71),('C',72),('D',74))):
     put('fx',whoosh(.17,900,8000,.62,(-1)**i*.95,0),t+S16-.09,.34);SN(t+S16+.012,.95);TK(t+S16+.012,.6,84,i,1.4);put('fx',metal(330*(1+.12*i),.5,9,i+30),t+S16+.012,.16,(-1)**i*.4,room=.3)
     H(t+2*S16,.8);H(t+3*S16,.8);K(t+3*S16,.45)
 for i in range(4): SN(19.125+S16*2+i*S16/2,.45+.1*i,False)
+for i in range(4): put('fx',shout(.26,56,i,1+.06*i),18.0+i*B-.012,.36+.03*i,0,hall=.25,arena=.25)
 put('fx',suck(.25,12),19.25,.24)
 # ========== 19.5–21.0 6,668の成績 ==========
 IMP(19.5,1.05,1.0,31,15);CR(19.5,1.1,1);full(19.5,16,(4,12));ost(19.5,8,'G',.8,12,1.5);ost(20.25,8,'D',.85,12,1.6);ost(19.5,8,'G',.6,0,1.5);ost(20.25,8,'D',.6,0,1.5)
@@ -201,6 +202,8 @@ for i in range(6): TK(28.125+i*S16/1.5,.4+.09*i,70-3*i,i,1.2);SN(28.125+i*S16/1.
 put('fx',suck(.4,15),28.1,.28)
 IMP(28.5,1.30,1.8,28,22);CR(28.5,1.3,2);CHO(28.5,.62,'E',1.40,AH,.02,.65,0,1.2,(76,80));STR(28.5,.55,'E',1.1,.02,.60,0,1.2,0,(76,80,88));BRS(28.5,.50,76,1.05,1.3);BRS(28.5,.50,80,.7,1.2,False);BRM(28.5,.50,'E',.95,1.3);BASS(28.5,.7,'E',1.05,900,2.2,1.2)
 put('fx',ding(88,1.6,2.6),28.5,.13,.25,hall=.5);put('fx',ding(92,1.6,3),28.5,.08,-.2,hall=.5)
+for i,t in enumerate((27.0,27.75,28.5)): put('fx',shout(.30,64,i+9,1.0+.08*i),t-.012,.30,0,hall=.3,arena=.35)
+put('fx',shout(.30,64,20,1.0),24.0-.012,.26,0,hall=.3,arena=.3);put('fx',shout(.26,64,21,1.12),24.75-.012,.28,0,hall=.3,arena=.3)
 print('notes %.1fs'%(time.time()-t0_))
 
 import pickle

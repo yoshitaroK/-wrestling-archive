@@ -36,7 +36,7 @@ if(want('D')){
  const me=await swarm(A1,A2,num.s,play.s,12),m=me.material;const sc=new T.Scene();sc.add(me);const cam=new T.PerspectiveCamera(50,VW/VH,.2,600);
  const o=X.ortho();const c1=X.label(await X.text('本の映像。',{font:X.FONT.min,weight:900,size:120,ls:.02})),c2=X.label(await X.text('1 TILE = 1 VIDEO',{font:X.FONT.num,weight:600,size:42,ls:.24}));o.add(c1,c2);
  const pg=X.glow([1,.05,.07],{p:2.4});const og=X.ortho();og.add(pg);
- X.addShot({name:'D',t0:9.0,t1:12.0,sub:1.3,shut:1.1,draw(t,lt){
+ X.addShot({name:'D',t0:9.0,t1:12.0,sub:lt=>lt<.5||lt>2.75?2.6:1.3,shut:1.1,draw(t,lt){
   const u=m.uniforms;u.ex.value=E.outExpo(lin(0,.95,lt))*1.0+.0+lt*.03;u.k1.value=lin(.42,1.22,lt);u.k2.value=lin(1.98,2.56,lt);u.t.value=lt;
   const hit=Math.exp(-Math.max(0,lt-1.125)*7)*(lt>=1.125?1:0),hp=lt>=2.625?Math.exp(-(lt-2.625)*6):0;
   u.gain.value=lerp(1.4,1.75,ss(.8,1.2,lt))*(1+.7*hit)*(1-.1*ss(2.0,2.4,lt));u.wh.value=.07*ss(.9,1.2,lt)*(1-ss(1.9,2.3,lt))+.30*hit;u.red.value=ss(2.52,2.64,lt);u.press.value=lt>=2.625?Math.sin(lin(2.625,2.86,lt)*Math.PI)*1.6:0;
@@ -76,7 +76,7 @@ if(want('E')){
   const cx=lerp(.545,.5,E.inOutCubic(lin(.3,1.35,lt)))+lt*.004*(1-k),cy=lerp(.56,.5,E.inOutCubic(lin(.3,1.35,lt)));const u=mt.uniforms;u.view.value.set(cx,cy,z,lerp(-.10,0,k));
   const hit=lt>=1.5?Math.exp(-(lt-1.5)*6):0;u.gain.value=1.0+.9*hit+.5*Math.exp(-lt*10);u.solid.value=.25*ss(.8,1.5,lt)+.8*hit;u.sweep.value=lt>1.5?lerp(-.2,1.3,lin(1.55,2.5,lt)):-1;
   const off=lin(2.72,2.98,lt);u.on.value=1-off*off;X.applyShake(o.cam,t,1);X.draw(o,o.cam);
-  const s=D.n.players.toLocaleString('en-US');const a=E.outExpo(lin(1.5,1.9,lt)),b=E.outExpo(lin(1.6,2.05,lt)),fo=1-ss(2.72,2.9,lt);dg.set(s);dg.grp.position.set(-560-60*(1-a),-318,0);dg.ms.forEach(m=>{m.material.uniforms.op.value=a*fo;m.renderOrder=5;});
+  const s=D.n.players.toLocaleString('en-US');const a=E.outExpo(lin(1.5,1.9,lt)),b=E.outExpo(lin(1.6,2.05,lt)),fo=1-ss(2.72,2.9,lt);dg.set(s);dg.grp.scale.setScalar(.92);dg.grp.position.set(-536-60*(1-a),-326,0);dg.ms.forEach(m=>{m.material.uniforms.op.value=a*fo;m.renderOrder=5;});
   X.put(l1,602+60*(1-b),-306,1);l1.material.uniforms.op.value=b*fo;X.put(l2,602,-405,1);l2.material.uniforms.op.value=b*fo*.75;l2.material.uniforms.c1.value.setRGB(1,.16,.18);dk.visible=false;X.applyShake(o2.cam,t,.7);X.draw(o2,o2.cam);},
   post:(t,lt)=>({bloom:.24,hal:.04,vig:.38,grain:.05,ca:.002+.008*Math.exp(-lt*8)+(lt>1.5?.006*Math.exp(-(lt-1.5)*7):0),exposure:1+1.4*Math.exp(-lt*12),con:1.1})});
 }

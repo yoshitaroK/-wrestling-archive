@@ -3,7 +3,7 @@
 cd /tmp/claude-0/s/558701629435/scratchpad/promo
 D=repo/promo/30s; mkdir -p $D/web $D/audio
 cp web/*.js web/film.html $D/web/ 2>/dev/null; rm -f $D/web/three.module.min.js
-cp *.mjs *.py save.sh sel.json $D/ 2>/dev/null; cp cut/run.mjs $D/cut_run.mjs; cp audio/*.py $D/audio/ 2>/dev/null; cp web/img/cut/box.json $D/ 2>/dev/null
+cp *.mjs *.py *.sh sel.json $D/ 2>/dev/null; cp cut/run.mjs $D/cut_run.mjs; cp audio/*.py $D/audio/ 2>/dev/null; cp web/img/cut/box.json $D/ 2>/dev/null
 cd repo && git add promo && git diff --cached --quiet || (git commit -q -m "30秒プロモ動画: $1
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

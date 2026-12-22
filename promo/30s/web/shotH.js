@@ -36,8 +36,8 @@ if(want('H')){
  const s1=X.glow([1,.9,.8],{p:4});o.add(s1,t1,t2);t1.renderOrder=t2.renderOrder=5;
  const pt=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,uniforms:{op:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float op;void main(){float r=length(v);gl_FragColor=vec4(0.,0.,0.,op*smoothstep(1.,.35,r));}'}));pt.renderOrder=2;o.add(pt);
  const IM=25.125;
- X.addShot({name:'H',t0:22.5,t1:25.5,sub:1.3,shut:1.05,draw(t,lt){
-  const p=E.inOutCubic(lin(.30,1.62,lt)),im=lin(IM-22.5,2.985,lt),hit=t>=24?Math.exp(-(t-24)*4.5):0,h0=Math.exp(-lt*5);
+ X.addShot({name:'H',t0:22.5,t1:25.5,sub:lt=>lt>2.7?2.6:1.3,shut:1.05,draw(t,lt){
+  const p=E.inOutCubic(lin(.30,1.62,lt)),im=lin(IM-22.5,2.985,lt),hit=(t>=24?Math.exp(-(t-24)*4.5):0)+(t>=24.75?.75*Math.exp(-(t-24.75)*6):0),h0=Math.exp(-lt*5);
   const u=mt.uniforms;u.k.value=lin(-.12,1.42,lt);u.im.value=im;u.t.value=lt;u.gain.value=lerp(.75,1.15,ss(.6,1.5,lt))*(1-.35*ss(.7,1.4,lt)*(1-ss(1.42,1.5,lt)));u.hit.value=.9*hit+.6*h0;u.warm.value=ss(1.4,1.6,lt);
   const arc=E.inOutCubic(lin(.12,1.5,lt));mat.material.uniforms.arc.value=arc>=.999?1:arc;mat.material.uniforms.hit.value=hit;mat.material.uniforms.op.value=1-ss(.2,.9,im);
   const q=Math.round(360*E.inOutCubic(lin(.12,1.5,X.CUR.tf-22.5)));dg.set(Math.floor(q/60)+':'+String(q%60).padStart(2,'0'),{track:-4});dg.ms.forEach(m=>{m.material.uniforms.op.value=(.95-.72*ss(1.5,1.9,lt)*1)*(1-im)*ss(0,.2,lt);m.renderOrder=1;});
@@ -46,7 +46,7 @@ if(want('H')){
   gp.rotation.z=-az-Math.PI/2;                                                             // 時計はいつもこちら向き
   gp.rotation.set(-Math.PI/2,0,0);gp.rotation.order='YXZ';gp.rotation.y=Math.PI/2-az;
   X.draw(sc,cam);
-  const a1=E.outExpo(lin(.75,1.25,lt)),a2=E.outExpo(lin(1.5,1.95,lt)),z=1+.035*lin(1.5,2.6,lt)-E.inCubic(im)*.9,op=1-ss(.45,.95,im);
+  const a1=E.outExpo(lin(.75,1.25,lt)),a2=E.outExpo(lin(1.5,1.95,lt)),z=1+.035*lin(1.5,2.6,lt)+.035*(t>=24.75?Math.exp(-(t-24.75)*9):0)-E.inCubic(im)*.9,op=1-ss(.45,.95,im);
   X.put(t1,-96*z,98*z,z*(1+.10*(1-a1)));X.put(t2,96*z,-98*z,z*(1+.22*(1-a2)));t1.material.uniforms.op.value=a1*op;t2.material.uniforms.op.value=(lt>=1.5?1:0)*Math.min(1,a2*1.6)*op;
   pt.scale.set(1500,800,1);pt.material.uniforms.op.value=.62*ss(.6,1.2,lt)*op;s1.scale.set(2600*E.inCubic(im),2600*E.inCubic(im),1);s1.material.uniforms.op.value=2.2*im*im*im;
   X.applyShake(o.cam,t,.6);X.draw(o,o.cam);},
@@ -60,7 +60,7 @@ if(want('I')){
  const lm=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,uniforms:{map:{value:lg},sweep:{value:-1},gain:{value:1},op:{value:1},wh:{value:0},pl:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`precision highp float;varying vec2 v;uniform sampler2D map;uniform float sweep,gain,op,wh,pl;void main(){vec4 c=texture2D(map,v);vec3 k=c.rgb*1.22*gain;float s=v.x+v.y*.22;k+=vec3(1.5,1.25,1.0)*exp(-pow((s-sweep)/.045,2.))*.9;k=mix(k,vec3(2.4,2.2,2.0),wh);vec2 q=(v-vec2(.7105,.75))*vec2(2928.,1152.)/1152.;float b=smoothstep(.22,.16,max(abs(q.x)*.80,abs(q.y)));k+=vec3(1.3,.55,.25)*b*pl;if(c.a<.004)discard;gl_FragColor=vec4(k,c.a*op);}`}));lm.frustumCulled=false;
  const ls=X.photo(lg,{fill:[0,0,0],fillK:1,lod:4});const vg=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,uniforms:{op:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float op;void main(){gl_FragColor=vec4(0.,0.,0.,op*smoothstep(1.,.25,length(v)));}'}));
- const ring=(w)=>new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,blending:T.AdditiveBlending,uniforms:{w:{value:w},op:{value:0},c:{value:new T.Color(1,.5,.32)}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float w,op;uniform vec3 c;void main(){float d=length(v);float a=smoothstep(w,0.,abs(d-.9))*step(d,1.)+.25*smoothstep(.0,.9,d)*step(d,.9);gl_FragColor=vec4(c*a*op,1.);}'}));
+ const ring=(w)=>new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthTest:false,blending:T.AdditiveBlending,uniforms:{w:{value:w},op:{value:0},c:{value:new T.Color(1,.5,.32)}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float w,op;uniform vec3 c;void main(){float d=length(v);float a=smoothstep(w,0.,abs(d-.9))*step(d,1.)+.05*smoothstep(.0,.9,d)*step(d,.9);gl_FragColor=vec4(c*a*op,1.);}'}));
  const r1=ring(.08),r2=ring(.05),r3=ring(.10);
  // 火の粉
  const NE=520,g=new T.BufferGeometry(),A=new Float32Array(NE*4),P=new Float32Array(NE*3);for(let i=0;i<NE;i++){const an=hash(i+7)*6.2832,sp=.25+Math.pow(hash(i+801),1.6)*1.5;A.set([an,sp,hash(i+1601),hash(i+2401)],i*4);}g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('a',new T.BufferAttribute(A,4));
@@ -68,7 +68,7 @@ if(want('I')){
  const nm=X.label(await X.text('レスリング配信アーカイブ',{font:X.FONT.min,size:60,ls:.16}));const url='japanwrestlingchannel.com';const ut=await X.text(url,{font:X.FONT.num,weight:600,size:132,ls:.035,res:1.5});const um=X.label(ut);const bar=X.solid([1.3,.05,.05]);const cur=X.solid([1.4,.10,.08]);
  const cr=X.label(await X.text('PHOTO © Kotone Narikuni / Japan Wrestling Channel    数字は2026年12月22日時点',{font:X.FONT.sans,weight:500,size:26,ls:.03,res:1.5}));
  [vg,rg,rg2,st,r1,r2,r3,em,ls,lm,nm,bar,um,cur,cr].forEach((m,i)=>{m.renderOrder=i;o.add(m);});
- X.addShot({name:'I',t0:25.5,t1:30.0,sub:1.1,shut:1,draw(t,lt){
+ X.addShot({name:'I',t0:25.5,t1:30.0,sub:lt=>lt<.35?3:1.1,shut:1,draw(t,lt){
   const p=E.outExpo(lin(0,.55,lt)),s=X.shake(t),pu=1+.028*lt/4.5;
   mu.ex.value=.05+E.outExpo(lin(0,1.6,lt))*1.15+lt*.02;mu.k1.value=0;mu.k2.value=0;mu.t.value=lt*.55;mu.gain.value=lerp(1.7,.115,E.outCubic(lin(0,1.0,lt)));mu.red.value=lerp(0,.12,ss(.1,1.1,lt));mu.wh.value=0;
   cam.position.set(Math.sin(lt*.05)*6,0,58);cam.lookAt(s.x*.012,s.y*.012,0);cam.rotation.z+=s.r+lt*.012;X.draw(sc,cam);
