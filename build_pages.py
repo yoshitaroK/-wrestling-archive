@@ -1459,7 +1459,8 @@ def series_page(s, ctx):
             if sp:
                 h += f'<p class="elinks"><a class="elink primary" href="{U(sp[0])}">{e(sp[1])}を見る →</a></p>'
     if feat or nxt:
-        h += "</section>"
+        import calendar_page
+        h += calendar_page.series_feed_html(s, ctx, e) + "</section>"
 
     # ---- ほかの欄(年表・ニュース・写真)を先に作り、あるものだけ入口のボタンにする
     arts = []

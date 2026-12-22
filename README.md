@@ -124,6 +124,14 @@ GitHub Actions が毎日(日本時間 6:00)動画を取得し、大会データ�
 {"id": "fc-2027-meiji-cup", "kind": "forecast", "series": "meiji-cup", "name": "明治杯全日本選抜選手権", "start": "2027-05-13", "end": "2027-05-16", "venue": "東京・駒沢体育館", "source": "spirits-2027"}
 ```
 
+### カレンダーの登録(購読。#365)
+
+大会ページと大会カレンダーの「カレンダーに登録」は、`/events/<大会>/calendar.ics`(まとめたものは `/events/calendar/all.ics`)を、見る人のカレンダーのアプリに登録するものです(`calendar_page.py` の `series_feed()`・`feeds_html()`)。
+
+- 入るのは、`master_events.json` の開催回のうち、`source_urls` に**日本レスリング協会のページ(japan-wrestling.jp)がある**ものだけです。日程を足すときに協会のページを入れておけば、登録した人のカレンダーにも出ます。
+- 推定の日付・`forecast_events.json` の予想・専門媒体の記事だけが出典の開催回・延期の開催回は入りません。中止は「【中止】」を付けて残します。
+- 開催回の `id` は変えません(変えると、登録した人のカレンダーで別の大会として扱われます)。
+
 ## 技術動画の区分を直す方法
 
 区分けできなかった動画はサイトに表示されません。一覧は `build_report.json` の `tech` → `tech_unclassified` に出ます。
