@@ -45,7 +45,7 @@ const streak=new T.Mesh(sg,sm);streak.frustumCulled=false;streak.renderOrder=6;s
 const yearAt=X.pchip([6.0,6.16,6.45,6.75,7.125,7.5,8.0,8.45,8.80,8.86,9.0],[1932.2,1933.62,1934.35,1942.6,1945.75,1954,1971,1995,2024.5,2026.02,2026.9]);
 // 上に重ねる年の数字
 const o=X.ortho(),dg=await X.Digits.make({size:470,ro:5,mat:{}});const colon=X.label(await X.text(':',{font:X.FONT.num,weight:700,size:430}));o.add(dg.grp,colon);colon.renderOrder=5;
-const cap=X.label(await X.text('天皇杯 歴代王者  のべ1,649人',{font:X.FONT.sans,weight:900,size:46,ls:.10})),cap2=X.label(await X.text('EVERY CHAMPION SINCE 1934',{font:X.FONT.num,weight:600,size:40,ls:.22}));cap.renderOrder=cap2.renderOrder=6;o.add(cap,cap2);
+const cap=X.label(await X.text('天皇杯 歴代王者  のべ1,649人',{font:X.FONT.sans,weight:900,size:46,ls:.10})),cap2=X.label(await X.text('CHAMPIONS SINCE 1934',{font:X.FONT.num,weight:600,size:40,ls:.22}));cap.renderOrder=cap2.renderOrder=6;o.add(cap,cap2);
 const end=X.glow([1,.98,.95],{p:3.4});end.renderOrder=1;o.add(end);const dark=X.solid([0,0,0]);
 const beats=[6,6.375,7.125,7.5,7.875,8.25,8.625].map(x=>x);
 X.addShot({name:'C',t0:6.0,t1:9.0,sub:1.6,shut:t=>t<6.5?.75:t<7.3?1.0:1.75,draw(t,lt,u){
