@@ -4,7 +4,9 @@ import sys,subprocess,numpy as np
 fps=30;W,H=64,36;v=[]
 for f in sys.argv[1:]:
     raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-an','-vf',f'scale={W}:{H}:flags=area','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE).stdout;v.append(np.frombuffer(raw,np.uint8).reshape(-1,H,W,3))
-v=np.concatenate(v).astype(np.float32)/255;n=len(v);lin=np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4);L=lin@np.array([.2126,.7152,.0722],np.float32)
+v=np.concatenate(v).astype(np.float32)/255;n=len(v)
+if n<2: sys.exit('コマが読めません(未完成のファイル?)')
+print(n,'コマ');lin=np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4);L=lin@np.array([.2126,.7152,.0722],np.float32)
 RV=np.maximum(0,(lin[...,0]-lin[...,1]-lin[...,2]))*320;red=(lin[...,0]/np.maximum(lin.sum(-1),1e-4)>=.8)&(lin[...,0]>.04)
 def events(x,th,ok2=None,win=3):
     """直前 win コマの間に th 以上変わった場所の広さ(上がる・下がる別)。25%をこえたら1回の変化と数え、向きが変わるたびに数える"""

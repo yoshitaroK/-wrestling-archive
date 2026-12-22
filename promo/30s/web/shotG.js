@@ -39,7 +39,7 @@ if(want('G2')){
  for(const c of C){c.km=X.label(await X.text(c.k,{font:X.FONT.min,weight:900,size:1080,res:.95}));c.em=X.label(await X.text(c.e,{font:X.FONT.num,weight:700,size:120,ls:.03}));const tx=await X.img(`img/cut/${c.id}.png`);c.m=X.photo(tx,{sat:1.05,con:1.2,gain:1.25});c.s=X.photo(tx,{fill:[0,0,0],fillK:1,lod:3.5});c.km.renderOrder=1;c.s.renderOrder=2;c.m.renderOrder=3;c.em.renderOrder=4;o.add(c.km,c.s,c.m,c.em);}
  X.addShot({name:'G2',t0:18.0,t1:19.5,cuts:[18.375,18.75,19.125],sub:lt=>{const b=lt%B;return b>.03&&b<.21?3.2:1.2;},draw(t,lt){const i=clamp(Math.floor(lt/B),0,3),bt=lt-i*B,c=C[i],d=c.x>0?1:-1;C.forEach((q,j)=>{for(const m of [q.km,q.s,q.m,q.em])m.visible=j===i;});
   const D4=B/4,ct=bt-D4,a=Math.exp(-bt*20),p=E.outExpo(lin(D4*.55,D4*.55+.20,bt)),b=ct>0?Math.exp(-ct*14):1;                       // p:選手が入ってくる度合い
-  bg.material.color.setRGB(...c.bg);X.put(c.km,lerp(0,c.kx,p)+0,c.ky,lerp(1.16,1.0,p)+.34*a+.04*bt/B);c.km.material.uniforms.c1.value.setRGB(...c.ink);c.km.rotation.z=-d*.03*a;
+  bg.material.color.setRGB(...c.bg);X.put(c.km,lerp(c.kx*.70,c.kx,p),c.ky,lerp(1.05,1.0,p)+.16*a+.03*bt/B);c.km.material.uniforms.c1.value.setRGB(...c.ink);c.km.rotation.z=-d*.03*a;
   const h=VH*c.h*(1+.30*(1-p)+.05*bt/B);c.m.scale.set(h*c.m.asp,h,1);c.m.position.set(c.x+d*(1500*(1-p)-14*bt/B),c.y,0);c.m.rotation.z=-d*.10*(1-p);c.s.scale.copy(c.m.scale);c.s.position.set(c.m.position.x-d*30,c.y-30,0);c.s.rotation.z=c.m.rotation.z;c.s.material.uniforms.op.value=.45;
   c.em.visible=false;X.applyShake(o.cam,t,1.0);X.draw(o,o.cam);},
   post:(t,lt)=>{const bt=lt%B,ct=bt-B/4;return{bloom:.10,vig:.28,grain:.06,ca:.003+.012*Math.exp(-bt*18)+(ct>0?.010*Math.exp(-ct*16):0),exposure:1+.35*Math.exp(-bt*26),dist:-.05*Math.exp(-bt*12),con:1.12};}});
