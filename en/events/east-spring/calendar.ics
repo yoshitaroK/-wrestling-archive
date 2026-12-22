@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:East Japan Collegiate Championships (Spring)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-east-spring-0709@japanwrestlingchannel.com
+DTSTAMP:20250709T000000Z
+DTSTART;VALUE=DATE:20250709
+DTEND;VALUE=DATE:20250712
+SUMMARY:East Japan Collegiate Championships (Spring) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-spring/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-spring/2025/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2025/4623
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-east-spring-0713@japanwrestlingchannel.com
+DTSTAMP:20260713T000000Z
+DTSTART;VALUE=DATE:20260713
+DTEND;VALUE=DATE:20260716
+SUMMARY:East Japan Collegiate Championships (Spring) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-spring/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-spring/2026/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2026/7509
+END:VEVENT
+END:VCALENDAR

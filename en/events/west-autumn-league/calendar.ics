@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:West Japan Collegiate Autumn League
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-west-autumn-league-1206@japanwrestlingchannel.com
+DTSTAMP:20251206T000000Z
+DTSTART;VALUE=DATE:20251206
+DTEND;VALUE=DATE:20251208
+SUMMARY:West Japan Collegiate Autumn League 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:J:COM Suehiro Gymnasium\, Izumisano\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-autumn-league/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-autumn-league/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2025/6449
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-west-autumn-league-1127@japanwrestlingchannel.com
+DTSTAMP:20261127T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261130
+SUMMARY:West Japan Collegiate Autumn League 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-autumn-league/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-autumn-league/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2026/7551
+END:VEVENT
+END:VCALENDAR

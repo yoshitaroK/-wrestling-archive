@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan Kids Selection Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-kids-senbatsu-0125@japanwrestlingchannel.com
+DTSTAMP:20250125T000000Z
+DTSTART;VALUE=DATE:20250125
+DTEND;VALUE=DATE:20250127
+SUMMARY:All Japan Kids Selection Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Uemura Memorial Kaga Sports Center\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/kids-senbatsu/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kids-senbatsu/\nDates from the Japan Wrestling Federation: https
+ ://www.japan-wrestling.jp/competition/2024/1571
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-kids-senbatsu-0124@japanwrestlingchannel.com
+DTSTAMP:20260124T000000Z
+DTSTART;VALUE=DATE:20260124
+DTEND;VALUE=DATE:20260126
+SUMMARY:All Japan Kids Selection Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Chuo University Tama Campus Gymnasium 1\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/kids-senbatsu/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kids-senbatsu/\nDates from the Japan Wrestling Federation: https
+ ://www.japan-wrestling.jp/competition/2025/5135
+END:VEVENT
+END:VCALENDAR

@@ -1172,6 +1172,29 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
   .page .px-tl-y{margin:0 0 6px}
 }
 
+/* カレンダーの登録(購読)。大会ページと大会カレンダーで使う */
+.calsub{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
+.page .calsub h3,.page .cals-h{margin:0;font-size:15px}
+.calsub .elinks{margin:10px 0 0}
+.calsub-b{padding:0 14px 14px}
+.calsub-b .elinks{margin:4px 0 0}
+.calsub .elink,.calsub-b .elink,.cals .elink{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+.page .calsub-b .hint{margin:10px 0 0}
+.calsubs{margin:18px 0 0;border:1px solid var(--line);border-radius:var(--card-r)}
+.calsubs>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;box-sizing:border-box;cursor:pointer;list-style:none;font-size:14.5px;font-weight:700}
+.calsubs>summary::-webkit-details-marker{display:none}
+.calsubs>summary::after{content:"+";margin-left:auto;flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink2);font-size:20px;font-weight:400;line-height:1}
+.calsubs[open]>summary::after{content:"−";color:var(--pink);border-color:var(--pink)}
+.calsubs>.hint{margin:0 14px}
+.calsubs>.calsub{margin:12px 14px 0}
+.page .cals-h{margin:20px 14px 0}
+.cals{list-style:none;margin:4px 0 0;padding:0 14px 8px}
+.cals li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.cals li:first-child{border-top:0}
+.cals .elinks{margin:0}
+.cals-n{color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}
+.cals-n:hover{color:var(--pink)}
+@media(max-width:600px){.cals .elink,.calsub-b .elink{padding:6px 9px;font-size:12.5px}.cals .elinks,.calsub-b .elinks{gap:6px}}
 .cal{padding-bottom:40px}
 .cal-bar{display:flex;align-items:center;gap:10px;margin:14px 0 8px;flex-wrap:wrap}
 .cal-bar h2{margin:0;min-width:150px;text-align:center;font-size:22px}

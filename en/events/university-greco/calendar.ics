@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan University Greco-Roman Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-university-greco-1018@japanwrestlingchannel.com
+DTSTAMP:20251018T000000Z
+DTSTART;VALUE=DATE:20251018
+DTEND;VALUE=DATE:20251020
+SUMMARY:All Japan University Greco-Roman Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/university-greco/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/university-greco/2025/\nDates from the Japan Wrestling Federatio
+ n: https://www.japan-wrestling.jp/competition/2025/5495
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-university-greco-1023@japanwrestlingchannel.com
+DTSTAMP:20261023T000000Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261025
+SUMMARY:All Japan University Greco-Roman Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Olympic Park Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/university-greco/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/university-greco/2026/\nDates from the Japan Wrestling Federatio
+ n: https://www.japan-wrestling.jp/competition/2026/7537
+END:VEVENT
+END:VCALENDAR

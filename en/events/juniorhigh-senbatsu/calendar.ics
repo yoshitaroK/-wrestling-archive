@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan Junior High School Selection Championships (incl. U1
+ 5)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-juniorhigh-senbatsu-1206@japanwrestlingchannel.com
+DTSTAMP:20251206T000000Z
+DTSTART;VALUE=DATE:20251206
+DTEND;VALUE=DATE:20251208
+SUMMARY:All Japan Junior High School Selection Championships (incl. U15) 20
+ 25
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Indoor Ball Game Field\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/juniorhigh-senbatsu/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/juniorhigh-senbatsu/2025/\nDates from the Japan Wrestling Federa
+ tion: https://www.japan-wrestling.jp/competition/2025/2945
+END:VEVENT
+END:VCALENDAR

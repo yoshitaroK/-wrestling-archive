@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:U13 Japan Open Wrestling Tournament
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-u13-0301@japanwrestlingchannel.com
+DTSTAMP:20250301T000000Z
+DTSTART;VALUE=DATE:20250301
+DTEND;VALUE=DATE:20250303
+SUMMARY:U13 Japan Open Wrestling Tournament 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Uemura Memorial Kaga Sports Center\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/u13/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/u13/\nDates from the Japan Wrestling Federation: https://www.jap
+ an-wrestling.jp/competition/2024/1582
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:East Japan Collegiate Championships (Autumn)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-east-autumn-1127@japanwrestlingchannel.com
+DTSTAMP:20251127T000000Z
+DTSTART;VALUE=DATE:20251127
+DTEND;VALUE=DATE:20251130
+SUMMARY:East Japan Collegiate Championships (Autumn) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Indoor Ball Game Field\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-autumn/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-autumn/2025/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2025/2943
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-east-autumn-1123@japanwrestlingchannel.com
+DTSTAMP:20261123T000000Z
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261126
+SUMMARY:East Japan Collegiate Championships (Autumn) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Olympic Park Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-autumn/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-autumn/2026/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2026/7549
+END:VEVENT
+END:VCALENDAR

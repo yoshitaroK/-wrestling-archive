@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Emperor's Cup All Japan Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-tenno-cup-1218@japanwrestlingchannel.com
+DTSTAMP:20251218T000000Z
+DTSTART;VALUE=DATE:20251218
+DTEND;VALUE=DATE:20251222
+SUMMARY:Emperor's Cup All Japan Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/tenno-cup/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/tenno-cup/2025/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2025/6288
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-tenno-cup-1224@japanwrestlingchannel.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:Emperor's Cup All Japan Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Olympic Park Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/tenno-cup/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/tenno-cup/2026/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2026/7553
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:全国中学選抜・全国中学選抜U15選手権
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-juniorhigh-senbatsu-1206@japanwrestlingchannel.com
+DTSTAMP:20251206T000000Z
+DTSTART;VALUE=DATE:20251206
+DTEND;VALUE=DATE:20251208
+SUMMARY:全国中学選抜・全国中学選抜U15選手権 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:東京・駒沢屋内球技場
+URL:https://japanwrestlingchannel.com/events/juniorhigh-senbatsu/2025/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/juniorhigh-senbatsu/2025/\n日程の出典(日本レスリング協会)
+ :https://www.japan-wrestling.jp/competition/2025/2945
+END:VEVENT
+END:VCALENDAR

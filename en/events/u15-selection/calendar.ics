@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:U15 All Japan Championships & Japan Team Trials
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-u15-selection-0322@japanwrestlingchannel.com
+DTSTAMP:20250322T000000Z
+DTSTART;VALUE=DATE:20250322
+DTEND;VALUE=DATE:20250323
+SUMMARY:U15 All Japan Championships & Japan Team Trials 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:DOME TACHIKAWA TACHIHI\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/u15-selection/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/u15-selection/2025/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2025/3228
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-u15-selection-0321@japanwrestlingchannel.com
+DTSTAMP:20260321T000000Z
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260322
+SUMMARY:U15 All Japan Championships & Japan Team Trials 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:DOME TACHIKAWA TACHIHI\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/u15-selection/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/u15-selection/\nDates from the Japan Wrestling Federation: https
+ ://www.japan-wrestling.jp/competition/2026/6988
+END:VEVENT
+END:VCALENDAR

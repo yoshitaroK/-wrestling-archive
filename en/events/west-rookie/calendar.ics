@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:West Japan Collegiate Rookie Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-west-rookie-0705@japanwrestlingchannel.com
+DTSTAMP:20250705T000000Z
+DTSTART;VALUE=DATE:20250705
+DTEND;VALUE=DATE:20250707
+SUMMARY:West Japan Collegiate Rookie Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-rookie/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-rookie/\nDates from the Japan Wrestling Federation: https:/
+ /www.japan-wrestling.jp/competition/2025/2925
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-west-rookie-0704@japanwrestlingchannel.com
+DTSTAMP:20260704T000000Z
+DTSTART;VALUE=DATE:20260704
+DTEND;VALUE=DATE:20260706
+SUMMARY:West Japan Collegiate Rookie Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-rookie/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-rookie/\nDates from the Japan Wrestling Federation: https:/
+ /www.japan-wrestling.jp/competition/2026/7505
+END:VEVENT
+END:VCALENDAR

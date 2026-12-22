@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan High School Selection Tournament (Kazama Cup)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-highschool-senbatsu-0327@japanwrestlingchannel.com
+DTSTAMP:20250327T000000Z
+DTSTART;VALUE=DATE:20250327
+DTEND;VALUE=DATE:20250330
+SUMMARY:All Japan High School Selection Tournament (Kazama Cup) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Niigata City East Sports Center\, Niigata
+URL:https://japanwrestlingchannel.com/en/events/highschool-senbatsu/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/highschool-senbatsu/2025/\nDates from the Japan Wrestling Federa
+ tion: https://www.japan-wrestling.jp/competition/2024/661
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-highschool-senbatsu-0327@japanwrestlingchannel.com
+DTSTAMP:20260327T000000Z
+DTSTART;VALUE=DATE:20260327
+DTEND;VALUE=DATE:20260330
+SUMMARY:All Japan High School Selection Tournament (Kazama Cup) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Niigata City East Sports Center\, Niigata
+URL:https://japanwrestlingchannel.com/en/events/highschool-senbatsu/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/highschool-senbatsu/2026/\nDates from the Japan Wrestling Federa
+ tion: https://www.japan-wrestling.jp/competition/2026/7055
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan High School Championships (Inter-High)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2026-interhigh-0723@japanwrestlingchannel.com
+DTSTAMP:20260723T000000Z
+DTSTART;VALUE=DATE:20260723
+DTEND;VALUE=DATE:20260727
+SUMMARY:All Japan High School Championships (Inter-High) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Nachikatsuura Gymnasium\, Wakayama
+URL:https://japanwrestlingchannel.com/en/events/interhigh/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/interhigh/2026/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2026/7511
+END:VEVENT
+END:VCALENDAR

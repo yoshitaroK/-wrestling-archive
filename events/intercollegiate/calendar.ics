@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:全日本学生選手権（インカレ）
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-intercollegiate-0821@japanwrestlingchannel.com
+DTSTAMP:20250821T000000Z
+DTSTART;VALUE=DATE:20250821
+DTEND;VALUE=DATE:20250825
+SUMMARY:全日本学生選手権（インカレ） 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:東京・駒沢体育館
+URL:https://japanwrestlingchannel.com/events/intercollegiate/2025/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/intercollegiate/2025/\n日程の出典(日本レスリング協会):htt
+ ps://www.japan-wrestling.jp/competition/2025/5058
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-intercollegiate-0820@japanwrestlingchannel.com
+DTSTAMP:20260820T000000Z
+DTSTART;VALUE=DATE:20260820
+DTEND;VALUE=DATE:20260824
+SUMMARY:全日本学生選手権（インカレ） 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:東京・駒沢体育館
+URL:https://japanwrestlingchannel.com/events/intercollegiate/2026/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/intercollegiate/2026/\n日程の出典(日本レスリング協会):htt
+ ps://www.japan-wrestling.jp/competition/2026/7522
+END:VEVENT
+END:VCALENDAR

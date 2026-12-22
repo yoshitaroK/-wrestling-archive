@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:全日本マスターズ選手権
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-masters-0119@japanwrestlingchannel.com
+DTSTAMP:20250119T000000Z
+DTSTART;VALUE=DATE:20250119
+DTEND;VALUE=DATE:20250120
+SUMMARY:全日本マスターズ選手権 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:東京・青少年総合センター
+URL:https://japanwrestlingchannel.com/events/masters/2025/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/masters/2025/\n日程の出典(日本レスリング協会):https://www
+ .japan-wrestling.jp/competition/2024/1576
+END:VEVENT
+END:VCALENDAR

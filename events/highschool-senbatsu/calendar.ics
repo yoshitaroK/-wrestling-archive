@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:全国高校選抜大会
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-highschool-senbatsu-0327@japanwrestlingchannel.com
+DTSTAMP:20250327T000000Z
+DTSTART;VALUE=DATE:20250327
+DTEND;VALUE=DATE:20250330
+SUMMARY:全国高校選抜大会 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:新潟・新潟市東総合スポーツセンター
+URL:https://japanwrestlingchannel.com/events/highschool-senbatsu/2025/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/highschool-senbatsu/2025/\n日程の出典(日本レスリング協会)
+ :https://www.japan-wrestling.jp/competition/2024/661
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-highschool-senbatsu-0327@japanwrestlingchannel.com
+DTSTAMP:20260327T000000Z
+DTSTART;VALUE=DATE:20260327
+DTEND;VALUE=DATE:20260330
+SUMMARY:全国高校選抜大会 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:新潟・新潟東総合センター
+URL:https://japanwrestlingchannel.com/events/highschool-senbatsu/2026/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/highschool-senbatsu/2026/\n日程の出典(日本レスリング協会)
+ :https://www.japan-wrestling.jp/competition/2026/7055
+END:VEVENT
+END:VCALENDAR

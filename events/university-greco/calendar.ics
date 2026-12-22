@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:全日本大学グレコローマン選手権
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-university-greco-1018@japanwrestlingchannel.com
+DTSTAMP:20251018T000000Z
+DTSTART;VALUE=DATE:20251018
+DTEND;VALUE=DATE:20251020
+SUMMARY:全日本大学グレコローマン選手権 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:東京・駒沢体育館
+URL:https://japanwrestlingchannel.com/events/university-greco/2025/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/university-greco/2025/\n日程の出典(日本レスリング協会):ht
+ tps://www.japan-wrestling.jp/competition/2025/5495
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-university-greco-1023@japanwrestlingchannel.com
+DTSTAMP:20261023T000000Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261025
+SUMMARY:全日本大学グレコローマン選手権 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:東京・駒沢オリンピック公園総合運動場体育館
+URL:https://japanwrestlingchannel.com/events/university-greco/2026/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/university-greco/2026/\n日程の出典(日本レスリング協会):ht
+ tps://www.japan-wrestling.jp/competition/2026/7537
+END:VEVENT
+END:VCALENDAR

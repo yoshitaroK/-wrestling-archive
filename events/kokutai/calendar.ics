@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:国民体育大会・国民スポーツ大会
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-kokutai-0929@japanwrestlingchannel.com
+DTSTAMP:20250929T000000Z
+DTSTART;VALUE=DATE:20250929
+DTEND;VALUE=DATE:20251003
+SUMMARY:国民体育大会・国民スポーツ大会 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:滋賀・栗東市民体育館
+URL:https://japanwrestlingchannel.com/events/kokutai/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/kokutai/\n日程の出典(日本レスリング協会):https://www.japa
+ n-wrestling.jp/competition/2024/1513
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-kokutai-1012@japanwrestlingchannel.com
+DTSTAMP:20261012T000000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261016
+SUMMARY:国民体育大会・国民スポーツ大会 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:青森・八戸市
+URL:https://japanwrestlingchannel.com/events/kokutai/2026/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/kokutai/2026/\n日程の出典(日本レスリング協会):https://www
+ .japan-wrestling.jp/competition/2026/7533
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan University Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-university-championship-1108@japanwrestlingchannel.com
+DTSTAMP:20251108T000000Z
+DTSTART;VALUE=DATE:20251108
+DTEND;VALUE=DATE:20251110
+SUMMARY:All Japan University Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/university-championship/202
+ 5/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/university-championship/2025/\nDates from the Japan Wrestling Fe
+ deration: https://www.japan-wrestling.jp/competition/2025/2911
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-university-championship-1114@japanwrestlingchannel.com
+DTSTAMP:20261114T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261116
+SUMMARY:All Japan University Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Osaka
+URL:https://japanwrestlingchannel.com/en/events/university-championship/202
+ 6/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/university-championship/2026/\nDates from the Japan Wrestling Fe
+ deration: https://www.japan-wrestling.jp/competition/2026/7547
+END:VEVENT
+END:VCALENDAR

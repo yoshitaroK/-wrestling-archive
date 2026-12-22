@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan Masters Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-masters-0119@japanwrestlingchannel.com
+DTSTAMP:20250119T000000Z
+DTSTART;VALUE=DATE:20250119
+DTEND;VALUE=DATE:20250120
+SUMMARY:All Japan Masters Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:National Olympics Memorial Youth Center\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/masters/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/masters/2025/\nDates from the Japan Wrestling Federation: https:
+ //www.japan-wrestling.jp/competition/2024/1576
+END:VEVENT
+END:VCALENDAR

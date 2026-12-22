@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:全国社会人オープン選手権
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-shakaijin-open-1101@japanwrestlingchannel.com
+DTSTAMP:20251101T000000Z
+DTSTART;VALUE=DATE:20251101
+DTEND;VALUE=DATE:20251103
+SUMMARY:全国社会人オープン選手権 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:埼玉・富士見市立市民総合体育館
+URL:https://japanwrestlingchannel.com/events/shakaijin-open/2025/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/shakaijin-open/2025/\n日程の出典(日本レスリング協会):http
+ s://www.japan-wrestling.jp/news/competition/%E5%85%A8%E5%9B%BD%E7%A4%BE%E4
+ %BC%9A%E4%BA%BA%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%AC%E3%82%B9%E3%8
+ 3%AA%E3%83%B3%E3%82%B0%E9%81%B8%E6%89%8B%E6%A8%A9%E5%A4%A7%E4%BC%9A%E2%80%
+ 972
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-shakaijin-open-1031@japanwrestlingchannel.com
+DTSTAMP:20261031T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261102
+SUMMARY:全国社会人オープン選手権 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:埼玉
+URL:https://japanwrestlingchannel.com/events/shakaijin-open/2026/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/shakaijin-open/2026/\n日程の出典(日本レスリング協会):http
+ s://www.japan-wrestling.jp/competition/2026/7543
+END:VEVENT
+END:VCALENDAR

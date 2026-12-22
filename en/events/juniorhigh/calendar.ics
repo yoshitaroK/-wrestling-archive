@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan Junior High School Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-juniorhigh-0504@japanwrestlingchannel.com
+DTSTAMP:20250504T000000Z
+DTSTART;VALUE=DATE:20250504
+DTEND;VALUE=DATE:20250506
+SUMMARY:All Japan Junior High School Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Adastria Mito Arena\, Mito\, Ibaraki
+URL:https://japanwrestlingchannel.com/en/events/juniorhigh/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/juniorhigh/\nDates from the Japan Wrestling Federation: https://
+ www.japan-wrestling.jp/competition/2025/3820
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-juniorhigh-0613@japanwrestlingchannel.com
+DTSTAMP:20260613T000000Z
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260615
+SUMMARY:All Japan Junior High School Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Adastria Mito Arena\, Mito\, Ibaraki
+URL:https://japanwrestlingchannel.com/en/events/juniorhigh/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/juniorhigh/\nDates from the Japan Wrestling Federation: https://
+ www.japan-wrestling.jp/competition/2026/7616
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:U13ジャパンオープン・レスリングトーナメン
+ ト
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-u13-0301@japanwrestlingchannel.com
+DTSTAMP:20250301T000000Z
+DTSTART;VALUE=DATE:20250301
+DTEND;VALUE=DATE:20250303
+SUMMARY:U13ジャパンオープン・レスリングトーナメント 202
+ 5
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:東京・植村記念加賀スポーツセンター
+URL:https://japanwrestlingchannel.com/events/u13/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/u13/\n日程の出典(日本レスリング協会):https://www.japan-wr
+ estling.jp/competition/2024/1582
+END:VEVENT
+END:VCALENDAR

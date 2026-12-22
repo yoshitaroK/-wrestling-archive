@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:JOC Cup All Japan Junior Championships (U20/U17)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-joc-junior-0426@japanwrestlingchannel.com
+DTSTAMP:20250426T000000Z
+DTSTART;VALUE=DATE:20250426
+DTEND;VALUE=DATE:20250428
+SUMMARY:JOC Cup All Japan Junior Championships (U20/U17) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yokohama Budokan\, Kanagawa
+URL:https://japanwrestlingchannel.com/en/events/joc-junior/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/joc-junior/2025/\nDates from the Japan Wrestling Federation: htt
+ ps://www.japan-wrestling.jp/competition/2024/1595
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-joc-junior-0425@japanwrestlingchannel.com
+DTSTAMP:20260425T000000Z
+DTSTART;VALUE=DATE:20260425
+DTEND;VALUE=DATE:20260427
+SUMMARY:JOC Cup All Japan Junior Championships (U20/U17) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yokohama Budokan\, Kanagawa
+URL:https://japanwrestlingchannel.com/en/events/joc-junior/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/joc-junior/2026/\nDates from the Japan Wrestling Federation: htt
+ ps://www.japan-wrestling.jp/competition/2026/7104
+END:VEVENT
+END:VCALENDAR

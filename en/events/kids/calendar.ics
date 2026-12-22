@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan Kids Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-kids-0725@japanwrestlingchannel.com
+DTSTAMP:20250725T000000Z
+DTSTART;VALUE=DATE:20250725
+DTEND;VALUE=DATE:20250728
+SUMMARY:All Japan Kids Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yoyogi National Gymnasium (First Gymnasium)\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/kids/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kids/\nDates from the Japan Wrestling Federation: https://www.ja
+ pan-wrestling.jp/competition/2025/4589
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-kids-0724@japanwrestlingchannel.com
+DTSTAMP:20260724T000000Z
+DTSTART;VALUE=DATE:20260724
+DTEND;VALUE=DATE:20260727
+SUMMARY:All Japan Kids Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yoyogi National Gymnasium (First Gymnasium)\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/kids/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kids/\nDates from the Japan Wrestling Federation: https://www.ja
+ pan-wrestling.jp/competition/2026/7513
+END:VEVENT
+END:VCALENDAR

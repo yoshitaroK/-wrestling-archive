@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:National Sports Festival (Kokutai / Kokusupo)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-kokutai-0929@japanwrestlingchannel.com
+DTSTAMP:20250929T000000Z
+DTSTART;VALUE=DATE:20250929
+DTEND;VALUE=DATE:20251003
+SUMMARY:National Sports Festival (Kokutai / Kokusupo) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Ritto City Gymnasium\, Shiga
+URL:https://japanwrestlingchannel.com/en/events/kokutai/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kokutai/\nDates from the Japan Wrestling Federation: https://www
+ .japan-wrestling.jp/competition/2024/1513
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-kokutai-1012@japanwrestlingchannel.com
+DTSTAMP:20261012T000000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261016
+SUMMARY:National Sports Festival (Kokutai / Kokusupo) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Hachinohe\, Aomori
+URL:https://japanwrestlingchannel.com/en/events/kokutai/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kokutai/2026/\nDates from the Japan Wrestling Federation: https:
+ //www.japan-wrestling.jp/competition/2026/7533
+END:VEVENT
+END:VCALENDAR

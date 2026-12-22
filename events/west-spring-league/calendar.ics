@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:西日本学生春季リーグ戦
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-west-spring-league-0510@japanwrestlingchannel.com
+DTSTAMP:20250510T000000Z
+DTSTART;VALUE=DATE:20250510
+DTEND;VALUE=DATE:20250512
+SUMMARY:西日本学生春季リーグ戦 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:大阪・堺市金岡公園体育館
+URL:https://japanwrestlingchannel.com/events/west-spring-league/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/west-spring-league/\n日程の出典(日本レスリング協会):https
+ ://www.japan-wrestling.jp/competition/2025/2921
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-west-spring-league-0509@japanwrestlingchannel.com
+DTSTAMP:20260509T000000Z
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260511
+SUMMARY:西日本学生春季リーグ戦 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:大阪・堺市金岡公園体育館
+URL:https://japanwrestlingchannel.com/events/west-spring-league/
+DESCRIPTION:大会の情報と配信:https://japanwrestlingchannel.com/even
+ ts/west-spring-league/\n日程の出典(日本レスリング協会):https
+ ://www.japan-wrestling.jp/competition/2026/7491
+END:VEVENT
+END:VCALENDAR

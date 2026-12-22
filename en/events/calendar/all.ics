@@ -1,0 +1,857 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Wrestling tournaments in Japan (Japan Wrestling Channel)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-masters-0119@japanwrestlingchannel.com
+DTSTAMP:20250119T000000Z
+DTSTART;VALUE=DATE:20250119
+DTEND;VALUE=DATE:20250120
+SUMMARY:All Japan Masters Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:National Olympics Memorial Youth Center\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/masters/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/masters/2025/\nDates from the Japan Wrestling Federation: https:
+ //www.japan-wrestling.jp/competition/2024/1576
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-kids-senbatsu-0125@japanwrestlingchannel.com
+DTSTAMP:20250125T000000Z
+DTSTART;VALUE=DATE:20250125
+DTEND;VALUE=DATE:20250127
+SUMMARY:All Japan Kids Selection Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Uemura Memorial Kaga Sports Center\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/kids-senbatsu/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kids-senbatsu/\nDates from the Japan Wrestling Federation: https
+ ://www.japan-wrestling.jp/competition/2024/1571
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-u13-0301@japanwrestlingchannel.com
+DTSTAMP:20250301T000000Z
+DTSTART;VALUE=DATE:20250301
+DTEND;VALUE=DATE:20250303
+SUMMARY:U13 Japan Open Wrestling Tournament 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Uemura Memorial Kaga Sports Center\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/u13/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/u13/\nDates from the Japan Wrestling Federation: https://www.jap
+ an-wrestling.jp/competition/2024/1582
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-u15-selection-0322@japanwrestlingchannel.com
+DTSTAMP:20250322T000000Z
+DTSTART;VALUE=DATE:20250322
+DTEND;VALUE=DATE:20250323
+SUMMARY:U15 All Japan Championships & Japan Team Trials 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:DOME TACHIKAWA TACHIHI\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/u15-selection/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/u15-selection/2025/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2025/3228
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-u23-selection-0323@japanwrestlingchannel.com
+DTSTAMP:20250323T000000Z
+DTSTART;VALUE=DATE:20250323
+DTEND;VALUE=DATE:20250324
+SUMMARY:U23 All Japan Championships & Japan Team Trials 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:DOME TACHIKAWA TACHIHI\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/u23-selection/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/u23-selection/2025/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2025/3228
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-highschool-senbatsu-0327@japanwrestlingchannel.com
+DTSTAMP:20250327T000000Z
+DTSTART;VALUE=DATE:20250327
+DTEND;VALUE=DATE:20250330
+SUMMARY:All Japan High School Selection Tournament (Kazama Cup) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Niigata City East Sports Center\, Niigata
+URL:https://japanwrestlingchannel.com/en/events/highschool-senbatsu/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/highschool-senbatsu/2025/\nDates from the Japan Wrestling Federa
+ tion: https://www.japan-wrestling.jp/competition/2024/661
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-queens-cup-0412@japanwrestlingchannel.com
+DTSTAMP:20250412T000000Z
+DTSTART;VALUE=DATE:20250412
+DTEND;VALUE=DATE:20250414
+SUMMARY:Junior Queen's Cup 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Tokyo Budokan\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/queens-cup/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/queens-cup/\nDates from the Japan Wrestling Federation: https://
+ www.japan-wrestling.jp/competition/2025/3572
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-joc-junior-0426@japanwrestlingchannel.com
+DTSTAMP:20250426T000000Z
+DTSTART;VALUE=DATE:20250426
+DTEND;VALUE=DATE:20250428
+SUMMARY:JOC Cup All Japan Junior Championships (U20/U17) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yokohama Budokan\, Kanagawa
+URL:https://japanwrestlingchannel.com/en/events/joc-junior/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/joc-junior/2025/\nDates from the Japan Wrestling Federation: htt
+ ps://www.japan-wrestling.jp/competition/2024/1595
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-juniorhigh-0504@japanwrestlingchannel.com
+DTSTAMP:20250504T000000Z
+DTSTART;VALUE=DATE:20250504
+DTEND;VALUE=DATE:20250506
+SUMMARY:All Japan Junior High School Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Adastria Mito Arena\, Mito\, Ibaraki
+URL:https://japanwrestlingchannel.com/en/events/juniorhigh/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/juniorhigh/\nDates from the Japan Wrestling Federation: https://
+ www.japan-wrestling.jp/competition/2025/3820
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-west-spring-league-0510@japanwrestlingchannel.com
+DTSTAMP:20250510T000000Z
+DTSTART;VALUE=DATE:20250510
+DTEND;VALUE=DATE:20250512
+SUMMARY:West Japan Collegiate Spring League 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-spring-league/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-spring-league/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2025/2921
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-other-5bcfed6f-0511@japanwrestlingchannel.com
+DTSTAMP:20250511T000000Z
+DTSTART;VALUE=DATE:20250511
+DTEND;VALUE=DATE:20250512
+SUMMARY:Beach Wrestling Japan Team Trials 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:TACHIHI BEACH\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/calendar/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/calendar/\nDates from the Japan Wrestling Federation: https://ww
+ w.japan-wrestling.jp/competition/2025/3809
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-east-league-0526@japanwrestlingchannel.com
+DTSTAMP:20250526T000000Z
+DTSTART;VALUE=DATE:20250526
+DTEND;VALUE=DATE:20250529
+SUMMARY:East Japan Collegiate League 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Indoor Ball Game Field\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-league/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-league/2025/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2025/4000
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-meiji-cup-0619@japanwrestlingchannel.com
+DTSTAMP:20250619T000000Z
+DTSTART;VALUE=DATE:20250619
+DTEND;VALUE=DATE:20250623
+SUMMARY:Meiji Cup All Japan Invitational Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Tokyo Metropolitan Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/meiji-cup/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/meiji-cup/2025/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2025/3772
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-west-rookie-0705@japanwrestlingchannel.com
+DTSTAMP:20250705T000000Z
+DTSTART;VALUE=DATE:20250705
+DTEND;VALUE=DATE:20250707
+SUMMARY:West Japan Collegiate Rookie Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-rookie/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-rookie/\nDates from the Japan Wrestling Federation: https:/
+ /www.japan-wrestling.jp/competition/2025/2925
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-east-spring-0709@japanwrestlingchannel.com
+DTSTAMP:20250709T000000Z
+DTSTART;VALUE=DATE:20250709
+DTEND;VALUE=DATE:20250712
+SUMMARY:East Japan Collegiate Championships (Spring) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-spring/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-spring/2025/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2025/4623
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-shakaijin-0712@japanwrestlingchannel.com
+DTSTAMP:20250712T000000Z
+DTSTART;VALUE=DATE:20250712
+DTEND;VALUE=DATE:20250714
+SUMMARY:All Japan Working Adults Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Fujimi City General Gymnasium\, Saitama
+URL:https://japanwrestlingchannel.com/en/events/shakaijin/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/shakaijin/2025/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2025/4634
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-kids-0725@japanwrestlingchannel.com
+DTSTAMP:20250725T000000Z
+DTSTART;VALUE=DATE:20250725
+DTEND;VALUE=DATE:20250728
+SUMMARY:All Japan Kids Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yoyogi National Gymnasium (First Gymnasium)\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/kids/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kids/\nDates from the Japan Wrestling Federation: https://www.ja
+ pan-wrestling.jp/competition/2025/4589
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-beach-national-0810@japanwrestlingchannel.com
+DTSTAMP:20250810T000000Z
+DTSTART;VALUE=DATE:20250810
+DTEND;VALUE=DATE:20250811
+SUMMARY:All Japan Beach Wrestling Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Oarai Sun Beach\, Ibaraki
+URL:https://japanwrestlingchannel.com/en/events/calendar/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/calendar/\nDates from the Japan Wrestling Federation: https://ww
+ w.japan-wrestling.jp/competition/2025/4553
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-highschool-greco-0815@japanwrestlingchannel.com
+DTSTAMP:20250815T000000Z
+DTSTART;VALUE=DATE:20250815
+DTEND;VALUE=DATE:20250818
+SUMMARY:All Japan High School Greco-Roman Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Ukaru-chan Arena\, Otsu\, Shiga
+URL:https://japanwrestlingchannel.com/en/events/highschool-greco/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/highschool-greco/2025/\nDates from the Japan Wrestling Federatio
+ n: https://www.japan-wrestling.jp/competition/2025/3549
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-intercollegiate-0821@japanwrestlingchannel.com
+DTSTAMP:20250821T000000Z
+DTSTART;VALUE=DATE:20250821
+DTEND;VALUE=DATE:20250825
+SUMMARY:All Japan Intercollegiate Championships (Inter-College) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/intercollegiate/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/intercollegiate/2025/\nDates from the Japan Wrestling Federation
+ : https://www.japan-wrestling.jp/competition/2025/5058
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-west-championship-0918@japanwrestlingchannel.com
+DTSTAMP:20250918T000000Z
+DTSTART;VALUE=DATE:20250918
+DTEND;VALUE=DATE:20250921
+SUMMARY:West Japan Collegiate Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-championship/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-championship/\nDates from the Japan Wrestling Federation: h
+ ttps://www.japan-wrestling.jp/competition/2025/2929
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-kokutai-0929@japanwrestlingchannel.com
+DTSTAMP:20250929T000000Z
+DTSTART;VALUE=DATE:20250929
+DTEND;VALUE=DATE:20251003
+SUMMARY:National Sports Festival (Kokutai / Kokusupo) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Ritto City Gymnasium\, Shiga
+URL:https://japanwrestlingchannel.com/en/events/kokutai/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kokutai/\nDates from the Japan Wrestling Federation: https://www
+ .japan-wrestling.jp/competition/2024/1513
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-women-open-1011@japanwrestlingchannel.com
+DTSTAMP:20251011T000000Z
+DTSTART;VALUE=DATE:20251011
+DTEND;VALUE=DATE:20251013
+SUMMARY:All Japan Women's Open Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yaizu City Gymnasium\, Shizuoka
+URL:https://japanwrestlingchannel.com/en/events/women-open/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/women-open/\nDates from the Japan Wrestling Federation: https://
+ www.japan-wrestling.jp/competition/2025/5005
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-beach-okinawa-1012@japanwrestlingchannel.com
+DTSTAMP:20251012T000000Z
+DTSTART;VALUE=DATE:20251012
+DTEND;VALUE=DATE:20251013
+SUMMARY:[Cancelled] All Japan Beach Wrestling Okinawa Tournament 2025
+STATUS:CANCELLED
+TRANSP:TRANSPARENT
+LOCATION:Churasun Beach (North)\, Okinawa
+URL:https://japanwrestlingchannel.com/en/events/calendar/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/calendar/\nDates from the Japan Wrestling Federation: https://ww
+ w.japan-wrestling.jp/competition/2025/4985
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-university-greco-1018@japanwrestlingchannel.com
+DTSTAMP:20251018T000000Z
+DTSTART;VALUE=DATE:20251018
+DTEND;VALUE=DATE:20251020
+SUMMARY:All Japan University Greco-Roman Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/university-greco/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/university-greco/2025/\nDates from the Japan Wrestling Federatio
+ n: https://www.japan-wrestling.jp/competition/2025/5495
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-shakaijin-open-1101@japanwrestlingchannel.com
+DTSTAMP:20251101T000000Z
+DTSTART;VALUE=DATE:20251101
+DTEND;VALUE=DATE:20251103
+SUMMARY:All Japan Working Adults Open Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Fujimi City General Gymnasium\, Saitama
+URL:https://japanwrestlingchannel.com/en/events/shakaijin-open/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/shakaijin-open/2025/\nDates from the Japan Wrestling Federation:
+  https://www.japan-wrestling.jp/news/competition/%E5%85%A8%E5%9B%BD%E7%A4%
+ BE%E4%BC%9A%E4%BA%BA%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%AC%E3%82%B9
+ %E3%83%AA%E3%83%B3%E3%82%B0%E9%81%B8%E6%89%8B%E6%A8%A9%E5%A4%A7%E4%BC%9A%E
+ 2%80%972
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-university-championship-1108@japanwrestlingchannel.com
+DTSTAMP:20251108T000000Z
+DTSTART;VALUE=DATE:20251108
+DTEND;VALUE=DATE:20251110
+SUMMARY:All Japan University Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/university-championship/202
+ 5/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/university-championship/2025/\nDates from the Japan Wrestling Fe
+ deration: https://www.japan-wrestling.jp/competition/2025/2911
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-east-autumn-1127@japanwrestlingchannel.com
+DTSTAMP:20251127T000000Z
+DTSTART;VALUE=DATE:20251127
+DTEND;VALUE=DATE:20251130
+SUMMARY:East Japan Collegiate Championships (Autumn) 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Indoor Ball Game Field\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-autumn/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-autumn/2025/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2025/2943
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-juniorhigh-senbatsu-1206@japanwrestlingchannel.com
+DTSTAMP:20251206T000000Z
+DTSTART;VALUE=DATE:20251206
+DTEND;VALUE=DATE:20251208
+SUMMARY:All Japan Junior High School Selection Championships (incl. U15) 20
+ 25
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Indoor Ball Game Field\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/juniorhigh-senbatsu/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/juniorhigh-senbatsu/2025/\nDates from the Japan Wrestling Federa
+ tion: https://www.japan-wrestling.jp/competition/2025/2945
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-west-autumn-league-1206@japanwrestlingchannel.com
+DTSTAMP:20251206T000000Z
+DTSTART;VALUE=DATE:20251206
+DTEND;VALUE=DATE:20251208
+SUMMARY:West Japan Collegiate Autumn League 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:J:COM Suehiro Gymnasium\, Izumisano\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-autumn-league/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-autumn-league/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2025/6449
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2025-tenno-cup-1218@japanwrestlingchannel.com
+DTSTAMP:20251218T000000Z
+DTSTART;VALUE=DATE:20251218
+DTEND;VALUE=DATE:20251222
+SUMMARY:Emperor's Cup All Japan Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/tenno-cup/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/tenno-cup/2025/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2025/6288
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-kids-senbatsu-0124@japanwrestlingchannel.com
+DTSTAMP:20260124T000000Z
+DTSTART;VALUE=DATE:20260124
+DTEND;VALUE=DATE:20260126
+SUMMARY:All Japan Kids Selection Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Chuo University Tama Campus Gymnasium 1\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/kids-senbatsu/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kids-senbatsu/\nDates from the Japan Wrestling Federation: https
+ ://www.japan-wrestling.jp/competition/2025/5135
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-u15-selection-0321@japanwrestlingchannel.com
+DTSTAMP:20260321T000000Z
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260322
+SUMMARY:U15 All Japan Championships & Japan Team Trials 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:DOME TACHIKAWA TACHIHI\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/u15-selection/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/u15-selection/\nDates from the Japan Wrestling Federation: https
+ ://www.japan-wrestling.jp/competition/2026/6988
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-u23-selection-0322@japanwrestlingchannel.com
+DTSTAMP:20260322T000000Z
+DTSTART;VALUE=DATE:20260322
+DTEND;VALUE=DATE:20260323
+SUMMARY:U23 All Japan Championships & Japan Team Trials 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:DOME TACHIKAWA TACHIHI\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/u23-selection/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/u23-selection/\nDates from the Japan Wrestling Federation: https
+ ://www.japan-wrestling.jp/competition/2026/6988
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-highschool-senbatsu-0327@japanwrestlingchannel.com
+DTSTAMP:20260327T000000Z
+DTSTART;VALUE=DATE:20260327
+DTEND;VALUE=DATE:20260330
+SUMMARY:All Japan High School Selection Tournament (Kazama Cup) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Niigata City East Sports Center\, Niigata
+URL:https://japanwrestlingchannel.com/en/events/highschool-senbatsu/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/highschool-senbatsu/2026/\nDates from the Japan Wrestling Federa
+ tion: https://www.japan-wrestling.jp/competition/2026/7055
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-queens-cup-0411@japanwrestlingchannel.com
+DTSTAMP:20260411T000000Z
+DTSTART;VALUE=DATE:20260411
+DTEND;VALUE=DATE:20260413
+SUMMARY:Junior Queen's Cup 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Tokyo Budokan\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/queens-cup/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/queens-cup/\nDates from the Japan Wrestling Federation: https://
+ www.japan-wrestling.jp/competition/2026/7020
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-joc-junior-0425@japanwrestlingchannel.com
+DTSTAMP:20260425T000000Z
+DTSTART;VALUE=DATE:20260425
+DTEND;VALUE=DATE:20260427
+SUMMARY:JOC Cup All Japan Junior Championships (U20/U17) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yokohama Budokan\, Kanagawa
+URL:https://japanwrestlingchannel.com/en/events/joc-junior/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/joc-junior/2026/\nDates from the Japan Wrestling Federation: htt
+ ps://www.japan-wrestling.jp/competition/2026/7104
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-beach-national-0504@japanwrestlingchannel.com
+DTSTAMP:20260504T000000Z
+DTSTART;VALUE=DATE:20260504
+DTEND;VALUE=DATE:20260505
+SUMMARY:All Japan Beach Wrestling Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Odaiba Beach\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/calendar/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/calendar/\nDates from the Japan Wrestling Federation: https://ww
+ w.japan-wrestling.jp/competition/2026/7257
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-west-spring-league-0509@japanwrestlingchannel.com
+DTSTAMP:20260509T000000Z
+DTSTART;VALUE=DATE:20260509
+DTEND;VALUE=DATE:20260511
+SUMMARY:West Japan Collegiate Spring League 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-spring-league/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-spring-league/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2026/7491
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-meiji-cup-0521@japanwrestlingchannel.com
+DTSTAMP:20260521T000000Z
+DTSTART;VALUE=DATE:20260521
+DTEND;VALUE=DATE:20260525
+SUMMARY:Meiji Cup All Japan Invitational Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/meiji-cup/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/meiji-cup/2026/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2026/7451
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-juniorhigh-0613@japanwrestlingchannel.com
+DTSTAMP:20260613T000000Z
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260615
+SUMMARY:All Japan Junior High School Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Adastria Mito Arena\, Mito\, Ibaraki
+URL:https://japanwrestlingchannel.com/en/events/juniorhigh/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/juniorhigh/\nDates from the Japan Wrestling Federation: https://
+ www.japan-wrestling.jp/competition/2026/7616
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-east-league-0616@japanwrestlingchannel.com
+DTSTAMP:20260616T000000Z
+DTSTART;VALUE=DATE:20260616
+DTEND;VALUE=DATE:20260619
+SUMMARY:East Japan Collegiate League 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-league/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-league/2026/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2026/7501
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-west-rookie-0704@japanwrestlingchannel.com
+DTSTAMP:20260704T000000Z
+DTSTART;VALUE=DATE:20260704
+DTEND;VALUE=DATE:20260706
+SUMMARY:West Japan Collegiate Rookie Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Kanaoka Park Gymnasium\, Sakai\, Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-rookie/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-rookie/\nDates from the Japan Wrestling Federation: https:/
+ /www.japan-wrestling.jp/competition/2026/7505
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-shakaijin-0711@japanwrestlingchannel.com
+DTSTAMP:20260711T000000Z
+DTSTART;VALUE=DATE:20260711
+DTEND;VALUE=DATE:20260713
+SUMMARY:All Japan Working Adults Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Inae Sports Center\, Nagoya\, Aichi
+URL:https://japanwrestlingchannel.com/en/events/shakaijin/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/shakaijin/2026/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2026/7507
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-east-spring-0713@japanwrestlingchannel.com
+DTSTAMP:20260713T000000Z
+DTSTART;VALUE=DATE:20260713
+DTEND;VALUE=DATE:20260716
+SUMMARY:East Japan Collegiate Championships (Spring) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-spring/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-spring/2026/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2026/7509
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-interhigh-0723@japanwrestlingchannel.com
+DTSTAMP:20260723T000000Z
+DTSTART;VALUE=DATE:20260723
+DTEND;VALUE=DATE:20260727
+SUMMARY:All Japan High School Championships (Inter-High) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Nachikatsuura Gymnasium\, Wakayama
+URL:https://japanwrestlingchannel.com/en/events/interhigh/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/interhigh/2026/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2026/7511
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-kids-0724@japanwrestlingchannel.com
+DTSTAMP:20260724T000000Z
+DTSTART;VALUE=DATE:20260724
+DTEND;VALUE=DATE:20260727
+SUMMARY:All Japan Kids Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Yoyogi National Gymnasium (First Gymnasium)\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/kids/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kids/\nDates from the Japan Wrestling Federation: https://www.ja
+ pan-wrestling.jp/competition/2026/7513
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-highschool-greco-0814@japanwrestlingchannel.com
+DTSTAMP:20260814T000000Z
+DTSTART;VALUE=DATE:20260814
+DTEND;VALUE=DATE:20260817
+SUMMARY:All Japan High School Greco-Roman Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Ritto City Gymnasium\, Shiga
+URL:https://japanwrestlingchannel.com/en/events/highschool-greco/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/highschool-greco/2026/\nDates from the Japan Wrestling Federatio
+ n: https://www.japan-wrestling.jp/competition/2026/7518
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-intercollegiate-0820@japanwrestlingchannel.com
+DTSTAMP:20260820T000000Z
+DTSTART;VALUE=DATE:20260820
+DTEND;VALUE=DATE:20260824
+SUMMARY:All Japan Intercollegiate Championships (Inter-College) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/intercollegiate/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/intercollegiate/2026/\nDates from the Japan Wrestling Federation
+ : https://www.japan-wrestling.jp/competition/2026/7522
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-west-championship-0925@japanwrestlingchannel.com
+DTSTAMP:20260925T000000Z
+DTSTART;VALUE=DATE:20260925
+DTEND;VALUE=DATE:20260928
+SUMMARY:West Japan Collegiate Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-championship/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-championship/\nDates from the Japan Wrestling Federation: h
+ ttps://www.japan-wrestling.jp/competition/2026/7526
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-other-d6636195-0930@japanwrestlingchannel.com
+DTSTAMP:20260930T000000Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261004
+SUMMARY:20th Asian Games 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Inae Sports Center\, Nagoya\, Japan
+URL:https://japanwrestlingchannel.com/en/events/calendar/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/calendar/\nDates from the Japan Wrestling Federation: https://ww
+ w.japan-wrestling.jp/competition/2026/7528
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-kokutai-1012@japanwrestlingchannel.com
+DTSTAMP:20261012T000000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261016
+SUMMARY:National Sports Festival (Kokutai / Kokusupo) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Hachinohe\, Aomori
+URL:https://japanwrestlingchannel.com/en/events/kokutai/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/kokutai/2026/\nDates from the Japan Wrestling Federation: https:
+ //www.japan-wrestling.jp/competition/2026/7533
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-university-greco-1023@japanwrestlingchannel.com
+DTSTAMP:20261023T000000Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261025
+SUMMARY:All Japan University Greco-Roman Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Olympic Park Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/university-greco/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/university-greco/2026/\nDates from the Japan Wrestling Federatio
+ n: https://www.japan-wrestling.jp/competition/2026/7537
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-other-bf538b5b-1024@japanwrestlingchannel.com
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+SUMMARY:Beach Wrestling Open Tournament 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Suma Beach\, Hyogo
+URL:https://japanwrestlingchannel.com/en/events/calendar/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/calendar/\nDates from the Japan Wrestling Federation: https://ww
+ w.japan-wrestling.jp/news/competition/%e3%83%93%e3%83%bc%e3%83%81%e3%83%bb
+ %e3%83%ac%e3%82%b9%e3%83%aa%e3%83%b3%e3%82%b0-%e3%82%aa%e3%83%bc%e3%83%97%
+ e3%83%b3%e3%83%88%e3%83%bc%e3%83%8a%e3%83%a1%e3%83%b3%e3%83%88
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-women-open-1024@japanwrestlingchannel.com
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261026
+SUMMARY:All Japan Women's Open Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Shizuoka
+URL:https://japanwrestlingchannel.com/en/events/women-open/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/women-open/2026/\nDates from the Japan Wrestling Federation: htt
+ ps://www.japan-wrestling.jp/competition/2026/7541
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-shakaijin-open-1031@japanwrestlingchannel.com
+DTSTAMP:20261031T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261102
+SUMMARY:All Japan Working Adults Open Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Saitama
+URL:https://japanwrestlingchannel.com/en/events/shakaijin-open/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/shakaijin-open/2026/\nDates from the Japan Wrestling Federation:
+  https://www.japan-wrestling.jp/competition/2026/7543
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-university-championship-1114@japanwrestlingchannel.com
+DTSTAMP:20261114T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261116
+SUMMARY:All Japan University Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Osaka
+URL:https://japanwrestlingchannel.com/en/events/university-championship/202
+ 6/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/university-championship/2026/\nDates from the Japan Wrestling Fe
+ deration: https://www.japan-wrestling.jp/competition/2026/7547
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-east-autumn-1123@japanwrestlingchannel.com
+DTSTAMP:20261123T000000Z
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261126
+SUMMARY:East Japan Collegiate Championships (Autumn) 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Olympic Park Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/east-autumn/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/east-autumn/2026/\nDates from the Japan Wrestling Federation: ht
+ tps://www.japan-wrestling.jp/competition/2026/7549
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-west-autumn-league-1127@japanwrestlingchannel.com
+DTSTAMP:20261127T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261130
+SUMMARY:West Japan Collegiate Autumn League 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Osaka
+URL:https://japanwrestlingchannel.com/en/events/west-autumn-league/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/west-autumn-league/\nDates from the Japan Wrestling Federation: 
+ https://www.japan-wrestling.jp/competition/2026/7551
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-tenno-cup-1224@japanwrestlingchannel.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:Emperor's Cup All Japan Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Komazawa Olympic Park Gymnasium\, Tokyo
+URL:https://japanwrestlingchannel.com/en/events/tenno-cup/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/tenno-cup/2026/\nDates from the Japan Wrestling Federation: http
+ s://www.japan-wrestling.jp/competition/2026/7553
+END:VEVENT
+END:VCALENDAR

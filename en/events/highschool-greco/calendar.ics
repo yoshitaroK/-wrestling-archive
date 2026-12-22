@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japan Wrestling Channel//Archive//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:All Japan High School Greco-Roman Championships
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:wre-2025-highschool-greco-0815@japanwrestlingchannel.com
+DTSTAMP:20250815T000000Z
+DTSTART;VALUE=DATE:20250815
+DTEND;VALUE=DATE:20250818
+SUMMARY:All Japan High School Greco-Roman Championships 2025
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Ukaru-chan Arena\, Otsu\, Shiga
+URL:https://japanwrestlingchannel.com/en/events/highschool-greco/2025/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/highschool-greco/2025/\nDates from the Japan Wrestling Federatio
+ n: https://www.japan-wrestling.jp/competition/2025/3549
+END:VEVENT
+BEGIN:VEVENT
+UID:wre-2026-highschool-greco-0814@japanwrestlingchannel.com
+DTSTAMP:20260814T000000Z
+DTSTART;VALUE=DATE:20260814
+DTEND;VALUE=DATE:20260817
+SUMMARY:All Japan High School Greco-Roman Championships 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+LOCATION:Ritto City Gymnasium\, Shiga
+URL:https://japanwrestlingchannel.com/en/events/highschool-greco/2026/
+DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
+ en/events/highschool-greco/2026/\nDates from the Japan Wrestling Federatio
+ n: https://www.japan-wrestling.jp/competition/2026/7518
+END:VEVENT
+END:VCALENDAR
