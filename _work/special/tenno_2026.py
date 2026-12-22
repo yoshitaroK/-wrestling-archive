@@ -28,8 +28,10 @@ SCHEDULE = {("グレコローマン", "130"): ("24", "25"), ("女子", "62"): ("
 # (フリー70kgの白崎 誠也さんを入れていたが、協会が 2026-12-18 に「申込のない選手を抽選に入れていた」と発表し、
 #  12/20 に再抽選。出場選手の一覧の18人が正しいので外した)
 EXTRA = {}
-# 階級ごとのお知らせ(特設ページの階級ガイドに出す)
-NOTE = {("フリースタイル", "70"): "日本レスリング協会が12月18日に、組み合わせの抽選をやり直すと発表しました(参加の申込がない選手が抽選に入っていたため。再抽選は12月20日の予定)。新しい組み合わせ表が出るまで、下の「組み合わせ表」は前のものです。"}
+# 階級ごとのお知らせ(特設ページの階級ガイドに出す)。フリー70kgは 12/22 に再抽選後の表(2026Ecup_FS_70_bracket_2.pdf)が出た
+NOTE = {("フリースタイル", "70"): "12/22 日本レスリング協会が再抽選後の組み合わせを公開。決勝は12/25（金）。"}
+# マットを出さない階級。フリー70kgの新しい表は見出しが「Cマット」なのに決勝の欄が「B-54」で食い違うため、確かめられるまで外す(運営者の依頼 2026-12-22)
+NO_MAT = {("フリースタイル", "70")}
 # 所属の直し(運営者の確認による)
 FIX_CLUB = {"清岡 幸大郎": "カクシングループ", "尾﨑 野乃香": "DM三井製糖株式会社"}
 
@@ -74,7 +76,7 @@ def main(d):
         head = "\n".join(t.splitlines()[:12])
         w["bracket_url"] = BASE + "12/" + f
         mat = re.search(r"([A-D])\s*マット", head)
-        if mat:
+        if mat and key not in NO_MAT:
             w["mat"] = mat.group(1)
         semi = re.search(r"準決勝\s*12月(\d+)日", head)
         fin = re.findall(r"決勝\s*12月(\d+)日", head)
@@ -98,7 +100,7 @@ def main(d):
     out = sorted(weights.values(), key=lambda w: (order[w["style"]], int(w["weight"][:-2])))
     data = {"about": "天皇杯 2026 の出場人数・シード・日程(日本レスリング協会の大会ページの PDF から _work/special/tenno_2026.py で作った)。"
                      "高校・中学に所属する選手の名前は入れていない",
-            "source": "https://www.japan-wrestling.jp/competition/2026/7553", "checked_on": "2026-12-20", "both_styles": both, "weights": out}
+            "source": "https://www.japan-wrestling.jp/competition/2026/7553", "checked_on": "2026-12-22", "both_styles": both, "weights": out}
     os.makedirs("special_data", exist_ok=True)
     with open("special_data/tenno-cup-2026.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
