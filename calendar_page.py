@@ -33,7 +33,7 @@ UWW_CATS = {"senior", "u23", "u20", "u17"}   # 国際大会の動画ページ(/u
 ICS_DIR = "/events/calendar/ics/"   # 「カレンダーに追加」用のファイル(.ics)を置く場所。ビルドのたびに作り直す
 # カレンダーの登録(購読)用。登録した人のアプリが何度も読みに来るので、アドレスは変えない・消さない(#365)
 FEED_NAME = "calendar.ics"                    # 大会ごと: /events/<大会>/calendar.ics
-FEED_ALL = "/events/calendar/all.ics"         # 国内の大会をまとめたもの
+FEED_ALL = "/events/calendar/all.ics"         # 日本で開かれる大会をまとめたもの
 OFFICIAL_HOST = "japan-wrestling.jp"          # 日程の出典がここにある開催回だけを入れる
 
 
@@ -306,11 +306,11 @@ def feeds_html(data, ctx, e):
     if not evs:
         return ""
     path = U(FEED_ALL)
-    ctx.setdefault("ics", {})[path] = feed_text(L("レスリングの国内大会(Japan Wrestling Channel)", "Wrestling tournaments in Japan (Japan Wrestling Channel)"), evs, ctx)
+    ctx.setdefault("ics", {})[path] = feed_text(L("日本で開かれるレスリング大会(Japan Wrestling Channel)", "Wrestling tournaments in Japan (Japan Wrestling Channel)"), evs, ctx)
     rows = [(s, p) for s in data["series"] for p in [series_feed(s, ctx)] if p]
     h = (f'<details class="calsubs" id="subscribe"><summary>{L("カレンダーのアプリに登録する", "Subscribe in your calendar app")}</summary>'
          f'<p class="hint">{feed_note()}{L("入るのは、日本レスリング協会のページに日程がある大会だけです。「予想」の日程は入りません。", " Only dates published by the federation are included; projected dates are not.")}</p>'
-         f'<div class="calsub"><h3>{L("国内の大会をまとめて", "All tournaments in Japan")}</h3><p class="elinks">{feed_buttons(path, e)}</p></div>')
+         f'<div class="calsub"><h3>{L("日本で開かれる大会をまとめて", "All tournaments in Japan")}</h3><p class="elinks">{feed_buttons(path, e)}</p></div>')
     if rows:
         h += f'<h3 class="cals-h">{L("大会ごとに", "By tournament")}</h3><ul class="cals">'
         for s, p in rows:
@@ -519,6 +519,7 @@ CAL_CSS = """
 .cals .elinks{margin:0}
 .cals-n{color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}
 .cals-n:hover{color:var(--pink)}
+@media(max-width:600px){.cals .elink,.calsub-b .elink{padding:6px 9px;font-size:12.5px}.cals .elinks,.calsub-b .elinks{gap:6px}}
 .cal{padding-bottom:40px}
 .cal-bar{display:flex;align-items:center;gap:10px;margin:14px 0 8px;flex-wrap:wrap}
 .cal-bar h2{margin:0;min-width:150px;text-align:center;font-size:22px}
