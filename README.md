@@ -25,6 +25,7 @@ GitHub Actions が毎日(日本時間 6:00)動画を取得し、大会データ�
 | `tech_overrides.json` | 技術動画の手動修正(区分の指定・非表示) |
 | `legacy_map.json` | 以前のURL(`#series/…`・`#occurrence/…`)を新しいページへ案内する対応表 |
 | `event_results.csv` | **手で編集**。開催回ごとの結果(速報など)。1行 = 1人の成績(開催回ID・種別・階級・成績・氏名・都道府県・所属・出典URL)。開催回ページに「結果(速報)」の欄が出て、選手検索の選手と名前が一致する人は選手ページへリンクします |
+| `olympics_page.py` | オリンピックの日本人メダリスト一覧(`/olympics/`・`/en/olympics/`)。`player_results.csv` のオリンピックの行から自動で作ります。メダルの行を足したら、Olympedia の大会ごとの数と突き合わせて、ファイルの中の `OLYMPEDIA_COUNTS`(大会ごとの数)と `CHECKED`(確かめた日)を直します。数が合わないと `build_report.json` の `olympics` → `mismatch` に出ます |
 | `news.json`・`articles/` | **手で編集**。ニュースの記事。`news.json` に記事の一覧(slug・日付・題名など)、`articles/<slug>.md` に本文を書くと、`news.py` が `/news/` の一覧と記事のページを作ります(日本語版だけ)。書き方は `news.py` の先頭の説明にあります |
 | `books.json` | **手で編集**。書籍の本棚(`/books/`)。ISBN か、ブクログの本のページの URL を1冊ずつ書くと、毎日の自動更新で openBD から題名・著者・表紙・内容紹介を取り(`books_cache.json` に保存。手で編集しない)、`books.py` が本棚と本のページを作ります。書き方は `books.py` の先頭の説明にあります |
 | `photos/` | 大会ページ・開催回ページに載せる写真(JPG/PNG/WebP)の置き場所 |

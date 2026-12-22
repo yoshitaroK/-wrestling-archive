@@ -1477,6 +1477,9 @@ def series_page(s, ctx):
     doors = []
     if has_champ:
         doors.append(f'<a class="main" href="{U("/champions/" + s["id"] + "/")}">{e(L(s["name"] + "の歴代優勝者を見る", "Past champions of the " + name))}</a>')
+    if s["id"] == "x-olympics":  # 1924年からのメダリスト(olympics_page.py。#361)
+        import olympics_page
+        doors.append(olympics_page.link_html(ctx, cls="main", short=True))
     if len(evs) > 1:
         doors.append(f'<a href="#sx-years">{L("開催年の一覧", "All years")}<b class="num">{len(evs)}</b></a>')
     if arts:
@@ -1938,7 +1941,7 @@ __CONTACT_JS__
 PRIVACY_UPDATED = "2026-10-07"
 
 
-FAQ_UPDATED = "2026-11-20"
+FAQ_UPDATED = "2026-12-22"
 
 
 # 選手ページの大会成績の出典(出典URL のサイト → 日本語・英語の名前)。ここに無いサイトは「その他」にまとめる
@@ -2044,6 +2047,11 @@ def faq_items(data, series_list, players_list=None, ctx=None):
               f"Yes. Past champions of {n_champ} tournaments, including the Emperor's Cup and the Meiji Cup, are listed in tables by style, weight class and year. "
               f"They are compiled from the medalist lists published by the Japan Wrestling Federation and {champions.HISTORY_SOURCE_EN}."),
             ("/champions/", L("歴代優勝者", "Champions"))))
+    # オリンピックのメダリスト(/olympics/)。答えはそのページの質問と同じ文(数はデータから)
+    if (ctx.get("olympics") or {}).get("medals"):
+        import olympics_page
+        q, a = olympics_page.faq(ctx["olympics"])[0]
+        items.append((q, a, (olympics_page.PATH, olympics_page.link_text(ctx["olympics"]))))
     # 国際大会の動画(/uww/)。本数はページに載せている動画と同じ数え方(uww_page.load)
     n_uww = ctx.get("uww_n") or 0
     if n_uww:
@@ -2335,6 +2343,10 @@ def llms_txt(data, series_list, ctx):
     import special_page
     import sys
     lines += special_page.llms_lines(ctx, sys.modules[__name__])
+    # オリンピックの日本人メダリスト(「主なページ」の1つ)
+    import olympics_page
+    i = next(i for i, x in enumerate(lines) if x.startswith("- [歴代優勝者]"))
+    lines[i + 1:i + 1] = olympics_page.llms_line(ctx, sys.modules[__name__])
     lines += [
         "## 詳しい一覧",
         f"- [llms-full.txt]({SITE}/llms-full.txt): すべての大会の開催回(開催日・会場・動画の本数・ページのURL)、主な大会の歴代優勝者(いちばん新しい年の階級別の優勝者)、ニュース記事(日付・見出し・要旨)、選手(所属・主な成績・ページのURL)、国際大会の動画(年代・年ごとのページと大会名・本数)、技術動画(区分・チャンネルごとのページ)、書籍(書名・著者・出版社)の一覧",
@@ -2464,6 +2476,10 @@ def llms_full_txt(data, series_list, ctx):
     # 歴代優勝者(champions.py。未成年の名前はページと同じく「—」)
     import champions
     lines += champions.llms_lines(ctx, SITE)
+    # オリンピックの日本人メダリスト(olympics_page.py)
+    import olympics_page
+    import sys
+    lines += olympics_page.llms_lines(ctx, sys.modules[__name__])
     # ニュース記事(news.json)。要旨は記事の説明文(lead)と同じ文
     arts = ctx.get("news_articles") or []
     if arts:
@@ -2529,8 +2545,8 @@ NOT_FOUND_JS = """<script>
 (function(){
 var path=location.pathname,en=/^\\/en(\\/|$)/.test(path),ja=document.getElementById('nf-ja'),eb=document.getElementById('nf-en');
 if(en&&ja&&eb)ja.parentNode.insertBefore(eb,ja);
-var KNOWN={'/events/':'大会一覧','/players/':'選手一覧','/news/':'ニュース','/photos/':'写真','/technique/':'技術動画','/books/':'書籍','/uww/':'国際大会','/champions/':'歴代優勝者',
-'/en/events/':'Tournaments','/en/players/':'Players','/en/photos/':'Photos','/en/technique/':'Technique videos','/en/uww/':'International','/en/champions/':'Champions'};
+var KNOWN={'/events/':'大会一覧','/players/':'選手一覧','/news/':'ニュース','/photos/':'写真','/technique/':'技術動画','/books/':'書籍','/uww/':'国際大会','/champions/':'歴代優勝者','/olympics/':'オリンピックの日本人メダリスト',
+'/en/events/':'Tournaments','/en/players/':'Players','/en/photos/':'Photos','/en/technique/':'Technique videos','/en/uww/':'International','/en/champions/':'Champions','/en/olympics/':'Olympic medalists'};
 var seg=path.split('/').filter(Boolean),c=[],i;
 for(i=seg.length-1;i>=(en?2:1);i--)c.push('/'+seg.slice(0,i).join('/')+'/');
 c=c.slice(0,4);
@@ -2935,7 +2951,7 @@ def extract_css(index_path):
     import uww_page
     import news
     import books
-    return (m.group(1) if m else "") + books.BOOK_CSS + PAGE_CSS + players.PLAYER_CSS + calendar_page.CAL_CSS + photo_gallery.PHOTO_CSS + champions.CHAMP_CSS + uww_page.UWW_CSS + news.NEWS_CSS + __import__("special_page").SPECIAL_CSS
+    return (m.group(1) if m else "") + books.BOOK_CSS + PAGE_CSS + players.PLAYER_CSS + calendar_page.CAL_CSS + photo_gallery.PHOTO_CSS + champions.CHAMP_CSS + uww_page.UWW_CSS + news.NEWS_CSS + __import__("special_page").SPECIAL_CSS + __import__("olympics_page").OLY_CSS
 
 
 # AI の学習用のクローラーは断り、検索・引用用のクローラーと検索エンジンは受け入れる(Issue #23。運営者が決めた方針)。
@@ -3067,6 +3083,9 @@ def build(root=HERE, inline_css=False, only=None):
     # 大会ごとの歴代優勝者(player_results.csv の1位)。大会ページのリンクでも使うので先に読む
     import champions
     creport = champions.prepare(root, data, ctx)
+    # オリンピックの日本人メダリスト(/olympics/。#361)。ほかのページの入口・llms.txt でも使うので先に数える
+    import olympics_page
+    oreport = olympics_page.prepare(root, ctx)
     # 結果(速報)のうち、名前を文に出してよい大人の部の行(検索欄・llms-full.txt と同じ search_index.adult_result_rows)。
     # 開催回ページの要約の文・構造化データ・llms-full.txt の3か所で同じ行を使う(#359)
     import search_index
@@ -3144,6 +3163,8 @@ def build(root=HERE, inline_css=False, only=None):
             # 歴代優勝者のページ(/champions/)。日本語版と英語版(英語版の名前はローマ字が確かな人だけ。#76)
             # lastmod は書かない(表がいつ変わったかの記録が無いため。毎日の更新日にしない。#433。構造化データの dateModified と同じ扱い)
             pages.extend((path, doc, None) for path, doc in champions.build(ctx, me))
+            # オリンピックの日本人メダリスト一覧(/olympics/)。更新日は Olympedia と突き合わせた日
+            pages.extend(olympics_page.build(ctx, me))
             # 大会の特設ページ(/special/)。日本語版だけ(special_page.py)
             import special_page
             pages.extend((path, doc, data.get("as_of")) for path, doc in special_page.build(ctx, me))
@@ -3195,6 +3216,7 @@ def build(root=HERE, inline_css=False, only=None):
                     cnt[v["cat"]] += 1
                 report["players"] = preport
                 report["champions"] = creport
+                report["olympics"] = oreport
                 report["photos"] = photo_report
                 report["news"] = news_report
                 report["books"] = books_report
