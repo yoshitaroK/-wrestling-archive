@@ -692,7 +692,7 @@ def player_page(p, ctx, bp, card=""):
         desc = make(*opts)
         if len(desc) <= limit:
             break
-    person = {"@type": "Person", "name": name, "url": SITE + U(path)}
+    person = {"@type": "Person", "@id": SITE + U(path) + "#person", "name": name, "url": SITE + U(path)}
     # 別名:ふりがな(日本語版)と players.csv の別表記(旧姓・異体字など)。英語版は日本語の氏名も別名にする。
     # 別表記には動画タイトルの誤字を拾うためのものも混ざるので、ページの文には出さず構造化データだけに入れる
     alt = ([p["kana"]] if p["kana"] and not i18n.en() else []) + ([p["name"]] if i18n.en() and name != p["name"] else []) + p.get("aliases", [])
@@ -771,6 +771,9 @@ def player_page(p, ctx, bp, card=""):
         if any(r.get("出典URL", "").startswith(OLYMPEDIA) for r in p["results"]):
             h += L("2016年までのオリンピックの成績は Olympedia(オリンピックの記録のデータベース)によります。",
                    " Olympic results up to 2016 are from Olympedia, the database of Olympic history.")
+        if olympic_medals(p):  # オリンピックのメダリストだけ、メダリスト一覧への入口(#361)
+            import olympics_page
+            h += " " + olympics_page.link_html(ctx, cls="")
         if any(it["speed"] for it in items):
             h += L("「速報」の印は、このサイトの大会速報から載せた成績です(協会の入賞者一覧に入ると、そちらに置き換わります)。",
                    " Results marked Live come from this site's live tournament results and are replaced once the federation's list is out.")
