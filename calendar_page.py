@@ -20,7 +20,7 @@ import hashlib
 import json
 import os
 import re
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from datetime import datetime, timedelta, timezone
 
 import i18n
@@ -31,6 +31,10 @@ SITE = "https://japanwrestlingchannel.com"
 FORECAST_FILE = "forecast_events.json"
 UWW_CATS = {"senior", "u23", "u20", "u17"}   # 国際大会の動画ページ(/uww/<区分>/)がある区分
 ICS_DIR = "/events/calendar/ics/"   # 「カレンダーに追加」用のファイル(.ics)を置く場所。ビルドのたびに作り直す
+# カレンダーの登録(購読)用。登録した人のアプリが何度も読みに来るので、アドレスは変えない・消さない(#365)
+FEED_NAME = "calendar.ics"                    # 大会ごと: /events/<大会>/calendar.ics
+FEED_ALL = "/events/calendar/all.ics"         # 国内の大会をまとめたもの
+OFFICIAL_HOST = "japan-wrestling.jp"          # 日程の出典がここにある開催回だけを入れる
 
 
 def today_jst():
@@ -54,6 +58,12 @@ def ics_fold(line):
     return "\r\n ".join(out)
 
 
+def ics_key(key):
+    """大会の id から作る、.ics のファイル名と UID のもと。「カレンダーに追加」と購読で同じ UID になるように、どちらもこれを使う"""
+    k = re.sub(r"[^a-z0-9-]", "", key.lower())
+    return k if k == key.lower() else k + "-" + hashlib.md5(key.encode("utf-8")).hexdigest()[:6]
+
+
 def add_to_calendar(key, name, start, end, venue, url, ctx):
     """これから開催される大会の「カレンダーに追加」。Google カレンダーのURLと .ics ファイルのURLを返し、
     .ics の中身は ctx["ics"] に入れておく(build_pages.build() がまとめて書き出す)"""
@@ -63,9 +73,7 @@ def add_to_calendar(key, name, start, end, venue, url, ctx):
     detail = (L("大会の情報と配信:", "Tournament info and streams: ") + page) if page else ""
     gc = "https://calendar.google.com/calendar/render?" + urlencode(
         {"action": "TEMPLATE", "text": name, "dates": f"{s0}/{end1}", "location": venue or "", "details": detail})
-    k = re.sub(r"[^a-z0-9-]", "", key.lower())
-    if k != key.lower():
-        k += "-" + hashlib.md5(key.encode("utf-8")).hexdigest()[:6]
+    k = ics_key(key)
     ic = U(ICS_DIR + k + ".ics")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Japan Wrestling Channel//Archive//" + L("JA", "EN"), "CALSCALE:GREGORIAN",
              "METHOD:PUBLISH", "BEGIN:VEVENT", f"UID:{k}@japanwrestlingchannel.com", f"DTSTAMP:{s0}T000000Z",
@@ -82,6 +90,8 @@ def add_to_calendar(key, name, start, end, venue, url, ctx):
 def add_buttons_html(gc, ic, e, cls="elink"):
     return (f'<a class="{cls} addcal" href="{e(gc)}" target="_blank" rel="noopener">{L("Google カレンダーに追加", "Add to Google Calendar")} ↗</a>'
             f'<a class="{cls} addcal" href="{e(ic)}" download>{L("iPhone・Outlook などに追加(.ics)", "Add to Apple / Outlook (.ics)")}</a>')
+
+
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
 MONTH_RE = re.compile(r"^(\d{4})-(\d{2})$")
 
@@ -202,6 +212,114 @@ def entries(data, ctx):
     return out
 
 
+def official_url(ev):
+    """その開催回の日程の出典になっている、日本レスリング協会のページ。無ければ空"""
+    for x in ev.get("sources") or []:
+        host = urlsplit(x.get("url") or "").hostname or ""
+        if host == OFFICIAL_HOST or host.endswith("." + OFFICIAL_HOST):
+            return x["url"]
+    return ""
+
+
+def feed_events(evs):
+    """購読のカレンダーに入れる開催回。日本レスリング協会のページに出典がある日程だけ(去年のはじめから先の回)。
+    日付が推定の回(derived)・専門媒体の記事だけが出典の回・延期(新しい日が決まっていない回)は入れない。
+    予想の日程(forecast_events.json)は、もともとここに来ない"""
+    since = f"{int(today_jst()[:4]) - 1}-01-01"
+    return sorted((x for x in evs if DATE_RE.match(x.get("start") or "") and x["start"] >= since and not x.get("derived")
+                   and x.get("status") != "postponed" and official_url(x)), key=lambda x: (x["start"], x["id"]))
+
+
+def feed_text(title, evs, ctx):
+    """購読用の .ics の中身。中身が同じなら毎日同じ文字になるように、作った日時は書かない
+    (DTSTAMP は「カレンダーに追加」と同じで、大会の初日にそろえる)"""
+    S, slugs = ctx["S"], ctx["slugs"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Japan Wrestling Channel//Archive//" + L("JA", "EN"), "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH", "X-WR-CALNAME:" + ics_text(title), "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
+    for x in evs:
+        s0, end = x["start"][:10], (x.get("end") or x["start"])[:10]
+        end1 = (datetime.strptime(end, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y%m%d")
+        ser = S.get(x["series"], {})
+        off = x.get("status") == "cancelled"
+        name = f"{N(ser.get('name') or x.get('name') or '')} {x['year']}"
+        page = U(f"/events/{slugs[x['id']]}/") if x["id"] in slugs else U(f"/events/{x['series']}/") if has_series_page(ser, ctx) else U("/events/calendar/")
+        lines += ["BEGIN:VEVENT", f"UID:{ics_key(x['id'])}@japanwrestlingchannel.com", f"DTSTAMP:{s0.replace('-', '')}T000000Z",
+                  f"DTSTART;VALUE=DATE:{s0.replace('-', '')}", f"DTEND;VALUE=DATE:{end1}",
+                  "SUMMARY:" + ics_text((L("【中止】", "[Cancelled] ") if off else "") + name),
+                  "STATUS:" + ("CANCELLED" if off else "CONFIRMED"), "TRANSP:TRANSPARENT"]
+        if x.get("venue"):
+            lines.append("LOCATION:" + ics_text(N(x["venue"])))
+        lines += ["URL:" + SITE + page,
+                  "DESCRIPTION:" + ics_text(L("大会の情報と配信:", "Tournament info and streams: ") + SITE + page + "\n"
+                                            + L("日程の出典(日本レスリング協会):", "Dates from the Japan Wrestling Federation: ") + official_url(x)),
+                  "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(ics_fold(x) for x in lines) + "\r\n"
+
+
+def has_series_page(s, ctx):
+    """大会(シリーズ)のページがあるか(build_pages.build() と同じ決め方)"""
+    return bool(s and (s.get("n") or any(x["id"] in ctx["slugs"] for x in ctx["events_by_series"].get(s["id"], []))))
+
+
+def series_feed(s, ctx):
+    """その大会の購読用 .ics のアドレス(無いときは空)。中身は ctx["ics"] に入れ、build_pages.build() が書き出す。
+    入れられる公式の日程が1つも無い大会・ページの無い大会・1回だけの大会(other-…)には作らない"""
+    evs = feed_events(ctx["events_by_series"].get(s["id"], []))
+    if not evs or s["id"].startswith("other-") or not has_series_page(s, ctx):
+        return ""
+    path = U(f"/events/{s['id']}/{FEED_NAME}")
+    ctx.setdefault("ics", {})[path] = feed_text(N(s["name"]), evs, ctx)
+    return path
+
+
+def feed_buttons(path, e, what=""):
+    """購読のボタン2つ。webcal:// は iPhone・Mac・Outlook のカレンダーが開く。Google はアドレスを渡すと登録の画面が出る"""
+    cal = "webcal://" + urlsplit(SITE).netloc + path
+    lab = f' aria-label="{e(L(what + "を{0}に登録", "Subscribe to " + what + " in {0}"))}"' if what else ""
+    apps = (("webcal", cal, L("iPhone・Mac・Outlook", "Apple / Outlook"), ""),
+            ("google", "https://calendar.google.com/calendar/render?cid=" + quote(cal, safe=""), L("Google カレンダー", "Google Calendar"), ' target="_blank" rel="noopener"'))
+    return "".join(f'<a class="elink" href="{e(u)}"{lab.replace("{0}", e(t))}{x}>{e(t)}{" ↗" if k == "google" else ""}</a>' for k, u, t, x in apps)
+
+
+def feed_note():
+    return L("一度登録すると、次の大会の日程も、日本レスリング協会の発表をこのサイトに載せたあと、しばらくしてカレンダーに入ります(アプリによって1日以上かかります)。"
+             "Google カレンダーの登録は、パソコンのブラウザーで押してください。",
+             "Subscribe once, and future dates appear in your calendar after the Japan Wrestling Federation announces them and we list them here "
+             "(this can take a day or more, depending on the app). For Google Calendar, use a computer browser.")
+
+
+def series_feed_html(s, ctx, e):
+    """大会ページの「この大会をカレンダーに登録」"""
+    path = series_feed(s, ctx)
+    if not path:
+        return ""
+    return (f'<details class="calsubs"><summary>{L("この大会をカレンダーに登録", "Subscribe to this tournament in your calendar")}</summary><div class="calsub-b">'
+            f'<p class="elinks">{feed_buttons(path, e)}</p><p class="hint">{feed_note()}'
+            + L("1回分の日程だけを入れるときは、開催予定の大会のページの「カレンダーに追加」を使ってください。",
+                " To add just one edition, use the “Add to calendar” links on an upcoming edition's page.") + "</p></div></details>")
+
+
+def feeds_html(data, ctx, e):
+    """大会カレンダーのページの「カレンダーのアプリに登録」。まとめて1つと、大会ごと"""
+    evs = feed_events(data["events"])
+    if not evs:
+        return ""
+    path = U(FEED_ALL)
+    ctx.setdefault("ics", {})[path] = feed_text(L("レスリングの国内大会(Japan Wrestling Channel)", "Wrestling tournaments in Japan (Japan Wrestling Channel)"), evs, ctx)
+    rows = [(s, p) for s in data["series"] for p in [series_feed(s, ctx)] if p]
+    h = (f'<details class="calsubs" id="subscribe"><summary>{L("カレンダーのアプリに登録する", "Subscribe in your calendar app")}</summary>'
+         f'<p class="hint">{feed_note()}{L("入るのは、日本レスリング協会のページに日程がある大会だけです。「予想」の日程は入りません。", " Only dates published by the federation are included; projected dates are not.")}</p>'
+         f'<div class="calsub"><h3>{L("国内の大会をまとめて", "All tournaments in Japan")}</h3><p class="elinks">{feed_buttons(path, e)}</p></div>')
+    if rows:
+        h += f'<h3 class="cals-h">{L("大会ごとに", "By tournament")}</h3><ul class="cals">'
+        for s, p in rows:
+            nm = N(s["name"])
+            h += f'<li><a class="cals-n" href="{U("/events/" + s["id"] + "/")}">{e(nm)}</a><span class="elinks">{feed_buttons(p, e, nm)}</span></li>'
+        h += "</ul>"
+    return h + "</details>"
+
+
 def month_url(start):
     """その日が入っている月のカレンダーのアドレス(/events/calendar/#2025-08)。日付が無いときは空(Issue #25)"""
     return U("/events/calendar/") + "#" + start[:7] if DATE_RE.match(start or "") else ""
@@ -255,6 +373,7 @@ def calendar_page(data, ctx, bp):
     h += f'<h1>{cal_t}</h1><p class="lead">{e(desc)}</p>'
     # 今週・来週の大会(2026-12。トップの上の帯をやめた代わりに、近い大会はここで一覧にする)。assets/calendar.js が今日の日付で描き直す
     h += f'<section class="cal-soon" id="cal-soon" aria-labelledby="cal-soon-h">{soon_html(items, today, e)}</section>'
+    h += feeds_html(data, ctx, e)
     h += (f'<div class="cal-bar"><button type="button" class="cal-nav" id="cal-prev" aria-label="{L("前の月", "Previous month")}">‹</button>'
           '<h2 id="cal-title" aria-live="polite"></h2>'
           f'<button type="button" class="cal-nav" id="cal-next" aria-label="{L("次の月", "Next month")}">›</button>'
@@ -378,6 +497,28 @@ def list_item(x, e):
 
 
 CAL_CSS = """
+/* カレンダーの登録(購読)。大会ページと大会カレンダーで使う */
+.calsub{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
+.page .calsub h3,.page .cals-h{margin:0;font-size:15px}
+.calsub .elinks{margin:10px 0 0}
+.calsub-b{padding:0 14px 14px}
+.calsub-b .elinks{margin:4px 0 0}
+.calsub .elink,.calsub-b .elink,.cals .elink{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+.page .calsub-b .hint{margin:10px 0 0}
+.calsubs{margin:18px 0 0;border:1px solid var(--line);border-radius:var(--card-r)}
+.calsubs>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;box-sizing:border-box;cursor:pointer;list-style:none;font-size:14.5px;font-weight:700}
+.calsubs>summary::-webkit-details-marker{display:none}
+.calsubs>summary::after{content:"+";margin-left:auto;flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line-hi);border-radius:999px;color:var(--ink2);font-size:20px;font-weight:400;line-height:1}
+.calsubs[open]>summary::after{content:"−";color:var(--pink);border-color:var(--pink)}
+.calsubs>.hint{margin:0 14px}
+.calsubs>.calsub{margin:12px 14px 0}
+.page .cals-h{margin:20px 14px 0}
+.cals{list-style:none;margin:4px 0 0;padding:0 14px 8px}
+.cals li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.cals li:first-child{border-top:0}
+.cals .elinks{margin:0}
+.cals-n{color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}
+.cals-n:hover{color:var(--pink)}
 .cal{padding-bottom:40px}
 .cal-bar{display:flex;align-items:center;gap:10px;margin:14px 0 8px;flex-wrap:wrap}
 .cal-bar h2{margin:0;min-width:150px;text-align:center;font-size:22px}
