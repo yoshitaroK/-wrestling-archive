@@ -52,7 +52,7 @@ export const addShot=s=>{shots.push(s);shots.sort((a,b)=>a.t0-b.t0);};
 export const shotAt=t=>{for(let i=shots.length-1;i>=0;i--)if(t>=shots[i].t0-1e-6)return shots[i];return shots[0];};
 export const jit=new T.Vector2();                // 1コマの中で少しずつずらして輪郭をなめらかにする
 const HALT=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;};
-export let CUR={t:0,dt:0};
+export const CUR={t:0,tf:0,i:0,n:1};
 export function clearS(r=0,g=0,b=0){R.setRenderTarget(rtS);R.setClearColor(new T.Color(r,g,b),1);R.clear(true,true,false);}
 export function draw(scene,cam,o={}){            // カメラに 1/N 画素のずれを足して描く
  R.setRenderTarget(rtS);if(o.clearDepth)R.clear(false,true,false);
@@ -62,8 +62,8 @@ export function draw(scene,cam,o={}){            // カメラに 1/N 画素の�
 export function renderAt(t,N=SUB){
  const s=shotAt(t),n=Math.max(1,Math.round(N*(s.sub||1)));
  R.setRenderTarget(rtA);R.setClearColor(0,1);R.clear(true,false,false);
- for(let i=0;i<n;i++){let ts=t+(n>1?((i+.5)/n-.5)*SHUT/FPS*(s.shut??1):0);ts=clamp(ts,s.t0+1e-5,s.t1-1e-5);
-  jit.set(n>1?HALT(i+1,2)-.5:0,n>1?HALT(i+1,3)-.5:0);CUR={t:ts,i,n};clearS();s.draw(ts,ts-s.t0,(ts-s.t0)/(s.t1-s.t0));mAdd.uniforms.k.value=1/n;blit(mAdd,rtA);}
+ for(let i=0;i<n;i++){let ts=t+(n>1?((i+.5)/n-.5)*SHUT/FPS*(typeof s.shut==='function'?s.shut(t):s.shut??1):0);ts=clamp(ts,s.t0+1e-5,s.t1-1e-5);
+  jit.set(n>1?HALT(i+1,2)-.5:0,n>1?HALT(i+1,3)-.5:0);CUR.t=ts;CUR.i=i;CUR.n=n;CUR.tf=t;clearS();s.draw(ts,ts-s.t0,(ts-s.t0)/(s.t1-s.t0));mAdd.uniforms.k.value=1/n;blit(mAdd,rtA);}
  const P={...POST0,...(s.post?s.post(t,t-s.t0,(t-s.t0)/(s.t1-s.t0)):{})};
  let src=rtA;for(let i=0;i<bl.length;i++){mDown.uniforms.t.value=src.texture;mDown.uniforms.p.value.set(1/src.width,1/src.height);mDown.uniforms.th.value=i?0:P.th;blit(mDown,bl[i].d);src=bl[i].d;}
  for(let i=bl.length-2;i>=0;i--){const up=i===bl.length-2?bl[i+1].d:bl[i+1].u;mUp.uniforms.t.value=up.texture;mUp.uniforms.b.value=bl[i].d.texture;mUp.uniforms.p.value.set(1/up.width,1/up.height);mUp.uniforms.k.value=.95;blit(mUp,bl[i].u);}
@@ -129,3 +129,7 @@ export class Digits{
   [...str].forEach((c,i)=>{const tex=this.g[c],m=this.mat(i,tex);m.visible=true;m.material.uniforms.map.value=tex;m.pw=tex.pw;m.ph=tex.ph;m.scale.set(tex.pw,tex.ph,1);m.position.set(xs[i]-x/2,c===','?-(this.asc/2):0,0);if(o.each)o.each(m,i,c);});
   for(let i=str.length;i<this.ms.length;i++)this.ms[i].visible=false;this.w=x;return this;}
 }
+
+// なめらかに通る折れ線(行きすぎない)
+export function pchip(xs,ys){const n=xs.length,h=[],d=[],m=[];for(let i=0;i<n-1;i++){h[i]=xs[i+1]-xs[i];d[i]=(ys[i+1]-ys[i])/h[i];}m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/d[i-1]+(h[i]+2*h[i-1])/d[i]);
+ return x=>{if(x<=xs[0])return ys[0]+m[0]*(x-xs[0]);if(x>=xs[n-1])return ys[n-1]+m[n-1]*(x-xs[n-1]);let i=0;while(x>xs[i+1])i++;const t=(x-xs[i])/h[i],a=t*t,b=a*t;return ys[i]*(2*b-3*a+1)+h[i]*m[i]*(b-2*a+t)+ys[i+1]*(-2*b+3*a)+h[i]*m[i+1]*(b-a);};}
