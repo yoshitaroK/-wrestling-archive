@@ -440,6 +440,34 @@ def page(key, cfg, ctx, bp):
     return path, h
 
 
+def llms_lines(ctx, bp):
+    """llms.txt の「特集」の節(特設ページ1つにつき1行)。無ければ空のリスト。
+    書くのは大会の正式名・日程・会場・開催回ページの URL と、special_data の出場人数(協会の発表と確かめた日)だけ。選手名は書かない"""
+    rows = []
+    for key, cfg in SPECIALS.items():
+        ev = ctx["events_by_id"].get(cfg["event"])
+        if not ev:
+            continue
+        parts = [N(ev.get("official_name") or ev.get("name") or "")]
+        if ev.get("start"):
+            parts.append(bp.fmt_range(ev.get("start"), ev.get("end")) + ("(予定)" if ev.get("status") == "scheduled" else ""))
+        if ev.get("venue"):
+            parts.append(N(ev["venue"]))
+        data = load_data(ctx, key)
+        ws = data["weights"] if data else []
+        n_entry = sum(w.get("entries") or 0 for w in ws)
+        if n_entry:
+            when = f"、{data['checked_on']} 確認" if data.get("checked_on") else ""
+            parts.append(f"{len(ws)}階級に{n_entry}人がエントリー(日本レスリング協会の発表{when})")
+        slug = ctx["slugs"].get(ev["id"])
+        if slug:
+            parts.append(f"開催回ページ: {bp.SITE}{U(f'/events/{slug}/')}")
+        rows.append(f"- [{cfg['title']}]({bp.SITE}{U(f'/special/{key}/')}): " + "・".join(x for x in parts if x))
+    if not rows:
+        return []
+    return ["## 特集(大きな大会の特設ページ。日程・会場・出場人数・前回の優勝者・配信をまとめています)"] + rows + [""]
+
+
 def build(ctx, bp):
     """特設ページを作って (path, doc) のリストを返す。日本語版だけ"""
     if i18n.en():

@@ -2321,6 +2321,12 @@ def llms_txt(data, series_list, ctx):
         f"- [よくある質問]({SITE}/faq/): 配信の見方・過去の大会・選手・写真・更新の頻度などの質問と答え",
         f"- [プライバシーポリシー]({SITE}/privacy/)",
         "",
+    ]
+    # 大きな大会の特設ページ(/special/。special_page.py)
+    import special_page
+    import sys
+    lines += special_page.llms_lines(ctx, sys.modules[__name__])
+    lines += [
         "## 詳しい一覧",
         f"- [llms-full.txt]({SITE}/llms-full.txt): すべての大会の開催回(開催日・会場・動画の本数・ページのURL)、主な大会の歴代優勝者(いちばん新しい年の階級別の優勝者)、ニュース記事(日付・見出し・要旨)、選手(所属・主な成績・ページのURL)、国際大会の動画(年代・年ごとのページと大会名・本数)、技術動画(区分・チャンネルごとのページ)、書籍(書名・著者・出版社)の一覧",
         "",
@@ -2410,6 +2416,7 @@ def llms_full_txt(data, series_list, ctx):
              "日付は公式の開催日です。公式の開催日を確認中の回は「動画の配信日」と書いています。動画の本数は、いま見られる動画の数です(配信前の枠は「配信予定」として別に数えます)。", ""]
     cnt = watchable_counts(data)
     winners = llms_winners(data, ctx)
+    import special_page
     for x in series_list:
         lines.append(f"### {x['name']}")
         lines.append(f"- 大会ページ: {SITE}/events/{x['id']}/")
@@ -2439,6 +2446,9 @@ def llms_full_txt(data, series_list, ctx):
                 uww_line = llms_uww_videos(v, x["id"], ctx)
                 if uww_line:
                     lines.append(uww_line)
+            sp = special_page.for_event(v["id"])
+            if sp:
+                lines.append(f"  - 特集: [{sp[1]}]({SITE}{U(sp[0])})")
             for a in ctx.get("news_by_event", {}).get(v["id"], []):
                 lines.append(f"  - ニュース: [{a['title']}]({SITE}/news/{a['slug']}/)")
         lines.append("")
