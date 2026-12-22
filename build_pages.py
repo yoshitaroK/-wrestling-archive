@@ -21,6 +21,7 @@ import i18n
 import site_frame
 import site_js
 import video_player
+import video_titles
 from i18n import L, U, N, T
 
 SITE = "https://japanwrestlingchannel.com"
@@ -419,6 +420,9 @@ def styles_text(st):
 
 
 def video_row(v, show_basis=False):
+    # 題名から階級と「決勝」「優勝インタビュー」などが読めた動画は、題名の上に短い札を出す(#364)
+    tag = video_titles.label(v)
+    tag_html = f'<p class="vk">{e(tag)}</p>' if tag else ""
     meta = []
     if v.get("ch"):
         meta.append(f'<span class="chlabel">{e(N(v["ch"]))}</span>')
@@ -427,7 +431,7 @@ def video_row(v, show_basis=False):
         meta.append(f'<span class="d">{e(fmt_date(v["dh"]))}</span>')
     if v.get("m"):
         meta.append(f'<span>{e(L(v["m"] + "マット", "Mat " + v["m"]))}</span>')
-    if v.get("st"):
+    if v.get("st") and not (tag and video_titles.read(v)["style"]):
         meta.append(f'<span>{e(styles_text(v["st"]))}</span>')
     if v.get("du"):
         meta.append(f'<span class="tabnum">{e(dur(v["du"]))}</span>')
@@ -445,7 +449,7 @@ def video_row(v, show_basis=False):
         basis = (f'<div class="basis">{L("根拠:", "Basis: ")}' + (f'{e(tb)} <span class="mt">auto-translated</span>' if tb
                  else f'<span{L("", " lang=" + chr(34) + "ja" + chr(34))}>{e(v["b"])}</span>') + '</div>')
     return (f'<li class="v"><a href="{e(yt(v["id"]))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{thumb(v["id"])}</a>'
-            f'<div><div class="vt"><a href="{e(yt(v["id"]))}" target="_blank" rel="noopener"{L("", " lang=" + chr(34) + "ja" + chr(34))}>{e(v["t"])}</a></div>'
+            f'<div>{tag_html}<div class="vt"><a href="{e(yt(v["id"]))}" target="_blank" rel="noopener"{L("", " lang=" + chr(34) + "ja" + chr(34))}>{e(v["t"])}</a></div>'
             f'{tr_line(v["t"])}<div class="vm">{"".join(meta)}</div>{basis}</div></li>')
 
 
@@ -937,13 +941,18 @@ def event_page(ev, ctx):
         n_groups = len(by_day) + sum(1 for k in KIND_ORDER[1:] if any((v.get("k") or "other") == k for v in vids))
         h += ('<div class="ev-anchor" id="videos"><h2 class="vh">' + L("配信動画", "Videos")
               + (f' <small>{n_shown(n_ok, n_up) if n_up else L(f"{n_ok}本", str(n_ok))}</small>' if n_groups > 1 else "") + '</h2>')
+        h += video_titles.class_index(vids, f"{name} {ev['year']}", bp)
+
+    def class_last(lst):
+        """階級の分からない動画(マットごとの配信など)を今までの順で先に、階級の分かる動画(決勝の1試合ずつなど)をスタイル・階級の順で後ろに"""
+        return [v for v in lst if not video_titles.sortable(v)] + sorted((v for v in lst if video_titles.sortable(v)), key=video_titles.sort_key)
     for day in sorted(by_day):
-        lst = sorted(by_day[day], key=lambda v: (v.get("m") or "~", v.get("p") or ""))
+        lst = class_last(sorted(by_day[day], key=lambda v: (v.get("m") or "~", v.get("p") or "")))
         sess = next((x for x in ev.get("sessions") or [] if x.get("start_date", "") <= day <= x.get("end_date", "")), None) if day else None
         h += vgroup(L(f"試合配信 {fmt_date(day)}", f"Match streams – {fmt_date(day)}") if day else L("試合配信(競技日を確認中)", "Match streams (day unconfirmed)"),
                     f"{(N(sess['label']) + L('、', ', ')) if sess else ''}{n_videos(len(lst))}", lst, gid=f"d-{day}" if day else "d-x")
     for k in KIND_ORDER[1:]:
-        lst = sorted([v for v in vids if (v.get("k") or "other") == k], key=lambda v: v.get("p") or "", reverse=True)
+        lst = class_last(sorted([v for v in vids if (v.get("k") or "other") == k], key=lambda v: v.get("p") or "", reverse=True))
         h += vgroup(kind_label(k), n_videos(len(lst)), lst, gid=k)
     if vids:
         h += "</div>"
@@ -2857,6 +2866,24 @@ a.sx-next:hover{border-color:var(--line-hi);border-left-color:var(--pink);backgr
 /* スタイルが1つだけの回は、階級を横に並べる */
 .wc-cols.one .wc-col ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:28px}
 .ev-champs .more-box{margin-top:12px}
+/* 結果と動画をつなぐボタン(#364。優勝者の表・選手の年表・「階級から探す」。video_titles.py) */
+.wc-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
+.vgos{display:flex;flex-wrap:wrap;gap:6px}
+.vgo{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:34px;box-sizing:border-box;padding:4px 12px;border:1px solid var(--pink-line);border-radius:999px;background:var(--bg2);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap}
+.vgo:hover{border-color:var(--pink)}
+.vgo-i{color:var(--pink);font-size:10px}
+.vgo-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.v .vk{margin:0 0 2px;font-size:13px;font-weight:700;line-height:1.5;color:var(--pink)}
+.cidx{margin:12px 0 0;padding:12px 14px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r)}
+.page .cidx h3{margin:0 0 8px;font-size:15px;font-weight:700}
+.cidx h3 small{margin-left:8px;font-size:12px;font-weight:400;color:var(--ink3)}
+.cidx dl{display:grid;gap:8px;margin:0}
+.cidx dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:center}
+.cidx dt{font-size:13px;font-weight:700;color:var(--ink2)}
+.cidx dd{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.cidx dd a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:36px;box-sizing:border-box;padding:2px 8px;border:1px solid var(--line-hi);border-radius:999px;background:var(--bg2);color:var(--ink);font-family:var(--num);font-weight:600;font-size:18px;line-height:1.2;text-decoration:none}
+.cidx dd a small{margin-left:1px;font-size:13px;color:var(--ink3)}
+.cidx dd a:hover{border-color:var(--pink)}
 @media (max-width:760px){
   .ev-hero{padding:16px 14px 14px;border-radius:10px}
   .page .ev-hero h1{font-size:24px}
@@ -2883,6 +2910,16 @@ a.sx-next:hover{border-color:var(--line-hi);border-left-color:var(--pink);backgr
   .wc-col li:nth-child(-n+2){border-top:0}
   .wc-w{font-size:15.5px}
   .wc-n small{display:block;margin-left:0;line-height:1.35}
+  .wc-cols.wc-v .wc-col ul{grid-template-columns:minmax(0,1fr)}
+  .wc-cols.wc-v .wc-col li:nth-child(2){border-top:1px solid var(--line)}
+  .wc-cols.wc-v .wc-col li{align-items:center}
+  .wc-v .wc-p{gap:4px 6px}
+  .wc-v .vgos{gap:4px}
+  .vgo{min-height:40px;padding:4px 10px;font-size:12px;gap:4px}
+  .cidx{padding:12px}
+  .cidx dl{gap:12px}
+  .cidx dl>div{grid-template-columns:minmax(0,1fr)}
+  .cidx dd a{min-width:48px;min-height:42px}
 }
 """
 

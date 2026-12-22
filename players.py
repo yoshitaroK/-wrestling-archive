@@ -549,6 +549,25 @@ def speed_by_player(root, data, ctx):
     return out
 
 
+def result_videos(p, r, ctx):
+    """この成績の大会の、この選手の動画 [(動画ID, どの試合か)](video_titles.link・link_uww で確かに同じ試合と分かったものだけ)。
+    同じ試合(決勝など)が日本の動画と UWW の動画の両方にあるときは、日本の動画だけ"""
+    import video_titles as vt
+    st, w = r.get("スタイル", ""), r.get("階級", "")
+    out = [(v["id"], vt.read(v)["round"]) for v in ctx.get("videos_by_result", {}).get((p["id"], r.get("開催回ID", ""), st, w), [])]
+    have = {rnd for _, rnd in out}
+    out += [(v["id"], rnd) for v, rnd in ctx.get("uww_by_result", {}).get((p["id"], r.get("大会名", ""), r.get("開催年", ""), st, w), [])
+            if rnd not in have]
+    return sorted(out, key=lambda x: vt.round_order(x[1]))
+
+
+def videos_html(it, p, bp):
+    """年表・最新の成績の行に付ける動画のボタン"""
+    import video_titles as vt
+    about = " ".join(x for x in (it["year"], it["name"], it["style"], it["weight"], pname(p)) if x)
+    return vt.chips(it["videos"], about, bp)
+
+
 def career_items(p, ctx, bp):
     """選手ページの成績を新しい順に [dict]。player_results.csv の成績と、まだそこに入っていない大会の結果(速報)。
     同じ開催回が両方にあるときは player_results.csv(確定した入賞者一覧)だけを使う"""
@@ -558,7 +577,7 @@ def career_items(p, ctx, bp):
         ev = ev_by.get(r.get("開催回ID", "")) or {}
         items.append({"year": r.get("開催年", ""), "start": ev.get("start") or "", "eid": r.get("開催回ID", ""),
                       "name": tournament_name(r, ctx, bp), "style": N(r.get("スタイル", "")), "weight": weight(r),
-                      "place": r.get("成績", ""), "src": r.get("出典URL", ""), "speed": False})
+                      "place": r.get("成績", ""), "src": r.get("出典URL", ""), "speed": False, "videos": result_videos(p, r, ctx)})
     done = {r.get("開催回ID") for r in p["results"] if r.get("開催回ID")}
     for r in ctx.get("speed_by_player", {}).get(p["id"], []):
         ev = ev_by.get(r["開催回ID"])
@@ -568,7 +587,7 @@ def career_items(p, ctx, bp):
         items.append({"year": (ev.get("start") or "")[:4], "start": ev.get("start") or "", "eid": r["開催回ID"],
                       "name": bp.event_name(ev, ctx["S"].get(ev["series"], {"id": ev["series"], "name": ev["name"]})),
                       "style": L(d, division_en(d)), "weight": (r.get("階級") or "").strip(),
-                      "place": (r.get("成績") or "").strip(), "src": r.get("出典URL", ""), "speed": True})
+                      "place": (r.get("成績") or "").strip(), "src": r.get("出典URL", ""), "speed": True, "videos": []})
     # 新しい大会から。同じ大会の中では良い順位から
     items.sort(key=lambda x: int(m.group(1)) if (m := RANK_RE.fullmatch(x["place"])) else 99)
     items.sort(key=lambda x: (x["year"], x["start"]), reverse=True)
@@ -612,10 +631,11 @@ def event_link(it, ctx, e):
     return e(it["name"])
 
 
-def latest_html(items, ctx, e):
+def latest_html(items, ctx, p, bp):
     """「最新の成績」:いちばん新しい大会の成績を、中継の字幕のような帯で(1大会分)"""
     if not items:
         return ""
+    e = bp.e
     first = items[0]
     rows = [it for it in items if (it["eid"] or it["name"]) == (first["eid"] or first["name"])]
     speed = any(it["speed"] for it in rows)
@@ -623,12 +643,14 @@ def latest_html(items, ctx, e):
             + (f'<span class="px-tag">{L("速報", "Live")}</span>' if speed else "") + "</p>")
     bars = "".join(
         f'<li><span class="px-lt-rk {place_class(it["place"])}">{e(place_word(it["place"]))}</span>'
-        f'<span class="px-lt-d">{e(" ".join(x for x in (it["style"], it["weight"]) if x))}</span></li>' for it in rows)
+        f'<span class="px-lt-d">{e(" ".join(x for x in (it["style"], it["weight"]) if x))}{videos_html(it, p, bp)}</span></li>' for it in rows)
     return f'<section class="px-sec" aria-labelledby="p-latest">{sec_h("LATEST", L("最新の成績", "Latest results"), "p-latest", e)}{head}<ul class="px-latest">{bars}</ul></section>'
 
 
-def timeline_html(items, ctx, e):
-    """「これまでの成績」:年ごとの縦の年表。点は 1位=赤丸、2・3位=赤い輪、ほか=灰色"""
+def timeline_html(items, ctx, p, bp):
+    """「これまでの成績」:年ごとの縦の年表。点は 1位=赤丸、2・3位=赤い輪、ほか=灰色。
+    その大会の動画があれば、成績のすぐ下に「▶ 決勝」などのボタンを並べる(#364)"""
+    e = bp.e
     out, year = "", None
     for it in items:
         if it["year"] != year:
@@ -639,7 +661,7 @@ def timeline_html(items, ctx, e):
         tag = f'<span class="px-tag">{L("速報", "Live")}</span>' if it["speed"] else ""
         cls = " ".join(x for x in (it["style"], it["weight"]) if x)
         out += (f'<li class="px-tl-i {place_class(it["place"])}"><span class="px-tl-n">{event_link(it, ctx, e)}{tag}</span>'
-                f'<span class="px-tl-d">{e(cls)}{"・" if cls else ""}<b>{e(place_word(it["place"]))}</b>{src}</span></li>')
+                f'<span class="px-tl-d">{e(cls)}{"・" if cls else ""}<b>{e(place_word(it["place"]))}</b>{src}</span>{videos_html(it, p, bp)}</li>')
     return f'<ol class="px-tl">{out}</ol></li></ol>' if out else ""
 
 
@@ -757,9 +779,9 @@ def player_page(p, ctx, bp, card=""):
         h += (f'<nav class="px-jump" aria-label="{L("ページ内の移動", "On this page")}">'
               + "".join(f'<a href="#{i}">{e(t)}</a>' for t, i in jump) + "</nav>")
     if items:
-        h += latest_html(items, ctx, e)
+        h += latest_html(items, ctx, p, bp)
         h += (f'<section class="px-sec" aria-labelledby="p-results">{sec_h("CAREER", L("これまでの成績", "Career results"), "p-results", e)}'
-              + top_results(p, ctx, bp) + timeline_html(items, ctx, e) + "</section>")
+              + top_results(p, ctx, bp) + timeline_html(items, ctx, p, bp) + "</section>")
         h += '<p class="hint">'
         if not all(is_uww(r) for r in p["results"]):  # 国際大会の成績だけの人(昔のオリンピックのメダリストなど)には出さない
             h += L("成績は日本レスリング協会が公開している入賞者一覧から作っています。所属は大会のときのものです。",
@@ -1004,6 +1026,18 @@ def champions_text(ev, ctx):
     return L("/", "; ").join(parts)
 
 
+def class_videos(ev, st, w, ps, ctx):
+    """優勝者の行に付ける動画 [(動画ID, どの試合か)]。1位が1人だけの階級で、同じ開催回・スタイル・階級の動画だけ。
+    世界選手権などの回は、優勝した選手の UWW の決勝の動画も使う。行の人が優勝者なので「優勝インタビュー」は短く「インタビュー」と出す"""
+    import video_titles as vt
+    if len(ps) != 1:
+        return []
+    out = [(v["id"], vt.read(v)["round"].replace("win_", "")) for v in ctx.get("videos_by_class", {}).get((ev["id"], st, w), [])]
+    if not any(rnd == "final" for _, rnd in out):
+        out = [x for x in result_videos(*ps[0], ctx) if x[1] == "final"] + out
+    return out
+
+
 def champions_html(ev, ctx, bp):
     """開催回ページの頭の「掲載している優勝者」の欄。すぐ下に入賞者の欄(winners_html)を続ける。
     パソコンはスタイルを横に並べ、スマートフォンはスタイルの切り替え(ラジオボタンと CSS だけ。JS なし)で1つずつ見せる。
@@ -1040,16 +1074,22 @@ def champions_html(ev, ctx, bp):
                      for i in range(1, len(groups) + 1))
         h += '<div class="wc-tabs">' + "".join(
             f'<label for="wc-{i}">{e(N(st))}<small>{len(ws)}</small></label>' for i, (st, ws) in enumerate(groups, start=1)) + "</div>"
-    h += f'<div class="wc-cols{" one" if len(groups) == 1 else ""}">'
+    import video_titles as vt
+    ev_name = bp.event_name(ev, ctx["S"].get(ev["series"], {"id": ev["series"], "name": ev["name"]}))
+    cols, has_vids = "", False
     for st, ws in groups:
         rows = ""
         for w, ps in ws:
             names = "".join(
                 f'<span class="wc-n"><a href="{U("/players/" + p["id"] + "/")}">{e(pname(p))}</a>'
                 f'{(" <small>" + e(N(p["club"])) + "</small>") if p["club"] else ""}</span>' for p, _ in ps)
-            rows += f'<li><span class="wc-w">{e(w)}</span><span class="wc-p">{names}</span></li>'
-        h += f'<div class="wc-col"><h3>{e(N(st))}</h3><ul>{rows}</ul></div>'
-    h += "</div>" + full + "</section>"
+            vids = class_videos(ev, st, w, ps, ctx)
+            has_vids |= bool(vids)
+            rows += (f'<li><span class="wc-w">{e(w)}</span><span class="wc-p"><span>{names}</span>'
+                     + vt.chips(vids, f"{ev_name} {ev['year']} {N(st)} {w}", bp) + "</span></li>")
+        cols += f'<div class="wc-col"><h3>{e(N(st))}</h3><ul>{rows}</ul></div>'
+    # wc-v:動画のボタンがある回。スマートフォンでは階級を1列に並べて、ボタンの場所を空ける
+    h += f'<div class="wc-cols{" one" if len(groups) == 1 else ""}{" wc-v" if has_vids else ""}">{cols}</div>' + full + "</section>"
     return h
 
 
@@ -1470,6 +1510,8 @@ table.results tr.px-w td:nth-child(2){font-weight:700}
 .px-tl-d{display:block;margin-top:2px;font-size:14px;color:var(--ink2)}
 .px-tl-d b{color:var(--ink)}
 .px-tl-i.px-rk1 .px-tl-d b{color:var(--pink)}
+.px-tl-i .vgos{margin-top:7px}
+.px-lt-d{flex-wrap:wrap;gap:6px 14px}
 .px-tl-src{margin-left:10px;font-size:13px;color:var(--ink3)}
 @media(max-width:600px){
   .px-hero.px-hero3{padding:68px 20px 20px;border-radius:12px}
@@ -1510,6 +1552,11 @@ def prepare(root, data, ctx):
     report["uww_video_links"] = sum(len(x) for x in uww.values())
     ctx["events_by_id"] = {ev["id"]: ev for ev in data.get("events", [])}
     ctx["speed_by_player"] = speed_by_player(root, data, ctx)
+    # 動画の題名を読んで、成績・優勝者の行と結びつける(#364。つなぐ条件は video_titles.py)
+    import video_titles
+    ctx["videos_by_class"], ctx["videos_by_result"], report["result_videos"] = video_titles.link(players, data.get("videos", []), exclude)
+    ctx["uww_by_result"] = video_titles.link_uww(players, uww, exclude)
+    report["result_videos"]["uww_rows"] = len(ctx["uww_by_result"])
     write_search_index(root, players)
     return report
 
