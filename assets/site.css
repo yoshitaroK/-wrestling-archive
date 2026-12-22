@@ -1671,3 +1671,50 @@ a.sp-bd:hover{text-decoration:underline}
 }
 /* 特設ページがある開催回のページ(天皇杯 2026 など)は、作りはそのまま色だけ紺と金(build_pages の event_page。2026-12-14) */
 .evsp{--grad-a:var(--sp-gold-hi);--grad-b:var(--sp-gold)}
+
+.champ-link.om-enter{margin:4px 0 14px}
+.oly-page .section h2 small{margin-left:8px;font-size:12px;font-weight:400;color:var(--ink3)}
+.om-sum{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.om-sum li{display:flex;flex-direction:column;padding:12px 16px 6px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line-hi);border-radius:var(--card-r)}
+.om-sum span{font-size:13px;font-weight:700;color:var(--ink2)}
+.om-sum b{font-size:52px;font-weight:600;line-height:1}
+.om-sum .om-g{border-top-color:var(--st-post)}.om-sum .om-s{border-top-color:var(--st-unk)}.om-sum .om-b{border-top-color:var(--st-cancel)}
+.om-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}
+.om-t{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line)}
+.om-t th,.om-t td{padding:5px 10px;line-height:1.3;border-top:1px solid var(--line);text-align:right}
+.om-t th:first-child{text-align:left;font-weight:700}
+.om-t thead th{border-top:0;font-size:12px;color:var(--ink2);font-weight:700}
+.om-t td{font-family:var(--num);font-size:20px;line-height:1.1;width:13%}
+.om-t td.z{color:var(--ink3)}
+.om-t tbody th a{display:inline-block;padding:4px 0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink-line);text-underline-offset:3px}
+.om-t tbody th a:hover{color:var(--pink)}
+.om-t tfoot th,.om-t tfoot td{border-top:2px solid var(--line-hi);background:var(--surface-2)}
+.om{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:28px;height:26px;padding:0 7px;box-sizing:border-box;border-radius:999px;font-size:13px;font-weight:700;line-height:1}
+.om.om-g{background:var(--st-post-bg);color:var(--st-post)}.om.om-s{background:var(--st-unk-bg);color:var(--st-unk)}.om.om-b{background:var(--st-cancel-bg);color:var(--st-cancel)}
+html[lang=en] .om{min-width:58px;font-size:12px}
+.om-n{font-weight:700;color:var(--ink)}
+a.om-n{text-decoration:underline;text-decoration-color:var(--pink-line);text-underline-offset:3px}
+a.om-n:hover{color:var(--pink)}
+.om-multi{list-style:none;margin:0;padding:0}
+.om-multi li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.om-multi li:first-child{border-top:0}
+.om-multi a.om-n{padding:5px 0}
+.om-m{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--ink2)}
+.om-m span{display:inline-flex;align-items:center;gap:5px}
+.om-m .om{height:22px;min-width:24px;font-size:12px}
+.om-h{margin:30px 0 0;font-size:19px}
+.om-y{scroll-margin-top:70px}
+.om-y h3{margin:0;font-size:19px}
+.om-fact{margin:2px 0 8px;font-size:14px;color:var(--ink2)}
+.om-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.om-list li{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r)}
+.om-w{flex:1;min-width:0;display:flex;flex-direction:column}
+.om-w .om-n{align-self:flex-start;padding:3px 0}
+.om-c,.om-f{font-size:12.5px;color:var(--ink2)}
+.om-src{flex:none;padding:10px 0;font-size:12px;color:var(--ink2)}
+.om-y .elinks{margin:10px 0 0}
+.om-qa h3{margin:16px 0 2px;font-size:16px}
+.om-qa p{margin:0;max-width:70ch}
+@media (max-width:760px){.om-cols{grid-template-columns:1fr}.om-sum{gap:6px}.om-sum li{padding:9px 10px 3px}.om-sum span{font-size:12px}.om-sum b{font-size:38px}
+.om-list{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}.om-list li{padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.om-w{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:6px 0}.om-w .om-n{align-self:auto;padding:5px 0}.om-src{padding:12px 0 12px 8px}}

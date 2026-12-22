@@ -13,6 +13,7 @@
 - [大会カレンダー](https://japanwrestlingchannel.com/events/calendar/): 開催予定・過去の大会を月ごとに表示
 - [選手検索](https://japanwrestlingchannel.com/players/): 選手ごとの出場大会・成績・動画
 - [歴代優勝者](https://japanwrestlingchannel.com/champions/): 主な大会の階級ごとの歴代優勝者
+- [オリンピックの日本人メダリスト一覧](https://japanwrestlingchannel.com/olympics/): レスリングで1924〜2024年に日本が取ったメダル(金45・銀23・銅19)を、大会・スタイル・階級・選手ごとに整理した非公式の記録(出典: Olympedia・UWW。2026年12月22日時点)
 - [ニュース](https://japanwrestlingchannel.com/news/): 国内・海外の大会の結果や話題の記事(日付・出典つき)
 - [国際大会](https://japanwrestlingchannel.com/uww/): 世界レスリング連合(UWW)が公開している国際大会の動画を、大会ごとに整理
 - [書籍](https://japanwrestlingchannel.com/books/): レスリングに関する本の紹介
