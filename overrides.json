@@ -272,6 +272,384 @@
    ],
    "basis": "タイトルは「F68石井亜海選手」だが、石井亜海は天皇杯2024の入賞者一覧で女子68kgの1位(player_results.csv)。F は W の打ちまちがい",
    "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "qCxYw50PEbk",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルは「プレーオフ　志土地VS今井」だけだが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)に女子55kg級世界選手権代表決定プレーオフ 志土地真優-今井佑海があり、公開日も大会最終日の2022/6/19",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "vkcuonhAeSY",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子59kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "X_rc4RHl6KE",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子68kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "gOddDpWM2iQ",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子76kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "7_TCMCWLQNs",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン97kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "WofNaW2Rr10",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン63kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "e76rzCSZlBo",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン130kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "AW8JBw54P1U",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル79kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "Q_r3wUSvG-Q",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル65kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "iGxvYtmsJ04",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン97kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "KJguX7Ya_o4",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子59kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "ns2j7YzKDco",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子68kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "EguUURSfKTs",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子65kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "Il7CNXLgqy4",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン87kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "ZiED2L7Z3Ys",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル61kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "5Gg6ZG5IHmI",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル74kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "n5oV0qlufgs",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル125kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "wPHK69Nn9J4",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン67kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "M8nlFJRaacs",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン72kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "FIDtOuEDDLs",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子57kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "5q2WLdiXq7c",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル86kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "YtBSfqm_0G0",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル92kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "yvLxnWPV5mI",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン55kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "earJQ--5jpU",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン82kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "4hG7Gy-iiBk",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル86kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "ITNGmbOV-g0",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン55kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "i6fd_naAWXc",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子53kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "28G2XO-tT-A",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子72kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "-4zkV4ygF1k",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子72kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "4avOuzIa8t0",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル70kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "tNDROG-9mqc",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル97kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "EpObNSqKDBA",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子55kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "jI7MZmjhgow",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子62kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "_BA3L6yi9YQ",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン77kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "YmIO9K7pxL8",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル57kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "betYo5X92Pc",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン60kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "-f3TOqVvvkY",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "グレコ"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子グレコローマン60kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "yCeUQx3cFnU",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子50kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "WllnVAwVHyY",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子55kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "jVzJgLOJdE8",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "フリー"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の男子フリースタイル70kg級世界選手権代表決定プレーオフと、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "HxZkvfWyVtI",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子50kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
+  },
+  {
+   "video_id": "sjr25omcVCs",
+   "event_id": "wre-2022-meiji-cup-0616",
+   "styles": [
+    "女子"
+   ],
+   "basis": "タイトルに大会名が無いが、2022年明治杯の全結果(https://wrestling-spirits.jp/2022/06/20/190001/)の女子72kg級決勝と、勝者・敗者・得点が一致",
+   "checked_on": "2026-12-22"
   }
  ],
  "event_links": [
