@@ -1634,6 +1634,7 @@ table.champs td.none{color:var(--ink3)}
 .sp-days li:first-child{border-top:2px solid var(--sp-gold)}
 .sp-dl b{display:block;font-size:clamp(60px,7vw,92px);line-height:.85;color:var(--sp-gold)}
 .sp-wd{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink2)}
+.sp-td{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:4px;background:var(--sp-gold);color:var(--sp-bg2);font-size:12px;line-height:1.5}
 .sp-dr{display:flex;flex-direction:column;justify-content:center;gap:10px}
 .sp-fin{display:block;margin:0}
 .sp-fin em{display:inline-block;min-width:5.5em;margin-right:6px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sp-gold)}
