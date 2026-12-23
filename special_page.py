@@ -335,29 +335,44 @@ def page(key, cfg, ctx, bp):
     h += '<nav class="px-jump sp-nav" aria-label="ページ内の移動">' + "".join(f'<a href="#{i}">{t}</a>' for t, i in nav) + "</nav>"
     # 日程・配信
     vids = ctx["by_event"].get(ev["id"], [])
+    # 日程に出す本数は試合の配信だけ(インタビューの日付は公開日で、試合の日とずれるため)。
+    # 見られる動画と配信前の枠は、開催回ページと同じ決まり(n_shown)で分けて数える(#500)
+    def counts(lst):
+        return (sum(1 for v in lst if v.get("vs") not in ("upcoming", "unavailable")), sum(1 for v in lst if v.get("vs") == "upcoming"))
+
     by_day = defaultdict(list)
     for v in vids:
-        by_day[(v.get("dh") or (v.get("p") or "")[:10])].append(v)
+        if v.get("k") == "match":
+            by_day[v.get("dh") or bp.jst_date(v.get("p"))].append(v)
+
+    def day_count(d):
+        n, up = counts(by_day.get(d, []))
+        return f'<span class="sp-dv">{"配信 " if n else ""}{bp.n_shown(n, up)}</span>' if n or up else ""
     h += '<section class="sp-sec" id="sp-live" aria-labelledby="sp-live-h"><h2 id="sp-live-h">日程・配信</h2>'
     if days:
         h += '<ol class="sp-days">'
         for i, d in enumerate(days):
             y, m, dd = d.split("-")
-            h += (f'<li><div class="sp-dl"><b class="num">{int(m)}.{int(dd)}</b>'
+            h += (f'<li data-d="{d}"><div class="sp-dl"><b class="num">{int(m)}.{int(dd)}</b>'
                   f'<span class="sp-wd">{WEEK[datetime.date.fromisoformat(d).weekday()]}曜日・{i + 1}日目</span></div><div class="sp-dr">'
                   + (('<span class="sp-fin sp-semi"><em>準決勝まで</em>' + " ".join(
                       f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in semis[d]) + "</span>") if semis.get(d) else "")
                   + (('<span class="sp-fin"><em>決勝</em>' + " ".join(
                       f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in finals[d]) + "</span>") if finals.get(d) else "")
-                  + (f'<span class="sp-dv">配信 {len(by_day[d])}本</span>' if by_day.get(d) else "") + "</div></li>")
+                  + day_count(d) + "</div></li>")
         h += "</ol>"
+        # 今日(日本時間)の日に「今日」の札を付ける(JavaScript がある時だけ。大会の日でなければ何も出ない)
+        h += ("<script>(function(){var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),"
+              "w=document.querySelector('.sp-days li[data-d=\"'+t+'\"] .sp-wd');if(!w)return;"
+              "var s=document.createElement('span');s.className='sp-td';s.textContent='今日';w.appendChild(s);})();</script>")
         if tbd and finals:
             h += ('<p class="sp-fin sp-tbd"><em>決勝の日がまだ分からない階級</em>' + " ".join(
                 f'<i>{e(SHORT[w["style"]])}{e(w["weight"][:-2])}</i>' for w in tbd) + "</p>"
                 '<p class="hint">組み合わせ表がまだ出ていないか、表から日付を確かめられない階級です。'
                 '分かりしだい載せます。それまでは日本レスリング協会の組み合わせ表を見てください。</p>')
     if vids:
-        h += bp.vgroup("配信", f"{len(vids)}本", vids, gid="sp-v")
+        n_ok, n_up = counts(vids)
+        h += bp.vgroup("動画", bp.n_shown(n_ok, n_up), vids, gid="sp-v") + bp.early_note(n_up)
     h += ('<p class="hint">' + ("多くの階級は2日間で行い、1日目に準決勝まで、2日目に敗者復活戦と決勝を行います。準決勝と決勝の日は協会の組み合わせ表から。"
           if finals else "") + "日程の変更など正式な情報は、日本レスリング協会の発表を見てください。</p></section>")
     # 結果(速報)とニュース
@@ -588,6 +603,7 @@ SPECIAL_CSS = """
 .sp-days li:first-child{border-top:2px solid var(--sp-gold)}
 .sp-dl b{display:block;font-size:clamp(60px,7vw,92px);line-height:.85;color:var(--sp-gold)}
 .sp-wd{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink2)}
+.sp-td{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:4px;background:var(--sp-gold);color:var(--sp-bg2);font-size:12px;line-height:1.5}
 .sp-dr{display:flex;flex-direction:column;justify-content:center;gap:10px}
 .sp-fin{display:block;margin:0}
 .sp-fin em{display:inline-block;min-width:5.5em;margin-right:6px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sp-gold)}
