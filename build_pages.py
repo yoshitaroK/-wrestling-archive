@@ -175,6 +175,8 @@ def dur(iso):
     if not m:
         return ""
     h, mi, se = (int(x or 0) for x in m.groups())
+    if not (h or mi or se):
+        return ""  # 配信前・配信中の動画は長さが P0D で届く。「0秒」とは出さない(#500)
     if i18n.en():
         if h:
             return f"{h} h {mi} min" if mi else f"{h} h"
@@ -182,6 +184,27 @@ def dur(iso):
     if h:
         return f"{h}時間{mi}分" if mi else f"{h}時間"
     return f"{mi}分" if mi else f"{se}秒"
+
+
+def stream_time(v):
+    """配信前・配信中の動画の (日本時間の日付, 表示する文)。どちらでもない動画は ("", "")(#500)。
+    配信中でも実際の開始時刻(as)が無ければ、予定の時刻(ss)を「開始予定」と書く。始まったと言い切らない"""
+    if v.get("vs") not in ("upcoming", "live"):
+        return "", ""
+    started = v["vs"] == "live" and bool(v.get("as"))
+    iso = v.get("as") if started else v.get("ss")
+    if not iso:
+        return "", (L("ライブ配信", "Live stream") if v["vs"] == "live" else L("配信予定", "Scheduled stream"))
+    t = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(JST)
+    day, hm = t.strftime("%Y-%m-%d"), f"{t.hour}:{t.minute:02d}"
+    if i18n.en():
+        return day, f"{'Live stream started' if started else 'Scheduled to start'} {fmt_date(day).rsplit(',', 1)[0]}, {hm} JST"
+    return day, f"{t.month}月{t.day}日 {hm} {'ライブ配信開始' if started else '配信開始予定'}"
+
+
+def early_note(n_up):
+    """配信予定の動画がある欄に1回だけ添える(2026年は、予定より早く始まった配信が多かった。#500)"""
+    return f'<p class="hint">{L("配信は、予定の時刻より早く始まることがあります。", "Streams may start earlier than scheduled.")}</p>' if n_up else ""
 
 
 def yt(vid):
@@ -426,19 +449,22 @@ def video_row(v, show_basis=False):
     meta = []
     if v.get("ch"):
         meta.append(f'<span class="chlabel">{e(N(v["ch"]))}</span>')
-    # 開催日(配信の日)は、公開日と同じ日なら出さない(同じ日付が2回並ばないように)
-    if v.get("dh") and v["dh"] != jst_date(v.get("p")):
+    # 配信前・配信中の動画は、長さ(まだ無い)と公開日(配信の枠を作った日)の代わりに、開始の日時を出す(#500)
+    s_day, s_text = stream_time(v)
+    # 開催日(配信の日)は、公開日(配信前・配信中は開始の日)と同じ日なら出さない(同じ日付が2回並ばないように)
+    if v.get("dh") and v["dh"] != (s_day if s_text else jst_date(v.get("p"))):
         meta.append(f'<span class="d">{e(fmt_date(v["dh"]))}</span>')
     if v.get("m"):
         meta.append(f'<span>{e(L(v["m"] + "マット", "Mat " + v["m"]))}</span>')
     if v.get("st") and not (tag and video_titles.read(v)["style"]):
         meta.append(f'<span>{e(styles_text(v["st"]))}</span>')
-    if v.get("du"):
+    if not s_text and dur(v.get("du")):
         meta.append(f'<span class="tabnum">{e(dur(v["du"]))}</span>')
-    meta.append(f'<span>{L("公開日", "Published")} {e(fmt_date(jst_date(v.get("p"))))}</span>')
-    if v.get("vs") == "upcoming":
-        meta.append(f'<span class="lk">{L("配信予定", "Scheduled stream")}</span>')
-    elif v.get("vs") == "unavailable":
+    if s_text:
+        meta.append(f'<span class="lk">{e(s_text)}</span>')
+    else:
+        meta.append(f'<span>{L("公開日", "Published")} {e(fmt_date(jst_date(v.get("p"))))}</span>')
+    if v.get("vs") == "unavailable":
         meta.append(f'<span class="lk unmatched">{L("現在YouTubeで見られません", "Currently unavailable on YouTube")}</span>')
     ll = link_label()
     if v.get("l") in ll:
@@ -940,7 +966,7 @@ def event_page(ev, ctx):
         # 動画の欄の見出し(#340)。下の小見出し(h3)をまとめる h2。欄が1つだけのときは、すぐ下の小見出しに同じ本数が出るので、ここには本数を出さない
         n_groups = len(by_day) + sum(1 for k in KIND_ORDER[1:] if any((v.get("k") or "other") == k for v in vids))
         h += ('<div class="ev-anchor" id="videos"><h2 class="vh">' + L("配信動画", "Videos")
-              + (f' <small>{n_shown(n_ok, n_up) if n_up else L(f"{n_ok}本", str(n_ok))}</small>' if n_groups > 1 else "") + '</h2>')
+              + (f' <small>{n_shown(n_ok, n_up) if n_up else L(f"{n_ok}本", str(n_ok))}</small>' if n_groups > 1 else "") + '</h2>' + early_note(n_up))
         h += video_titles.class_index(vids, f"{name} {ev['year']}", bp)
 
     def class_last(lst):
@@ -1577,7 +1603,7 @@ def tech_video_row(v, cat_names, show_channel=True):
         meta.append(f'<a class="catlink" href="{U("/technique/" + v["cat"] + "/")}">{e(N(cat_names.get(v["cat"], "")))}</a>')
     if show_channel:
         meta.append(f'<a class="ch" href="{U("/technique/" + v["_chslug"] + "/")}">{e(N(v["_ch"]))}</a>')
-    if v.get("du"):
+    if dur(v.get("du")):
         meta.append(f'<span class="tabnum">{e(dur(v["du"]))}</span>')
     meta.append(f'<span>{L("公開日", "Published")} {e(fmt_date(jst_date(v.get("p"))))}</span>')
     return (f'<li class="v"><a href="{e(yt(v["id"]))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{thumb(v["id"])}</a>'
