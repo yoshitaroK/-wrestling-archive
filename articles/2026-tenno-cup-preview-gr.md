@@ -43,4 +43,4 @@
 | 97kg | 17 | 仲里優力 | 26日 |
 | 130kg | 11 | 奈良勇太 | 協会の発表を確認 |
 
-全階級のシードや前回の優勝者は[[https://japanwrestlingchannel.com/special/tenno-cup-2026/|天皇杯 2026 特集ページ]]にまとめている。試合の配信・結果は[[event:wre-2026-tenno-cup-1224|大会ページ]]で見られる。出場選手や日程の正式な情報は[[https://www.japan-wrestling.jp/competition/2026/7553|日本レスリング協会の大会ページ]]を見てほしい。
+全階級のシードや前回の優勝者は[[https://japanwrestlingchannel.com/special/tenno-cup-2026/|天皇杯 2026 特集ページ]]にまとめている。試合の結果は[[event:wre-2026-tenno-cup-1224|大会ページ]]で見られる(今大会は Japan Wrestling Channel での試合の配信はない)。出場選手や日程の正式な情報は[[https://www.japan-wrestling.jp/competition/2026/7553|日本レスリング協会の大会ページ]]を見てほしい。
