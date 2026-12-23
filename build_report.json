@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-23T10:11:38+09:00",
+ "built_at": "2026-12-23T13:36:12+09:00",
  "as_of": "2026-12-23",
  "video_count": 3393,
  "raw_count": 3393,
@@ -9,11 +9,11 @@
   "unmatched": 192,
   "livedate": 178,
   "matched": 2451,
-  "manual": 44,
-  "candidate": 193,
-  "series_only": 29
+  "manual": 86,
+  "candidate": 162,
+  "series_only": 18
  },
- "overrides_applied": 44,
+ "overrides_applied": 86,
  "master_events": 445,
  "derived_events": 44,
  "event_dates_applied": [
@@ -37,8 +37,8 @@
  ],
  "from_other_channels": 277,
  "translation": {
-  "total": 3517,
-  "translated": 3517,
+  "total": 3516,
+  "translated": 3516,
   "new": 0,
   "pending": 0,
   "chars_used": 0,
@@ -101,7 +101,7 @@
   "uww_video_links": 1970,
   "result_videos": {
    "class_rows": 496,
-   "player_rows": 829,
+   "player_rows": 849,
    "name_mismatch": [
     "5c4-ZjTmaB0 2025年文部科学大臣杯UNIVASカップ全日本学生選手権 【GR130kg級】決勝バトバヤル・ナムバルダグワ(育英大)○[2-0]●アビレイ・ソビィット(山梨学院大)"
    ],
@@ -357,7 +357,7 @@
  "en": {
   "pages": 1859,
   "names": 668,
-  "machine_translations": 3517,
+  "machine_translations": 3516,
   "missing_names": [
    "1偵戦大",
    "KeePer技研",

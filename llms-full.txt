@@ -65,7 +65,7 @@
 - [オリンピック](https://japanwrestlingchannel.com/events/x-olympics/): 2024年 動画12本
 - [全国高校総体（インターハイ）](https://japanwrestlingchannel.com/events/interhigh/): 2014〜2024年 動画85本
 - [押立杯](https://japanwrestlingchannel.com/events/x-oshitate/): 2024年 動画2本
-- [明治杯全日本選抜選手権](https://japanwrestlingchannel.com/events/meiji-cup/): 2014〜2024年 動画355本
+- [明治杯全日本選抜選手権](https://japanwrestlingchannel.com/events/meiji-cup/): 2014〜2024年 動画397本
 - [巻キッズレスリング大会](https://japanwrestlingchannel.com/events/x-maki-kids/): 2024年 動画1本
 - [日野町少年少女レスリング大会](https://japanwrestlingchannel.com/events/x-hino-junior/): 2023〜2024年 動画12本
 - [世界ベテランズ選手権](https://japanwrestlingchannel.com/events/x-veterans-world/): 2018年 動画3本
@@ -74,7 +74,7 @@
 - [日韓高校選抜交流・交歓競技会（日本開催・親善試合）](https://japanwrestlingchannel.com/events/japan-korea-highschool/): 2023年 動画1本
 - [全日本女子オープン選手権](https://japanwrestlingchannel.com/events/women-open/): 2014〜2023年 動画53本
 - [世界選手権](https://japanwrestlingchannel.com/events/x-world-championships/): 2021〜2023年 動画37本
-- [日本代表決定プレーオフ](https://japanwrestlingchannel.com/events/national-team-playoff/): 2018〜2023年 動画36本
+- [日本代表決定プレーオフ](https://japanwrestlingchannel.com/events/national-team-playoff/): 2018〜2023年 動画25本
 - [ビーチレスリング・ワールドシリーズ](https://japanwrestlingchannel.com/events/x-beach-world-series/): 2023年 動画1本
 - [U23日本代表選考会・U23全日本選手権](https://japanwrestlingchannel.com/events/u23-selection/): 2023年 動画2本
 - [ジュニアクイーンズカップ](https://japanwrestlingchannel.com/events/queens-cup/): 2016〜2023年 動画41本
@@ -431,7 +431,7 @@
 - [令和6年度 明治杯全日本選抜レスリング選手権大会](https://japanwrestlingchannel.com/events/meiji-cup/2024/): 2024年5月23日〜26日・東京・東京体育館・動画8本
   - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2024/580
 - [明治杯全日本選抜選手権](https://japanwrestlingchannel.com/events/meiji-cup/2023/): 2023年6月15日〜18日・東京・東京体育館・動画48本
-- [明治杯全日本選抜選手権](https://japanwrestlingchannel.com/events/meiji-cup/2022/): 2022年6月16日〜19日・東京・駒沢体育館・動画53本
+- [明治杯全日本選抜選手権](https://japanwrestlingchannel.com/events/meiji-cup/2022/): 2022年6月16日〜19日・東京・駒沢体育館・動画95本
 - [明治杯全日本選抜選手権/世界選手権代表選考プレーオフ](https://japanwrestlingchannel.com/events/meiji-cup/2021/): 2021年5月27日〜30日・東京・駒沢体育館・動画85本
 - [明治杯全日本選抜選手権](https://japanwrestlingchannel.com/events/meiji-cup/2019/): 2019年6月13日〜16日・東京・駒沢体育館・動画36本
 - [明治杯全日本選抜選手権](https://japanwrestlingchannel.com/events/meiji-cup/2018/): 2018年6月14日〜17日・東京・駒沢体育館・動画29本
