@@ -897,7 +897,9 @@ def event_page(ev, ctx):
         import special_page
         sp = special_page.for_event(ev["id"])
         if sp:
-            h += f'<p class="elinks"><a class="elink primary" href="{U(sp[0])}">{e(sp[1])}を見る →</a></p>'
+            bk = special_page.bracket_link(ev["id"], ctx.get("root"))
+            h += (f'<p class="elinks"><a class="elink primary" href="{U(sp[0])}">{e(sp[1])}を見る →</a>'
+                  + (f'<a class="elink" href="{U(bk)}">トーナメント(勝ち上がり)を見る →</a>' if bk else "") + "</p>")
     # これから開催される大会は「カレンダーに追加」
     import calendar_page
     if (ev.get("start") and not ev.get("derived") and status not in ("cancelled", "postponed")
