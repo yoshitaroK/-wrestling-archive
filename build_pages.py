@@ -678,7 +678,10 @@ def event_page(ev, ctx):
             lead_parts.append(f" Includes {win + ' and ' if win else ''}" + (f"{i18n.plural(n_up, 'scheduled stream')}; they will be watchable here once they start." if n_up
                               else f"{i18n.plural(len(vids), 'video')} that are currently unavailable on YouTube."))
         else:
+            import special_page
+            ns = special_page.no_stream(ev["id"], en=True)
             lead_parts.append((f" Includes {win}." if win else "") + (
+                f" {ns} Use the buttons below for results and tournament information." if ns else
                 " Streams will be added to this page once they are published. Use the buttons below for tournament information." if status == "scheduled" and not has_ph
                 else " No videos for this edition yet. " + ("See the photos below." if has_ph else "Use the buttons below for results and tournament information.")))
         if others:
@@ -706,7 +709,10 @@ def event_page(ev, ctx):
             lead_parts.append(f"{win + 'と、' if win else ''}" + (f"配信予定の枠{n_up}本を掲載しています。配信が始まると、このページで見られます。" if n_up
                               else f"現在YouTubeで見られない動画{len(vids)}本を掲載しています。"))
         else:
+            import special_page
+            ns = special_page.no_stream(ev["id"])
             lead_parts.append((f"{win}を掲載しています。" if win else "") + (
+                f"{ns}結果や大会の情報は、下のボタンから見られます。" if ns else
                 "配信の動画が公開されたら、このページに載せます。大会の情報は、下のボタンから見られます。" if status == "scheduled" and not has_ph
                 else "この開催回の配信動画はまだありません。" + ("下の「写真」から写真を見られます。" if has_ph else "結果や大会の情報は、下のボタンから見られます。")))
         if others:
