@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-23T13:39:28+09:00",
- "as_of": "2026-12-23",
+ "built_at": "2026-12-24T09:55:16+09:00",
+ "as_of": "2026-12-24",
  "video_count": 3393,
  "raw_count": 3393,
  "duplicate_ids_removed": 0,
@@ -109,8 +109,8 @@
   },
   "og_cards": {
    "events-ja": {
-    "made": 0,
-    "kept": 11,
+    "made": 1,
+    "kept": 10,
     "removed": 0,
     "errors": []
    },
@@ -121,8 +121,8 @@
     "errors": []
    },
    "events-en": {
-    "made": 0,
-    "kept": 11,
+    "made": 1,
+    "kept": 10,
     "removed": 0,
     "errors": []
    },
