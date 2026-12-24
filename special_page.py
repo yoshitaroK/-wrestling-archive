@@ -29,7 +29,11 @@ SPECIALS = {
                        "extra_badges": {"小野 正之助": [("世界王者 2024", "https://uww.org/article/world-championships-sadulaev-caps-golden-return-92kg-title")]},
                        # 「注目」に出す成績:世界王者・パリ五輪代表・前回大会の優勝・この大会の前の明治杯の優勝(運営者の指示)
                        "meiji": "meiji-cup",
-                       "video": "/assets/video/tenno-cup-2026-pv.mp4", "poster": "/assets/video/tenno-cup-2026-pv.jpg"},
+                       "video": "/assets/video/tenno-cup-2026-pv.mp4", "poster": "/assets/video/tenno-cup-2026-pv.jpg",
+                       # この回は Japan Wrestling Channel の試合の配信がない(運営者の連絡。2026-12-23)。
+                       # 特設ページ・開催回ページで「配信」と書かず、この一文を出す
+                       "no_stream": ("今大会は、Japan Wrestling Channel での試合の配信はありません。",
+                                     "Japan Wrestling Channel will not stream this edition.")},
 }
 WEEK = "月火水木金土日"
 SHORT = {"フリースタイル": "フリー", "グレコローマン": "グレコ", "女子": "女子"}
@@ -48,6 +52,14 @@ def bracket_link(event_id, root):
     import brackets
     key = next((k for k, c in SPECIALS.items() if c["event"] == event_id), None)
     return f"/special/{key}/#sp-bracket" if key and (brackets.load(root, key) or {}).get("classes") else None
+
+
+def no_stream(event_id, en=False):
+    """その開催回に試合の配信がないときの一文(SPECIALS の no_stream)。配信がある回・特設ページが無い回は "" """
+    for cfg in SPECIALS.values():
+        if cfg["event"] == event_id and cfg.get("no_stream"):
+            return cfg["no_stream"][1 if en else 0]
+    return ""
 
 
 def hero_photo(cfg, ev, ctx):
@@ -271,7 +283,7 @@ def page(key, cfg, ctx, bp):
         if today and today >= days[0] and ctx.get("event_results", {}).get(ev["id"]) and ev_href:
             lead += "結果は開催回ページの「結果(速報)」に載せています。"
     desc = (f"{N(ev.get('name') or s['name'])}({when}・{venue})の特集。前回の優勝者、連覇がかかる選手、世界選手権メダリスト、"
-            "前回大会の写真、試合の配信と結果を Japan Wrestling Channel がまとめています。")
+            "前回大会の写真" + ("、試合の結果" if cfg.get("no_stream") else "、試合の配信と結果") + "を Japan Wrestling Channel がまとめています。")
     crumbs = [("トップ", "/"), ("大会一覧", "/events/"), (N(s["name"]), f"/events/{s['id']}/"), (title, None)]
     # 大会そのものは開催回ページの SportsEvent と同じもの(@id・url・name をそろえる)。
     # このページは WebPage として、about でその大会を指す(mainEntityOfPage は使わない。開催回ページと競わないように。#487)
@@ -316,7 +328,7 @@ def page(key, cfg, ctx, bp):
           f'<p class="sp-where">{e(when)}{(" ・ " + e(venue)) if venue else ""}</p>'
           f'<p class="sp-cd" data-start="{e(ev.get("start") or "")}" data-end="{e(ev.get("end") or "")}" hidden></p>'
           '<div class="sp-ctas">'
-          + (f'<a class="cta" href="{ev_href}">試合の配信・結果を見る</a>' if ev_href else "")
+          + (f'<a class="cta" href="{ev_href}">{"試合の結果を見る" if cfg.get("no_stream") else "試合の配信・結果を見る"}</a>' if ev_href else "")
           + (f'<a class="cta2" href="{e(srcs[0])}" target="_blank" rel="noopener">日本レスリング協会の大会案内 ↗</a>' if srcs else "")
           + "</div>"
           + '<ul class="sp-stats">' + "".join(
@@ -331,13 +343,16 @@ def page(key, cfg, ctx, bp):
     h += '<div class="sp-zone sp-theme"><main id="content" class="wrap page sp">'
     if lead:
         h += f'<p class="sp-lead">{e(lead)}</p>'
+    if cfg.get("no_stream"):
+        h += f'<p class="sp-lead sp-nostream"><b>{e(cfg["no_stream"][0])}</b></p>'
     # PR ムービー(Japan Wrestling Channel が作った告知映像。写真は自分たちで撮ったもの・音はオリジナル)
     if cfg.get("video"):
         h += ('<section class="sp-sec sp-pv sp-alt" aria-labelledby="sp-pv-h"><h2 id="sp-pv-h">PR ムービー</h2>'
               f'<video controls playsinline preload="none" poster="{e(cfg.get("poster", ""))}" width="1920" height="1080">'
               f'<source src="{e(cfg["video"])}" type="video/mp4"></video>'
               '<p class="hint">Japan Wrestling Channel が作った告知映像です(写真は Japan Wrestling Channel 撮影・音はオリジナル)。</p></section>')
-    nav = [("日程・配信", "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [(st_label, "sp-streak"), ("世界選手権メダリスト", "sp-world"),
+    live_h = "日程" if cfg.get("no_stream") else "日程・配信"
+    nav = [(live_h, "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [(st_label, "sp-streak"), ("世界選手権メダリスト", "sp-world"),
            ("前回の優勝者", "champions"), ("前回大会の写真", "sp-photos")]
     # トーナメント(階級ごとの勝ち上がり。special_data/<名前>-results.json がある大会だけ。brackets.py)
     import brackets
@@ -360,7 +375,7 @@ def page(key, cfg, ctx, bp):
     def day_count(d):
         n, up = counts(by_day.get(d, []))
         return f'<span class="sp-dv">{"配信 " if n else ""}{bp.n_shown(n, up)}</span>' if n or up else ""
-    h += '<section class="sp-sec" id="sp-live" aria-labelledby="sp-live-h"><h2 id="sp-live-h">日程・配信</h2>'
+    h += f'<section class="sp-sec" id="sp-live" aria-labelledby="sp-live-h"><h2 id="sp-live-h">{live_h}</h2>'
     if days:
         h += '<ol class="sp-days">'
         for i, d in enumerate(days):
@@ -534,7 +549,7 @@ def llms_lines(ctx, bp):
         rows.append(f"- [{cfg['title']}]({bp.SITE}{U(f'/special/{key}/')}): " + "・".join(x for x in parts if x))
     if not rows:
         return []
-    return ["## 特集(大きな大会の特設ページ。日程・会場・出場人数・前回の優勝者・配信をまとめています)"] + rows + [""]
+    return ["## 特集(大きな大会の特設ページ。日程・会場・出場人数・前回の優勝者などをまとめています)"] + rows + [""]
 
 
 def build(ctx, bp):
