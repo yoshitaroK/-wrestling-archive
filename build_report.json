@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-24T09:55:16+09:00",
+ "built_at": "2026-12-24T10:16:57+09:00",
  "as_of": "2026-12-24",
  "video_count": 3393,
  "raw_count": 3393,
@@ -109,8 +109,8 @@
   },
   "og_cards": {
    "events-ja": {
-    "made": 1,
-    "kept": 10,
+    "made": 0,
+    "kept": 11,
     "removed": 0,
     "errors": []
    },
@@ -121,8 +121,8 @@
     "errors": []
    },
    "events-en": {
-    "made": 1,
-    "kept": 10,
+    "made": 0,
+    "kept": 11,
     "removed": 0,
     "errors": []
    },
