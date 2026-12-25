@@ -47,6 +47,13 @@ def for_event(event_id):
     return None
 
 
+def bracket_link(event_id, root):
+    """その開催回の「トーナメント」の欄(特設ページの中)のURL。データが無ければ None"""
+    import brackets
+    key = next((k for k, c in SPECIALS.items() if c["event"] == event_id), None)
+    return f"/special/{key}/#sp-bracket" if key and (brackets.load(root, key) or {}).get("classes") else None
+
+
 def no_stream(event_id, en=False):
     """その開催回に試合の配信がないときの一文(SPECIALS の no_stream)。配信がある回・特設ページが無い回は "" """
     for cfg in SPECIALS.values():
@@ -347,6 +354,11 @@ def page(key, cfg, ctx, bp):
     live_h = "日程" if cfg.get("no_stream") else "日程・配信"
     nav = [(live_h, "sp-live")] + ([("階級ガイド", "sp-weights")] if ws else []) + [(st_label, "sp-streak"), ("世界選手権メダリスト", "sp-world"),
            ("前回の優勝者", "champions"), ("前回大会の写真", "sp-photos")]
+    # トーナメント(階級ごとの勝ち上がり。special_data/<名前>-results.json がある大会だけ。brackets.py)
+    import brackets
+    bracket_html = brackets.section(key, ctx, bp, {(w["style"], w["weight"]): w["final"] for w in ws if w.get("final")})
+    if bracket_html:
+        nav.insert(1, ("トーナメント", "sp-bracket"))
     h += '<nav class="px-jump sp-nav" aria-label="ページ内の移動">' + "".join(f'<a href="#{i}">{t}</a>' for t, i in nav) + "</nav>"
     # 日程・配信
     vids = ctx["by_event"].get(ev["id"], [])
@@ -398,6 +410,7 @@ def page(key, cfg, ctx, bp):
     if arts:
         import news
         h += news.event_section(arts, e)
+    h += bracket_html
     # 階級ガイド(出場人数・決勝の日とマット・シード)
     if ws:
         h += ('<section class="sp-sec sp-alt" id="sp-weights" aria-labelledby="sp-weights-h">'
@@ -710,3 +723,4 @@ a.sp-bd:hover{text-decoration:underline}
 /* 特設ページがある開催回のページ(天皇杯 2026 など)は、作りはそのまま色だけ紺と金(build_pages の event_page。2026-12-14) */
 .evsp{--grad-a:var(--sp-gold-hi);--grad-b:var(--sp-gold)}
 """
+SPECIAL_CSS += __import__("brackets").CSS
