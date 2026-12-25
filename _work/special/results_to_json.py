@@ -12,8 +12,10 @@
   3. 出てきた注意(人数が合わない・勝った人が次の試合にいない・出場選手の一覧に無い名前)を、組み合わせ表の PDF と見くらべて直す。
 
 special_data/<名前>-results.json の、テキストにある階級だけを入れ替える(ほかの日の階級は残る)。
-2日目は、同じ階級の1日目の結果も同じテキストに入れておく(階級ごとにまるごと入れ替えるため)。
+前の日の階級に、決勝・3位決定戦・敗者復活戦だけを足すときは --add を付ける(テキストには足す回戦だけを書く。同じ名前の回戦は入れ替わる)。
+総当たりの階級は、階級の行に「リーグ戦」と書く(例:【68kg級】＝4選手エントリー（リーグ戦）)。
 高校・中学に所属する選手は、名前も学校名も書き出さない(サイトの決まり。階級の中だけの番号にする)。テキストのほうは PR に入れない。
+--add のテキストでは、高校生を JSON にある番号のまま「h1（高）」と書く(名前を書かなくてよい)。
 """
 import argparse
 import json
@@ -62,6 +64,8 @@ def parse(text, warn):
         m = re.match(r"^【(\d+)kg級】(?:＝(\d+)選手)?", ln)
         if m:
             c = {"style": style, "weight": m.group(1) + "kg", "entries": int(m.group(2) or 0), "rounds": [], "minors": {}}
+            if "リーグ戦" in ln:
+                c["league"] = True
             out.append(c)
             rnd = None
             continue
@@ -78,6 +82,8 @@ def parse(text, warn):
 
         def person(name, club):
             name, club = name.strip(), club.strip()
+            if re.fullmatch(r"h\d+", name):  # JSON にある高校生の番号
+                return {"minor": name}
             if SCHOOL.search(club):
                 k = c["minors"].setdefault(P.same_name(name), f"h{len(c['minors']) + 1}")
                 return {"minor": k}
@@ -133,12 +139,24 @@ def main():
     ap.add_argument("--url", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--updated", required=True)
+    ap.add_argument("--add", action="store_true", help="いまある階級に、テキストの回戦だけを足す(同じ名前の回戦は入れ替える)")
     a = ap.parse_args()
     warn = []
     with open(a.text, encoding="utf-8") as f:
         new = parse(f.read(), warn)
     with open(os.path.join(ROOT, "special_data", a.key + ".json"), encoding="utf-8") as f:
         guide = {(w["style"], w["weight"]): w for w in json.load(f)["weights"]}
+    data = brackets.load(ROOT, a.key) or {
+        "about": "特設ページの「トーナメント」のデータ(_work/special/results_to_json.py で作った)。高校・中学に所属する選手は名前を入れていない",
+        "source": [], "classes": []}
+    if a.add:
+        old = {(c["style"], c["weight"]): c for c in data["classes"]}
+        for c in new:
+            o = old.get((c["style"], c["weight"]))
+            if not o:
+                sys.exit(f'--add:まだ無い階級です: {c["style"]} {c["weight"]}')
+            names = {r["name"] for r in c["rounds"]}
+            c["rounds"] = [r for r in o["rounds"] if r["name"] not in names] + c["rounds"]
     for c in new:
         w = guide.get((c["style"], c["weight"]))
         if not w:
@@ -146,14 +164,12 @@ def main():
         else:
             if c["entries"] and c["entries"] != w["entries"]:
                 warn.append(f'{c["style"]} {c["weight"]}: エントリーの人数が階級ガイド({w["entries"]}人)と違う({c["entries"]}人)')
-            official_names(c)
-            check(c, w["entrants"], warn)
+            if not c.get("league"):
+                official_names(c)
+                check(c, w["entrants"], warn)
         order = {n: i for i, n in enumerate(brackets.MAIN)}
         c["rounds"].sort(key=lambda r: order.get(r["name"], 99))
         c.pop("entries"), c.pop("minors")
-    data = brackets.load(ROOT, a.key) or {
-        "about": "特設ページの「トーナメント」のデータ(_work/special/results_to_json.py で作った)。高校・中学に所属する選手は名前を入れていない",
-        "source": [], "classes": []}
     keys = {(c["style"], c["weight"]) for c in new}
     data["classes"] = [c for c in data["classes"] if (c["style"], c["weight"]) not in keys] + new
     data["classes"].sort(key=lambda c: (brackets.STYLES.index(c["style"]), P.weight_key(c["weight"])))
@@ -171,7 +187,8 @@ def dump(data):
     cs = []
     for c in data["classes"]:
         rs = ",\n".join(f'   {{"name": {j(r["name"])}, "matches": [\n' + ",\n".join("    " + j(m) for m in r["matches"]) + "]}" for r in c["rounds"])
-        cs.append(f'  {{"style": {j(c["style"])}, "weight": {j(c["weight"])}, "rounds": [\n{rs}]}}')
+        league = '"league": true, ' if c.get("league") else ""
+        cs.append(f'  {{"style": {j(c["style"])}, "weight": {j(c["weight"])}, {league}"rounds": [\n{rs}]}}')
     head = "".join(f' {j(k)}: {j(data[k])},\n' for k in ("about", "source", "updated"))
     return "{\n" + head + ' "classes": [\n' + ",\n".join(cs) + "\n ]\n}\n"
 

@@ -1,7 +1,7 @@
 {
  "about": "特設ページの「トーナメント」のデータ(_work/special/results_to_json.py で作った)。高校・中学に所属する選手は名前を入れていない",
- "source": [{"url": "https://wrestling-spirits.jp/2026/12/24/301106/", "title": "レスリング・スピリッツ「《速報》2026年天皇杯全日本選手権・第1日」"}],
- "updated": "2026-12-24T17:21:00+09:00",
+ "source": [{"url": "https://wrestling-spirits.jp/2026/12/24/301106/", "title": "レスリング・スピリッツ「《速報》2026年天皇杯全日本選手権・第1日」"}, {"url": "https://wrestling-spirits.jp/2026/12/25/301266/", "title": "レスリング・スピリッツ「吉田アラシ（三恵海運）が4年連続4度目の優勝…2026年天皇杯全日本選手権・第2日（1）」"}, {"url": "https://wrestling-spirits.jp/2026/12/25/301268/", "title": "レスリング・スピリッツ「アジア大会＆世界選手権優勝の清岡もえ（ALSOK）が勝ち抜く…2026年天皇杯全日本選手権・第2日（2）」"}],
+ "updated": "2026-12-25T23:30:00+09:00",
  "classes": [
   {"style": "フリースタイル", "weight": "61kg", "rounds": [
    {"name": "1回戦", "matches": [
@@ -27,7 +27,15 @@
     {"a": {"name": "深澤遼弥", "club": "山梨学院大"}, "b": {"name": "古市大翔", "club": "日体大"}, "win": "a", "score": "4-3"},
     {"a": {"name": "與那城一輝", "club": "山梨学院大"}, "b": {"minor": "h1"}, "win": "a", "score": "VSU 11-1(5分56秒)"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "深澤遼弥", "club": "山梨学院大"}, "b": {"name": "與那城一輝", "club": "山梨学院大"}}]}]},
+    {"a": {"name": "深澤遼弥", "club": "山梨学院大"}, "b": {"name": "與那城一輝", "club": "山梨学院大"}, "win": "a", "score": "3-2"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "古市大翔", "club": "日体大"}, "b": {"name": "徳原誠馬", "club": "専大"}, "win": "a", "score": "不戦勝"},
+    {"a": {"name": "赤嶺明柳", "club": "ARC"}, "b": {"minor": "h1"}, "win": "a", "score": "6-3"}]},
+   {"name": "敗者復活戦 2回戦", "matches": [
+    {"a": {"name": "徳原誠馬", "club": "専大"}, "b": {"name": "伊藤優隼", "club": "九州共立大"}, "win": "a", "score": "6-1"},
+    {"a": {"name": "赤嶺明柳", "club": "ARC"}, "b": {"name": "加藤敦史", "club": "国士舘クラブ"}, "win": "a", "score": "4-0"}]},
+   {"name": "敗者復活戦 1回戦", "matches": [
+    {"a": {"name": "徳原誠馬", "club": "専大"}, "b": {"name": "中石皓大", "club": "霧島酒造"}, "win": "a", "score": "VSU 12-2(5分14秒)"}]}]},
   {"style": "フリースタイル", "weight": "70kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "荻野大河", "club": "山梨学院大"}, "b": {"name": "土下泰和", "club": "近大"}, "win": "a", "score": "VSU 10-0(2分13秒)"},
@@ -50,7 +58,50 @@
     {"a": {"name": "荻野大河", "club": "山梨学院大"}, "b": {"name": "久田虎徹", "club": "山梨学院大"}, "win": "a", "score": "4-0"},
     {"a": {"name": "森田魁人", "club": "警視庁蒲田警察署"}, "b": {"name": "八隅士和", "club": "早大"}, "win": "a", "score": "3-1"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "荻野大河", "club": "山梨学院大"}, "b": {"name": "森田魁人", "club": "警視庁蒲田警察署"}}]}]},
+    {"a": {"name": "森田魁人", "club": "警視庁蒲田警察署"}, "b": {"name": "荻野大河", "club": "山梨学院大"}, "win": "a", "score": "4-1"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "冨山悠真", "club": "自衛隊"}, "b": {"name": "久田虎徹", "club": "山梨学院大"}, "win": "a", "score": "7-0"},
+    {"a": {"name": "八隅士和", "club": "早大"}, "b": {"name": "加成京介", "club": "育英大"}, "win": "a", "score": "2-0"}]},
+   {"name": "敗者復活戦 2回戦", "matches": [
+    {"a": {"name": "冨山悠真", "club": "自衛隊"}, "b": {"name": "本名帝心", "club": "巻っず"}, "win": "a", "score": "フォール(3分44秒)"},
+    {"a": {"name": "加成京介", "club": "育英大"}, "b": {"name": "上武春輝", "club": "神奈川大"}, "win": "a", "score": "2-1"}]},
+   {"name": "敗者復活戦 1回戦", "matches": [
+    {"a": {"name": "本名帝心", "club": "巻っず"}, "b": {"name": "土下泰和", "club": "近大"}, "win": "a", "score": "VSU 10-0(4分53秒)"}]}]},
+  {"style": "フリースタイル", "weight": "79kg", "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"name": "森崎悠太郎", "club": "長崎県協会"}, "b": {"name": "後藤正太郎", "club": "山梨学院大"}, "win": "a", "score": "8-0"},
+    {"a": {"name": "吉田アリヤ", "club": "日大"}, "b": {"name": "米原潔太", "club": "九州共立大"}, "win": "a", "score": "VSU 10-0(2分34秒)"},
+    {"a": {"name": "高谷大地", "club": "自衛隊"}, "b": {"name": "碓井晴登", "club": "日大"}, "win": "a", "score": "VSU 11-0(3分57秒)"},
+    {"a": {"name": "北村公平", "club": "京都・京都八幡高教"}, "b": {"name": "茂野颯良", "club": "大体大"}, "win": "a", "score": "3-2"},
+    {"a": {"name": "伊藤海里", "club": "山梨学院大"}, "b": {"name": "後藤隼介", "club": "神奈川大"}, "win": "a", "score": "7-3"},
+    {"a": {"name": "竹本颯汰", "club": "日体大"}, "b": {"name": "水崎竣介", "club": "拓大"}, "win": "a", "score": "VSU 11-0(3分34秒)"}]},
+   {"name": "準々決勝", "matches": [
+    {"a": {"name": "森崎悠太郎", "club": "長崎県協会"}, "b": {"name": "甫木元起", "club": "日体大"}, "win": "a", "score": "不戦勝"},
+    {"a": {"name": "高谷大地", "club": "自衛隊"}, "b": {"name": "吉田アリヤ", "club": "日大"}, "win": "a", "score": "VSU 11-0(4分13秒)"},
+    {"a": {"name": "伊藤海里", "club": "山梨学院大"}, "b": {"name": "北村公平", "club": "京都・京都八幡高教"}, "win": "a", "score": "VSU 10-0(1分40秒)"},
+    {"a": {"name": "竹本颯汰", "club": "日体大"}, "b": {"name": "阿部宏隆", "club": "水戸市スポーツ少年団"}, "win": "a", "score": "VSU 14-4(5分58秒)"}]},
+   {"name": "準決勝", "matches": [
+    {"a": {"name": "高谷大地", "club": "自衛隊"}, "b": {"name": "森崎悠太郎", "club": "長崎県協会"}, "win": "a", "score": "フォール(1分40秒)"},
+    {"a": {"name": "竹本颯汰", "club": "日体大"}, "b": {"name": "伊藤海里", "club": "山梨学院大"}, "win": "a", "score": "2-1"}]},
+   {"name": "決勝", "matches": [
+    {"a": {"name": "高谷大地", "club": "自衛隊"}, "b": {"name": "竹本颯汰", "club": "日体大"}}]}]},
+  {"style": "フリースタイル", "weight": "86kg", "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"name": "松尾直哉", "club": "国士舘大"}, "b": {"name": "矢作元貴", "club": "法大"}, "win": "a", "score": "VSU 11-0(5分56秒)"},
+    {"a": {"name": "植木優斗", "club": "東洋大"}, "b": {"minor": "h2"}, "win": "a", "score": "6-0"},
+    {"a": {"name": "髙橋夢大", "club": "三恵海運"}, "b": {"name": "神谷龍之介", "club": "日体大"}, "win": "a", "score": "8-1"},
+    {"a": {"name": "秋保大地", "club": "早大"}, "b": {"name": "坂本陸斗", "club": "帝塚山大"}, "win": "a", "score": "VSU 10-1(1分25秒)"},
+    {"a": {"minor": "h1"}, "b": {"name": "増野総一郎", "club": "日本文理大"}, "win": "a", "score": "VSU 10-0(2分38秒)"}]},
+   {"name": "準々決勝", "matches": [
+    {"a": {"name": "石黒隼士", "club": "自衛隊"}, "b": {"name": "松尾直哉", "club": "国士舘大"}, "win": "a", "score": "VSU 12-2(5分49秒)"},
+    {"a": {"name": "髙橋夢大", "club": "三恵海運"}, "b": {"name": "植木優斗", "club": "東洋大"}, "win": "a", "score": "VSU 12-0(2分18秒)"},
+    {"a": {"name": "淺野稜悟", "club": "中大"}, "b": {"name": "秋保大地", "club": "早大"}, "win": "a", "score": "VSU 11-0(4分45秒)"},
+    {"a": {"name": "岡澤ナツラ", "club": "慶大"}, "b": {"minor": "h1"}, "win": "a", "score": "VSU 10-0(1分48秒)"}]},
+   {"name": "準決勝", "matches": [
+    {"a": {"name": "石黒隼士", "club": "自衛隊"}, "b": {"name": "髙橋夢大", "club": "三恵海運"}, "win": "a", "score": "8-8"},
+    {"a": {"name": "岡澤ナツラ", "club": "慶大"}, "b": {"name": "淺野稜悟", "club": "中大"}, "win": "a", "score": "5-3"}]},
+   {"name": "決勝", "matches": [
+    {"a": {"name": "石黒隼士", "club": "自衛隊"}, "b": {"name": "岡澤ナツラ", "club": "慶大"}}]}]},
   {"style": "フリースタイル", "weight": "92kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "山本康稀", "club": "日大クラブ"}, "b": {"name": "持永空弥", "club": "警視庁第六機動隊"}, "win": "a", "score": "4-0"}]},
@@ -72,7 +123,13 @@
     {"a": {"name": "金澤空大", "club": "早大"}, "b": {"name": "伊藤大輝", "club": "中大"}, "win": "a", "score": "VSU 11-0(2分47秒)"},
     {"a": {"name": "白井達也", "club": "Team SSP"}, "b": {"name": "石黒峻士", "club": "MTX GOLDKIDS"}, "win": "a", "score": "2-1"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "金澤空大", "club": "早大"}, "b": {"name": "白井達也", "club": "Team SSP"}}]}]},
+    {"a": {"name": "白井達也", "club": "Team SSP"}, "b": {"name": "金澤空大", "club": "早大"}, "win": "a", "score": "2-0"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "内田貴斗", "club": "自衛隊"}, "b": {"name": "伊藤大輝", "club": "中大"}, "win": "a", "score": "VSU 10-0(0分39秒)"},
+    {"a": {"name": "石黒峻士", "club": "MTX GOLDKIDS"}, "b": {"name": "増田大将", "club": "山梨学院大"}, "win": "a", "score": "8-0"}]},
+   {"name": "敗者復活戦", "matches": [
+    {"a": {"name": "内田貴斗", "club": "自衛隊"}, "b": {"name": "村山貴裕", "club": "青森県協会"}, "win": "a", "score": "VSU 11-0(5分11秒)"},
+    {"a": {"name": "増田大将", "club": "山梨学院大"}, "b": {"name": "升田康太", "club": "帝塚山大"}, "win": "a", "score": "VSU 13-2(4分03秒)"}]}]},
   {"style": "フリースタイル", "weight": "97kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "三浦哲史", "club": "自衛隊"}, "b": {"name": "佐藤秀一郎", "club": "慶大"}, "win": "a", "score": "VSU 11-0(3分52秒)"},
@@ -88,7 +145,30 @@
     {"a": {"name": "吉田アラシ", "club": "三恵海運"}, "b": {"name": "松本倖希", "club": "育英大"}, "win": "a", "score": "フォール(1分32秒)"},
     {"a": {"name": "濱田豊喜", "club": "中大"}, "b": {"name": "目黒優太", "club": "国士舘クラブ"}, "win": "a", "score": "VSU 10-0(5分10秒)"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "吉田アラシ", "club": "三恵海運"}, "b": {"name": "濱田豊喜", "club": "中大"}}]}]},
+    {"a": {"name": "吉田アラシ", "club": "三恵海運"}, "b": {"name": "濱田豊喜", "club": "中大"}, "win": "a", "score": "フォール(3分47秒)"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "三浦哲史", "club": "自衛隊"}, "b": {"name": "松本倖希", "club": "育英大"}, "win": "a", "score": "9-0"},
+    {"a": {"name": "目黒優太", "club": "国士舘クラブ"}, "b": {"name": "金井慎之助", "club": "近大"}, "win": "a", "score": "3-0"}]}]},
+  {"style": "フリースタイル", "weight": "125kg", "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"name": "山本泰輝", "club": "自衛隊"}, "b": {"name": "永山鉄晴", "club": "山梨学院大"}, "win": "a", "score": "VSU 10-0(0分30秒)"},
+    {"a": {"name": "山本侑季", "club": "国士舘大"}, "b": {"name": "永野颯大", "club": "青森県競技力向上対策本部"}, "win": "a", "score": "不戦勝"},
+    {"a": {"name": "吉田ケイワン", "club": "三恵海運"}, "b": {"name": "長谷川陸", "club": "拓大"}, "win": "a", "score": "4-0"},
+    {"a": {"name": "伊藤飛未来", "club": "自衛隊"}, "b": {"name": "園田平", "club": "自衛隊"}, "win": "a", "score": "2-1"},
+    {"a": {"name": "リボウィッツ和青", "club": "日大"}, "b": {"name": "三橋柚汰", "club": "新潟県協会"}, "win": "a", "score": "VSU 10-0(1分46秒)"},
+    {"a": {"name": "山本壮汰", "club": "飛龍クラブ"}, "b": {"name": "宇都宮快斗", "club": "国士舘大"}, "win": "a", "score": "8-4"},
+    {"a": {"name": "織山昭成", "club": "中大"}, "b": {"minor": "h1"}, "win": "a", "score": "不戦勝"},
+    {"a": {"name": "藤田宝星", "club": "日大"}, "b": {"name": "小林奎太", "club": "長野・小諸義塾高教"}, "win": "a", "score": "VSU 10-0(4分42秒)"}]},
+   {"name": "準々決勝", "matches": [
+    {"a": {"name": "山本泰輝", "club": "自衛隊"}, "b": {"name": "山本侑季", "club": "国士舘大"}, "win": "a", "score": "VSU 10-0(0分38秒)"},
+    {"a": {"name": "吉田ケイワン", "club": "三恵海運"}, "b": {"name": "伊藤飛未来", "club": "自衛隊"}, "win": "a", "score": "4-2"},
+    {"a": {"name": "リボウィッツ和青", "club": "日大"}, "b": {"name": "山本壮汰", "club": "飛龍クラブ"}, "win": "a", "score": "VSU 10-0(0分37秒)"},
+    {"a": {"name": "藤田宝星", "club": "日大"}, "b": {"name": "織山昭成", "club": "中大"}, "win": "a", "score": "VSU 11-0(2分02秒)"}]},
+   {"name": "準決勝", "matches": [
+    {"a": {"name": "山本泰輝", "club": "自衛隊"}, "b": {"name": "吉田ケイワン", "club": "三恵海運"}, "win": "a", "score": "3-0"},
+    {"a": {"name": "藤田宝星", "club": "日大"}, "b": {"name": "リボウィッツ和青", "club": "日大"}, "win": "a", "score": "3-1"}]},
+   {"name": "決勝", "matches": [
+    {"a": {"name": "山本泰輝", "club": "自衛隊"}, "b": {"name": "藤田宝星", "club": "日大"}}]}]},
   {"style": "グレコローマン", "weight": "55kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "坂本広", "club": "日体大"}, "b": {"name": "木島鼓羽太", "club": "専大"}, "win": "a", "score": "VSU 8-0(1分57秒)"},
@@ -102,17 +182,22 @@
     {"a": {"name": "山際航平", "club": "フレアス"}, "b": {"minor": "h3"}, "win": "a", "score": "VSU 8-0(1分02秒)"},
     {"a": {"name": "山本海星", "club": "専大"}, "b": {"name": "佐々木陽琉", "club": "国士舘大"}, "win": "a", "score": "VSU 9-0(3分34秒)"},
     {"a": {"minor": "h2"}, "b": {"name": "岸田大雅", "club": "日体大"}, "win": "a", "score": "フォール(0分52秒)"},
-    {"a": {"name": "二宮健斗", "club": "星和工業"}, "b": {"name": "二宮健輝", "club": "日本文理大"}, "win": "a", "score": "11-8"}]},
+    {"a": {"name": "二宮健斗", "club": "日本文理大"}, "b": {"name": "二宮健輝", "club": "日本文理大"}, "win": "a", "score": "11-8"}]},
    {"name": "準々決勝", "matches": [
     {"a": {"name": "白川剣斗", "club": "育英大"}, "b": {"name": "坂本広", "club": "日体大"}, "win": "a", "score": "7-1"},
     {"a": {"name": "庵野琥士朗", "club": "大体大"}, "b": {"minor": "h1"}, "win": "a", "score": "VSU 9-0(4分30秒)"},
     {"a": {"name": "山際航平", "club": "フレアス"}, "b": {"name": "山本海星", "club": "専大"}, "win": "a", "score": "VSU 9-0(1分47秒)"},
-    {"a": {"name": "二宮健斗", "club": "星和工業"}, "b": {"minor": "h2"}, "win": "a", "score": "5-3"}]},
+    {"a": {"name": "二宮健斗", "club": "日本文理大"}, "b": {"minor": "h2"}, "win": "a", "score": "5-3"}]},
    {"name": "準決勝", "matches": [
     {"a": {"name": "庵野琥士朗", "club": "大体大"}, "b": {"name": "白川剣斗", "club": "育英大"}, "win": "a", "score": "4-2"},
-    {"a": {"name": "山際航平", "club": "フレアス"}, "b": {"name": "二宮健斗", "club": "星和工業"}, "win": "a", "score": "VSU 9-0(1分56秒)"}]},
+    {"a": {"name": "山際航平", "club": "フレアス"}, "b": {"name": "二宮健斗", "club": "日本文理大"}, "win": "a", "score": "VSU 9-0(1分56秒)"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "庵野琥士朗", "club": "大体大"}, "b": {"name": "山際航平", "club": "フレアス"}}]}]},
+    {"a": {"name": "山際航平", "club": "フレアス"}, "b": {"name": "庵野琥士朗", "club": "大体大"}, "win": "a", "score": "VSU 9-0(2分22秒)"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "白川剣斗", "club": "育英大"}, "b": {"minor": "h1"}, "win": "a", "score": "14-7"},
+    {"a": {"name": "二宮健斗", "club": "日本文理大"}, "b": {"name": "山本海星", "club": "専大"}, "win": "a", "score": "7-7"}]},
+   {"name": "敗者復活戦", "matches": [
+    {"a": {"name": "山本海星", "club": "専大"}, "b": {"minor": "h3"}, "win": "a", "score": "VSU 9-0(1分41秒)"}]}]},
   {"style": "グレコローマン", "weight": "63kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "坂下太一", "club": "育英大"}, "b": {"name": "矢部和希", "club": "ロータスヤベ"}, "win": "a", "score": "不戦勝"},
@@ -137,7 +222,48 @@
     {"a": {"name": "中村真翔", "club": "育英大"}, "b": {"name": "金澤孝羽", "club": "日体大"}, "win": "a", "score": "7-3"},
     {"a": {"name": "小柴亮太", "club": "佐賀県庁"}, "b": {"name": "北村春斗", "club": "育英大"}, "win": "a", "score": "6-2"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "中村真翔", "club": "育英大"}, "b": {"name": "小柴亮太", "club": "佐賀県庁"}}]}]},
+    {"a": {"name": "中村真翔", "club": "育英大"}, "b": {"name": "小柴亮太", "club": "佐賀県庁"}, "win": "a", "score": "VSU 8-0(0分54秒)"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "金澤孝羽", "club": "日体大"}, "b": {"name": "井上隼佑", "club": "専大"}, "win": "a", "score": "VSU 10-2(5分56秒)"},
+    {"a": {"name": "北村春斗", "club": "育英大"}, "b": {"name": "藤田想士", "club": "育英大"}, "win": "a", "score": "VSU 10-0(1分44秒)"}]},
+   {"name": "敗者復活戦", "matches": [
+    {"a": {"name": "藤田想士", "club": "育英大"}, "b": {"name": "大関勁心", "club": "九州共立大"}, "win": "a", "score": "10-7"}]}]},
+  {"style": "グレコローマン", "weight": "67kg", "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"name": "萩原大和", "club": "自衛隊"}, "b": {"name": "澤田幸明", "club": "自衛隊"}, "win": "a", "score": "3-1"},
+    {"a": {"name": "矢部晴翔", "club": "自衛隊"}, "b": {"name": "鶴大和", "club": "育英大"}, "win": "a", "score": "VSU 10-1(3分51秒)"},
+    {"a": {"name": "小林直生", "club": "育英大"}, "b": {"name": "大田譲", "club": "同志社大"}, "win": "a", "score": "VSU 9-1(5分10秒)"},
+    {"a": {"name": "鈴木飛来", "club": "育英大"}, "b": {"name": "長谷川虎次郎", "club": "育英大"}, "win": "a", "score": "3-1"},
+    {"a": {"name": "直井夢希", "club": "日体大"}, "b": {"name": "中平旭", "club": "育英大"}, "win": "a", "score": "VSU 11-2(2分38秒)"}]},
+   {"name": "準々決勝", "matches": [
+    {"a": {"name": "曽我部京太郎", "club": "ALSOK"}, "b": {"name": "萩原大和", "club": "自衛隊"}, "win": "a", "score": "4-1"},
+    {"a": {"name": "矢部晴翔", "club": "自衛隊"}, "b": {"name": "小林直生", "club": "育英大"}, "win": "a", "score": "VSU 8-0(0分45秒)"},
+    {"a": {"name": "丸山千恵蔵", "club": "光洋企業"}, "b": {"name": "鈴木飛来", "club": "育英大"}, "win": "a", "score": "4-3"},
+    {"a": {"name": "遠藤功章", "club": "東和エンジニアリング"}, "b": {"name": "直井夢希", "club": "日体大"}, "win": "a", "score": "VSU 10-0(0分26秒)"}]},
+   {"name": "準決勝", "matches": [
+    {"a": {"name": "曽我部京太郎", "club": "ALSOK"}, "b": {"name": "矢部晴翔", "club": "自衛隊"}, "win": "a", "score": "4-0"},
+    {"a": {"name": "遠藤功章", "club": "東和エンジニアリング"}, "b": {"name": "丸山千恵蔵", "club": "光洋企業"}, "win": "a", "score": "4-1"}]},
+   {"name": "決勝", "matches": [
+    {"a": {"name": "曽我部京太郎", "club": "ALSOK"}, "b": {"name": "遠藤功章", "club": "東和エンジニアリング"}}]}]},
+  {"style": "グレコローマン", "weight": "72kg", "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"name": "深澤昂空", "club": "育英大"}, "b": {"name": "有田英慎", "club": "育英大"}, "win": "a", "score": "2-1"},
+    {"a": {"name": "永松麗", "club": "自衛隊"}, "b": {"name": "大石達也", "club": "育英大"}, "win": "a", "score": "VSU 8-0(2分49秒)"},
+    {"a": {"name": "松井礼士", "club": "南九州大"}, "b": {"name": "田中陸", "club": "早大"}, "win": "a", "score": "1-1"},
+    {"a": {"name": "野村健斗", "club": "育英大"}, "b": {"name": "小菅慶士", "club": "拓大"}, "win": "a", "score": "3-0"},
+    {"a": {"name": "小塚彪", "club": "近大"}, "b": {"name": "橋本凌悟", "club": "自衛隊"}, "win": "a", "score": "VSU 9-0(2分13秒)"},
+    {"a": {"name": "安威永太郎", "club": "神奈川大"}, "b": {"name": "土下泰和", "club": "近大"}, "win": "a", "score": "VSU 8-0(1分46秒)"},
+    {"a": {"name": "菊田創", "club": "青山学院大"}, "b": {"name": "松澤快", "club": "日大"}, "win": "a", "score": "VSU 9-0(2分29秒)"}]},
+   {"name": "準々決勝", "matches": [
+    {"a": {"name": "成國大志", "club": "筒井メディカルグループ"}, "b": {"name": "深澤昂空", "club": "育英大"}, "win": "a", "score": "7-4"},
+    {"a": {"name": "永松麗", "club": "自衛隊"}, "b": {"name": "松井礼士", "club": "南九州大"}, "win": "a", "score": "VSU 11-3(5分58秒)"},
+    {"a": {"name": "小塚彪", "club": "近大"}, "b": {"name": "野村健斗", "club": "育英大"}, "win": "a", "score": "5-3"},
+    {"a": {"name": "菊田創", "club": "青山学院大"}, "b": {"name": "安威永太郎", "club": "神奈川大"}, "win": "a", "score": "VSU 9-0(4分22秒)"}]},
+   {"name": "準決勝", "matches": [
+    {"a": {"name": "成國大志", "club": "筒井メディカルグループ"}, "b": {"name": "永松麗", "club": "自衛隊"}, "win": "a", "score": "VSU 8-0(1分05秒)"},
+    {"a": {"name": "菊田創", "club": "青山学院大"}, "b": {"name": "小塚彪", "club": "近大"}, "win": "a", "score": "フォール(0分17秒)"}]},
+   {"name": "決勝", "matches": [
+    {"a": {"name": "成國大志", "club": "筒井メディカルグループ"}, "b": {"name": "菊田創", "club": "青山学院大"}}]}]},
   {"style": "グレコローマン", "weight": "82kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "藤井達哉", "club": "栗東市役所"}, "b": {"name": "松崎繕弘", "club": "拓大"}, "win": "a", "score": "5-5"},
@@ -157,7 +283,35 @@
     {"a": {"name": "藤井達哉", "club": "栗東市役所"}, "b": {"name": "内野四恩", "club": "南九州大"}, "win": "a", "score": "6-6"},
     {"a": {"name": "樋口徹心", "club": "誠光"}, "b": {"name": "秋保大地", "club": "早大"}, "win": "a", "score": "VSU 10-1(5分59秒)"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "藤井達哉", "club": "栗東市役所"}, "b": {"name": "樋口徹心", "club": "誠光"}}]}]},
+    {"a": {"name": "樋口徹心", "club": "誠光"}, "b": {"name": "藤井達哉", "club": "栗東市役所"}, "win": "a", "score": "7-0"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "花盛奏太", "club": "中大"}, "b": {"name": "内野四恩", "club": "南九州大"}, "win": "a", "score": "5-2"},
+    {"a": {"name": "秋保大地", "club": "早大"}, "b": {"name": "丹下愛大", "club": "中大"}, "win": "a", "score": "フォール(5分00秒)"}]},
+   {"name": "敗者復活戦", "matches": [
+    {"a": {"name": "花盛奏太", "club": "中大"}, "b": {"name": "松崎繕弘", "club": "拓大"}, "win": "a", "score": "フォール(2分23秒)"},
+    {"a": {"name": "丹下愛大", "club": "中大"}, "b": {"minor": "h1"}, "win": "a", "score": "VSU 12-3(3分30秒)"}]}]},
+  {"style": "グレコローマン", "weight": "97kg", "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"name": "加藤大翔", "club": "水戸市スポーツ少年団"}, "b": {"name": "若林武", "club": "拓大"}, "win": "a", "score": "VSU 8-0(1分51秒)"}]},
+   {"name": "2回戦", "matches": [
+    {"a": {"name": "仲里優力", "club": "松尾建設"}, "b": {"name": "松本倖希", "club": "育英大"}, "win": "a", "score": "11-5"},
+    {"a": {"name": "加藤大翔", "club": "水戸市スポーツ少年団"}, "b": {"name": "升田康太", "club": "帝塚山大"}, "win": "a", "score": "9-3"},
+    {"a": {"name": "中原陸", "club": "自衛隊"}, "b": {"name": "中沢遥貴", "club": "山梨学院大"}, "win": "a", "score": "VSU 8-0(1分30秒)"},
+    {"a": {"name": "金澤空大", "club": "早大"}, "b": {"name": "松本理暉", "club": "大体大"}, "win": "a", "score": "5-0"},
+    {"a": {"name": "目黒優太", "club": "国士舘クラブ"}, "b": {"name": "天野雅之", "club": "中大職"}, "win": "a", "score": "3-0"},
+    {"a": {"name": "千田淳貴", "club": "UOVODORO盛岡クラブ"}, "b": {"name": "磯谷輝", "club": "近大"}, "win": "a", "score": "VSU 11-0(2分10秒)"},
+    {"a": {"name": "片松龍誠", "club": "拓大"}, "b": {"name": "佐々木優太", "club": "青森県競技力向上対策本部"}, "win": "a", "score": "1-1"},
+    {"a": {"name": "鶴田峻大", "club": "自衛隊"}, "b": {"name": "福島煌天", "club": "国士舘大"}, "win": "a", "score": "VSU 9-0(1分48秒)"}]},
+   {"name": "準々決勝", "matches": [
+    {"a": {"name": "仲里優力", "club": "松尾建設"}, "b": {"name": "加藤大翔", "club": "水戸市スポーツ少年団"}, "win": "a", "score": "VSU 9-0(2分24秒)"},
+    {"a": {"name": "中原陸", "club": "自衛隊"}, "b": {"name": "金澤空大", "club": "早大"}, "win": "a", "score": "1-0"},
+    {"a": {"name": "目黒優太", "club": "国士舘クラブ"}, "b": {"name": "千田淳貴", "club": "UOVODORO盛岡クラブ"}, "win": "a", "score": "VSU 9-1(4分16秒)"},
+    {"a": {"name": "鶴田峻大", "club": "自衛隊"}, "b": {"name": "片松龍誠", "club": "拓大"}, "win": "a", "score": "フォール(2分08秒)"}]},
+   {"name": "準決勝", "matches": [
+    {"a": {"name": "仲里優力", "club": "松尾建設"}, "b": {"name": "中原陸", "club": "自衛隊"}, "win": "a", "score": "VSU 9-0(5分06秒)"},
+    {"a": {"name": "鶴田峻大", "club": "自衛隊"}, "b": {"name": "目黒優太", "club": "国士舘クラブ"}, "win": "a", "score": "3-1"}]},
+   {"name": "決勝", "matches": [
+    {"a": {"name": "仲里優力", "club": "松尾建設"}, "b": {"name": "鶴田峻大", "club": "自衛隊"}}]}]},
   {"style": "グレコローマン", "weight": "130kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "山本侑季", "club": "国士舘大"}, "b": {"name": "岩澤泰紀", "club": "福岡大"}, "win": "a", "score": "1-1"},
@@ -172,7 +326,33 @@
     {"a": {"name": "奈良勇太", "club": "警視庁"}, "b": {"name": "岩澤歩", "club": "宮崎・宮崎工高教"}, "win": "a", "score": "VSU 8-0(3分09秒)"},
     {"a": {"name": "奥村総太", "club": "自衛隊"}, "b": {"name": "山田康瑛", "club": "岐阜県協会"}, "win": "a", "score": "VSU 8-0(4分29秒)"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "奈良勇太", "club": "警視庁"}, "b": {"name": "奥村総太", "club": "自衛隊"}}]}]},
+    {"a": {"name": "奈良勇太", "club": "警視庁"}, "b": {"name": "奥村総太", "club": "自衛隊"}, "win": "a", "score": "4-0"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "岩澤歩", "club": "宮崎・宮崎工高教"}, "b": {"name": "山本侑季", "club": "国士舘大"}, "win": "a", "score": "7-1"},
+    {"a": {"name": "山田康瑛", "club": "岐阜県協会"}, "b": {"name": "西大悟", "club": "周公大クラブ"}, "win": "a", "score": "VSU 9-0(2分01秒)"}]}]},
+  {"style": "女子", "weight": "53kg", "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"name": "大野真子", "club": "不二精機"}, "b": {"name": "永冨琉衣", "club": "法大"}, "win": "a", "score": "11-2"},
+    {"a": {"name": "弓矢紗希", "club": "日体大"}, "b": {"name": "木井あいら", "club": "神奈川大"}, "win": "a", "score": "VSU 12-1(5分17秒)"}]},
+   {"name": "2回戦", "matches": [
+    {"a": {"name": "清岡もえ", "club": "ALSOK"}, "b": {"minor": "h1"}, "win": "a", "score": "VSU 10-0(5分49秒)"},
+    {"a": {"name": "小岩芽以", "club": "東洋大"}, "b": {"name": "大野真子", "club": "不二精機"}, "win": "a", "score": "不戦勝"},
+    {"a": {"name": "志土地真優", "club": "ジェイテクト"}, "b": {"name": "関戸香梨奈", "club": "法大"}, "win": "a", "score": "VSU 10-0(1分15秒)"},
+    {"a": {"name": "村山春菜", "club": "自衛隊"}, "b": {"minor": "h2"}, "win": "a", "score": "VSU 10-0(3分31秒)"},
+    {"a": {"name": "吉元玲美那", "club": "KeePer技研"}, "b": {"name": "内田颯夏", "club": "日大"}, "win": "a", "score": "VSU 10-0(2分59秒)"},
+    {"a": {"name": "今井佑海", "club": "自衛隊"}, "b": {"minor": "h3"}, "win": "a", "score": "不戦勝"},
+    {"a": {"name": "岡田愛生", "club": "宮崎県スポーツ協会"}, "b": {"name": "弓矢紗希", "club": "日体大"}, "win": "a", "score": "VSU 10-0(4分57秒)"},
+    {"a": {"name": "原田渚", "club": "育英大"}, "b": {"name": "上岡三桜", "club": "天理大コーチ"}, "win": "a", "score": "VSU 10-0(1分07秒)"}]},
+   {"name": "準々決勝", "matches": [
+    {"a": {"name": "清岡もえ", "club": "ALSOK"}, "b": {"name": "小岩芽以", "club": "東洋大"}, "win": "a", "score": "VSU 10-0(3分28秒)"},
+    {"a": {"name": "村山春菜", "club": "自衛隊"}, "b": {"name": "志土地真優", "club": "ジェイテクト"}, "win": "a", "score": "5-3"},
+    {"a": {"name": "吉元玲美那", "club": "KeePer技研"}, "b": {"name": "今井佑海", "club": "自衛隊"}, "win": "a", "score": "VSU 10-0(5分15秒)"},
+    {"a": {"name": "原田渚", "club": "育英大"}, "b": {"name": "岡田愛生", "club": "宮崎県スポーツ協会"}, "win": "a", "score": "VSU 10-0(3分31秒)"}]},
+   {"name": "準決勝", "matches": [
+    {"a": {"name": "清岡もえ", "club": "ALSOK"}, "b": {"name": "村山春菜", "club": "自衛隊"}, "win": "a", "score": "3-2"},
+    {"a": {"name": "吉元玲美那", "club": "KeePer技研"}, "b": {"name": "原田渚", "club": "育英大"}, "win": "a", "score": "5-4"}]},
+   {"name": "決勝", "matches": [
+    {"a": {"name": "清岡もえ", "club": "ALSOK"}, "b": {"name": "吉元玲美那", "club": "KeePer技研"}}]}]},
   {"style": "女子", "weight": "55kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "眞柄美和", "club": "至学館大"}, "b": {"name": "内野二葉", "club": "南九州大"}, "win": "a", "score": "VSU 10-0(3分57秒)"}]},
@@ -194,7 +374,13 @@
     {"a": {"name": "小野こなみ", "club": "日体大"}, "b": {"name": "本多香里菜", "club": "神奈川大"}, "win": "a", "score": "4-0"},
     {"a": {"name": "澤谷ゆな", "club": "育英大"}, "b": {"minor": "h1"}, "win": "a", "score": "フォール(0分48秒)"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "小野こなみ", "club": "日体大"}, "b": {"name": "澤谷ゆな", "club": "育英大"}}]}]},
+    {"a": {"name": "澤谷ゆな", "club": "育英大"}, "b": {"name": "小野こなみ", "club": "日体大"}, "win": "a", "score": "4-2"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"minor": "h3"}, "b": {"name": "本多香里菜", "club": "神奈川大"}, "win": "a", "score": "3-3"},
+    {"a": {"name": "姫野笑琉", "club": "至学館大"}, "b": {"minor": "h1"}, "win": "a", "score": "フォール(5分19秒)"}]},
+   {"name": "敗者復活戦", "matches": [
+    {"a": {"minor": "h3"}, "b": {"name": "眞柄美和", "club": "至学館大"}, "win": "a", "score": "4-1"},
+    {"a": {"name": "姫野笑琉", "club": "至学館大"}, "b": {"name": "小川舞", "club": "早大"}, "win": "a", "score": "フォール(5分01秒)"}]}]},
   {"style": "女子", "weight": "59kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "木村美海", "club": "日体大"}, "b": {"name": "長谷川姫花", "club": "南九州大"}, "win": "a", "score": "不戦勝"},
@@ -220,7 +406,15 @@
     {"a": {"name": "木村美海", "club": "日体大"}, "b": {"name": "岡田純奈", "club": "自衛隊"}, "win": "a", "score": "VSU 12-1(3分43秒)"},
     {"a": {"name": "恒村友香子", "club": "サントリー"}, "b": {"name": "小柴ゆり", "club": "育英大"}, "win": "a", "score": "VSU 11-0(2分43秒)"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "木村美海", "club": "日体大"}, "b": {"name": "恒村友香子", "club": "サントリー"}}]}]},
+    {"a": {"name": "恒村友香子", "club": "サントリー"}, "b": {"name": "木村美海", "club": "日体大"}, "win": "a", "score": "4-0"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"minor": "h1"}, "b": {"name": "岡田純奈", "club": "自衛隊"}, "win": "a", "score": "フォール(2分54秒)"},
+    {"a": {"name": "小柴ゆり", "club": "育英大"}, "b": {"name": "岩﨑美優", "club": "中大"}, "win": "a", "score": "5-4"}]},
+   {"name": "敗者復活戦 2回戦", "matches": [
+    {"a": {"minor": "h1"}, "b": {"name": "西岡吟", "club": "東洋大"}, "win": "a", "score": "5-0"},
+    {"a": {"name": "岩﨑美優", "club": "中大"}, "b": {"minor": "h3"}, "win": "a", "score": "フォール(1分53秒)"}]},
+   {"name": "敗者復活戦 1回戦", "matches": [
+    {"a": {"minor": "h3"}, "b": {"name": "渡邊ひさき", "club": "日体大"}, "win": "a", "score": "3-2"}]}]},
   {"style": "女子", "weight": "65kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "佐々木すず", "club": "中大"}, "b": {"name": "永谷優來", "club": "日体大"}, "win": "a", "score": "13-8"},
@@ -237,7 +431,20 @@
     {"a": {"name": "元木日陽里", "club": "育英大"}, "b": {"name": "持永聖愛", "club": "南九州大"}, "win": "a", "score": "5-0"},
     {"a": {"name": "小原春佳", "club": "法大"}, "b": {"name": "八嶋那乃羽", "club": "安部学院OG"}, "win": "a", "score": "4-1"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "元木日陽里", "club": "育英大"}, "b": {"name": "小原春佳", "club": "法大"}}]}]},
+    {"a": {"name": "元木日陽里", "club": "育英大"}, "b": {"name": "小原春佳", "club": "法大"}, "win": "a", "score": "6-0"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "佐々木すず", "club": "中大"}, "b": {"name": "持永聖愛", "club": "南九州大"}, "win": "a", "score": "VSU 11-0(5分00秒)"},
+    {"a": {"name": "八嶋那乃羽", "club": "安部学院OG"}, "b": {"minor": "h1"}, "win": "a", "score": "不戦勝"}]}]},
+  {"style": "女子", "weight": "68kg", "league": true, "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"name": "石井亜海", "club": "クリナップ"}, "b": {"name": "横山琉愛", "club": "国士舘大"}, "win": "a", "score": "VSU 10-0(3分00秒)"},
+    {"a": {"name": "森川美和", "club": "ALSOK"}, "b": {"name": "星野レイ", "club": "神奈川大"}, "win": "a", "score": "7-2"}]},
+   {"name": "2回戦", "matches": [
+    {"a": {"name": "森川美和", "club": "ALSOK"}, "b": {"name": "横山琉愛", "club": "国士舘大"}, "win": "a", "score": "VSU 10-0(2分56秒)"},
+    {"a": {"name": "石井亜海", "club": "クリナップ"}, "b": {"name": "星野レイ", "club": "神奈川大"}, "win": "a", "score": "4-0"}]},
+   {"name": "3回戦", "matches": [
+    {"a": {"name": "石井亜海", "club": "クリナップ"}, "b": {"name": "森川美和", "club": "ALSOK"}},
+    {"a": {"name": "横山琉愛", "club": "国士舘大"}, "b": {"name": "星野レイ", "club": "神奈川大"}}]}]},
   {"style": "女子", "weight": "72kg", "rounds": [
    {"name": "1回戦", "matches": [
     {"a": {"name": "松山楓", "club": "法大"}, "b": {"name": "中村旭", "club": "日体大"}, "win": "a", "score": "VSU 10-0(2分04秒)"},
@@ -252,6 +459,25 @@
     {"a": {"name": "竹元紫凛", "club": "育英大"}, "b": {"minor": "h1"}, "win": "a", "score": "VSU 10-0(0分50秒)"},
     {"a": {"name": "古市雅子", "club": "自衛隊"}, "b": {"minor": "h2"}, "win": "a", "score": "4-0"}]},
    {"name": "決勝", "matches": [
-    {"a": {"name": "竹元紫凛", "club": "育英大"}, "b": {"name": "古市雅子", "club": "自衛隊"}}]}]}
+    {"a": {"name": "竹元紫凛", "club": "育英大"}, "b": {"name": "古市雅子", "club": "自衛隊"}, "win": "a", "score": "7-0"}]},
+   {"name": "3位決定戦", "matches": [
+    {"a": {"name": "松山楓", "club": "法大"}, "b": {"minor": "h1"}, "win": "a", "score": "VSU 11-0(2分33秒)"},
+    {"a": {"name": "吉田千沙都", "club": "南九州大"}, "b": {"minor": "h2"}, "win": "a", "score": "VSU 10-0(3分33秒)"}]},
+   {"name": "敗者復活戦", "matches": [
+    {"a": {"name": "吉田千沙都", "club": "南九州大"}, "b": {"minor": "h3"}, "win": "a", "score": "VSU 11-0(2分11秒)"}]}]},
+  {"style": "女子", "weight": "76kg", "rounds": [
+   {"name": "1回戦", "matches": [
+    {"a": {"minor": "h1"}, "b": {"name": "駒田真琴", "club": "神奈川大"}, "win": "a", "score": "VSU 11-0(2分20秒)"},
+    {"a": {"name": "茂呂綾乃", "club": "安部学院OG"}, "b": {"minor": "h2"}, "win": "a", "score": "7-1"}]},
+   {"name": "準々決勝", "matches": [
+    {"a": {"name": "松雪泰葉", "club": "ジェイテクト"}, "b": {"minor": "h1"}, "win": "a", "score": "5-5"},
+    {"a": {"name": "山本和佳", "club": "東新住建"}, "b": {"name": "中野咲羅", "club": "日体大"}, "win": "a", "score": "VSU 10-0(2分20秒)"},
+    {"a": {"name": "池畑菜々", "club": "育英大"}, "b": {"name": "長島水城", "club": "自衛隊"}, "win": "a", "score": "7-0"},
+    {"a": {"name": "吉武まひろ", "club": "長崎県協会"}, "b": {"name": "茂呂綾乃", "club": "安部学院OG"}, "win": "a", "score": "7-5"}]},
+   {"name": "準決勝", "matches": [
+    {"a": {"name": "山本和佳", "club": "東新住建"}, "b": {"name": "松雪泰葉", "club": "ジェイテクト"}, "win": "a", "score": "7-1"},
+    {"a": {"name": "池畑菜々", "club": "育英大"}, "b": {"name": "吉武まひろ", "club": "長崎県協会"}, "win": "a", "score": "5-1"}]},
+   {"name": "決勝", "matches": [
+    {"a": {"name": "山本和佳", "club": "東新住建"}, "b": {"name": "池畑菜々", "club": "育英大"}}]}]}
  ]
 }

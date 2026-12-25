@@ -7,6 +7,7 @@
   {"source": [{"url", "title"}], "updated": "2026-12-24T20:00+09:00",
    "classes": [{"style", "weight", "rounds": [{"name": "1回戦", "matches": [
        {"a": {"name", "club"} か {"minor": "h1"}, "b": 同じ, "win": "a" か "b"(まだなら無し), "score": "8-5"}]}]}]}
+総当たりの階級は {"league": true} を付け、rounds は 1回戦・2回戦… の対戦(勝ち上がりの表にせず、回戦ごとに一覧で出す)。
 rounds は 1回戦 → 決勝 の順。matches は組み合わせ表の上からの順。敗者復活戦・3位決定戦は、表の下に一覧で出す。
 """
 import json
@@ -62,6 +63,30 @@ def layout(rounds):
     return cols[::-1]
 
 
+def league_html(c, day, plain, listing, e):
+    """総当たりの階級の1段。全部の対戦が終わっていれば、いちばん多く勝った選手(1人だけのとき)を優勝として出す"""
+    wins = {}
+    for r in c["rounds"]:
+        for m in r["matches"]:
+            for s in "ab":
+                x = wins.setdefault(key_of(m[s]), [0, m[s]])
+                x[0] += m.get("win") == s
+    top = sorted(wins.values(), key=lambda x: -x[0])
+    done = sum(x[0] for x in top) == len(top) * (len(top) - 1) // 2
+    if done and top[0][0] > top[1][0]:
+        state, names = "優勝", e(plain(top[0][1]))
+    else:
+        # まだの試合があれば、決勝と同じように最後の回戦の1試合目の組み合わせを出す(データには優勝がかかる試合を先に書く)
+        last = c["rounds"][-1]
+        yet = next((m for m in last["matches"] if not m.get("win")), None)
+        when = f" {int(day[5:7])}月{int(day[8:])}日" if day and yet else ""
+        state = f'総当たり {last["name"]}{when}'
+        names = f'{e(plain(yet["a"]))} <i>対</i> {e(plain(yet["b"]))}' if yet else ""
+    return (f'<details class="trn"><summary><b class="num">{e(c["weight"][:-2])}<small>kg</small></b>'
+            f'<span class="trn-sum"><em>{e(state)}</em><strong>{names}</strong></span></summary>'
+            f'<div class="trn-lg">{listing(c["rounds"])}</div></details>')
+
+
 def section(key, ctx, bp, final_days):
     """特設ページの「トーナメント」の欄。データが無ければ ""。final_days = {(スタイル, 階級): 決勝の日 YYYY-MM-DD}"""
     data = load(ctx.get("root"), key)
@@ -92,6 +117,11 @@ def section(key, ctx, bp, final_days):
         return rows + (f'<span class="trn-s">{e(m["score"])}</span>' if m.get("score") else
                        "" if m.get("win") else '<span class="trn-s trn-yet">結果はまだ</span>')
 
+    def listing(rounds):
+        """回戦ごとの対戦の一覧(3位決定戦・敗者復活戦・総当たりの階級)"""
+        return "".join(f'<p class="trn-r">{e(r["name"])}</p><ul class="trn-more">'
+                       + "".join(f'<li class="trn-m"><div>{match(m)}</div></li>' for m in r["matches"]) + "</ul>" for r in rounds)
+
     def plain(x):
         return WHO_MINOR if x.get("minor") else x["name"]
 
@@ -104,6 +134,9 @@ def section(key, ctx, bp, final_days):
         body += f'<h3 class="sp-st">{e(st)}</h3>'
         for c in sorted(cs, key=lambda c: P.weight_key(c["weight"])):
             n += 1
+            if c.get("league"):
+                body += league_html(c, final_days.get((st, c["weight"])), plain, listing, e)
+                continue
             rounds = main_rounds(c)
             last = rounds[-1]
             fin = last["matches"][0] if last["name"] == "決勝" else None
@@ -119,9 +152,7 @@ def section(key, ctx, bp, final_days):
                 f'<li class="trn-col"><p class="trn-r">{e(name)}</p><ol>'
                 + "".join(f'<li class="trn-m">{"<div>" + match(m) + "</div>"}</li>' if m else '<li class="trn-m trn-0" aria-hidden="true"></li>' for m in ms)
                 + "</ol></li>" for name, ms in layout(rounds))
-            others = [r for r in c["rounds"] if r["name"] not in MAIN]
-            more = "".join(f'<p class="trn-r">{e(r["name"])}</p><ul class="trn-more">'
-                           + "".join(f'<li class="trn-m"><div>{match(m)}</div></li>' for m in r["matches"]) + "</ul>" for r in others)
+            more = listing([r for r in c["rounds"] if r["name"] not in MAIN])
             body += (f'<details class="trn"><summary><b class="num">{e(c["weight"][:-2])}<small>kg</small></b>'
                      f'<span class="trn-sum"><em>{e(state)}</em><strong>{names}</strong></span></summary>'
                      f'<div class="trn-scroll" tabindex="0" role="region" aria-label="{e(st)} {e(c["weight"])}のトーナメント表"><ol class="trn-cols">{cols}</ol></div>{more}</details>')
@@ -172,5 +203,6 @@ CSS = """
 .trn-yet{color:var(--ink3)}
 .trn-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 12px;margin:0 0 20px;padding:0;list-style:none}
 .trn-more .trn-m{padding-right:0}
+.trn-lg{padding-top:4px}
 @media (max-width:640px){.trn summary{gap:12px}.trn summary b{min-width:72px;font-size:38px}.trn-sum strong{font-size:15.5px}}
 """
