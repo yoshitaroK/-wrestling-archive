@@ -349,7 +349,10 @@
 ### 天皇杯全日本選手権
 - 大会ページ: https://japanwrestlingchannel.com/events/tenno-cup/
 - [令和8年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2026/): 2026年12月24日〜27日(予定)・東京・駒沢オリンピック公園総合運動場体育館・動画0本
+  - 結果(速報)の1位(大人の部・掲載できる人のみ)(出典: https://wrestling-spirits.jp/2026/12/25/301266/): 男子フリースタイル 61kg 深澤遼弥(山梨学院大)、70kg 森田魁人(警視庁蒲田警察署)、92kg 白井達也(Team SSP)、97kg 吉田アラシ(三恵海運)/男子グレコローマン 55kg 山際航平(フレアス)、63kg 中村真翔(育英大)、82kg 樋口徹心(誠光)、130kg 奈良勇太(警視庁)/女子 55kg 澤谷ゆな(育英大)、59kg 恒村友香子(サントリー)、65kg 元木日陽里(育英大)、72kg 竹元紫凛(育英大)
   - 特集: [天皇杯 2026 特集](https://japanwrestlingchannel.com/special/tenno-cup-2026/)
+  - ニュース: [吉田アラシが天皇杯4連覇、奈良勇太は3連覇 12階級の優勝者が決まる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day2/)
+  - ニュース: [天皇杯が開幕 吉田アラシは4連覇へ決勝進出、石黒峻士は準決勝で敗れる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day1/)
   - ニュース: [UWWも天皇杯に注目 樋口黎は五輪連覇へ再始動、文田健一郎は最後の挑戦](https://japanwrestlingchannel.com/news/2026-uww-higuchi-emperors-cup/)
   - ニュース: [【天皇杯展望・女子】53kg級に世界王者4人 須﨑優衣・清岡もえは世界一から連覇へ](https://japanwrestlingchannel.com/news/2026-tenno-cup-preview-women/)
   - ニュース: [【天皇杯展望・グレコ】60kg級に世界王者・五味虹登と五輪王者・文田健一郎](https://japanwrestlingchannel.com/news/2026-tenno-cup-preview-gr/)
@@ -717,7 +720,9 @@
 
 ## ニュース(新しい順)
 
+- 2026-12-25 [吉田アラシが天皇杯4連覇、奈良勇太は3連覇 12階級の優勝者が決まる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day2/): 天皇杯全日本選手権の第2日が12月25日、東京・駒沢体育館で行われ、男女12階級の優勝者が決まった。フリー97kg級の吉田アラシが4連覇、グレコ130kg級の奈良勇太が3連覇を達成し、女子59kg級は恒村友香子が8年ぶりに優勝した。
 - 2026-12-24 [レスリング世界選手権のリーチが過去最多の21億 動画再生は約2.6倍に](https://japanwrestlingchannel.com/news/2026-uww-worlds-reach-record/): 世界レスリング連合(UWW)は、2026年の世界選手権のリーチがすべての媒体を合わせて21億となり、過去最多だったと発表した。UWW の動画の再生回数は6億2000万回で、前回の約2.6倍に増えた。
+- 2026-12-24 [天皇杯が開幕 吉田アラシは4連覇へ決勝進出、石黒峻士は準決勝で敗れる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day1/): 令和8年度の天皇杯全日本選手権が12月24日、東京・駒沢体育館で開幕し、12階級で準決勝までが行われた。前回王者は吉田アラシ、藤井達哉、奈良勇太が決勝に進み、石黒峻士は準決勝で敗れた。
 - 2026-12-23 [UWWも天皇杯に注目 樋口黎は五輪連覇へ再始動、文田健一郎は最後の挑戦](https://japanwrestlingchannel.com/news/2026-uww-higuchi-emperors-cup/): 世界レスリング連合(UWW)が、24日開幕の天皇杯全日本選手権を2028年ロサンゼルス五輪への第一歩として紹介した。五輪連覇を目指す樋口黎、最後の五輪挑戦と話す文田健一郎、連勝が止まった藤波朱理らを取り上げている。
 - 2026-12-21 [アジア大会で清岡幸大郎を破ったインドのカルカル、2026年を振り返る](https://japanwrestlingchannel.com/news/2026-uww-sujeet-kalkal/): 男子フリースタイル65kg級のカルカル(インド)が UWW のポッドキャストに出演した。アジア大会では清岡幸大郎に3-3の内容差で勝って優勝し、世界選手権までは無敗だったが、世界選手権は7位だった。
 - 2026-12-19 [兵庫県ジュニアオープンが20日開催 幼年から中学生まで、4面のマットで配信](https://japanwrestlingchannel.com/news/2026-hyogo-junior-open-preview/): 第25回兵庫県ジュニアレスリングオープン大会が12月20日(日)、兵庫県猪名川町の町立文化体育館(イナホール)で行われる。幼年から中学生までが出場し、開会式は9時15分から。試合は4面のマットごとにYouTubeで配信される予定。

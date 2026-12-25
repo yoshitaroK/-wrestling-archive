@@ -1726,6 +1726,44 @@ a.sp-bd:hover{text-decoration:underline}
 /* 特設ページがある開催回のページ(天皇杯 2026 など)は、作りはそのまま色だけ紺と金(build_pages の event_page。2026-12-14) */
 .evsp{--grad-a:var(--sp-gold-hi);--grad-b:var(--sp-gold)}
 
+/* トーナメント:階級ごとに開く。中は横に動かせる表(brackets.py) */
+.trn{border-top:1px solid var(--line)}
+.sp-st+.trn{border-top:0}
+.trn summary{display:flex;align-items:center;gap:18px;padding:16px 34px 16px 0;cursor:pointer;list-style:none;position:relative}
+.trn summary::-webkit-details-marker{display:none}
+.trn summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--sp-gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.trn[open] summary::after{margin-top:-2px;transform:rotate(-135deg)}
+.trn summary b{flex:none;min-width:88px;font-size:46px;line-height:1;color:var(--sp-gold)}
+.trn summary b small{margin-left:2px;font-size:15px}
+.trn-sum em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--ink3)}
+.trn-sum strong{font-size:17px;font-weight:900;line-height:1.5}
+.trn-sum i{margin:0 .2em;font-style:normal;font-size:12px;font-weight:400;color:var(--ink3)}
+.trn-scroll{overflow-x:auto;padding:4px 0 24px;overscroll-behavior-x:contain}
+.trn-cols{display:flex;width:max-content;min-width:100%;margin:0;padding:0;list-style:none}
+.trn-col{display:flex;flex-direction:column;flex:1 0 196px;max-width:260px}
+.trn-r{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--sp-gold)}
+.trn-col ol{display:flex;flex-direction:column;flex:1;margin:0;padding:0;list-style:none}
+.trn-m{position:relative;display:flex;flex:1 0 auto;flex-direction:column;justify-content:center;padding:6px 22px 6px 0}
+.trn-0{flex:1 1 0;padding:0}
+.trn-m>div{padding:7px 10px;border-top:2px solid var(--line-hi);background:var(--surface)}
+/* 次の試合への線 */
+.trn-col:not(:last-child) .trn-m:not(.trn-0)::after{content:"";position:absolute;right:0;top:50%;width:22px;border-top:2px solid var(--line-hi)}
+.trn-p{display:flex;align-items:baseline;gap:6px;font-size:14px;line-height:1.6;color:var(--ink)}
+.trn-p .trn-n{flex:none;font-weight:700}
+.trn .trn-p a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-hi);text-underline-offset:3px}
+.trn-p small{overflow:hidden;font-size:11px;color:var(--ink3);text-overflow:ellipsis;white-space:nowrap}
+.trn-v{margin-left:auto;font-size:12px;color:var(--sp-gold)}
+.trn-l{color:var(--ink3)}
+.trn-l .trn-n{font-weight:400}
+.trn-w .trn-n{color:var(--sp-gold-hi)}
+.trn-min{font-size:13px}
+.trn-s{display:block;margin-top:2px;font-size:12px;color:var(--ink2)}
+.trn-yet{color:var(--ink3)}
+.trn-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 12px;margin:0 0 20px;padding:0;list-style:none}
+.trn-more .trn-m{padding-right:0}
+.trn-lg{padding-top:4px}
+@media (max-width:640px){.trn summary{gap:12px}.trn summary b{min-width:72px;font-size:38px}.trn-sum strong{font-size:15.5px}}
+
 .champ-link.om-enter{margin:4px 0 14px}
 .oly-page .section h2 small{margin-left:8px;font-size:12px;font-weight:400;color:var(--ink3)}
 .om-sum{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}

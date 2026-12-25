@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T16:02:54+09:00",
+ "built_at": "2026-12-25T23:54:10+09:00",
  "as_of": "2026-12-25",
  "video_count": 3393,
  "raw_count": 3393,
@@ -96,8 +96,8 @@
   "errors": [],
   "video_excluded": 5,
   "video_links": 1107,
-  "event_results": 719,
-  "event_results_linked": 340,
+  "event_results": 791,
+  "event_results_linked": 399,
   "uww_video_links": 1970,
   "result_videos": {
    "class_rows": 496,
@@ -257,7 +257,7 @@
  "news": {
   "errors": [],
   "warnings": [],
-  "articles": 57
+  "articles": 59
  },
  "books": {
   "errors": [],
@@ -266,17 +266,17 @@
  },
  "search": {
   "ja": {
-   "news": 57,
-   "results": 260,
-   "results_excluded": 459,
-   "results_linked": 233,
+   "news": 59,
+   "results": 324,
+   "results_excluded": 467,
+   "results_linked": 292,
    "faq": 16
   },
   "en": {
    "news": 0,
-   "results": 260,
-   "results_excluded": 459,
-   "results_linked": 233,
+   "results": 324,
+   "results_excluded": 467,
+   "results_linked": 292,
    "faq": 15
   }
  },
@@ -364,6 +364,7 @@
    "SAGAスポーツピラミッド",
    "イーライフグループ",
    "フォーデイズ",
+   "フレアス",
    "フローラ",
    "中京学院大",
    "中大",
@@ -371,6 +372,7 @@
    "九州共立大職",
    "南九州大",
    "同志社大",
+   "周公大クラブ",
    "周南公立大",
    "国士舘大",
    "国士舘大職",
@@ -382,6 +384,7 @@
    "宮崎工高教",
    "専大",
    "山梨学院大",
+   "岐阜県協会",
    "岱志高教",
    "帝塚山大",
    "愛知県協会",
