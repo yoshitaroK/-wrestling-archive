@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-24T15:47:41+09:00",
- "as_of": "2026-12-24",
+ "built_at": "2026-12-25T16:02:54+09:00",
+ "as_of": "2026-12-25",
  "video_count": 3393,
  "raw_count": 3393,
  "duplicate_ids_removed": 0,
@@ -257,7 +257,7 @@
  "news": {
   "errors": [],
   "warnings": [],
-  "articles": 56
+  "articles": 57
  },
  "books": {
   "errors": [],
@@ -266,7 +266,7 @@
  },
  "search": {
   "ja": {
-   "news": 56,
+   "news": 57,
    "results": 260,
    "results_excluded": 459,
    "results_linked": 233,
