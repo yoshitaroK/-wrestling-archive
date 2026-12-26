@@ -3,7 +3,7 @@
 > YouTubeで公開されている日本のレスリング大会の配信・動画3,352本を、大会名・開催年・日程ごとに整理した Japan Wrestling Channel 公式のアーカイブです。動画はサイト内の YouTube プレーヤーで再生できます。大会の開催日・会場は照合用の大会データに基づきます。
 
 - サイト: https://japanwrestlingchannel.com/
-- データ更新日: 2026年12月26日
+- データ更新日: 2026年12月27日
 - お問い合わせ: https://japanwrestlingchannel.com/contact.html
 
 ## 主なページ
@@ -351,6 +351,8 @@
 - [令和8年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2026/): 2026年12月24日〜27日(予定)・東京・駒沢オリンピック公園総合運動場体育館・動画0本
   - 結果(速報)の1位(大人の部・掲載できる人のみ)(出典: https://wrestling-spirits.jp/2026/12/25/301266/): 男子フリースタイル 61kg 深澤遼弥(山梨学院大)、70kg 森田魁人(警視庁蒲田警察署)、92kg 白井達也(Team SSP)、97kg 吉田アラシ(三恵海運)/男子グレコローマン 55kg 山際航平(フレアス)、63kg 中村真翔(育英大)、82kg 樋口徹心(誠光)、130kg 奈良勇太(警視庁)/女子 55kg 澤谷ゆな(育英大)、59kg 恒村友香子(サントリー)、65kg 元木日陽里(育英大)、72kg 竹元紫凛(育英大)
   - 特集: [天皇杯 2026 特集](https://japanwrestlingchannel.com/special/tenno-cup-2026/)
+  - ニュース: [世界王者・五味虹登が文田健一郎を破る 文田は国内9年ぶりの黒星](https://japanwrestlingchannel.com/news/2026-uww-gomi-beats-fumita/)
+  - ニュース: [恒村友香子、東京五輪以来の優勝 2連敗中の相手に雪辱し天皇杯を制す](https://japanwrestlingchannel.com/news/2026-uww-tsunemura-emperors-cup/)
   - ニュース: [吉田アラシが天皇杯4連覇、奈良勇太は3連覇 12階級の優勝者が決まる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day2/)
   - ニュース: [天皇杯が開幕 吉田アラシは4連覇へ決勝進出、石黒峻士は準決勝で敗れる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day1/)
   - ニュース: [UWWも天皇杯に注目 樋口黎は五輪連覇へ再始動、文田健一郎は最後の挑戦](https://japanwrestlingchannel.com/news/2026-uww-higuchi-emperors-cup/)
@@ -720,6 +722,8 @@
 
 ## ニュース(新しい順)
 
+- 2026-12-27 [世界王者・五味虹登が文田健一郎を破る 文田は国内9年ぶりの黒星](https://japanwrestlingchannel.com/news/2026-uww-gomi-beats-fumita/): 天皇杯第3日、グレコローマン60kg級の準決勝で、今年の世界王者の五味虹登がパリ五輪金メダルの文田健一郎に7-1で勝った。フリー65kg級の清岡幸大郎も準決勝で敗れ、藤波朱理は残り14秒の得点で決勝に進んだ。
+- 2026-12-26 [恒村友香子、東京五輪以来の優勝 2連敗中の相手に雪辱し天皇杯を制す](https://japanwrestlingchannel.com/news/2026-uww-tsunemura-emperors-cup/): 天皇杯の女子59kg級で、東京五輪金メダルの恒村友香子が優勝した。2025年に長男を出産し、明治杯に出られない時期を経て、2連敗していた木村美海に4-0で勝った。UWW がその歩みを伝えた。
 - 2026-12-25 [吉田アラシが天皇杯4連覇、奈良勇太は3連覇 12階級の優勝者が決まる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day2/): 天皇杯全日本選手権の第2日が12月25日、東京・駒沢体育館で行われ、男女12階級の優勝者が決まった。フリー97kg級の吉田アラシが4連覇、グレコ130kg級の奈良勇太が3連覇を達成し、女子59kg級は恒村友香子が8年ぶりに優勝した。
 - 2026-12-24 [レスリング世界選手権のリーチが過去最多の21億 動画再生は約2.6倍に](https://japanwrestlingchannel.com/news/2026-uww-worlds-reach-record/): 世界レスリング連合(UWW)は、2026年の世界選手権のリーチがすべての媒体を合わせて21億となり、過去最多だったと発表した。UWW の動画の再生回数は6億2000万回で、前回の約2.6倍に増えた。
 - 2026-12-24 [天皇杯が開幕 吉田アラシは4連覇へ決勝進出、石黒峻士は準決勝で敗れる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day1/): 令和8年度の天皇杯全日本選手権が12月24日、東京・駒沢体育館で開幕し、12階級で準決勝までが行われた。前回王者は吉田アラシ、藤井達哉、奈良勇太が決勝に進み、石黒峻士は準決勝で敗れた。
