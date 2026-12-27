@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-27T09:29:14+09:00",
+ "built_at": "2026-12-27T09:32:18+09:00",
  "as_of": "2026-12-27",
  "video_count": 3393,
  "raw_count": 3393,
@@ -96,8 +96,8 @@
   "errors": [],
   "video_excluded": 5,
   "video_links": 1107,
-  "event_results": 791,
-  "event_results_linked": 399,
+  "event_results": 843,
+  "event_results_linked": 448,
   "uww_video_links": 1970,
   "result_videos": {
    "class_rows": 496,
@@ -257,7 +257,7 @@
  "news": {
   "errors": [],
   "warnings": [],
-  "articles": 61
+  "articles": 62
  },
  "books": {
   "errors": [],
@@ -266,17 +266,17 @@
  },
  "search": {
   "ja": {
-   "news": 61,
-   "results": 324,
-   "results_excluded": 467,
-   "results_linked": 292,
+   "news": 62,
+   "results": 373,
+   "results_excluded": 470,
+   "results_linked": 340,
    "faq": 16
   },
   "en": {
    "news": 0,
-   "results": 324,
-   "results_excluded": 467,
-   "results_linked": 292,
+   "results": 373,
+   "results_excluded": 470,
+   "results_linked": 340,
    "faq": 15
   }
  },
@@ -370,6 +370,7 @@
    "中大",
    "九州共立大",
    "九州共立大職",
+   "光洋企業",
    "南九州大",
    "同志社大",
    "周公大クラブ",
@@ -419,6 +420,7 @@
    "誠光",
    "警視庁",
    "近大",
+   "長崎県協会",
    "青学大",
    "青山学院大",
    "香南市役所"
