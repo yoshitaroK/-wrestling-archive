@@ -1,8 +1,8 @@
 ## UWW の日本人選手の動画の一覧(チャンネル: United World Wrestling・UCi8PYovluicFUUD_YxJIcMA)
 
 - **完了**:読める動画は全部読みました
-- 調べた動画: 67421本(チャンネルの動画は 70267本)・まだ調べていない動画: 0本・読んだ再生リスト: 1041/1041個
-- **日本人選手が出ている動画: 3692本**(長時間の配信 3本は外した)
+- 調べた動画: 67424本(チャンネルの動画は 70270本)・まだ調べていない動画: 0本・読んだ再生リスト: 1041/1041個
+- **日本人選手が出ている動画: 3693本**(長時間の配信 3本は外した)
 - 一覧: `uww_videos.csv`(サイトの /uww/ のページの元)
 - YouTube API はアップロードの一覧を新しい順に 20,000本までしか返さない(いちばん古いもの 2021-04-02)。それより前で、どの再生リストにも入っていない動画は取れない
 - 今回の API の呼び出し: 3回
@@ -10,14 +10,14 @@
 ### 種類ごと
 - 試合: 3427本
 - ショート: 120本
-- その他: 85本
+- その他: 86本
 - ハイライト・特集: 26本
 - 試合まとめ: 24本
 - インタビュー: 9本
 - 表彰式: 1本
 
 ### 年代ごと
-- シニア(または不明): 2230本
+- シニア(または不明): 2231本
 - U17: 582本
 - U20: 582本
 - U23: 290本
@@ -26,7 +26,7 @@
 ### 大会ごと
 - 世界選手権: 1812本
 - アジア選手権: 860本
-- (分からない): 586本
+- (分からない): 587本
 - ランキングシリーズ等: 191本
 - オリンピック予選: 124本
 - ワールドカップ: 114本
@@ -35,7 +35,7 @@
 
 ### 確かさごと
 - 高: 3597本
-- 低(要確認): 60本
+- 低(要確認): 61本
 - 中: 35本
 
 ### 年ごと
@@ -50,12 +50,13 @@
 - 2023: 139本
 - 2020: 124本
 - 2025: 96本
-- 2026: 58本
+- 2026: 59本
 - 2014: 56本
 - 2012: 1本
 - 2013: 1本
 
-### 見分けに自信がない動画(60本。最初の30本)
+### 見分けに自信がない動画(61本。最初の30本)
+- [Khaniev, Kajal and Yakushenko | Wrestling's rising stars | 2026 Age Group Wrestlers of the Year](https://www.youtube.com/watch?v=21sJkstpk1E) … 説明にJPN/Japan・低(要確認)
 - [Bo Bassett...that would be an interesting match, not challenging | Sujeet KALKAL | UWW PODCAST  E12](https://www.youtube.com/watch?v=PKPmpg9q8Yg) … 説明にJPN/Japan・低(要確認)
 - [Hedayati, Bassett & Leydecker | Three Debuts. Three Golds. | 2026 Breakout Wrestlers of the Year](https://www.youtube.com/watch?v=1u7F5HMBZ6k) … 説明にJPN/Japan・低(要確認)
 - [Back on her THRONE! 👑 SUSAKI pins NEELAM to reclaim world gold! | 2026 World Championships](https://www.youtube.com/watch?v=Bhrri5-HqT8) … 説明にJPN/Japan・低(要確認)
@@ -85,4 +86,3 @@
 - [Joel Richard Adams (USA) vs Ahoura Bouveiri Piani (IRI) - Final // U17 World Championships 2022](https://www.youtube.com/watch?v=i0-6BrzTQAY) … 説明にJPN/Japan・低(要確認)
 - [Suraj Suraj (IND) vs Faraim Mustafayev (AZE) - Final // U17 World Championships 2022](https://www.youtube.com/watch?v=WL-_WWxcGgc) … 説明にJPN/Japan・低(要確認)
 - [#WrestleRome U17 World Championships start Monday (July 25-31)](https://www.youtube.com/watch?v=0Gg9_rmrWpc) … 説明にJPN/Japan・低(要確認)
-- [Murad Mammadov (AZE) vs Eldaniz Azizli (AZE) - Final // Matteo Pellicone 2022](https://www.youtube.com/watch?v=t0EoHOshtXU) … 説明にJPN/Japan・低(要確認)
