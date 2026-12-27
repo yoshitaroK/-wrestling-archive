@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-27T15:39:06+09:00",
+ "built_at": "2026-12-27T17:54:09+09:00",
  "as_of": "2026-12-27",
  "video_count": 3393,
  "raw_count": 3393,
@@ -96,8 +96,8 @@
   "errors": [],
   "video_excluded": 5,
   "video_links": 1107,
-  "event_results": 843,
-  "event_results_linked": 448,
+  "event_results": 895,
+  "event_results_linked": 497,
   "uww_video_links": 1970,
   "result_videos": {
    "class_rows": 496,
@@ -257,7 +257,7 @@
  "news": {
   "errors": [],
   "warnings": [],
-  "articles": 62
+  "articles": 63
  },
  "books": {
   "errors": [],
@@ -266,17 +266,17 @@
  },
  "search": {
   "ja": {
-   "news": 62,
-   "results": 373,
-   "results_excluded": 470,
-   "results_linked": 340,
+   "news": 63,
+   "results": 422,
+   "results_excluded": 473,
+   "results_linked": 389,
    "faq": 16
   },
   "en": {
    "news": 0,
-   "results": 373,
-   "results_excluded": 470,
-   "results_linked": 340,
+   "results": 422,
+   "results_excluded": 473,
+   "results_linked": 389,
    "faq": 15
   }
  },
@@ -360,12 +360,16 @@
   "machine_translations": 3516,
   "missing_names": [
    "1偵戦大",
+   "DM三井製糖",
    "KeePer技研",
    "SAGAスポーツピラミッド",
    "イーライフグループ",
+   "キッツ",
    "フォーデイズ",
    "フレアス",
    "フローラ",
+   "レスター",
+   "三谷産業",
    "中京学院大",
    "中大",
    "九州共立大",
@@ -379,6 +383,7 @@
    "国士舘大職",
    "大会の案内(日本レスリング協会)",
    "大体大",
+   "大東建託",
    "大阪府協会",
    "天理大",
    "奈良県スポーツ協会",
@@ -388,6 +393,7 @@
    "岐阜県協会",
    "岱志高教",
    "帝塚山大",
+   "愛媛県競技力向上対策本部",
    "愛知県協会",
    "慶大",
    "拓大",
@@ -411,7 +417,9 @@
    "立命館大",
    "立大",
    "絆",
+   "群馬ヤクルト販売",
    "育英大",
+   "育英大助手",
    "育英大教",
    "自由ケ丘学園高教",
    "自衛隊",
