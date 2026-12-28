@@ -1364,6 +1364,7 @@ table.champs tbody th{position:sticky;left:0;z-index:1;background:var(--surface)
 table.champs thead th:first-child{position:sticky;left:0;z-index:2;background:var(--surface);border-right:1px solid var(--line)}
 table.champs tbody th a{color:var(--pink);text-decoration:none}
 table.champs tbody th a:hover{text-decoration:underline}
+table.champs tbody th .ch-live{display:block;font-family:var(--sans,inherit);font-size:11px;font-weight:700;line-height:1.3;letter-spacing:0;color:var(--ink2)}
 table.champs td .cw{display:block;font-weight:700}
 table.champs td .cw+.cw{margin-top:6px}
 table.champs td .cw a,table.rank td.rn a,table.champs th a{padding:5px 0}
