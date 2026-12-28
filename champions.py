@@ -4,11 +4,13 @@
   /champions/            … 歴代優勝者のまとめ(大会の一覧と、何年分の記録があるか)
   /champions/<大会ID>/   … その大会の歴代優勝者の表(例: /champions/tenno-cup/)
 
-データは2つ。
+データは3つ。
   - player_results.csv の「成績」が「1位」の行。開催回ID → data.json の events → series で大会にまとめる
   - champions.csv … 古い年の優勝者。日本レスリング協会『歴代記録』(レスリング・スピリッツ調べ)の PDF から
     _work/champions/ のスクリプトで作った(大会ID, スタイル, 開催年, 階級, 氏名, 所属, 出典URL)。毎朝の自動更新では変わらない
   同じ大会・スタイル・年・階級に両方あるときは player_results.csv を使う(食い違いは build_report.json に出す)
+  - event_results.csv … 結果(速報)の「1位」。上の2つにまだ無い大会・スタイル・年・階級だけに入れ、年の下に「速報」と付ける。
+    協会の入賞者一覧(player_results.csv)が入ると、自動でそちらに置き換わる(#513)
 
 決まり(/grill-me で決定)
   - 国内の大会だけ(data.json の series の scope が「海外」の大会は載せない)。新人戦の部は載せない
@@ -42,6 +44,8 @@ ORDER = ["tenno-cup", "meiji-cup", "intercollegiate", "university-championship",
          "east-spring", "east-autumn", "shakaijin"]
 HERE_NOTE_MINOR = "未成年の選手(最近6年の記録で高校・中学などに所属していた選手を含む)は名前を載せていません(—)。"
 CHAMPIONS_CSV = "champions.csv"
+LIVE_SOURCE = "結果の速報(レスリング・スピリッツの記事)"
+LIVE_SOURCE_EN = "live results (from Wrestling Spirits articles)"
 HISTORY_SOURCE = "日本レスリング協会『歴代記録』(レスリング・スピリッツ調べ)"
 HISTORY_SOURCE_EN = "the Japan Wrestling Federation's historical records (compiled by Wrestling Spirits)"
 RECENT_YEARS = 6
@@ -133,7 +137,61 @@ def load(root, data):
         report["hidden_minor"] += minor
         report["no_link"] += (not public and not minor)
     history = load_history(root, data, people, table, S, report)
-    return table, sources, history, report
+    # 速報は最後に足す(先に足すと、確定した記録の champions.csv より速報が勝ってしまう)
+    live = load_live(root, data, people, table, ev_by_id, report)
+    return table, sources, history, live, report
+
+
+def load_live(root, data, people, table, ev_by_id, report):
+    """event_results.csv(結果の速報)の1位を、まだ記録のないマスにだけ table に足す。返すのは {大会ID: {年: {(出典URL, スタイル)}}}。
+    行は検索欄・llms-full.txt と同じ search_index.adult_result_rows で絞る(高校生以下の部・高校/中学の所属・
+    大人と確かめられていない人と同じ名前は入れない)。歴代優勝者の表がすでにある大会だけに足し、新しい大会のページは作らない"""
+    import search_index
+    live = defaultdict(lambda: defaultdict(set))
+    report["live_rows"], report["live_dropped"] = 0, {}
+    rows, _ = search_index.adult_result_rows(root, search_index.minor_names(root), search_index.adult_events(data))
+    shown = {(r["開催回ID"], r.get("種別"), r.get("階級"), r["氏名"].strip()) for r in rows}
+    by_name = defaultdict(set)
+    for pid, p in people.items():
+        for n in [p.get("氏名", "")] + (p.get("別表記") or "").split(";"):
+            if n.strip():
+                by_name[P.same_name(n)].add(pid)
+    filled = {(sid, st, y, w) for sid, sts in table.items() for st, ys in sts.items() for y, ws in ys.items() for w in ws}
+    for r in P.read_csv(os.path.join(root, P.EVENT_RESULTS_CSV)):
+        ev = ev_by_id.get(r.get("開催回ID", ""))
+        if (r.get("成績") or "").strip() != "1位" or not ev or ev["series"] not in table:
+            continue
+        name = (r.get("氏名") or "").strip()
+        if (r["開催回ID"], r.get("種別"), r.get("階級"), name) not in shown:
+            # 載せない1位(新人戦・高校生など)。黙って落とさず、大会ごとの件数を build_report.json に出す
+            report["live_dropped"][r["開催回ID"]] = report["live_dropped"].get(r["開催回ID"], 0) + 1
+            continue
+        div, w, year = (r.get("種別") or "").strip(), (r.get("階級") or "").strip(), int(ev["year"])
+        style = next((s for s in STYLES if s in div), "")  # 「男子フリースタイル」→「フリースタイル」
+        if not style or not w or (ev["series"], style, year, w) in filled:
+            continue
+        ids = by_name.get(P.same_name(name), set())
+        p = people[next(iter(ids))] if len(ids) == 1 else None
+        public = bool(p and P.is_yes(p.get("公開")) and P.is_adult(p.get("未成年")))
+        table[ev["series"]][style][year][w].append({"name": p["氏名"] if p else name, "club": (r.get("所属") or "").strip(),
+                                                    "id": p.get("選手ID") if public else None, "hidden": False, "live": True})
+        if (r.get("出典URL") or "").startswith("http"):
+            live[ev["series"]][year].add((r["出典URL"], style))
+        report["live_rows"] += 1
+    return live
+
+
+def live_years(t):
+    """速報の優勝者が1人でも入っている年(新しい順)"""
+    return sorted({y for st in t.values() for y, ws in st.items() if any(x.get("live") for xs in ws.values() for x in xs)}, reverse=True)
+
+
+def live_text(t):
+    """「2026年は結果の速報を含みます」の文(速報が無ければ空)"""
+    ys = live_years(t)
+    if not ys:
+        return ""
+    return L("・".join(str(y) for y in ys) + "年は結果の速報を含みます。", " " + ", ".join(str(y) for y in ys) + " includes live results.")
 
 
 def load_history(root, data, people, table, S, report):
@@ -259,6 +317,8 @@ def style_tables(sid, by_year, ctx, e):
         for y in years:
             link = edition_link(sid, y, ctx)
             yh = f'<a href="{U(link)}">{y}</a>' if link else str(y)
+            if any(x.get("live") for xs in by_year[y].values() for x in xs):
+                yh += f'<small class="ch-live">{L("速報", "Live")}</small>'
             rows += f'<tr><th scope="row">{yh}</th>' + "".join(cell(by_year[y].get(w), e, ctx) for w in ws) + "</tr>"
         h += (f'<div class="ctable"><table class="champs"><caption>{e(cap)}</caption>'
               f'<thead><tr><th scope="col">{L("年", "Year")}</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
@@ -324,6 +384,7 @@ def ranking_html(s, t, e, ctx):
              '1つの大会で1つの階級に優勝したら1回と数えています。名前の表記が同じ人を同じ選手として数えています。',
              f'Wrestlers who have won the {e(sname)} at least {RANK_MIN} times (top {RANK_TOP}). '
              'Each title in one weight class at one edition counts as one. Wrestlers without a player page are shown as "—".')
+    hint += live_text(t)
     return (f'<section class="section" id="rank"><h2>{L("優勝回数ランキング", "Most titles")}</h2>'
             f'<p class="hint">{hint}</p>'
             f'<div class="ctable"><table class="champs rank"><thead><tr><th scope="col">{L("順位", "Rank")}</th><th scope="col">{L("選手", "Wrestler")}</th>'
@@ -349,7 +410,15 @@ def en_note(path, e):
             f'you can see them on the <a href="{e(path)}" hreflang="ja">Japanese version of this page</a> (<span lang="ja">日本語版</span>).</p>')
 
 
-def dataset_ld(name, years, src, hist, path, bp):
+def article_day(url):
+    """速報の出典の記事の日付「(12月25日の記事)」。同じ大会の記事が日ごとに並ぶので、見分けられるように添える。日付が読めない URL は空"""
+    m = P.SOURCE_DATE_RE.search(url)
+    if not m:
+        return ""
+    return L(f"({int(m.group(2))}月{int(m.group(3))}日の記事)", f" ({P.MONTHS_EN[int(m.group(2)) - 1][:3]} {int(m.group(3))})")
+
+
+def dataset_ld(name, years, src, hist, path, bp, t, live):
     """歴代優勝者の表を Dataset として書く(#281)。値はデータから出せるものだけにする。
     - temporalCoverage はページに出す年の範囲(いちばん古い年/いちばん新しい年)
     - isBasedOn はページ下の「出典」と同じ URL だけ
@@ -358,7 +427,7 @@ def dataset_ld(name, years, src, hist, path, bp):
     - license は出典に無いので書かない(Search Console の「推奨項目なし」の警告は許容する)"""
     if not years:
         return None
-    urls = sorted({u for y in src for u, _ in src[y]} | {u for u, _ in hist})
+    urls = sorted({u for y in src for u, _ in src[y]} | {u for u, _ in hist} | {u for y in live for u, _ in live[y]})
     cover = f"{years[0]}/{years[-1]}" if years[0] != years[-1] else str(years[0])
     if i18n.en():
         based = " and ".join(x for x in ["the lists of medalists published by the Japan Wrestling Federation" if src else "",
@@ -366,11 +435,13 @@ def dataset_ld(name, years, src, hist, path, bp):
         dname = f"{name}: past champions by style, weight class and year"
         ddesc = (f"Champions of the {name} (Japan) by wrestling style, weight class and year. It covers {years_text_en(years)}. "
                  + (f"Compiled by Japan Wrestling Channel from {based}." if based else "Compiled by Japan Wrestling Channel."))
+        ddesc += f"{live_text(t)[:-1]} from Wrestling Spirits articles." if live else ""
     else:
         based = "と".join(x for x in ["日本レスリング協会が公開している入賞者一覧" if src else "", HISTORY_SOURCE if hist else ""] if x)
         dname = f"{name} 歴代優勝者(スタイル・階級・年別)"
         ddesc = (f"{name}の歴代優勝者を、スタイル・階級・年ごとにまとめた表です。対象は{years_text(years)}の記録です。"
                  + (f"{based}をもとに、Japan Wrestling Channel がまとめました。" if based else "Japan Wrestling Channel がまとめました。"))
+        ddesc += f"{'・'.join(str(y) for y in live_years(t))}年は{LIVE_SOURCE}を含みます。" if live else ""
     if len(ddesc) < 50:  # Google の決まり(Dataset の description は50字以上)
         return None
     d = {"@type": "Dataset", "name": dname, "description": ddesc, "url": bp.SITE + U(path),
@@ -380,7 +451,7 @@ def dataset_ld(name, years, src, hist, path, bp):
     return d
 
 
-def series_page(s, t, src, hist, ctx, bp):
+def series_page(s, t, src, hist, ctx, bp, live):
     e = bp.e
     en = i18n.en()
     path = f"/champions/{s['id']}/"
@@ -396,7 +467,7 @@ def series_page(s, t, src, hist, ctx, bp):
              f"Past champions of the {name} by style, weight class and year ({span}). Names link to player pages.")
     page = {"@type": "WebPage", "name": L(f"{name} 歴代優勝者", f"{name} – Past Champions"), "url": bp.SITE + U(path),
             "inLanguage": L("ja", "en"), "description": desc, "publisher": {"@id": bp.ORG_ID}}
-    ds = dataset_ld(name, years, src, hist, path, bp)
+    ds = dataset_ld(name, years, src, hist, path, bp, t, live)
     if ds:
         page["mainEntity"] = ds
     jsonld = {"@context": "https://schema.org", "@graph": [bp.breadcrumb_ld(crumbs), page]}
@@ -429,20 +500,23 @@ def series_page(s, t, src, hist, ctx, bp):
     # 優勝回数ランキングは表の下(出典の前)に置く
     h += rank
     # 出典(年ごと)
-    items = ""
-    for y in sorted(src, reverse=True):
-        by_url = defaultdict(list)
-        for u, st in src[y]:
-            by_url[u].append(st)
-        links = L("・", " · ").join(
-            f'<a href="{e(u)}" target="_blank" rel="noopener">{e(L("・", " / ").join(N(x) for x in sorted(sts, key=STYLES.index)))}</a>'
-            for u, sts in sorted(by_url.items(), key=lambda x: min(STYLES.index(s) for s in x[1])))
-        items += f"<li><b>{y}{L('年', '')}</b> {links}</li>"
+    def year_items(by_y):
+        out = ""
+        for y in sorted(by_y, reverse=True):
+            by_url = defaultdict(list)
+            for u, st in by_y[y]:
+                by_url[u].append(st)
+            links = L("・", " · ").join(
+                f'<a href="{e(u)}" target="_blank" rel="noopener">{e(L("・", " / ").join(N(x) for x in sorted(sts, key=STYLES.index)))}{e(article_day(u))}</a>'
+                for u, sts in sorted(by_url.items(), key=lambda x: (min(STYLES.index(s) for s in x[1]), x[0])))
+            out += f"<li><b>{y}{L('年', '')}</b> {links}</li>"
+        return out
+    items, litems = year_items(src), year_items(live)
     hitems = ""
     for (u, st), ys in sorted(hist.items(), key=lambda x: STYLES.index(x[0][1])):
         hitems += (f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(N(st))}{L("(PDF)", " (PDF)")}</a> … '
                    f'{e(L(years_text(ys) + "の記録", "records for " + years_text_en(ys)))}</li>')
-    if items or hitems:
+    if items or hitems or litems:
         h += f'<section class="section csrc"><h2>{L("出典", "Sources")}</h2>'
         if items:
             h += L('<p class="hint">日本レスリング協会が公開している入賞者一覧(PDF)から作っています。</p>',
@@ -450,6 +524,9 @@ def series_page(s, t, src, hist, ctx, bp):
         if hitems:
             h += L(f'<p class="hint">{"それより前の年は、" if items else ""}{e(HISTORY_SOURCE)}から作っています。</p>',
                    f'<p class="hint">{"Earlier years are from " if items else "From "}{e(HISTORY_SOURCE_EN)} (PDF, in Japanese).</p>') + f'<ul>{hitems}</ul>'
+        if litems:  # 協会の入賞者一覧とは分けて出す
+            h += L(f'<p class="hint">「速報」の年は、{e(LIVE_SOURCE)}から載せた優勝者を含みます。協会の入賞者一覧が入ると、そちらに置き換わります。</p>',
+                   f'<p class="hint">Years marked Live include champions from {e(LIVE_SOURCE_EN)}. They are replaced once the federation\'s list is out.</p>') + f'<ul>{litems}</ul>'
         h += "</section>"
     h += (f'<p class="tosearch-line"><a href="{U("/events/" + s["id"] + "/")}">{e(L(f"{name}の配信動画を見る", f"Watch {name} videos"))}</a> / '
           f'<a href="{U("/champions/")}">{L("ほかの大会の歴代優勝者", "Past champions of other tournaments")}</a></p>')
@@ -493,14 +570,17 @@ def index_page(listed, ctx, bp):
            '<p class="hint">Compiled from the lists of medalists published by the Japan Wrestling Federation and from '
            + e(HISTORY_SOURCE_EN) + '. Where both cover the same year and weight class, we use the list of medalists. '
            'Sources are listed at the bottom of each tournament page.</p>')
+    if ctx.get("champion_live"):
+        h += L(f'<p class="hint">入賞者一覧がまだ出ていない大会は、{e(LIVE_SOURCE)}の優勝者を載せ、「速報」と付けています。</p>',
+               f'<p class="hint">Where the list of medalists is not out yet, champions come from {e(LIVE_SOURCE_EN)} and are marked Live.</p>')
     h += "</main>" + bp.footer(ctx["as_of"])
     return path, h
 
 
 def prepare(root, data, ctx):
     """優勝者の表を読み、ctx["champions"] に {大会ID: 表} を入れる(大会ページのリンクでも使う)"""
-    table, sources, history, report = load(root, data)
-    ctx["champions"], ctx["champion_sources"], ctx["champion_history"] = table, sources, history
+    table, sources, history, live, report = load(root, data)
+    ctx["champions"], ctx["champion_sources"], ctx["champion_history"], ctx["champion_live"] = table, sources, history, live
     report["series"] = len(table)
     return report
 
@@ -547,6 +627,8 @@ def previous_html(ev, ctx, bp):
     note = L(f"大会の前に、前回({ytxt})の各階級の優勝者を載せています。所属は前回の大会のときのものです。" + e(HERE_NOTE_MINOR),
              f"Before the tournament, here are the champions of the previous edition ({ytxt}). Clubs are as of that tournament. "
              "Names are not shown (—) for minors or for wrestlers without a confirmed romanization.")
+    if any(x.get("live") for _, ws in groups for _, xs in ws for x in xs):
+        note += L("結果の速報を含みます。", " Includes live results.")
     more = (f' <a href="{U("/champions/" + sid + "/")}">{L("歴代優勝者を見る", "All past champions")}</a>')
     return (f'<section class="ev-champs" id="champions" aria-labelledby="champions-h"><div class="wc-head">'
             f'<h2 id="champions-h">{L("前回の優勝者", "Previous champions")} <small>{L(f"{y}年", str(y))}</small></h2>'
@@ -572,6 +654,7 @@ def llms_lines(ctx, site):
     sids = sorted(table, key=lambda x: (ORDER.index(x) if x in ORDER else len(ORDER), S[x]["name"]))
     lines = ["## 歴代優勝者(大会ごと。スタイルごとに、いちばん新しい年の階級別の優勝者)",
              f"日本レスリング協会が公開している入賞者一覧と、{HISTORY_SOURCE}から作っています。所属は大会のときのものです。"
+             + (f"「(速報)」の年は{LIVE_SOURCE}によります。" if ctx.get("champion_live") else "")
              + HERE_NOTE_MINOR + "ほかの年は各大会の歴代優勝者のページにあります。", ""]
     for sid in sids:
         t = table[sid]
@@ -588,7 +671,10 @@ def llms_lines(ctx, site):
                 people = "・".join((nm + (f"({club})" if club else "")) if nm else "—"
                                    for nm, club in (shown_winner(x, ctx) for x in t[st][y][w]))
                 cells.append(f"{w} {people}")
-            lines.append(f"- {y}年 {N(st)}: " + "、".join(cells))
+            # 1行だけ引用されても分かるように、速報の印は行の中に入れる
+            flags = [bool(x.get("live")) for xs in t[st][y].values() for x in xs]
+            mark = "(速報)" if all(flags) else "(一部は速報)" if any(flags) else ""
+            lines.append(f"- {y}年{mark} {N(st)}: " + "、".join(cells))
         lines.append("")
     return lines
 
@@ -602,7 +688,8 @@ def build(ctx, bp):
     sids = sorted(table, key=lambda x: (ORDER.index(x) if x in ORDER else len(ORDER), S[x]["name"]))
     listed = [(S[x], table[x]) for x in sids]
     history = ctx.get("champion_history", {})
-    pages = [series_page(s, t, sources[s["id"]], history.get(s["id"], {}), ctx, bp) for s, t in listed]
+    pages = [series_page(s, t, sources[s["id"]], history.get(s["id"], {}), ctx, bp,
+                         ctx.get("champion_live", {}).get(s["id"], {})) for s, t in listed]
     pages.append(index_page(listed, ctx, bp))
     return pages
 
@@ -618,6 +705,7 @@ table.champs tbody th{position:sticky;left:0;z-index:1;background:var(--surface)
 table.champs thead th:first-child{position:sticky;left:0;z-index:2;background:var(--surface);border-right:1px solid var(--line)}
 table.champs tbody th a{color:var(--pink);text-decoration:none}
 table.champs tbody th a:hover{text-decoration:underline}
+table.champs tbody th .ch-live{display:block;font-family:var(--sans,inherit);font-size:11px;font-weight:700;line-height:1.3;letter-spacing:0;color:var(--ink2)}
 table.champs td .cw{display:block;font-weight:700}
 table.champs td .cw+.cw{margin-top:6px}
 table.champs td .cw a,table.rank td.rn a,table.champs th a{padding:5px 0}

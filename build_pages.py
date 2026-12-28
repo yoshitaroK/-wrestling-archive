@@ -2078,9 +2078,11 @@ def faq_items(data, series_list, players_list=None, ctx=None):
         items.append((
             L("歴代優勝者は見られますか?", "Can I see past champions?"),
             L(f"見られます。天皇杯全日本選手権・明治杯全日本選抜選手権など{n_champ}大会の歴代優勝者を、スタイル・階級・年ごとの表で載せています。"
-              f"日本レスリング協会が公開している入賞者一覧と、{champions.HISTORY_SOURCE}から作っています。",
+              f"日本レスリング協会が公開している入賞者一覧と、{champions.HISTORY_SOURCE}から作っています。"
+              + (f"入賞者一覧がまだ出ていない大会は、{champions.LIVE_SOURCE}の優勝者を「速報」と付けて載せています。" if ctx.get("champion_live") else ""),
               f"Yes. Past champions of {n_champ} tournaments, including the Emperor's Cup and the Meiji Cup, are listed in tables by style, weight class and year. "
-              f"They are compiled from the medalist lists published by the Japan Wrestling Federation and {champions.HISTORY_SOURCE_EN}."),
+              f"They are compiled from the medalist lists published by the Japan Wrestling Federation and {champions.HISTORY_SOURCE_EN}."
+              + (f" Where the federation's list is not out yet, champions come from {champions.LIVE_SOURCE_EN} and are marked Live." if ctx.get("champion_live") else "")),
             ("/champions/", L("歴代優勝者", "Champions"))))
     # オリンピックのメダリスト(/olympics/)。答えはそのページの質問と同じ文(数はデータから)
     if (ctx.get("olympics") or {}).get("medals"):
