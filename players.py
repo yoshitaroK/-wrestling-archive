@@ -303,11 +303,74 @@ PODIUM_RE = re.compile(r"[123]位")
 TOP_RESULTS_MIN = 5
 
 
-def latest_result(p, ctx):
-    """いちばん新しい成績の行(選手ページの頭の「階級」に使う)。成績が無ければ None"""
-    if not p["results"]:
-        return None
-    return max(p["results"], key=lambda r: (r.get("開催年", ""), (ctx["events_by_id"].get(r.get("開催回ID", "")) or {}).get("start") or ""))
+def all_results(p, ctx):
+    """この選手の成績の行。player_results.csv(確定した入賞者一覧)と、まだそこに入っていない大会の結果(速報)。
+    説明文・頭の「階級」・主な成績・構造化データ・更新日・llms-full.txt・SNS 用画像は、どれもこの行から作る
+    (年表の career_items と同じ範囲。片方だけが速報を見て、同じページの中で食い違わないように)"""
+    return p["results"] + ctx.get("speed_rows", {}).get(p["id"], [])
+
+
+def speed_style(division):
+    """結果(速報)の「種別」を player_results.csv のスタイルの書き方にそろえる。
+    「成年男子フリースタイル」→「フリースタイル」、「新人戦・男子フリースタイルA」→「新人戦 フリースタイル」、女子オープンの「シニア」→「女子」"""
+    d = (division or "").strip()
+    style = next((x for x in ("フリースタイル", "グレコローマン") if x in d), "女子" if d == "シニア" or "女子" in d else d)
+    return "新人戦 " + style if d.startswith("新人戦") else style
+
+
+def speed_rows(players, ctx):
+    """結果(速報)の行を player_results.csv と同じキーの行にして {選手ID: [行]}。
+    同じ開催回が player_results.csv にあるときは入れない(確定した入賞者一覧だけを使う)"""
+    out = {}
+    for p in players:
+        done = {r.get("開催回ID") for r in p["results"] if r.get("開催回ID")}
+        rows = []
+        for r in ctx["speed_by_player"].get(p["id"], []):
+            ev = ctx["events_by_id"].get(r["開催回ID"])
+            if not ev or r["開催回ID"] in done:
+                continue
+            rows.append({"選手ID": p["id"], "開催回ID": r["開催回ID"], "大会名": ev.get("official_name") or ev["name"],
+                         "開催年": (ev.get("start") or "")[:4], "スタイル": speed_style(r.get("種別")),
+                         "階級": (r.get("階級") or "").strip(), "成績": (r.get("成績") or "").strip(),
+                         "出典URL": r.get("出典URL", ""), "速報": True})
+        if rows:
+            out[p["id"]] = rows
+    return out
+
+
+def is_rookie(r):
+    """新人戦の部の成績か"""
+    return (r.get("スタイル") or "").startswith("新人戦")
+
+
+def is_top_national(r, ctx):
+    """天皇杯・明治杯の成績か。大会名は「令和8年度 明治杯…」のように年度から始まることがあるので、開催回の大会(series)で見る"""
+    ev = ctx["events_by_id"].get(r.get("開催回ID", "")) or {}
+    return ev.get("series") in TOP_NATIONAL_SERIES or r.get("大会名", "").startswith(TOP_NATIONAL)
+
+
+def newest_first(r, ctx):
+    """並べ替え用:新しい年・新しい大会から(小さいほど新しい)"""
+    ev = ctx["events_by_id"].get(r.get("開催回ID", "")) or {}
+    day = re.sub(r"\D", "", ev.get("start") or "")[:8]
+    return (-int(r.get("開催年") or 0), -int(day or 0))
+
+
+def latest_results(p, ctx):
+    """いちばん新しい大会の成績の行(選手ページの頭の「階級」に使う)。成績が無ければ空。
+    同じ大会で2つの階級・スタイルに出た人は成績が良いほう。同じ順位なら両方"""
+    rows = all_results(p, ctx)
+    if not rows:
+        return []
+    first = min(rows, key=lambda r: newest_first(r, ctx))
+    rows = [r for r in rows if newest_first(r, ctx) == newest_first(first, ctx)
+            and (r.get("開催回ID") or r.get("大会名")) == (first.get("開催回ID") or first.get("大会名"))]
+
+    def place(r):
+        m = RANK_RE.fullmatch(r.get("成績", ""))
+        return (is_rookie(r), int(m.group(1)) if m else 99)
+    best = min(place(r) for r in rows)
+    return [r for r in rows if place(r) == best]
 
 
 def player_stats(p, nu):
@@ -332,16 +395,18 @@ def stats_html(rows, e):
 
 def top_results(p, ctx, bp, limit=3):
     """選手ページの「主な成績」(3位以内の成績から最大 limit 件)。選び方は best_result と同じ:
-    オリンピック → 世界選手権・U23世界選手権・アジア大会・アジア選手権 → 順位 → 天皇杯・明治杯 → 新しい年"""
-    if len(p["results"]) < TOP_RESULTS_MIN:
+    オリンピック → 世界選手権・U23世界選手権・アジア大会・アジア選手権 → 順位 → 天皇杯・明治杯 → 新しい大会。
+    新人戦の部の成績は、ほかの成績より後ろ"""
+    results = all_results(p, ctx)
+    if len(results) < TOP_RESULTS_MIN:
         return ""
     e = bp.e
 
     def key(r):
         name = r.get("大会名", "")
         group = 0 if name in OLYMPICS else 1 + list(WORLDS).index(name) if name in WORLDS else 9
-        return (group, int(r["成績"][0]), 0 if name.startswith(TOP_NATIONAL) else 1, -int(r.get("開催年") or 0))
-    rows = sorted((r for r in p["results"] if PODIUM_RE.fullmatch(r.get("成績", ""))), key=key)[:limit]
+        return (is_rookie(r), group, int(r["成績"][0]), 0 if is_top_national(r, ctx) else 1, newest_first(r, ctx))
+    rows = sorted((r for r in results if PODIUM_RE.fullmatch(r.get("成績", ""))), key=key)[:limit]
     out = ""
     for r in rows:
         name = r.get("大会名", "")
@@ -355,8 +420,9 @@ def top_results(p, ctx, bp, limit=3):
             label = re.sub(r"[（(](インカレ)[）)]$", "", N(name))
             rk = ({"1位": "金メダル", "2位": "銀メダル", "3位": "銅メダル"} if name in OLYMPICS else {"1位": "優勝", "2位": "準優勝"}).get(r["成績"], r["成績"])
         eid = r.get("開催回ID", "")
+        tag = f'<span class="px-tag">{L("速報", "Live")}</span>' if r.get("速報") else ""
         cls = " ".join(x for x in (N(r.get("スタイル", "")), weight(r)) if x)
-        inner = (f'<span class="px-ty">{e(r.get("開催年", ""))}</span><span class="px-tb"><span class="px-tn">{e(label)}</span>'
+        inner = (f'<span class="px-ty">{e(r.get("開催年", ""))}</span><span class="px-tb"><span class="px-tn">{e(label)}{tag}</span>'
                  f'<span class="px-tw">{e(cls)}</span></span>'
                  f'<span class="px-rk {"px-rk1" if r["成績"] == "1位" else "px-rk3"}">{e(rk)}</span>')
         out += (f'<li><a href="{U("/events/" + ctx["slugs"][eid] + "/")}">{inner}</a></li>' if eid and eid in ctx["slugs"]
@@ -402,6 +468,7 @@ def optout_note(listing=False):
 
 # 説明文の「いちばん良い成績」で先に選ぶ大会(国際大会のあと)
 TOP_NATIONAL = ("天皇杯", "明治杯")
+TOP_NATIONAL_SERIES = ("tenno-cup", "meiji-cup")
 
 
 def olympic_medals(p):
@@ -427,24 +494,29 @@ def olympic_medals_text(medals):
     return "オリンピック " + "・".join(f"{MEDAL[k][0]}{len(ms)}個({'・'.join(city(n) for _, _, n in ms)})" for k, ms in by)
 
 
-def best_result(p, ctx, bp):
+def best_row(p, ctx):
+    """best_result で選ぶ成績の行(順位のある成績が無ければ None)"""
+    def key(r):
+        name = r.get("大会名", "")
+        n = int(RANK_RE.fullmatch(r["成績"]).group(1))
+        group = 0 if name in OLYMPICS else 1 + list(WORLDS).index(name) if name in WORLDS and n <= 3 else 9
+        return (is_rookie(r), group, n, 0 if is_top_national(r, ctx) else 1, newest_first(r, ctx))
+    return min((r for r in all_results(p, ctx) if RANK_RE.fullmatch(r.get("成績", ""))), key=key, default=None)
+
+
+def best_result(p, ctx, bp, mark_speed=False):
     """説明文に入れる、いちばん良い成績(例: 2025年全日本学生選手権 優勝 / 1st at 2025 All-Japan ...)。
-    オリンピック → 世界選手権・U23世界選手権のメダル → 順位 → 天皇杯・明治杯 → 新しい年 の順に選ぶ。
+    オリンピック → 世界選手権・U23世界選手権のメダル → 順位 → 天皇杯・明治杯 → 新しい大会 の順に選ぶ。
+    新人戦の部の成績は、ほかに順位のある成績が無い人だけに出し、「新人戦」と明記する(ふつうの優勝と読まれないように)。
+    mark_speed は、結果(速報)から選んだときに後ろに「(速報)」を付ける(llms-full.txt。1行だけ引用されても分かるように)。
     オリンピックのメダルが2つ以上ある人は、そのメダルをすべて書く(olympic_medals_text)"""
     medals = olympic_medals(p)
     if len(medals) >= 2:
         return olympic_medals_text(medals)
-    def key(r):
-        m = re.match(r"^(\d+)位$", r.get("成績", ""))
-        name = r.get("大会名", "")
-        n = int(m.group(1)) if m else 99
-        group = 0 if name in OLYMPICS else 1 + list(WORLDS).index(name) if name in WORLDS and n <= 3 else 9
-        return (group, n,
-                0 if name.startswith(TOP_NATIONAL) else 1, -int(r.get("開催年") or 0))
-    rows = [r for r in p["results"] if re.match(r"^\d+位$", r.get("成績", ""))]
-    if not rows:
+    r = best_row(p, ctx)
+    if not r:
         return ""
-    r = min(rows, key=key)
+    live = L("(速報)", " (live result)") if mark_speed and r.get("速報") else ""
     name = r.get("大会名", "")
     ev = ctx["events_by_id"].get(r.get("開催回ID", ""))
     if name not in OLYMPICS and name not in WORLDS and ev and ev["series"] in ctx["S"]:
@@ -452,32 +524,35 @@ def best_result(p, ctx, bp):
     if i18n.en():
         if name in OLYMPICS and r["成績"] in MEDAL:
             return f"Olympic {MEDAL[r['成績']][1].lower()} medalist ({OLYMPICS[name][1].replace(' Olympian', '')})"
-        return f"{rank(r['成績'])} at {r.get('開催年', '')} {tournament_name(r, ctx, bp)}".replace("  ", " ")
+        rookie = " (rookie division)" if is_rookie(r) else ""
+        return f"{rank(r['成績'])} at {r.get('開催年', '')} {tournament_name(r, ctx, bp)}{rookie}{live}".replace("  ", " ")
     name = re.sub(r"[（(](インカレ)[）)]$", "", N(name))
     if name in OLYMPICS:
         rk = {"1位": "金メダル", "2位": "銀メダル", "3位": "銅メダル"}.get(r["成績"], r["成績"])
         return OLYMPICS[name][0].replace("代表", "") + " " + rk
     rk = {"1位": "優勝", "2位": "準優勝"}.get(r["成績"], r["成績"])
-    return f"{r.get('開催年', '')}年{name} {rk}"
+    rookie = " 新人戦" if is_rookie(r) and "新人" not in name else ""
+    return f"{r.get('開催年', '')}年{name}{rookie} {rk}{live}"
 
 
-def result_span(p):
+def result_span(p, ctx):
     """成績の年の幅(例: 2024〜2026年)。成績が1年分だけのときは空(説明文で年を2度言わないため)"""
-    yrs = sorted({int(r["開催年"]) for r in p["results"] if str(r.get("開催年", "")).isdigit()})
+    yrs = sorted({int(r["開催年"]) for r in all_results(p, ctx) if str(r.get("開催年", "")).isdigit()})
     if len(yrs) < 2:
         return ""
     return L(f"{yrs[0]}〜{yrs[-1]}年", f"{yrs[0]}–{yrs[-1]}")
 
 
-def latest_class(p):
+def latest_class(p, ctx):
     """いちばん新しい年の成績の (年, スタイル, 階級)。説明文に「2026年はフリースタイル74kg級に出場」と書くため。
-    成績の表(player_results.csv)にある値だけを使い、推測で埋めない:
+    成績の行(all_results)にある値だけを使い、推測で埋めない:
     - その年の成績の行すべてに、スタイルと「〇kg」の階級が入っているときだけ
     - その年のスタイル・階級が1通りのときだけ(70kg級と74kg級の両方に出た年は、1つに決めつけず書かない)"""
-    yrs = [int(r["開催年"]) for r in p["results"] if str(r.get("開催年", "")).isdigit()]
+    results = all_results(p, ctx)
+    yrs = [int(r["開催年"]) for r in results if str(r.get("開催年", "")).isdigit()]
     if not yrs:
         return None
-    rows = [r for r in p["results"] if str(r.get("開催年", "")) == str(max(yrs))]
+    rows = [r for r in results if str(r.get("開催年", "")) == str(max(yrs))]
     pairs = set()
     for r in rows:
         style = re.sub(r"^新人戦\s*", "", r.get("スタイル", "") or "")
@@ -497,7 +572,7 @@ def last_updated(p, ctx, as_of=""):
     データが変わっていないページの日付まで毎日変わって、更新日の意味が無くなるため。
     データの日付が無い人は ""(sitemap の lastmod も dateModified も書かない。#433)"""
     days = []
-    for r in p["results"]:
+    for r in all_results(p, ctx):
         ev = ctx.get("events_by_id", {}).get(r.get("開催回ID", "")) or {}
         d = ev.get("end") or ev.get("start") or ""
         if d:
@@ -512,7 +587,7 @@ def last_updated(p, ctx, as_of=""):
 def awards(p, ctx, bp, limit=10):
     """構造化データの award に入れる、3位以内の成績(新しい順に最大 limit 件)。
     例: 2025年 全日本学生選手権 フリースタイル 57kg 優勝"""
-    rows = [r for r in p["results"] if re.fullmatch(r"[123]位", r.get("成績", ""))]
+    rows = [r for r in all_results(p, ctx) if re.fullmatch(r"[123]位", r.get("成績", ""))]
     rows.sort(key=lambda r: (r.get("開催年", ""), (ctx["events_by_id"].get(r.get("開催回ID", "")) or {}).get("start") or ""), reverse=True)
     out = []
     for r in rows[:limit]:
@@ -671,10 +746,10 @@ def player_page(p, ctx, bp, card=""):
     name = pname(p)
     club = N(p["club"])
     crumbs = [(L("トップ", "Home"), "/"), (L("選手", "Players"), "/players/"), (name, None)]
-    nv, nr = len(p["videos"]), len(p["results"])
+    nv, nr = len(p["videos"]), len(all_results(p, ctx))
     uww = ctx.get("uww_by_player", {}).get(p["id"], [])
     nu = len(uww)
-    span, latest = result_span(p), latest_class(p)
+    span, latest = result_span(p, ctx), latest_class(p, ctx)
     best = best_result(p, ctx, bp)
     if i18n.en() and not best.isascii():
         best = ""   # 大会名の英語が無い(日本語のまま)ときは、成績を書かない
@@ -756,10 +831,12 @@ def player_page(p, ctx, bp, card=""):
           + (f'<span class="px-ghost" aria-hidden="true">{e(ghost)}</span>' if ghost else "")
           + f'<p class="px-k" aria-hidden="true">{e(roman.upper() if roman else "ATHLETE")}</p><h1>{e(name)}{sub}</h1>')
     facts = f'<div class="px-f-club"><dt>{L("所属", "Club / school")}</dt><dd>{e(club)}</dd></div>' if club else ""
-    last = latest_result(p, ctx)
-    if last and last.get("階級"):
+    lasts = [r for r in latest_results(p, ctx) if r.get("階級")]
+    if lasts:
         # 階級はいちばん新しい成績のもの。いつの成績かを添える(今の階級とは限らないため)
-        wcls = " ".join(x for x in (N(last.get("スタイル", "").replace("新人戦", "").strip()), weight(last)) if x)
+        last = lasts[0]
+        wcls = L("・", " / ").join(dict.fromkeys(
+            " ".join(x for x in (N(r.get("スタイル", "").replace("新人戦", "").strip()), weight(r)) if x) for r in lasts))
         when = L(f"{last.get('開催年', '')}年の成績", f"as of {last.get('開催年', '')}") if last.get("開催年") else ""
         facts += f'<div class="px-f-cls"><dt>{L("階級", "Class")}</dt><dd>{e(wcls)}{(" <small>" + e(when) + "</small>") if when else ""}</dd></div>'
     if facts:
@@ -1652,6 +1729,7 @@ def prepare(root, data, ctx):
     report["uww_video_links"] = sum(len(x) for x in uww.values())
     ctx["events_by_id"] = {ev["id"]: ev for ev in data.get("events", [])}
     ctx["speed_by_player"] = speed_by_player(root, data, ctx)
+    ctx["speed_rows"] = speed_rows(players, ctx)
     # 動画の題名を読んで、成績・優勝者の行と結びつける(#364。つなぐ条件は video_titles.py)
     import video_titles
     ctx["videos_by_class"], ctx["videos_by_result"], report["result_videos"] = video_titles.link(players, data.get("videos", []), exclude)

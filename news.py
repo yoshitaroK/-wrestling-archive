@@ -35,6 +35,7 @@ from collections import Counter
 
 import i18n
 import players
+from players import all_results
 from i18n import U
 
 NEWS_JSON = "news.json"
@@ -313,7 +314,7 @@ def build(root, ctx, bp, report):
         if players:
             h += '<section><h2>記事に出てくる選手</h2><ul>'
             for p in players:
-                n = len(p["results"])
+                n = len(all_results(p, ctx))
                 h += f'<li><a href="{U("/players/" + p["id"] + "/")}">{e(p["name"])}<small>{e(p["club"])}{"・大会成績" + str(n) + "件" if n else ""}</small></a></li>'
             h += "</ul></section>"
         # 海外ニュース(出典が UWW の記事)から、その年の国際大会の動画(シニア)の場所へ

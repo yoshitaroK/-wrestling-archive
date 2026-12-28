@@ -110,6 +110,8 @@ def short_tournament(r, ctx, bp, players):
         t = players.tournament_name(r, ctx, bp)
     if (r.get("スタイル") or "").startswith("新人戦"):
         t += L(" 新人戦", " (Rookie)")
+    if r.get("速報"):
+        t += L("(速報)", " (Live)")
     return t
 
 
@@ -121,7 +123,7 @@ def rank_num(v):
 def card_spec(p, ctx, bp, players, this_year):
     """画像に描く中身(文字だけ)。この中身が変わったときだけ画像を作り直す"""
     first = this_year - YEARS + 1
-    rows = [r for r in p["results"] if (r.get("開催年") or "0").isdigit() and first <= int(r["開催年"]) <= this_year]
+    rows = [r for r in players.all_results(p, ctx) if (r.get("開催年") or "0").isdigit() and first <= int(r["開催年"]) <= this_year]
     rows.sort(key=lambda r: (rank_num(r.get("成績")), tier(r, ctx, players), -int(r["開催年"]), players.weight_key(r.get("階級"))))
     results = [[r["開催年"], short_tournament(r, ctx, bp, players),
                 f"{style_short(r.get('スタイル', ''))} {r.get('階級', '')}".strip(), players.rank(r.get("成績", "")),
@@ -137,7 +139,7 @@ def card_spec(p, ctx, bp, players, this_year):
         club = ""  # 英語版に日本語を出さない(所属の英語名が無いとき)
     spec = {"v": VERSION, "lang": "en" if i18n.en() else "ja", "site": bp.site_name(), "name": players.pname(p),
             "kana": "" if i18n.en() else p["kana"], "club": club, "badges": badges, "results": results,
-            "nr": len(p["results"]), "nv": len(p["videos"]),
+            "nr": len(players.all_results(p, ctx)), "nv": len(p["videos"]),
             "years": f"{first}–{this_year}"}
     if i18n.en():
         # 万一、英語版の画像に日本語が混ざるときは、その文字列を出さない
