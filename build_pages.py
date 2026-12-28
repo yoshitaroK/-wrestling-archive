@@ -2530,15 +2530,16 @@ def llms_full_txt(data, series_list, ctx):
         import sys
         bp = sys.modules[__name__]
         lines += ["## 選手(選手ページがある人。ふりがなの五十音順で、ふりがなが無い人は最後)",
-                  "成績は日本レスリング協会の入賞者一覧と、世界レスリング連合(UWW)の公式結果によります。所属は大会のときのものです。", ""]
+                  "成績は日本レスリング協会の入賞者一覧と、世界レスリング連合(UWW)の公式結果によります。入賞者一覧がまだ出ていない大会は、大会速報の結果を入れています(「(速報)」と書いた成績)。所属は大会のときのものです。", ""]
         for p in sorted(pls, key=lambda p: (p["kana"] or p["name"]).replace(" ", "").replace("\u3000", "")):
             club = N(p["club"])
             parts = [club] if club else []
-            best = players.best_result(p, ctx, bp)
+            best = players.best_result(p, ctx, bp, mark_speed=True)
             if best:
                 parts.append(best)
-            if p["results"]:
-                parts.append(f"大会成績{len(p['results'])}件")
+            n_res = len(players.all_results(p, ctx))
+            if n_res:
+                parts.append(f"大会成績{n_res}件")
             label = p["name"] + (f"({p['kana']})" if p["kana"] else "")
             lines.append(f"- [{label}]({SITE}/players/{p['id']}/)" + (": " + "・".join(parts) if parts else ""))
         lines.append("")
