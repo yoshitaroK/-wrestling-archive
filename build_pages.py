@@ -718,6 +718,10 @@ def event_page(ev, ctx):
         if others:
             lead_parts.append(f"Japan Wrestling Channel の配信{n_main}本のほか、{'、'.join(others)}の動画を含みます。" if n_main
                               else f"いずれも{'、'.join(others)}が公開している動画です。")
+    # 結果(速報)で全階級の優勝者がそろった回は、階級の数を最初の文のすぐ後ろに書く(説明文にも同じ中身を足す。#514)
+    n_cls = players.full_result_classes(ev, ctx) if status == "held" else 0
+    if n_cls:
+        lead_parts.insert(1, L(f"{n_cls}階級の優勝者と入賞者を掲載しています。", f" Winners and medalists in {n_cls} weight classes are listed below."))
     lead = "".join(lead_parts).strip()
 
     # 同じ年に同じ名前の開催回がほかにもあるときは、タイトルと SportsEvent の名前に日付を入れて見分ける
@@ -792,6 +796,10 @@ def event_page(ev, ctx):
             adds = ([f"日本代表{n_w}人の成績を掲載。"] if uww else
                     ([f"入賞者{n_w}人(うち優勝者{n_c}人)を掲載。"] if n_c else []) + [f"入賞者{n_w}人を掲載。"])
             desc += next((a for a in adds if len(desc) + len(a) <= 120), "")
+    if n_cls:
+        add = L(f"{n_cls}階級の優勝者と入賞者を掲載。", f" Winners and medalists in {n_cls} weight classes.")
+        if len(desc) + len(add) <= L(120, 200):
+            desc += add
     dated = re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", slugs[ev['id']].split('/')[-1])
     crumbs = [(L("トップ", "Home"), "/"), (L("大会一覧", "Tournaments"), "/events/"), (series_name(s), spath),
               (year_label(ev["year"]) + ((L("(", " (") + (fmt_date(ev['start'])[5:] if not i18n.en() else fmt_date(ev['start']).rsplit(',', 1)[0]) + ")") if dated else ""), None)]

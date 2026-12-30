@@ -20,7 +20,11 @@ import players as P
 # 出場人数・シード・日程は special_data/<名前>.json(高校・中学の選手の名前は入れていない)。
 # 特設ページ:名前(URL)→ 開催回ID・見出し・世界選手権の年・頭に敷く前回大会の写真(大人の選手が写っているもの)
 SPECIALS = {
-    "tenno-cup-2026": {"event": "wre-2026-tenno-cup-1224", "title": "天皇杯 2026 特集", "worlds": "2026",
+    "tenno-cup-2026": {"event": "wre-2026-tenno-cup-1224", "title": "天皇杯 2026 特集",
+                       # 大会が終わり、全階級の勝ち上がり表がそろったあとの <title>({n} は階級の数)。「結果」は入れない
+                       # (開催回ページの題名「2026年 結果」と競わないように。#514)。見出し・パンくず・llms.txt は title のまま
+                       "ended_title": "天皇杯 2026 トーナメント表(全{n}階級)特集",
+                       "worlds": "2026",
                        "hero": "tenno-cup-2025-16.jpg",
                        # 頭に敷く写真を写真ページ以外から使うとき(運営者が送った写真。2026-12-15)。hero より優先する
                        "hero_file": {"full": "/assets/special/tenno-cup-2026-hero.jpg", "fw": 1600, "fh": 1201,
@@ -282,8 +286,19 @@ def page(key, cfg, ctx, bp):
             lead += f"エントリーは{len(ws)}階級・{n_entry}人です(日本レスリング協会の発表{chk})。"
         if today and today >= days[0] and ctx.get("event_results", {}).get(ev["id"]) and ev_href:
             lead += "結果は開催回ページの「結果(速報)」に載せています。"
-    desc = (f"{N(ev.get('name') or s['name'])}({when}・{venue})の特集。前回の優勝者、連覇がかかる選手、世界選手権メダリスト、"
-            "前回大会の写真" + ("、試合の結果" if cfg.get("no_stream") else "、試合の配信と結果") + "を Japan Wrestling Channel がまとめています。")
+    # 大会が終わったあと(ビルドした日 as_of が最終日より後)は、「連覇がかかる」「出場するかどうかは」を過去の言い方にする
+    ended = bool(days) and today > days[-1]
+    # 勝ち上がり表が、決勝の勝者まで全階級そろっているときだけ、その階級の数(題名・説明文に使う。#514)
+    import brackets
+    classes = (brackets.load(ctx.get("root") or ".", key) or {}).get("classes") or []
+    n_br = len(classes) if ended and classes and len(classes) == len(ws) and all(brackets.decided(c) for c in classes) else 0
+    page_title = cfg["ended_title"].format(n=n_br) if n_br and cfg.get("ended_title") else title
+    ename_d = N(ev.get("name") or s["name"])
+    if n_br:
+        desc = (f"{ename_d}({when}・{venue})の全{n_br}階級のトーナメント表と優勝者。連覇に挑んだ選手、世界選手権メダリスト、前回大会の写真もまとめています。")
+    else:
+        desc = (f"{ename_d}({when}・{venue})の特集。前回の優勝者、{'連覇に挑んだ選手' if ended else '連覇がかかる選手'}、世界選手権メダリスト、"
+                "前回大会の写真" + ("、試合の結果" if cfg.get("no_stream") else "、試合の配信と結果") + "を Japan Wrestling Channel がまとめています。")
     crumbs = [("トップ", "/"), ("大会一覧", "/events/"), (N(s["name"]), f"/events/{s['id']}/"), (title, None)]
     # 大会そのものは開催回ページの SportsEvent と同じもの(@id・url・name をそろえる)。
     # このページは WebPage として、about でその大会を指す(mainEntityOfPage は使わない。開催回ページと競わないように。#487)
@@ -299,18 +314,16 @@ def page(key, cfg, ctx, bp):
         sev["description"] = lead
     graph = [bp.breadcrumb_ld(crumbs)]
     if slug:
-        graph.append({"@type": "WebPage", "@id": bp.SITE + U(path), "url": bp.SITE + U(path), "name": f"{title}|{bp.SITE_NAME}",
+        graph.append({"@type": "WebPage", "@id": bp.SITE + U(path), "url": bp.SITE + U(path), "name": f"{page_title}|{bp.SITE_NAME}",
                       "inLanguage": "ja", "about": {"@id": sev["@id"]}})
     jsonld = {"@context": "https://schema.org", "@graph": graph + [sev]}
     og = (bp.SITE + hero_ph["full"]) if hero_ph else ""
-    h = bp.head(f"{title}|{bp.SITE_NAME}", desc, path, og, jsonld, ctx["css"], alternates=False)
+    h = bp.head(f"{page_title}|{bp.SITE_NAME}", desc, path, og, jsonld, ctx["css"], alternates=False)
     # 頭:前回大会の写真を全面に敷き、大会名・日程・開幕までの日数を大きく出す(ワールドカップの特設サイトのような入口)
     bg = (f'<img class="sp-bg" src="{e(hero_ph["full"])}" alt="" decoding="async" fetchpriority="high"'
           f'{(" width=" + chr(34) + str(hero_ph["fw"]) + chr(34) + " height=" + chr(34) + str(hero_ph["fh"]) + chr(34)) if hero_ph.get("fw") else ""}>'
           if hero_ph else "")
     big = (f'{e(days[0][5:].replace("-", "."))}<i>—</i>{e(days[-1][5:].replace("-", "."))}') if days else ""
-    # 大会が終わったあと(ビルドした日 as_of が最終日より後)は、「連覇がかかる」「出場するかどうかは」を過去の言い方にする
-    ended = bool(days) and (ctx.get("as_of") or "")[:10] > days[-1]
     st_label = "連覇に挑んだ選手" if ended else "連覇がかかる選手"
     # 数字の帯(頭の写真の下の段に入れる)
     # フリースタイルとグレコローマンの両方に出る選手の数(高校生も数える。データに数が無ければ大人の選手だけで数える)
