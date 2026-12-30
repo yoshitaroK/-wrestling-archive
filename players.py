@@ -1464,6 +1464,20 @@ def result_firsts(ev, ctx):
     return [(d, sorted(xs, key=lambda x: weight_key(x[0])), all_first[d] > len(xs)) for d, xs in divs.items()]
 
 
+def full_result_classes(ev, ctx):
+    """結果(速報)の全階級の優勝者がそろい、その全員が名前を出してよい人(ctx["adult_results"] の絞り込みを通った人)の回だけ、その階級の数。
+    1つでも欠ける回は 0。高校生以下の部がある回・高校生が優勝した階級がある回も 0 になる(#514)"""
+    def classes(rows):
+        return {(r.get("種別", "").strip(), r.get("階級", "").strip()) for r in rows}
+
+    def firsts(rows):
+        return [r for r in rows if (r.get("成績") or "").strip() == "1位"]
+    rows = ctx.get("event_results", {}).get(ev["id"], [])
+    shown = firsts(ctx.get("adult_results", {}).get(ev["id"], []))
+    every = classes(rows)
+    return len(every) if every and classes(shown) == every and len(shown) == len(firsts(rows)) else 0
+
+
 def result_sentences(ev, ctx):
     """結果(速報)の部ごとの要約の文 {種別: 文}。名前は result_firsts の人だけ(高校生以下の部は文にしない)。
     ページの結果の欄と、構造化データ(SportsEvent の description)で同じ文を使う"""

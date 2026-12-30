@@ -63,6 +63,20 @@ def layout(rounds):
     return cols[::-1]
 
 
+def decided(c):
+    """この階級の優勝者が決まっているか(決勝に勝者がいる。総当たりは全試合が終わり、いちばん多く勝った選手が1人)"""
+    if not c.get("league"):
+        rounds = main_rounds(c)
+        return bool(rounds) and rounds[-1]["name"] == "決勝" and all(m.get("win") for m in rounds[-1]["matches"])
+    ms = [m for r in c["rounds"] for m in r["matches"]]
+    wins = {key_of(m[s]): 0 for m in ms for s in "ab"}
+    for m in ms:
+        if m.get("win"):
+            wins[key_of(m[m["win"]])] += 1
+    top = sorted(wins.values(), reverse=True)
+    return len(top) > 1 and sum(top) == len(top) * (len(top) - 1) // 2 and top[0] > top[1]
+
+
 def league_html(c, day, plain, listing, e):
     """総当たりの階級の1段。全部の対戦が終わっていれば、いちばん多く勝った選手(1人だけのとき)を優勝として出す"""
     wins = {}
