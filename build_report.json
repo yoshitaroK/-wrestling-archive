@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-30T12:32:28+09:00",
+ "built_at": "2026-12-30T12:35:28+09:00",
  "as_of": "2026-12-30",
  "video_count": 3401,
  "raw_count": 3401,
@@ -28,9 +28,9 @@
   "wre-2026-other-d6636195-0930"
  ],
  "events_with_videos": 221,
- "previous_video_count": 3393,
+ "previous_video_count": 3401,
  "missing_from_previous": [],
- "new_since_previous": 8,
+ "new_since_previous": 0,
  "unavailable_now": [
   "xKG3ZxG6klM",
   "x1DJCCY2U1Q"
@@ -39,9 +39,9 @@
  "translation": {
   "total": 3524,
   "translated": 3524,
-  "new": 8,
+  "new": 0,
   "pending": 0,
-  "chars_used": 440,
+  "chars_used": 0,
   "error": "",
   "name_fixed": 0,
   "name_suspects": 8,
