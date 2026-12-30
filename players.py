@@ -393,6 +393,13 @@ def stats_html(rows, e):
         f'<div class="{c}"><dt>{e(k)}</dt><dd><b>{n}</b>{e(u)}</dd></div>' for c, k, n, u in rows) + "</dl>"
 
 
+def top_key(r, ctx):
+    """3位以内の成績を重い順に並べるときの値(主な成績と、年ごとの成績の文で同じ順にする)"""
+    name = r.get("大会名", "")
+    group = 0 if name in OLYMPICS else 1 + list(WORLDS).index(name) if name in WORLDS else 9
+    return (is_rookie(r), group, int(r["成績"][0]), 0 if is_top_national(r, ctx) else 1, newest_first(r, ctx))
+
+
 def top_results(p, ctx, bp, limit=3):
     """選手ページの「主な成績」(3位以内の成績から最大 limit 件)。選び方は best_result と同じ:
     オリンピック → 世界選手権・U23世界選手権・アジア大会・アジア選手権 → 順位 → 天皇杯・明治杯 → 新しい大会。
@@ -402,11 +409,7 @@ def top_results(p, ctx, bp, limit=3):
         return ""
     e = bp.e
 
-    def key(r):
-        name = r.get("大会名", "")
-        group = 0 if name in OLYMPICS else 1 + list(WORLDS).index(name) if name in WORLDS else 9
-        return (is_rookie(r), group, int(r["成績"][0]), 0 if is_top_national(r, ctx) else 1, newest_first(r, ctx))
-    rows = sorted((r for r in results if PODIUM_RE.fullmatch(r.get("成績", ""))), key=key)[:limit]
+    rows = sorted((r for r in results if PODIUM_RE.fullmatch(r.get("成績", ""))), key=lambda r: top_key(r, ctx))[:limit]
     out = ""
     for r in rows:
         name = r.get("大会名", "")
@@ -564,6 +567,69 @@ def latest_class(p, ctx):
         return None
     style, w = next(iter(pairs))
     return (str(max(yrs)), N(style), L(w, w[:-2] + " kg"))
+
+
+YEAR_TOP_MAX = (5, 3)        # 年ごとの成績の文に入れる件数。1つ目で YEAR_TOP_LEN を超える長さなら2つ目にする
+YEAR_TOP_LEN = (120, 280)    # その文の長さの上限(日本語・英語)
+# 高校生以下の大会(data.json の series[].groups がこの区分だけの大会)の成績は、年ごとの文に入れない
+YOUTH_ONLY = {"高校", "中学", "少年少女", "年代別"}
+
+
+def year_sentence(p, ctx, bp):
+    """「これまでの成績」の見出しの下に出す、いちばん新しい年の3位以内の成績の1文。出さない人は ""。
+    例:須﨑 優衣選手の2026年の3位以内の成績は、天皇杯全日本選手権 優勝(速報)、世界選手権 優勝、…です(いずれも女子50kg級)。
+    - 年は、全部の成績(all_results)のいちばん新しい年。その年に3位以内が無ければ出さない(前の年へさかのぼらない。
+      「2025年の成績は…」とだけ出すと、2026年は成績が無いように読まれるため)。データ更新日の年の前年より古い人にも出さない
+    - 新人戦の部・大会名に「新人」がある大会の成績と、高校生以下だけの大会の成績は入れない
+    - 1件だけで、それが最初の段落の「いちばん良い成績」と同じ人には出さない(同じことを2度書かない)
+    - 5件まで。文が長くなる人(日本語120字・英語280字を超える)は3件まで。入りきらないときは成績の重い順(主な成績と同じ順)に選んで
+      「など」を付ける。並べるのは新しい順"""
+    results = all_results(p, ctx)
+    yrs = [int(r["開催年"]) for r in results if str(r.get("開催年", "")).isdigit()]
+    this_year = (ctx.get("as_of") or "")[:4]
+    if not yrs or not this_year.isdigit() or max(yrs) < int(this_year) - 1:
+        return ""
+    year = str(max(yrs))
+
+    def series(r):
+        return ctx["S"].get((ctx["events_by_id"].get(r.get("開催回ID", "")) or {}).get("series")) or {}
+
+    def ok(r):
+        groups = set(series(r).get("groups") or [])
+        return (str(r.get("開催年", "")) == year and PODIUM_RE.fullmatch(r.get("成績", "")) and not is_rookie(r)
+                and "新人" not in r.get("大会名", "") and not (groups and groups <= YOUTH_ONLY))
+    rows = [r for r in results if ok(r)]
+    if not rows or (len(rows) == 1 and len(olympic_medals(p)) < 2 and best_row(p, ctx) is rows[0]):
+        return ""
+
+    def name(r):
+        if i18n.en() or is_uww(r):
+            return tournament_name(r, ctx, bp)
+        return re.sub(r"[（(](インカレ)[）)]$", "", N(bp.series_name(series(r)) if series(r) else r.get("大会名", "")))
+
+    def cls(r):
+        w = weight(r)
+        return L(f"{N(r.get('スタイル', ''))}{w}{'級' if w.endswith('kg') else ''}", f"{N(r.get('スタイル', ''))} {w}".strip())
+
+    def place(r):
+        if i18n.en():
+            return rank(r["成績"]) + (" (live result)" if r.get("速報") else "")
+        medal = {"1位": "金メダル", "2位": "銀メダル", "3位": "銅メダル"} if r.get("大会名") in OLYMPICS else {"1位": "優勝", "2位": "準優勝"}
+        return medal.get(r["成績"], r["成績"]) + ("(速報)" if r.get("速報") else "")
+
+    def make(limit):
+        more = len(rows) > limit
+        sel = sorted(sorted(rows, key=lambda r: top_key(r, ctx))[:limit], key=lambda r: newest_first(r, ctx))
+        same = len(sel) > 1 and not more and len({cls(r) for r in sel}) == 1
+        if i18n.en():
+            items = "; ".join(f"{name(r)}{'' if same else ', ' + cls(r)}: {place(r)}" for r in sel)
+            return f"{pname(p)}'s top-three results in {year}{' include' if more else ''}: {items}{f' (all in {cls(sel[0])})' if same else ''}."
+        items = "、".join(f"{name(r)} {'' if same else cls(r) + ' '}{place(r)}" for r in sel)
+        return f"{pname(p)}選手の{year}年の3位以内の成績は、{items}{'など' if more else ''}です{f'(いずれも{cls(sel[0])})' if same else ''}。"
+    out = make(YEAR_TOP_MAX[0])
+    if len(out) > L(*YEAR_TOP_LEN):
+        out = make(YEAR_TOP_MAX[1])
+    return "" if i18n.en() and not out.isascii() else out  # 大会名の英語が無い(日本語のまま)ときは文を出さない
 
 
 def last_updated(p, ctx, as_of=""):
@@ -858,6 +924,7 @@ def player_page(p, ctx, bp, card=""):
     if items:
         h += latest_html(items, ctx, p, bp)
         h += (f'<section class="px-sec" aria-labelledby="p-results">{sec_h("CAREER", L("これまでの成績", "Career results"), "p-results", e)}'
+              + (f'<p class="lead">{e(ysent)}</p>' if (ysent := year_sentence(p, ctx, bp)) else "")
               + top_results(p, ctx, bp) + timeline_html(items, ctx, p, bp) + "</section>")
         h += '<p class="hint">'
         if not all(is_uww(r) for r in p["results"]):  # 国際大会の成績だけの人(昔のオリンピックのメダリストなど)には出さない
