@@ -42,6 +42,8 @@ NO_CHAMPIONS = {"kokutai"}
 # まとめページでの大会の並び順(ここにない大会は後ろに、名前順で並ぶ)
 ORDER = ["tenno-cup", "meiji-cup", "intercollegiate", "university-championship", "university-greco",
          "east-spring", "east-autumn", "shakaijin"]
+# 天皇杯・明治杯は、高校生だった優勝者も名前と所属を出す(運営者の決定 2026-12-30。search_index.OPEN_SERIES)。リンクは付けない
+HERE_NOTE_OPEN = "高校生の優勝者は名前と所属だけを載せ、選手ページへのリンクは付けていません。中学生以下の選手は名前を載せていません(—)。"
 HERE_NOTE_MINOR = "未成年の選手(最近6年の記録で高校・中学などに所属していた選手を含む)は名前を載せていません(—)。"
 CHAMPIONS_CSV = "champions.csv"
 LIVE_SOURCE = "結果の速報(レスリング・スピリッツの記事)"
@@ -58,6 +60,12 @@ CLASSIC_EN = ["Paperweight", "Light flyweight", "Flyweight", "Bantamweight", "Fe
               "Middleweight", "Light heavyweight", "Heavyweight"]
 STYLE_ANCHOR = ["fs", "gr", "ww"]
 STYLE_SHORT_EN = {"フリースタイル": "FS", "グレコローマン": "GR", "女子": "WW"}
+
+
+def here_note(sid):
+    """名前を載せない人についての注記。天皇杯・明治杯だけ、高校生の名前を出すので文が違う"""
+    import search_index
+    return HERE_NOTE_OPEN if sid in search_index.OPEN_SERIES else HERE_NOTE_MINOR
 
 
 def wname(w):
@@ -145,7 +153,7 @@ def load(root, data):
 def load_live(root, data, people, table, ev_by_id, report):
     """event_results.csv(結果の速報)の1位を、まだ記録のないマスにだけ table に足す。返すのは {大会ID: {年: {(出典URL, スタイル)}}}。
     行は検索欄・llms-full.txt と同じ search_index.adult_result_rows で絞る(高校生以下の部・高校/中学の所属・
-    大人と確かめられていない人と同じ名前は入れない)。歴代優勝者の表がすでにある大会だけに足し、新しい大会のページは作らない"""
+    大人と確かめられていない人と同じ名前は入れない。天皇杯・明治杯の高校生は入れる)。歴代優勝者の表がすでにある大会だけに足し、新しい大会のページは作らない"""
     import search_index
     live = defaultdict(lambda: defaultdict(set))
     report["live_rows"], report["live_dropped"] = 0, {}
@@ -171,7 +179,8 @@ def load_live(root, data, people, table, ev_by_id, report):
         if not style or not w or (ev["series"], style, year, w) in filled:
             continue
         ids = by_name.get(P.same_name(name), set())
-        p = people[next(iter(ids))] if len(ids) == 1 else None
+        # 高校生(天皇杯・明治杯だけここに来る)は、同じ名前の大人の選手と結びつけない
+        p = people[next(iter(ids))] if len(ids) == 1 and not search_index.is_school(r.get("所属")) else None
         public = bool(p and P.is_yes(p.get("公開")) and P.is_adult(p.get("未成年")))
         table[ev["series"]][style][year][w].append({"name": p["氏名"] if p else name, "club": (r.get("所属") or "").strip(),
                                                     "id": p.get("選手ID") if public else None, "hidden": False, "live": True})
@@ -196,6 +205,7 @@ def live_text(t):
 
 def load_history(root, data, people, table, S, report):
     """champions.csv(古い年の優勝者)を table に足す。返すのは {大会ID: {(出典URL, スタイル): [年, …]}}"""
+    import search_index
     path = os.path.join(root, CHAMPIONS_CSV)
     history = defaultdict(lambda: defaultdict(set))
     if not os.path.exists(path):
@@ -209,7 +219,7 @@ def load_history(root, data, people, table, S, report):
     this_year = int(as_of[:4]) if as_of[:4].isdigit() else 0
     site_cells = {(sid, st, y, w) for sid, sts in table.items() for st, ys in sts.items() for y, ws in ys.items() for w in ws}
     added = defaultdict(list)
-    report.update({"history_rows": 0, "history_linked": 0, "history_hidden": 0, "history_site_preferred": 0,
+    report.update({"history_rows": 0, "history_linked": 0, "history_hidden": 0, "history_open": 0, "history_site_preferred": 0,
                    "history_mismatch": []})
     for r in P.read_csv(path):
         sid, style, w = r.get("大会ID", ""), r.get("スタイル", ""), r.get("階級", "")
@@ -232,7 +242,11 @@ def load_history(root, data, people, table, S, report):
             minor = bool(p and P.is_yes(p.get("未成年")))
             if this_year and year > this_year - RECENT_YEARS and SCHOOL_RE.search(club):
                 minor = True
-            public = bool(p and P.is_yes(p.get("公開")) and P.is_adult(p.get("未成年"))) and not minor
+            school = minor
+            if minor and sid in search_index.OPEN_SERIES and search_index.HIGH_SCHOOL_RE.search(P.norm(club)):
+                minor = False  # 天皇杯・明治杯の高校生は、名前と所属だけ出す(リンクなし)
+                report["history_open"] += 1
+            public = bool(p and P.is_yes(p.get("公開")) and P.is_adult(p.get("未成年"))) and not minor and not school
             table[sid][style][year][w].append({"name": p["氏名"] if p else r.get("氏名", ""), "club": club,
                                                 "id": p.get("選手ID") if public else None, "hidden": minor})
             if r.get("出典URL", "").startswith("http"):
@@ -326,7 +340,7 @@ def style_tables(sid, by_year, ctx, e):
 
 
 RANK_MIN = 3     # ランキングに載せるのは優勝この回数以上の選手
-RANK_TOP = 100   # 上位この順位まで(同じ回数の人は全員)
+RANK_TOP = 120   # 上位この順位まで(同じ回数の人は全員)。天皇杯の4回優勝の人(101位)が全員入る線
 RANK_SERIES = {"tenno-cup", "meiji-cup"}  # ランキングを出す大会(天皇杯・明治杯だけ)
 # ランキングで同じ字として数える旧字・異体字(players.VARIANTS に足りないもの。成國と成国、金澤と金沢など)
 RANK_VARIANTS = str.maketrans("國澤嶋龍實廣瀨櫻惠榮", "国沢島竜実広瀬桜恵栄")
@@ -452,6 +466,7 @@ def dataset_ld(name, years, src, hist, path, bp, t, live):
 
 
 def series_page(s, t, src, hist, ctx, bp, live):
+    import search_index
     e = bp.e
     en = i18n.en()
     path = f"/champions/{s['id']}/"
@@ -492,11 +507,14 @@ def series_page(s, t, src, hist, ctx, bp, live):
         h += f'<section class="section" id="{STYLE_ANCHOR[STYLES.index(st)]}"><h2>{e(N(st))}</h2>'
         h += style_tables(s["id"], t[st], ctx, e) + "</section>"
     h += L('<p class="hint">「—」はその年にその階級の記録がないか、名前を載せていないことを表します。'
-           '所属は大会のときのものです。リンクのない名前は、選手ページを作っていない選手です。' + HERE_NOTE_MINOR + "</p>",
+           '所属は大会のときのものです。リンクのない名前は、選手ページを作っていない選手です。' + here_note(s["id"]) + "</p>",
            '<p class="hint">"—" means there is no record for that weight class in that year, or that the name is not shown. '
            'Teams are as of the tournament and are shown only when we have an English name for them. '
            'Names of minors (including wrestlers listed with a high school or junior high school in the last '
-           f'{RECENT_YEARS} years) are not shown.</p>')
+           f'{RECENT_YEARS} years) are not shown.</p>' if s["id"] not in search_index.OPEN_SERIES else
+           '<p class="hint">"—" means there is no record for that weight class in that year, or that the name is not shown '
+           '(for example, when we have no confirmed romanization). '
+           'Teams are as of the tournament and are shown only when we have an English name for them.</p>')
     # 優勝回数ランキングは表の下(出典の前)に置く
     h += rank
     # 出典(年ごと)
@@ -624,7 +642,7 @@ def previous_html(ev, ctx, bp):
                 names += f'<span class="wc-n">{nm}{(" <small>" + e(club) + "</small>") if club else ""}</span>'
             rows += f'<li><span class="wc-w">{e(wname(w))}</span><span class="wc-p">{names}</span></li>'
         cols += f'<div class="wc-col"><h3>{e(N(st))}</h3><ul>{rows}</ul></div>'
-    note = L(f"大会の前に、前回({ytxt})の各階級の優勝者を載せています。所属は前回の大会のときのものです。" + e(HERE_NOTE_MINOR),
+    note = L(f"大会の前に、前回({ytxt})の各階級の優勝者を載せています。所属は前回の大会のときのものです。" + e(here_note(sid)),
              f"Before the tournament, here are the champions of the previous edition ({ytxt}). Clubs are as of that tournament. "
              "Names are not shown (—) for minors or for wrestlers without a confirmed romanization.")
     if any(x.get("live") for _, ws in groups for _, xs in ws for x in xs):
@@ -655,7 +673,7 @@ def llms_lines(ctx, site):
     lines = ["## 歴代優勝者(大会ごと。スタイルごとに、いちばん新しい年の階級別の優勝者)",
              f"日本レスリング協会が公開している入賞者一覧と、{HISTORY_SOURCE}から作っています。所属は大会のときのものです。"
              + (f"「(速報)」の年は{LIVE_SOURCE}によります。" if ctx.get("champion_live") else "")
-             + HERE_NOTE_MINOR + "ほかの年は各大会の歴代優勝者のページにあります。", ""]
+             + HERE_NOTE_MINOR + "ただし天皇杯と明治杯は、高校生の優勝者も名前と所属を載せています。ほかの年は各大会の歴代優勝者のページにあります。", ""]
     for sid in sids:
         t = table[sid]
         name = N(S[sid]["name"])
