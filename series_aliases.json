@@ -1160,6 +1160,19 @@
         "wre-2026-women-open-1024"
       ],
       "matching_policy": "検索候補の展開用。動画の開催回確定には年・区分・資料を別途照合。"
+    },
+    {
+      "series_id": "sunflower-cup",
+      "display_name": "サンフラワーカップ",
+      "search_aliases": [
+        "鏡優翔 SUNFLOWER CUP",
+        "SUNFLOWER CUP",
+        "鏡優翔サンフラワーカップ"
+      ],
+      "source_event_ids": [
+        "wre-2027-sunflower-cup-0105"
+      ],
+      "matching_policy": "検索候補の展開用。動画の開催回確定には年・区分・資料を別途照合。"
     }
   ],
   "ambiguous_terms": [

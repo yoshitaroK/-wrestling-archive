@@ -718,6 +718,12 @@
    "url": "https://www.japan-wrestling.jp/competition/2026/7553",
    "label": "大会の案内(日本レスリング協会)",
    "checked_on": "2026-12-12"
+  },
+  {
+   "event_id": "wre-2027-sunflower-cup-0105",
+   "url": "https://sunflower-cup.com/",
+   "label": "大会公式サイト",
+   "checked_on": "2026-12-30"
   }
  ],
  "event_dates": [

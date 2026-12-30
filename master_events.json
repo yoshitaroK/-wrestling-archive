@@ -4,15 +4,15 @@
     "as_of": "2026-09-24",
     "site_reviewed_on": "2026-09-24",
     "site_url": "https://yoshitaroK.github.io/-wrestling-archive/",
-    "selection_rule": "元640件のうち全国・学生連盟大会385件、地方大会記事local系列30件、関東高校大会・予選8件、国内日韓高校親善9件を抜粋。別途、2026年の開催予定11件を追加。",
+    "selection_rule": "元640件のうち全国・学生連盟大会385件、地方大会記事local系列30件、関東高校大会・予選8件、国内日韓高校親善9件を抜粋。別途、2026年の開催予定11件を追加。2026年12月30日に、鏡優翔 SUNFLOWER CUP 2027(少年少女の大会)を1件追加。",
     "counts": {
       "past_or_cancelled_records": 432,
-      "future_reference_records": 13,
-      "total": 445,
+      "future_reference_records": 14,
+      "total": 446,
       "held": 397,
       "cancelled": 34,
       "postponed": 1,
-      "scheduled": 13
+      "scheduled": 14
     },
     "not_included": "元データのその他地域・NTS・一部国際大会、および2027年予定。除外は未開催・不要・非公式を意味しない。",
     "warnings": [
@@ -11786,6 +11786,36 @@
       "official_announced_dates": {
         "start_date": "2026-12-24",
         "end_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "wre-2027-sunflower-cup-0105",
+      "series_id": "sunflower-cup",
+      "year": 2027,
+      "name": "鏡優翔 SUNFLOWER CUP 2027 supported by SUNTORY",
+      "category": "小中学生",
+      "scope": "民間主催の大会",
+      "status": "scheduled",
+      "start_date": "2027-01-05",
+      "end_date": "2027-01-06",
+      "venue": "神奈川・横浜BUNTAI",
+      "date_quality": "source_date",
+      "evidence_level": "organizer_page",
+      "jwf_relationship": "日本協会との主催等の関係は未確認",
+      "source_urls": [
+        "https://sunflower-cup.com/",
+        "https://wrestling-spirits.jp/2026/11/13/298155/"
+      ],
+      "date_kind": "planned",
+      "official_announced_dates": {
+        "start_date": "2027-01-05",
+        "end_date": "2027-01-06"
+      },
+      "organizers": {
+        "主催": "株式会社KAWAII",
+        "共催": "東日本少年少女レスリング連盟",
+        "後援": "神奈川県レスリング協会",
+        "会場": "横浜BUNTAI 〒231-0032 神奈川県横浜市中区不老町2-7-1"
       }
     }
   ]
