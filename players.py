@@ -1352,6 +1352,7 @@ def same_name(s):
 
 def load_event_results(root, players, report):
     """event_results.csv を読む。{開催回ID: [行]}。名前が1人の選手とだけ一致すれば、その行に "player" を付ける"""
+    import search_index
     by_key = defaultdict(list)
     for p in players:
         for k in p["keys"]:
@@ -1362,7 +1363,8 @@ def load_event_results(root, players, report):
         if not r.get("開催回ID") or not r.get("氏名"):
             continue
         hits = {p["id"]: p for p in by_key.get(same_name(r["氏名"]), [])}
-        r = dict(r, player=next(iter(hits.values())) if len(hits) == 1 else None)
+        # 高校・中学の選手は、同じ名前の大人の選手ページへ誤ってつながないように、リンクしない
+        r = dict(r, player=next(iter(hits.values())) if len(hits) == 1 and not search_index.is_school(r.get("所属")) else None)
         linked += bool(r["player"])
         out[r["開催回ID"]].append(r)
     report["event_results"] = sum(len(v) for v in out.values())
@@ -1449,7 +1451,7 @@ def results_source_html(ev, ctx, e):
 def result_firsts(ev, ctx):
     """結果(速報)の1位のうち、名前を文に出してよい人だけ。[(種別, [(階級, 氏名, 所属, 選手 or None)]), 絞り込みで落ちた1位があるか]
     行は ctx["adult_results"](search_index.adult_result_rows。検索欄・llms-full.txt と同じ絞り込み)から取る。
-    高校生以下の部・高校/中学の所属・未成年と同じ名前の人はここに来ない。部は CSV に書いた順、階級は軽い順"""
+    高校生以下の部・高校/中学の所属・未成年と同じ名前の人はここに来ない(天皇杯・明治杯の高校生は来る)。部は CSV に書いた順、階級は軽い順"""
     rows = [r for r in ctx.get("adult_results", {}).get(ev["id"], []) if (r.get("成績") or "").strip() == "1位"]
     if not rows:
         return []
@@ -1466,7 +1468,7 @@ def result_firsts(ev, ctx):
 
 def full_result_classes(ev, ctx):
     """結果(速報)の全階級の優勝者がそろい、その全員が名前を出してよい人(ctx["adult_results"] の絞り込みを通った人)の回だけ、その階級の数。
-    1つでも欠ける回は 0。高校生以下の部がある回・高校生が優勝した階級がある回も 0 になる(#514)"""
+    1つでも欠ける回は 0。高校生以下の部がある回・高校生が優勝した階級がある回(天皇杯・明治杯を除く)も 0 になる(#514)"""
     def classes(rows):
         return {(r.get("種別", "").strip(), r.get("階級", "").strip()) for r in rows}
 

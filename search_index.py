@@ -15,6 +15,7 @@
   2. 所属が高校・中学校など(「〜高」「〜高校」「〜中」「〜中学」などで終わる。「〜高教」=先生は大人なので残す。
      「含む」ではなく「終わる」で見る。中大(中央大)・中京学院大を消さないため)
      ※ 国体の「女子」や女子オープンの「シニア」には高校生も出ている
+     ※ 天皇杯・明治杯の高校生は入れる(運営者の決定 2026-12-30。names_open)。選手ページへのリンクは付けない
   3. 氏名が players.csv で「未成年」が「いいえ」になっていない人と同じ
 選手ページへのリンクは、選手ページを作っている人(公開・大人)だけに付ける。
 """
@@ -30,6 +31,11 @@ import players as players_mod
 ADULT_DIVISIONS = {"成年男子フリースタイル", "成年男子グレコローマン", "男子フリースタイル", "男子グレコローマン", "シニア", "女子"}
 # 高校・中学校の所属(生徒)。「高教」「中教」(先生)は当てはまらない
 SCHOOL_CLUB_RE = re.compile(r"(高|高校|高等学校|高専|中|中学|中学校|中等教育学校|特別支援学校|高等支援学校)$")
+# 高校生の名前も出してよい大会(運営者の決定 2026-12-30)。中学生以下と、ほかの大会の高校生は今までどおり出さない。
+# 名前と所属だけで、選手ページ・選手ページへのリンクは作らない(高校生と同じ名前の大人のページへ誤ってつなげないためでもある)
+OPEN_SERIES = ("tenno-cup", "meiji-cup")
+OPEN_EVENT_RE = re.compile(r"^wre-\d{4}-(" + "|".join(OPEN_SERIES) + r")(-|$)")
+HIGH_SCHOOL_RE = re.compile(r"(高|高校|高等学校|高専)$")
 # 大人が出る大会の区分(data.json の series[].groups)。高校・中学・少年少女・年代別だけの大会の結果は、部の名前が
 # 「男子グレコローマン」「女子」でも入れない(高校の大会では学校名が「高」なしで書かれることも多いため)
 ADULT_GROUPS = {"一般", "大学", "社会人", "女子", "マスターズ"}
@@ -48,8 +54,18 @@ EXTRA_SYNONYMS = [
 ]
 
 
+def is_school(club):
+    """所属が高校・中学校など(生徒)か"""
+    return bool(SCHOOL_CLUB_RE.search(players_mod.norm(club or "")))
+
+
+def names_open(event_id, club):
+    """天皇杯・明治杯に出た高校生か(名前を出してよい。OPEN_SERIES)"""
+    return bool(OPEN_EVENT_RE.match(event_id or "") and HIGH_SCHOOL_RE.search(players_mod.norm(club or "")))
+
+
 def adult_result_rows(root, minor_names, adult_events):
-    """event_results.csv から、検索に入れてよい大人の部の行だけを返す。(行のリスト, 外した行数)"""
+    """event_results.csv から、検索に入れてよい大人の部の行(天皇杯・明治杯は高校生も)だけを返す。(行のリスト, 外した行数)"""
     path = os.path.join(root, players_mod.EVENT_RESULTS_CSV)
     if not os.path.exists(path):
         return [], 0
@@ -60,9 +76,9 @@ def adult_result_rows(root, minor_names, adult_events):
         name, club = (r.get("氏名") or "").strip(), players_mod.norm(r.get("所属") or "")
         if not r.get("開催回ID") or not name:
             continue
-        if r["開催回ID"] not in adult_events or (r.get("種別") or "").strip() not in ADULT_DIVISIONS or SCHOOL_CLUB_RE.search(club) \
-                or any(w in club for w in YOUTH_CLUB_WORDS) \
-                or players_mod.same_name(name) in minor_names:
+        if r["開催回ID"] not in adult_events or (r.get("種別") or "").strip() not in ADULT_DIVISIONS or (
+                not names_open(r["開催回ID"], club) and (SCHOOL_CLUB_RE.search(club) or any(w in club for w in YOUTH_CLUB_WORDS)
+                                                         or players_mod.same_name(name) in minor_names)):
             dropped += 1
             continue
         out.append(r)
@@ -122,7 +138,7 @@ def write(root, data, ctx, faq, news_articles, report):
     res = []
     for r in rows:
         ids = by_name.get(players_mod.same_name(r["氏名"]), set())
-        pid = next(iter(ids)) if len(ids) == 1 else ""
+        pid = next(iter(ids)) if len(ids) == 1 and not is_school(r.get("所属")) else ""
         row = [r["開催回ID"], r.get("種別", ""), r.get("階級", ""), r.get("成績", ""), r["氏名"],
                r.get("都道府県", ""), r.get("所属", ""), pid]
         if en:  # 英語版:部名・所属の英語名と、ローマ字の名前(選手ページのある人だけ)を後ろに足す

@@ -14,8 +14,9 @@
 special_data/<名前>-results.json の、テキストにある階級だけを入れ替える(ほかの日の階級は残る)。
 前の日の階級に、決勝・3位決定戦・敗者復活戦だけを足すときは --add を付ける(テキストには足す回戦だけを書く。同じ名前の回戦は入れ替わる)。
 総当たりの階級は、階級の行に「リーグ戦」と書く(例:【68kg級】＝4選手エントリー（リーグ戦）)。
-高校・中学に所属する選手は、名前も学校名も書き出さない(サイトの決まり。階級の中だけの番号にする)。テキストのほうは PR に入れない。
---add のテキストでは、高校生を JSON にある番号のまま「h1（高）」と書く(名前を書かなくてよい)。
+天皇杯・明治杯は、高校生も名前と学校名を書き出す(運営者の決定 2026-12-30)。中学生と、ほかの大会の高校生は、名前も学校名も書き出さない
+(階級の中だけの番号にする)。テキストのほうは PR に入れない。
+--add のテキストでは、番号で入っている選手を JSON にある番号のまま「h1（高）」と書く(名前を書かなくてよい)。
 """
 import argparse
 import json
@@ -28,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 import brackets  # noqa: E402
 import players as P  # noqa: E402
+import search_index  # noqa: E402
 
 STYLE = {"男子フリースタイル": "フリースタイル", "男子グレコローマン": "グレコローマン", "女子": "女子"}
 # 所属が高校・中学(「宮崎工高教」のような先生と、「日体大」のような大学は除く)
@@ -51,7 +53,7 @@ def score(s):
     return s
 
 
-def parse(text, warn):
+def parse(text, warn, open_hs=False):
     out, style, c, rnd = [], None, None, None
     for ln in text.splitlines():
         ln = ln.strip().lstrip("\u3000").strip()
@@ -84,6 +86,8 @@ def parse(text, warn):
             name, club = name.strip(), club.strip()
             if re.fullmatch(r"h\d+", name):  # JSON にある高校生の番号
                 return {"minor": name}
+            if open_hs and search_index.HIGH_SCHOOL_RE.search(club):
+                return {"name": name, "club": re.sub(r"(^|／)[^・／]+・", r"\1", club)}  # 「東京・〇〇高」→「〇〇高」
             if SCHOOL.search(club):
                 k = c["minors"].setdefault(P.same_name(name), f"h{len(c['minors']) + 1}")
                 return {"minor": k}
@@ -128,7 +132,7 @@ def check(c, entrants, warn):
     for r in c["rounds"]:
         for m in r["matches"]:
             for s in "ab":
-                if m[s].get("name") and P.same_name(m[s]["name"]) not in names:
+                if m[s].get("name") and not SCHOOL.search(m[s]["club"]) and P.same_name(m[s]["name"]) not in names:
                     warn.append(f'{t} {r["name"]}: 出場選手の一覧に無い名前 {m[s]["name"]}({m[s]["club"]})')
 
 
@@ -143,11 +147,11 @@ def main():
     a = ap.parse_args()
     warn = []
     with open(a.text, encoding="utf-8") as f:
-        new = parse(f.read(), warn)
+        new = parse(f.read(), warn, open_hs=a.key.startswith(search_index.OPEN_SERIES))
     with open(os.path.join(ROOT, "special_data", a.key + ".json"), encoding="utf-8") as f:
         guide = {(w["style"], w["weight"]): w for w in json.load(f)["weights"]}
     data = brackets.load(ROOT, a.key) or {
-        "about": "特設ページの「トーナメント」のデータ(_work/special/results_to_json.py で作った)。高校・中学に所属する選手は名前を入れていない",
+        "about": "特設ページの「トーナメント」のデータ(_work/special/results_to_json.py で作った)。中学生と、天皇杯・明治杯のほかの大会の高校生は名前を入れていない",
         "source": [], "classes": []}
     if a.add:
         old = {(c["style"], c["weight"]): c for c in data["classes"]}

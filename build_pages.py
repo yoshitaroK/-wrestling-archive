@@ -2114,12 +2114,14 @@ def faq_items(data, series_list, players_list=None, ctx=None):
             "大会の結果のニュースはありますか?",
             f"あります。国内・海外の大会の結果や話題を記事にしていて、現在{n_news:,}本を載せています。記事ごとに日付と出典を書いています。",
             ("/news/", "ニュース")))
-    # 高校生以下の選手の扱い。今の決まりをそのまま書く(広げも狭めもしない。運営者の考え 2026-11-13)
+    # 高校生以下の選手の扱い。今の決まりをそのまま書く(広げも狭めもしない。運営者の考え 2026-11-13。天皇杯・明治杯の例外は運営者の決定 2026-12-30)
     items.append((
         L("高校生以下の選手のページはありますか?", "Are there player pages for high school and younger wrestlers?"),
         L("ありません。未成年の選手(大人と確認できていない選手を含む)の選手ページは作っていません。大会の開催回ページの優勝者・入賞者の欄にも載せていません。"
+          "ただし、大人の日本一を決める天皇杯と明治杯に出た高校生は、結果・歴代優勝者・トーナメント表に名前と所属(学校)を載せています。"
           "ニュース記事の本文と結果の表には名前と所属(学校)が出ますが、選手ページへのリンクは付けていません。掲載について伝えたいことがあれば、お問い合わせからお知らせください。",
           "No. We do not make player pages for minors (including wrestlers not yet confirmed to be adults), and they are not listed in the champions and medalists sections of tournament edition pages. "
+          "The exceptions are the Emperor's Cup and the Meiji Cup: high school wrestlers who compete there are listed by name and school in the results, champions tables and brackets. "
           "Their names and schools do appear in the text and result tables of news articles, without links to player pages. If you have a request about a listing, please use the contact form."),
         ("/contact.html", L("お問い合わせ", "Contact"))))
     items += [
@@ -2259,7 +2261,7 @@ PRIVACY_BODY = r"""<main id="content" class="wrap page policy">
 
 <h2>5. 選手の情報と写真</h2>
 <ul>
-<li>選手のお名前や成績は、大会の公式の結果など、公開されている情報をもとに載せています。<b>選手ページは、未成年の選手については掲載の許可が確認できた方だけ</b>作っています。大会の結果(速報)の欄には、公表されている結果のとおりに高校生などの名前も載せています。</li>
+<li>選手のお名前や成績は、大会の公式の結果など、公開されている情報をもとに載せています。<b>選手ページは、未成年の選手については掲載の許可が確認できた方だけ</b>作っています。大会の結果(速報)の欄には、公表されている結果のとおりに高校生などの名前も載せています。天皇杯と明治杯は、歴代優勝者の表・トーナメント表・検索にも、出場した高校生の名前と所属を載せています。</li>
 <li>写真は、撮影した方の許可を得て載せています。写っているご本人や保護者の方から依頼があれば、取り下げます。</li>
 <li>掲載内容の訂正・削除のご依頼は、下の窓口へお送りください。</li>
 </ul>

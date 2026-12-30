@@ -2,7 +2,8 @@
 特設ページ(special_page.py)の「トーナメント」の欄。階級ごとの勝ち上がり(対戦・勝者・スコア)をトーナメント表の形で出す。日本語版だけ。
 
 データは special_data/<特設ページの名前>-results.json。_work/special/results_to_json.py で、レスリング・スピリッツの
-速報の対戦結果の文字から作る(作り方はそのファイルの先頭)。高校・中学の選手は名前も学校名も入っていない(「高校生」とだけ出す)。
+速報の対戦結果の文字から作る(作り方はそのファイルの先頭)。天皇杯・明治杯は高校生も名前と学校名が入っている(運営者の決定
+2026-12-30。選手ページへのリンクは付けない)。中学生と、ほかの大会の高校生は名前が入っていない({"minor"}。「高校生」とだけ出す)。
 データの形:
   {"source": [{"url", "title"}], "updated": "2026-12-24T20:00+09:00",
    "classes": [{"style", "weight", "rounds": [{"name": "1回戦", "matches": [
@@ -103,6 +104,7 @@ def league_html(c, day, plain, listing, e):
 
 def section(key, ctx, bp, final_days):
     """特設ページの「トーナメント」の欄。データが無ければ ""。final_days = {(スタイル, 階級): 決勝の日 YYYY-MM-DD}"""
+    import search_index
     data = load(ctx.get("root"), key)
     if not data or not data.get("classes"):
         return ""
@@ -115,7 +117,8 @@ def section(key, ctx, bp, final_days):
     def who(x, link=True):
         if x.get("minor"):
             return f'<span class="trn-n trn-min">{WHO_MINOR}</span>'
-        hit = ids.get(P.same_name(x["name"]), set())
+        # 高校生は、同じ名前の大人の選手ページへ誤ってつながないように、リンクしない
+        hit = set() if search_index.is_school(x.get("club")) else ids.get(P.same_name(x["name"]), set())
         nm = e(x["name"])
         if link and len(hit) == 1:
             nm = f'<a href="{U("/players/" + next(iter(hit)) + "/")}">{nm}</a>'
@@ -139,6 +142,7 @@ def section(key, ctx, bp, final_days):
     def plain(x):
         return WHO_MINOR if x.get("minor") else x["name"]
 
+    hidden = any(m[s].get("minor") for c in data["classes"] for r in c["rounds"] for m in r["matches"] for s in "ab")
     body = ""
     n = 0
     for st in STYLES:
@@ -178,7 +182,8 @@ def section(key, ctx, bp, final_days):
             + body +
             f'<p class="hint">{(upd + "に作った速報です。") if upd else ""}出典:{srcs}。'
             "「VSU」はテクニカルスペリオリティー(フリーと女子は10点差、グレコは8点差がついた時点での勝ち)です。"
-            "高校生以下の選手は名前を載せていません。正式な結果は日本レスリング協会の発表を見てください。</p></section>")
+            + ("「高校生」とある選手は名前を載せていません。" if hidden else "") +
+            "正式な結果は日本レスリング協会の発表を見てください。</p></section>")
 
 
 CSS = """

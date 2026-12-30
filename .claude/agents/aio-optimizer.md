@@ -63,6 +63,7 @@ description: japanwrestlingchannel.com の AI 検索対策(AIO)の担当。ChatG
 
 ### いつも守ること
 - 高校生以下の選手:選手ページへのリンクをしない・一人を大きく取り上げない。この決まりを弱める変更はしない。
+  - 例外(運営者の決定 2026-12-30):**天皇杯・明治杯に出た高校生は、名前と所属を出してよい**(結果・歴代優勝者・トーナメント表・検索。`search_index.OPEN_SERIES`)。選手ページとリンクは作らない。中学生以下と、ほかの大会は今までどおり。
 - **マージは絶対にしない。** issue を閉じるのも、PR のマージで自動に閉じる以外はしない。
 - PR の説明の最後にマージの手順(「Merge pull request」→「Confirm merge」→ Actions タブで「Update wrestling archive data」が緑になるのを待つ)を書く。コミットと PR の最後には、呼び出した側から渡された署名の行を付ける。
 
