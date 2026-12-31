@@ -217,6 +217,9 @@ def detect_series(k: str):
 
     if "日韓" in k:
         return ("japan-korea-highschool", None, "日韓") if "高校" in k else (None, ["japan-korea-highschool"], "日韓(区分不明)")
+    # 鏡優翔 SUNFLOWER CUP(キッズの大会)。動画の題名は「サンフラワーカップ2027」
+    if anyof("サンフラワーカップ", "SUNFLOWERCUP"):
+        return "sunflower-cup", None, "サンフラワーカップ"
     if "ビーチ" in k:
         if "沖縄" in k:
             return "beach-okinawa", None, "ビーチ沖縄"
@@ -445,13 +448,13 @@ CATEGORY_GROUPS = {
     "大学生": ["大学"], "大学生・地域大会": ["大学"],
     "高校生": ["高校"], "高校生・地域大会": ["高校"], "高校生・国際親善（国内）": ["高校"],
     "中学生": ["中学"], "中学生・地域大会": ["中学"],
-    "小学生": ["少年少女"], "少年少女・地域大会": ["少年少女"], "小中学生・U13": ["少年少女", "中学"],
+    "小学生": ["少年少女"], "少年少女・地域大会": ["少年少女"], "小中学生・U13": ["少年少女", "中学"], "小中学生": ["少年少女", "中学"],
     "年代別・U20・U17": ["年代別"], "年代別・U23": ["年代別"], "年代別・U15": ["年代別", "中学"],
     "女子・年代別": ["女子", "年代別"], "女子・複数年代": ["女子"],
     "社会人": ["社会人"], "社会人・職域大会": ["社会人"],
     "マスターズ": ["マスターズ"], "ビーチ": ["ビーチ"],
 }
-SCOPE_OF = {"全国・学生連盟大会": "国内", "地域・予選・職域大会": "国内", "日本開催の国際大会": "国内"}
+SCOPE_OF = {"全国・学生連盟大会": "国内", "地域・予選・職域大会": "国内", "日本開催の国際大会": "国内", "民間主催の大会": "国内"}
 
 EVIDENCE_LABEL = {
     "current_jwf_page": "日本協会の現行ページ",
@@ -459,6 +462,7 @@ EVIDENCE_LABEL = {
     "former_jwf_archive": "旧協会サイト由来の記録",
     "former_jwf_annual_index": "旧協会サイト由来の年別一覧",
     "wrestling_spirits_report": "専門媒体の報道",
+    "organizer_page": "大会の公式サイト",
 }
 
 
@@ -482,6 +486,8 @@ def source_type(url: str, evidence_level: str) -> str:
         return "旧協会サイト由来の記事" if evidence_level.startswith("former") else "専門媒体の記事"
     if url.startswith("https://cdn.uww.org/"):
         return "UWW の公式結果冊子"
+    if evidence_level == "organizer_page":
+        return "大会の公式サイト"
     return "参照資料"
 
 
