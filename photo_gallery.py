@@ -373,7 +373,8 @@ PHOTO_CSS = """
 .pgrid li{margin:0;min-width:0}
 .pgrid a{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
 .pgrid a:hover,.pgrid a:focus-visible{border-color:var(--pink);outline:none}
-.pgrid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}
+/* 縦長の写真は上寄り(15%)で切り抜く。中央だと顔が切れるため。横長(4:3)の写真の見え方は変わらない */
+.pgrid img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform .2s}
 .pgrid a:hover img{transform:scale(1.03)}
 .pcap{margin:6px 2px 0;font-size:12px;line-height:1.5;color:var(--ink2)}
 .pcredit{display:block;font-size:11px;color:var(--ink3)}
@@ -610,7 +611,7 @@ PHOTO_CSS += """
 .pcards a{display:flex;flex-direction:column;gap:3px;height:100%;padding:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;overflow:hidden}
 .pcards a:hover,.pcards a:focus-visible{border-color:var(--pink);outline:none}
 .pc-img{display:block;aspect-ratio:4/3;overflow:hidden;margin-bottom:8px;background:var(--surface)}
-.pc-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .pc-t,.pc-s,.pc-c{padding:0 12px}
 .pc-t{font-weight:700;font-size:15px;line-height:1.4}
 .pc-s{font-size:12.5px;color:var(--ink2)}
