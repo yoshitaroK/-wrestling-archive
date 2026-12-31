@@ -15,7 +15,7 @@
 | ファイル | 中身 |
 |---|---|
 | `players_candidates.csv` | 選手の候補(763人)。players.csv と同じ列に、確認用の「入賞回数・最高順位・主な成績・確認メモ」を足したもの |
-| `player_results_candidates.csv` | 成績(1651件)。player_results.csv と同じ列 |
+| `player_results_candidates.csv` | 成績(1651件)。player_results.csv と同じ列(「所属」は大会のときの所属。いま置いてある表は前に作ったもので、この列が無い) |
 | `jwf_index.json` | 調べた大会と、入賞者一覧の PDF のアドレス |
 | `fetch_pdfs.py` | PDF を `jwf/` に取ってくる(協会のサイトの許可が環境のネットワーク設定に必要:`www.japan-wrestling.jp`) |
 | `parse_winners.py` | PDF から階級・順位・氏名・所属を取り出す(文字の位置で名前と所属を対応づける) |
@@ -24,6 +24,7 @@
 | `romaji_fix.tsv` | 機械のローマ字を直したもの。3列目が「はい」の人は、公の英語表記と一致を確かめた人 |
 | `kana_entries.py` | 大会のエントリーリスト(jwf_index.json の entry_lists)から読みがなを取り出して `kana_entries.csv` を作る。英語名はこの読みから作る |
 | `uww_results.py` | オリンピック・世界選手権・U23世界選手権の成績を UWW の結果の冊子から取り、player_results.csv に足す |
+| `past_clubs.py` | PDF が手元に無いときに、player_results.csv の「所属」(大会のときの所属)を、リポジトリの中の記録で確かめられる行だけ埋める。推測では埋めない |
 | `make_players_csv.py` | 上の表から、リポジトリの一番上の `players.csv` / `player_results.csv` を作る。運営者が変えた「公開」「未成年」「ローマ字」「ローマ字確認」は残す |
 
 作り直すとき:`python3 fetch_pdfs.py` → `python3 build_candidates.py` → `python3 kana_entries.py` → `python3 make_romaji.py` → `python3 make_players_csv.py`

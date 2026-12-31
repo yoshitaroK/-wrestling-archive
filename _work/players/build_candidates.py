@@ -106,10 +106,10 @@ with open("players_candidates.csv", "w", encoding="utf-8-sig", newline="") as f:
                     " / ".join(f"{r['year']} {SER.get(r['series'], r['series'])} {r['style']} {r['weight']} {r['place']}位" for r in top), "・".join(p["memo"])])
 with open("player_results_candidates.csv", "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["選手ID", "開催回ID", "大会名", "開催年", "スタイル", "階級", "成績", "出典URL"])
+    w.writerow(["選手ID", "開催回ID", "大会名", "開催年", "スタイル", "階級", "成績", "出典URL", "所属"])  # 所属=その大会のときの所属
     for p in P:
         for r in p["rs"]:
-            w.writerow([p["pid"], r["event"], r["ename"], r["year"], r["style"], r["weight"], f"{r['place']}位", r["src"]])
+            w.writerow([p["pid"], r["event"], r["ename"], r["year"], r["style"], r["weight"], f"{r['place']}位", r["src"], r["org"]])
 print(len(P), "players", len(U), "results", "minor-excluded", minor, "flag-weight", sum(1 for p in P if any("階級" in m for m in p["memo"])),
       "club", sum(p["club"] for p in P), "multiorg", sum(1 for p in P if any("複数" in m for m in p["memo"])), "best1", sum(1 for p in P if p["best"] == 1))
 print(Counter(SER[r["series"]] + str(r["year"]) for r in U))

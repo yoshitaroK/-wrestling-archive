@@ -6,6 +6,7 @@
 
 データは3つ。
   - player_results.csv の「成績」が「1位」の行。開催回ID → data.json の events → series で大会にまとめる
+    所属は、その行の「所属」(大会のときのもの)。空欄なら出さない(players.csv の今の所属で埋めない)
   - champions.csv … 古い年の優勝者。日本レスリング協会『歴代記録』(レスリング・スピリッツ調べ)の PDF から
     _work/champions/ のスクリプトで作った(大会ID, スタイル, 開催年, 階級, 氏名, 所属, 出典URL)。毎朝の自動更新では変わらない
   同じ大会・スタイル・年・階級に両方あるときは player_results.csv を使う(食い違いは build_report.json に出す)
@@ -138,7 +139,7 @@ def load(root, data):
         public = P.is_yes(p.get("公開")) and P.is_adult(p.get("未成年")) and not minor
         year = int(r.get("開催年") or ev["year"])
         table[s["id"]][style][year][r.get("階級", "")].append(
-            {"name": p.get("氏名", ""), "club": p.get("所属", ""), "id": p.get("選手ID") if public else None, "hidden": minor})
+            {"name": p.get("氏名", ""), "club": P.club_name(r.get("所属", "")), "id": p.get("選手ID") if public else None, "hidden": minor})
         if r.get("出典URL", "").startswith("http"):
             sources[s["id"]][year].add((r["出典URL"], style))
         report["rows"] += 1
@@ -507,7 +508,7 @@ def series_page(s, t, src, hist, ctx, bp, live):
         h += f'<section class="section" id="{STYLE_ANCHOR[STYLES.index(st)]}"><h2>{e(N(st))}</h2>'
         h += style_tables(s["id"], t[st], ctx, e) + "</section>"
     h += L('<p class="hint">「—」はその年にその階級の記録がないか、名前を載せていないことを表します。'
-           '所属は大会のときのものです。リンクのない名前は、選手ページを作っていない選手です。' + here_note(s["id"]) + "</p>",
+           '所属は大会のときのものです。所属が書かれていない選手は、当時の所属を確かめられていません。リンクのない名前は、選手ページを作っていない選手です。' + here_note(s["id"]) + "</p>",
            '<p class="hint">"—" means there is no record for that weight class in that year, or that the name is not shown. '
            'Teams are as of the tournament and are shown only when we have an English name for them. '
            'Names of minors (including wrestlers listed with a high school or junior high school in the last '
