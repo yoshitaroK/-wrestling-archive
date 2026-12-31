@@ -89,6 +89,12 @@
     "n": 30
    },
    {
+    "href": "/photos/tenno-cup/2026/",
+    "label": "天皇杯全日本選手権 2026年",
+    "src": "/assets/photos/8df24f12b470-t.jpg",
+    "n": 30
+   },
+   {
     "href": "/photos/juniorhigh-senbatsu/2026/",
     "label": "全国中学選抜・全国中学選抜U15選手権 2026年",
     "src": "/assets/photos/294c5905542a-t.jpg",
@@ -249,15 +255,16 @@
     "label": "東日本学生リーグ戦 2025年",
     "src": "/assets/photos/e54b726b86d0-t.jpg",
     "n": 30
-   },
-   {
-    "href": "/photos/joc-junior/2025/",
-    "label": "JOC杯全日本ジュニア・U20・U17選手権 2025年",
-    "src": "/assets/photos/f92098c3ec48-t.jpg",
-    "n": 30
    }
   ],
   "news": [
+   {
+    "slug": "2027-sunflower-cup-preview",
+    "title": "サンフラワーカップが1月5・6日に横浜で開催 幼年から中学生まで、4面のマットで配信",
+    "category": "サンフラワーカップ",
+    "date": "2026-12-30",
+    "lead": "パリ五輪金メダリストの鏡優翔が大会会長を務める「鏡優翔 SUNFLOWER CUP 2027」が1月5日(火)と6日(水)、横浜BUNTAIで開かれる。5日は幼年・小学1・2年とビギナー、6日は小学3〜6年と中学生。試合はマットごとにYouTubeで配信される予定。"
+   },
    {
     "slug": "2026-uww-julfalakyan-obituary",
     "title": "ソウル五輪金のジュルファラキャンさん死去、62歳 アルメニアの名監督",
@@ -292,13 +299,6 @@
     "category": "天皇杯全日本選手権",
     "date": "2026-12-27",
     "lead": "天皇杯全日本選手権の最終日が12月27日、東京・駒沢体育館で行われ、残る男女9階級の優勝者が決まった。フリー57kg級の樋口黎が4年ぶり5度目の優勝、女子50kg級の須﨑優衣と57kg級の藤波朱理が2連覇を達成し、女子62kg級は元木咲良が尾﨑野乃香を破って4年ぶりに優勝した。"
-   },
-   {
-    "slug": "2026-tenno-cup-day3",
-    "title": "清岡もえが5年連続の日本一、高谷大地は4年ぶりV 9階級の優勝者が決まる",
-    "category": "天皇杯全日本選手権",
-    "date": "2026-12-27",
-    "lead": "天皇杯全日本選手権の第3日が12月26日、東京・駒沢体育館で行われ、男女9階級の優勝者が決まった。女子53kg級の清岡もえが3連覇で5年連続の日本一、フリー125kg級の山本泰輝が7連覇を達成し、フリー79kg級は高谷大地が4年ぶりに優勝した。"
    }
   ]
  },
@@ -388,6 +388,12 @@
     "href": "/en/photos/regional-関東-qualifier/",
     "label": "Kanto High School Selection / Rookie Tournament (National Selection Qualifier) 2026",
     "src": "/assets/photos/c0ea6ebdad24-t.jpg",
+    "n": 30
+   },
+   {
+    "href": "/en/photos/tenno-cup/2026/",
+    "label": "Emperor's Cup All Japan Championships 2026",
+    "src": "/assets/photos/8df24f12b470-t.jpg",
     "n": 30
    },
    {
@@ -550,12 +556,6 @@
     "href": "/en/photos/east-league/2025/",
     "label": "East Japan Collegiate League 2025",
     "src": "/assets/photos/e54b726b86d0-t.jpg",
-    "n": 30
-   },
-   {
-    "href": "/en/photos/joc-junior/2025/",
-    "label": "JOC Cup All Japan Junior Championships (U20/U17) 2025",
-    "src": "/assets/photos/f92098c3ec48-t.jpg",
     "n": 30
    }
   ]

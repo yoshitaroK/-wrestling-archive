@@ -1,20 +1,20 @@
 {
- "built_at": "2026-12-31T10:34:41+09:00",
+ "built_at": "2026-12-31T14:36:29+09:00",
  "as_of": "2026-12-31",
  "video_count": 3401,
  "raw_count": 3401,
  "duplicate_ids_removed": 0,
  "link_counts": {
-  "unmatched": 200,
+  "matched": 2459,
   "derived": 306,
+  "unmatched": 192,
   "livedate": 178,
-  "matched": 2451,
   "manual": 86,
   "candidate": 162,
   "series_only": 18
  },
  "overrides_applied": 86,
- "master_events": 445,
+ "master_events": 446,
  "derived_events": 44,
  "event_dates_applied": [
   "x-olympics-2024-05-23",
@@ -27,7 +27,7 @@
   "x-kansai-camp-2023-03-12",
   "wre-2026-other-d6636195-0930"
  ],
- "events_with_videos": 221,
+ "events_with_videos": 222,
  "previous_video_count": 3401,
  "missing_from_previous": [],
  "new_since_previous": 0,
@@ -214,11 +214,11 @@
   "mismatch": []
  },
  "photos": {
-  "entries": 961,
-  "shown": 961,
+  "entries": 991,
+  "shown": 991,
   "hidden": 0,
   "unconfirmed": 0,
-  "pages_with_photos": 32,
+  "pages_with_photos": 33,
   "by_page": {
    "/events/east-autumn/2025/": 30,
    "/events/east-league/2025/": 30,
@@ -244,6 +244,7 @@
    "/events/shakaijin/2025/": 30,
    "/events/shakaijin/2026/": 30,
    "/events/tenno-cup/2025/": 30,
+   "/events/tenno-cup/2026/": 30,
    "/events/u15-selection/2025/": 30,
    "/events/u23-selection/2025/": 30,
    "/events/university-championship/2025/": 30,
@@ -256,13 +257,13 @@
   "warnings": [],
   "errors": [],
   "unlisted_files": [],
-  "albums": 35,
+  "albums": 36,
   "from_manifest": 301
  },
  "news": {
   "errors": [],
   "warnings": [],
-  "articles": 66
+  "articles": 67
  },
  "books": {
   "errors": [],
@@ -271,7 +272,7 @@
  },
  "search": {
   "ja": {
-   "news": 66,
+   "news": 67,
    "results": 435,
    "results_excluded": 460,
    "results_linked": 389,
@@ -360,8 +361,8 @@
   "warnings": []
  },
  "en": {
-  "pages": 1859,
-  "names": 668,
+  "pages": 1862,
+  "names": 673,
   "machine_translations": 3524,
   "missing_names": [
    "1偵戦大",
