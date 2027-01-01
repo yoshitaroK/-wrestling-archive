@@ -590,7 +590,7 @@ html.nohero.overlay .top.see-through{background:rgba(11,11,14,.96);border-bottom
 @keyframes jh-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 html.intro .jhero-img.on{animation:jh-zoom 7s cubic-bezier(.2,.6,.2,1) both}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}@view-transition{navigation:none}}
-/* 新春ビデオ(2027年1月10日まで、トップのいちばん上に出す)。消すときは、この CSS・下の <section class="nyv">・en_index.py の「新春ビデオ」の行をまとめて消す */
+/* 新春ビデオ(2027年1月5日まで、トップのいちばん上に出す)。消すときは、この CSS・下の <section class="nyv">・en_index.py の「新春ビデオ」の行をまとめて消す */
 .nyv{background:var(--navy-2);color:var(--on-navy)}
 html.overlay .nyv{margin-top:calc(-1 * var(--hdr-h,0px));padding-top:var(--hdr-h,0px)}
 html.overlay .nyv~.jhero{margin-top:0}
@@ -624,7 +624,7 @@ html.nohero .nyv{display:none}
 </section>
 <script>
 (function(){var s=document.getElementById('nyv'),v=document.getElementById('nyv-v'),b=document.getElementById('nyv-play');
-if(Date.now()>=Date.parse('2027-01-11T00:00:00+09:00')){s.parentNode.removeChild(s);return;}
+if(Date.now()>=Date.parse('2027-01-06T00:00:00+09:00')){s.parentNode.removeChild(s);return;}
 v.controls=false;b.hidden=false;
 b.onclick=function(){b.hidden=true;v.controls=true;v.focus();var p=v.play();if(p&&p.catch)p.catch(function(){});};
 document.addEventListener('input',function(e){if(e.target.id==='q')v.pause();});
