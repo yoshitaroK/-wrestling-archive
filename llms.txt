@@ -7,7 +7,7 @@
 - お問い合わせ: https://japanwrestlingchannel.com/contact.html
 
 ## 主なページ
-- [大会一覧](https://japanwrestlingchannel.com/events/): 配信動画のある67大会の一覧
+- [大会一覧](https://japanwrestlingchannel.com/events/): 67大会の一覧(いま動画を見られるのは63大会)
 - [技術動画](https://japanwrestlingchannel.com/technique/): レスリングクラブが公開している技術・トレーニング動画を、タックル・投げ技・グラウンドなどの区分で整理
 - [写真](https://japanwrestlingchannel.com/photos/): 大会で撮影された写真(撮影者の許可を得て掲載)を大会ごとに掲載
 - [大会カレンダー](https://japanwrestlingchannel.com/events/calendar/): 開催予定・過去の大会を月ごとに表示
