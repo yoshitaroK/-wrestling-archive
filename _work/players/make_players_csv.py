@@ -27,6 +27,7 @@ from make_romaji import romaji
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+RESULT_COLS = ["選手ID", "開催回ID", "大会名", "開催年", "スタイル", "階級", "成績", "出典URL", "所属"]
 COLS = ["選手ID", "氏名", "ふりがな", "別表記", "所属", "公開", "未成年", "ローマ字", "ローマ字確認"]
 KEEP = ["公開", "未成年", "ローマ字", "ローマ字確認", "別表記"]
 
@@ -157,14 +158,19 @@ def main():
         w.writerows(out)
     seen = set()
     rows = []
+    # 「所属」(大会のときの所属)は候補の表のものを使い、空欄なら前の player_results.csv の値を残す
+    def row_key(r):
+        return tuple(r.get(c, "") for c in RESULT_COLS if c != "所属")
+    past = {row_key(r): r.get("所属", "") for r in read(os.path.join(ROOT, "player_results.csv"))}
     for r in results + extra:
         r = dict(r, 選手ID=merged.get(r["選手ID"], r["選手ID"]))
-        key = tuple(r.values())
+        key = row_key(r)
+        r["所属"] = unparen(r.get("所属")) or past.get(key, "")
         if key not in seen:
             seen.add(key)
             rows.append(r)
     with open(os.path.join(ROOT, "player_results.csv"), "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(results[0].keys()))
+        w = csv.DictWriter(f, fieldnames=RESULT_COLS)
         w.writeheader()
         w.writerows(rows)
     print(f"players.csv {len(out)}人(かっこ付きの名前を {len(merged)}人まとめた)/ player_results.csv {len(rows)}件")

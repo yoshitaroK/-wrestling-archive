@@ -8,7 +8,8 @@
     選手ID, 氏名, ふりがな, 別表記, 所属, 公開, 未成年, ローマ字, ローマ字確認
 
   player_results.csv  … 大会成績(1行 = 1大会の成績)
-    選手ID, 開催回ID, 大会名, 開催年, スタイル, 階級, 成績, 出典URL
+    選手ID, 開催回ID, 大会名, 開催年, スタイル, 階級, 成績, 出典URL, 所属
+    「所属」はその大会のときの所属。確かめられないときは空欄のまま(今の所属や推測で埋めない)
 
   player_video_exclude.csv … 選手ページに出さない動画(1行 = 1選手の1本。無くてもよい)
     選手ID, 動画ID, メモ
@@ -236,6 +237,13 @@ def attach_videos(players, videos, exclude=frozenset()):
         p["videos"] = sorted(hits.values(), key=lambda v: v.get("p") or "", reverse=True)
         n += len(p["videos"])
     return n
+
+
+def result_club(r):
+    """成績の行(player_results.csv)の「所属」=その大会のときの所属の表示名。空欄(確かめられていない・国際大会)なら ""。
+    今の所属(players.csv)で代わりに埋めない。英語版は en_names.csv に英語名があるものだけ(日本語を出さない)"""
+    c = club_name(r.get("所属", ""))
+    return i18n.names_table().get(c, "") if i18n.en() else c
 
 
 RANK_EN = {"1": "1st", "2": "2nd", "3": "3rd"}
@@ -928,8 +936,10 @@ def player_page(p, ctx, bp, card=""):
               + top_results(p, ctx, bp) + timeline_html(items, ctx, p, bp) + "</section>")
         h += '<p class="hint">'
         if not all(is_uww(r) for r in p["results"]):  # 国際大会の成績だけの人(昔のオリンピックのメダリストなど)には出さない
-            h += L("成績は日本レスリング協会が公開している入賞者一覧から作っています。所属は大会のときのものです。",
-                   "Results are compiled from the medalist lists published by the Japan Wrestling Federation. Clubs are as of each tournament.")
+            h += L("成績は日本レスリング協会が公開している入賞者一覧から作っています。",
+                   "Results are compiled from the medalist lists published by the Japan Wrestling Federation.")
+            if club:  # ページの上の所属(players.csv)は1人に1つで、成績ごとの当時の所属ではない
+                h += L("ページの上の所属は、それぞれの大会のときのものとは限りません。", " The club at the top may differ from the club at each tournament.")
         if any(is_uww(r) and not r.get("出典URL", "").startswith(OLYMPEDIA) for r in p["results"]):
             h += L("オリンピック・世界選手権・U23世界選手権・アジア大会・アジア選手権の成績は世界レスリング連合(UWW)の公式結果によります。",
                    " Olympic Games, World Championships, U23 World Championships, Asian Games and Asian Championships results"
@@ -1215,6 +1225,12 @@ def winners_source(uww):
     return L("日本レスリング協会の入賞者一覧から作っています。", "From the Japan Wrestling Federation medalist list.")
 
 
+def CLUB_NOTE():
+    """国内の大会の所属についての文。当時の所属を確かめられていない人には所属を出さないので、そのことも書く"""
+    return L("所属は大会のときのものです(確かめられていない選手には出していません)。",
+             " Clubs are as of the tournament and are left out where not confirmed.")
+
+
 def champions(ev, ctx):
     """開催回ページの頭に出す「掲載している優勝者」。[(スタイル, [(階級, [(選手, 成績の行)])])]。出さない回は []。
     入賞者の欄(winners_html)と同じ一覧 ctx["winners"](players.load が「未成年=いいえ」「公開=はい」で選んだ人だけ)から
@@ -1280,7 +1296,7 @@ def champions_html(ev, ctx, bp):
     elif urls:
         src = " " + L("出典:", "Sources: ") + " ".join(
             f'<a href="{e(u)}" target="_blank" rel="noopener">{i} ↗</a>' for i, u in enumerate(urls, start=1))
-    note = winners_source(uww) + L("掲載していない階級・選手もあります。", " Some weight classes and players are not listed.")
+    note = winners_source(uww) + ("" if uww else CLUB_NOTE()) + L("掲載していない階級・選手もあります。", " Some weight classes and players are not listed.")
     title = L("掲載している優勝者", "Champions listed here") if not uww else L("掲載している優勝者(日本代表)", "Team Japan champions listed here")
     tabs = 1 < len(groups) <= 8  # CSS の切り替えは8つまで用意している。それより多い回は全部を縦に並べる
     h = (f'<section class="ev-champs" id="champions" aria-labelledby="champions-h"><div class="wc-head">'
@@ -1300,7 +1316,7 @@ def champions_html(ev, ctx, bp):
         for w, ps in ws:
             names = "".join(
                 f'<span class="wc-n"><a href="{U("/players/" + p["id"] + "/")}">{e(pname(p))}</a>'
-                f'{(" <small>" + e(N(p["club"])) + "</small>") if p["club"] else ""}</span>' for p, _ in ps)
+                f'{(" <small>" + e(c) + "</small>") if (c := result_club(r)) else ""}</span>' for p, r in ps)
             vids = class_videos(ev, st, w, ps, ctx)
             has_vids |= bool(vids)
             rows += (f'<li><span class="wc-w">{e(w)}</span><span class="wc-p"><span>{names}</span>'
@@ -1328,7 +1344,7 @@ def winners_html(ev, ctx, bp):
             cells = []
             for p, r in sorted(by_style[st][w], key=lambda x: (weight_key(x[1].get("成績", "").replace("位", "")), pname(x[0]))):
                 cells.append(f'<span class="wr"><b>{e(rank(r.get("成績", "")))}</b> <a href="{U("/players/" + p["id"] + "/")}">{e(pname(p))}</a>'
-                             f'{(" <small>" + e(N(p["club"])) + "</small>") if p["club"] else ""}</span>')
+                             f'{(" <small>" + e(c) + "</small>") if (c := result_club(r)) else ""}</span>')
             rows += f"<tr><th>{e(w)}</th><td>{''.join(cells)}</td></tr>"
         body += f'<h3>{e(N(st))}</h3><div class="rtable"><table class="winners"><tbody>{rows}</tbody></table></div>'
     n, uww = summ
@@ -1337,7 +1353,7 @@ def winners_html(ev, ctx, bp):
         summary = L(f"日本代表の成績({n}人)", "Team Japan results (" + i18n.plural(n, "player") + ")")
     else:
         summary = L(f"入賞者({n}人)", "Medalists (" + i18n.plural(n, "player") + ")")
-    hint = winners_source(uww) + L("選手名から選手ページへ移れます。掲載していない選手もいます。",
+    hint = winners_source(uww) + ("" if uww else CLUB_NOTE()) + L("選手名から選手ページへ移れます。掲載していない選手もいます。",
                                    " Select a name to open the player page. Some players are not listed.")
     return (f'<details class="more-box winners-box" id="winners"><summary>{summary}</summary><p class="hint">{hint}</p>' + body + "</details>")
 
