@@ -1290,6 +1290,16 @@ def series_ld(s, evs, name, path, alias, ctx):
     return ser
 
 
+def up_sentence(ev, name):
+    """配信予定の枠だけがある大会の「いつ・どこで」の1文(開催予定・開催中の回。無ければ空)"""
+    if not ev or not ev.get("start"):
+        return ""
+    live, rng, venue = view_status(ev) == "live", fmt_range(ev["start"], ev.get("end")), ev.get("venue")
+    if i18n.en():
+        return f"{name} {'is being held' if live else 'is scheduled for'} {rng}" + (f" at {N(venue)}" if venue else "") + ". "
+    return f"{name}は、{rng}{'に' + venue + 'で' if venue else 'に'}{'開催中' if live else '開催予定'}です。"
+
+
 def series_page(s, ctx):
     """大会(シリーズ)ページ(#319)。頭(英字+大きい題+数字の帯)→ 最新の開催回を大きく → 入口のボタン → 年表 → 大会について → ニュース → 写真。
     選手の名前は出さない。出すのは大会データにあること(開催日・会場・本数)と、記事の見出しだけ"""
@@ -1340,10 +1350,16 @@ def series_page(s, ctx):
 
     alias = [a for a in (s.get("aliases") or []) if a != s["name"]]
     summary = series_summary(s, evs, name)
+    # 見られる動画が0本の大会の文に使うもの:配信予定(これから・開催中の回)、写真、前に動画があったか
+    n_up = s.get("n_up", 0)
+    up_ev = next((x for x in order if x.get("n_up") and view_status(x) in ("scheduled", "live")), None) if n_up else None
+    any_photo = f"/events/{s['id']}/" in ctx["photo_paths"] or any(has_photo(x) for x in evs)
+    gone = not total and not n_up and bool(s.get("n"))  # 動画はあったが、いまは YouTube で見られない
     # title:大会名を先頭に、検索される言葉(レスリング・動画・歴代優勝者・日程)を続ける。
     # 「歴代優勝者」は /champions/ のページがある大会だけ、「日程」は公式の開催日が分かっている大会(master)だけに入れる
     if i18n.en():
-        words = [w for w, ok in (("Videos", total), ("Champions", has_champ), ("Dates", s.get("master")), ("Photos", not total)) if ok]
+        words = [w for w, ok in (("Videos", total), ("Champions", has_champ), ("Dates", s.get("master")),
+                                 ("Scheduled Streams", not total and n_up), ("Photos", not total and any_photo)) if ok] or ["Tournament Info"]
         tail = (", ".join(words[:-1]) + " & " + words[-1]) if len(words) > 1 else "".join(words)
         title = f"{name} – {'' if 'wrestling' in name.lower() else 'Wrestling '}{tail} | {site_name()}"
         if total and s.get("master"):
@@ -1356,12 +1372,15 @@ def series_page(s, ctx):
             if not s.get("master") and len(with_v) > 1:
                 lv = max(with_v, key=lambda x: (x["year"], x.get("start") or ""))
                 desc += f" Latest: the {lv['year']} edition ({i18n.plural(lv['n'], 'video')})."
+        elif n_up:
+            desc = (summary + " " if summary else "") + up_sentence(up_ev, name) + f"{i18n.plural(n_up, 'scheduled stream')}."
         else:
-            desc = f"Editions, photos and links for the {name}. No videos yet."
+            desc = f"Editions{', photos' if any_photo else ''} and links for the {name}. " + ("No videos are currently available." if gone else "No videos yet.")
         if name != s["name"] and len(desc) < 150:
             desc += f" Japanese name: {s['name']}."
     else:
-        words = [w for w, ok in (("動画", total), ("歴代優勝者", has_champ), ("日程", s.get("master")), ("写真", not total)) if ok]
+        words = [w for w, ok in (("動画", total), ("歴代優勝者", has_champ), ("日程", s.get("master")),
+                                 ("配信予定", not total and n_up), ("写真", not total and any_photo)) if ok] or ["大会情報"]
         title = f"{s['name']}{' ' if 'レスリング' in s['name'] else '(レスリング)'}{'・'.join(words)}|{SITE_NAME}"
         if total and s.get("master"):
             desc = summary or f"{s['name']}{'' if 'レスリング' in s['name'] else '(レスリング)'}の開催日・会場と配信動画。"
@@ -1379,9 +1398,11 @@ def series_page(s, ctx):
             if len(with_v) > 1:
                 lv = max(with_v, key=lambda x: (x["year"], x.get("start") or ""))
                 desc += f"最新は{year_label(lv['year'])}の回(動画{lv['n_avail']}本)。"
+        elif n_up:
+            desc = summary + up_sentence(up_ev, s["name"] + ("" if "レスリング" in s["name"] else "(レスリング)")) + f"配信予定{n_up}本。"
         else:
-            # 配信動画がまだない大会(写真・アルバムや結果のリンクだけの開催回がある)
-            desc = f"{s['name']}の開催年ごとの情報・写真。配信動画はまだありません。"
+            # 見られる動画がない大会(写真・アルバムや結果のリンクだけの開催回がある大会と、昔の動画が見られなくなった大会)
+            desc = f"{s['name']}の開催年ごとの情報{'・写真' if any_photo else ''}。" + ("いま見られる動画はありません。" if gone else "配信動画はまだありません。")
         if alias and len(desc) < 100:
             desc += f"別名:{'、'.join(alias[:3])}。"
     crumbs = [(L("トップ", "Home"), "/"), (L("大会一覧", "Tournaments"), "/events/"), (name, None)]
@@ -1407,13 +1428,17 @@ def series_page(s, ctx):
         lead = f"{i18n.plural(total, 'stream/video', 'streams/videos')} published on YouTube, organized by year." + (
             f" Videos are available for {i18n.plural(len(with_v), 'edition')} ({span})." if with_v else "")
         if not total:
-            lead = "No videos for this tournament yet. Choose a year to see its photos and links."
+            lead = ((up_sentence(up_ev, f"The {name}") + f"{i18n.plural(n_up, 'scheduled stream')}, watchable on this site once live.") if n_up else
+                    ("No videos of this tournament are currently available." if gone else "No videos for this tournament yet.")
+                    + (" Choose a year to see its details and photos." if any_photo else " Choose a year to see its details."))
         if not s.get("master"):
             lead += " Official dates and venues for this tournament are being confirmed."
     else:
         lead = f"YouTubeで公開されている配信・動画{total}本を開催年ごとに整理しています。" + (f"動画があるのは{span}の{len(with_v)}開催回です。" if with_v else "")
         if not total:
-            lead = "この大会の配信動画はまだありません。開催年を選ぶと、写真や結果のリンクを見られます。"
+            lead = ((up_sentence(up_ev, name) + f"配信予定の枠が{n_up}本あります。配信が始まると、このサイトで見られます。") if n_up else
+                    ("この大会には、いま見られる動画はありません。" if gone else "この大会の配信動画はまだありません。")
+                    + ("開催年を選ぶと、大会の情報と写真を見られます。" if any_photo else "開催年を選ぶと、大会の情報を見られます。"))
         if not s.get("master"):
             lead += "この大会の公式の開催日・会場は確認中です。"
     if summary:
@@ -1786,6 +1811,14 @@ def index_page(ctx, series_list):
              f"{len(series_list)} Japanese wrestling tournaments, from the Emperor's Cup, Meiji Cup, Inter-College and Inter-High to kids' events. "
              f"Browse dates, venues and {total} videos by category.")
 
+    # いま見られる動画がある大会の数(一覧には、配信前の大会・動画が見られなくなった大会も載せる)
+    n_watch = watchable_series(series_list)
+    import calendar_page
+    today = calendar_page.today_jst()
+
+    def started(v):
+        return (v.get("start") or f"{v['year']}-00-00")[:10] <= today
+
     def cat_of(x):
         gs = x.get("groups") or []
         return next((g for g, _ in INDEX_GROUPS if g in gs), "その他")
@@ -1798,8 +1831,14 @@ def index_page(ctx, series_list):
     def cat_id(g):
         return "g-" + str([c for c, _ in INDEX_GROUPS + [("その他", "")]].index(g) + 1)
 
-    def info(x):
-        evs = [v for v in ctx["events_by_series"].get(x["id"], []) if v.get("n")]
+    def count_html(na, nu):
+        """本数。見られる動画と配信予定を分けて書く。どちらも無ければ「いま見られる動画なし」"""
+        parts = ([f'<b class="num">{na}</b>{L("本", " video" if na == 1 else " videos")}'] if na else []) + (
+            [L(f'配信予定<b class="num">{nu}</b>本', f'<b class="num">{nu}</b> scheduled')] if nu else [])
+        return L("・", ", ").join(parts) or L("いま見られる動画なし", "No videos available")
+
+    def info(x, only=None):
+        evs = [v for v in ctx["events_by_series"].get(x["id"], []) if v.get("n") and (only is None or only(v))]
         span = year_span([v["year"] for v in evs], L("開催年を確認中", "Years TBC"))
         has_photo = f'/events/{x["id"]}/' in ctx["photo_paths"] or any(
             f'/events/{ctx["slugs"][v["id"]]}/' in ctx["photo_paths"] for v in ctx["events_by_series"].get(x["id"], []) if v["id"] in ctx["slugs"])
@@ -1812,11 +1851,16 @@ def index_page(ctx, series_list):
     h = head(title, desc, path, "", jsonld, ctx["css"])
     h += '<main id="content" class="wrap page sx">' + breadcrumb_html(crumbs)
 
+    # これから開催される回(ページがあるもの。近い順)
+    listed = {x["id"] for x in series_list}
+    soon = sorted((v for v in ctx["events_by_id"].values() if v["series"] in listed and v["id"] in ctx["slugs"] and view_status(v) == "scheduled" and not started(v)),
+                  key=lambda v: v["start"])[:8]
+
     # ---- 頭
     h += (f'<header class="sx-hero"><p class="sx-eye"><span class="sx-en">TOURNAMENTS</span></p>'
           f'<h1>{L("レスリング大会一覧", "Wrestling Tournaments in Japan")}</h1>')
-    h += '<p class="lead">' + e(L(f"配信動画のある{len(series_list)}大会です。上は最近開催された大会、下は種別(一般・大学・高校・少年少女など)ごとの一覧です。大会を選ぶと、開催年ごとの日程・会場・動画を見られます。",
-                                  f"{len(series_list)} tournaments with videos. Recently held tournaments come first, then every tournament by category. "
+    h += '<p class="lead">' + e(L(f"{len(series_list)}大会の一覧です。いま動画を見られるのは{n_watch}大会です。上は{'これから開催される大会と' if soon else ''}最近開催された大会、下は種別(一般・大学・高校・少年少女など)ごとの一覧です。大会を選ぶと、開催年ごとの日程・会場・動画を見られます。",
+                                  f"{len(series_list)} tournaments, {n_watch} of them with videos you can watch now. {'Upcoming and recently' if soon else 'Recently'} held tournaments come first, then every tournament by category. "
                                   f"Pick one to see dates, venues and videos for each year.")) + "</p>"
     stats = [(L("大会", "Tournaments"), f'<b class="num">{len(series_list)}</b>{L("大会", "")}'),
              (L("動画のある開催回", "Editions with videos"), f'<b class="num">{n_ed}</b>{L("回", "")}'),
@@ -1831,10 +1875,27 @@ def index_page(ctx, series_list):
     doors.append(f'<a href="{U("/events/calendar/")}">{L("大会カレンダー", "Calendar")}</a>')
     h += f'<nav class="sx-doors" aria-label="{L("種別から探す", "Browse by category")}">{"".join(doors)}</nav>'
 
-    # ---- 最近開催された大会(絵つき。新しい順に8つ)
+    # ---- これから開催される大会(あるときだけ)
+    if soon:
+        h += f'<section class="section sx-sec" id="ix-soon">{sx_h2("これから開催される大会", "Upcoming", "UPCOMING")}<ul class="egrid">'
+        for v in soon:
+            x = ctx["S"][v["series"]]
+            tags = "".join(f'<span class="tag">{e(N(g))}</span>' for g in x.get("groups") or [] if g != "未確認")
+            cnt = f'<span>{count_html(v.get("n_avail", 0), v.get("n_up", 0))}</span>' if v.get("n_avail") or v.get("n_up") else ""
+            h += (f'<li><a class="tile" href="{U("/events/" + ctx["slugs"][v["id"]] + "/")}"><div class="thumb ix-plate"><span class="num">{v["year"]}</span></div>'
+                  f'<span class="tt">{e(N(x["name"]))}</span><span class="tm"><span>{e(fmt_range(v["start"], v.get("end")))}</span>{cnt}{tags}</span></a></li>')
+        h += "</ul></section>"
+
+    # ---- 最近開催された大会(絵つき。新しい順に8つ)。始まった回だけで並べる(まだ始まっていない回は上の欄に出す)
+    def held(v):
+        return started(v) and (v.get("n_avail") or v.get("n_up"))
+
+    def last_held(x):
+        return max(((v.get("start") or "") for v in ctx["events_by_series"].get(x["id"], []) if held(v)), default="")
+    recent = sorted((x for x in series_list if any(held(v) for v in ctx["events_by_series"].get(x["id"], []))), key=last_held, reverse=True)
     h += f'<section class="section sx-sec" id="ix-recent">{sx_h2("最近開催された大会", "Recently held", "RECENT")}<ul class="egrid">'
-    for x in series_list[:8]:
-        evs, span, has_photo = info(x)
+    for x in recent[:8]:
+        evs, span, has_photo = info(x, held)
         tags = "".join(f'<span class="tag">{e(N(g))}</span>' for g in x.get("groups") or [] if g != "未確認")
         latest = max(evs, key=lambda v: v.get("start") or f"{v['year']}-00-00") if evs else None
         cover = ""
@@ -1852,7 +1913,7 @@ def index_page(ctx, series_list):
         if has_photo:
             th = th[:-len("</div>")] + photo_mark() + "</div>"
         h += (f'<li><a class="tile" href="{U("/events/" + x["id"] + "/")}">{th}<span class="tt">{e(N(x["name"]))}</span>'
-              f'<span class="tm"><span><b class="num">{x.get("n_avail", 0)}</b>{L("本", " video" if x.get("n_avail", 0) == 1 else " videos")}</span><span>{e(span)}</span>{tags}</span></a></li>')
+              f'<span class="tm"><span>{count_html(x.get("n_avail", 0), sum(v.get("n_up", 0) for v in evs))}</span><span>{e(span)}</span>{tags}</span></a></li>')
     h += "</ul></section>"
 
     # ---- 種別ごとの一覧(すべての大会)
@@ -1863,9 +1924,11 @@ def index_page(ctx, series_list):
         for x in cats[g]:
             evs, span, has_photo = info(x)
             mark = photo_mark() if has_photo else ""
+            na, nu = x.get("n_avail", 0), x.get("n_up", 0)
+            cnt = f'<b class="num">{na}</b>{L("本", "")}' if na else count_html(0, nu)
             h += (f'<li><a href="{U("/events/" + x["id"] + "/")}"><span class="ob"><span class="ix-n">{e(N(x["name"]))}{mark}</span>'
                   f'<span class="ov">{e(span)}{e(L("・", ", ") + L(str(len(evs)) + "開催回", i18n.plural(len(evs), "edition"))) if evs else ""}</span></span>'
-                  f'<span class="on"><b class="num">{x.get("n_avail", 0)}</b>{L("本", "")}</span></a></li>')
+                  f'<span class="on">{cnt}</span></a></li>')
         h += "</ul></section>"
     h += "</main>" + footer(ctx["as_of"])
     return path, h
@@ -1984,7 +2047,7 @@ __CONTACT_JS__
 PRIVACY_UPDATED = "2026-10-07"
 
 
-FAQ_UPDATED = "2026-12-22"
+FAQ_UPDATED = "2027-01-01"
 
 
 # 選手ページの大会成績の出典(出典URL のサイト → 日本語・英語の名前)。ここに無いサイトは「その他」にまとめる
@@ -2039,7 +2102,7 @@ def faq_items(data, series_list, players_list=None, ctx=None):
     n_videos = watchable_counts(data)["all"]  # llms.txt と同じ「いま見られる動画」の本数(#469)
     years = [e["year"] for e in data.get("events", []) if e.get("n")]
     y0 = min(years) if years else ""
-    n_series = len(series_list)
+    n_series = watchable_series(series_list)
     items = [
         (L("このサイトは何ですか?", "What is this site?"),
          L(f"Japan Wrestling Channel 公式の配信アーカイブです。YouTube で公開されている日本のレスリング大会の配信・動画{n_videos:,}本を、大会・開催年・日程ごとに整理しています。",
@@ -2054,8 +2117,8 @@ def faq_items(data, series_list, players_list=None, ctx=None):
            "The tournament calendar shows upcoming tournaments by month. When stream slots are published, they appear on the tournament page as scheduled streams."),
          ("/events/calendar/", L("大会カレンダー", "Calendar"))),
         (L("過去の大会の動画はありますか?", "Are there videos of past tournaments?"),
-         L(f"{y0}年以降の{n_series}大会の配信・動画を掲載しています。大会名・通称(例:インカレ、天皇杯)・年で検索できます。",
-           f"Yes. Streams and videos from {n_series} tournaments since {y0} are listed. You can search by tournament name, nickname (e.g. Inter-College, Emperor's Cup) or year."),
+         L(f"{y0}年以降の動画を掲載しています。いま動画を見られるのは{n_series}大会です。大会名・通称(例:インカレ、天皇杯)・年で検索できます。",
+           f"Yes, going back to {y0}. You can currently watch videos from {n_series} tournaments. You can search by tournament name, nickname (e.g. Inter-College, Emperor's Cup) or year."),
          ("/", L("大会を検索", "Search"))),
         (L("選手の試合を探せますか?", "Can I find a wrestler's matches?"),
          L("選手検索から、選手ごとの出場大会・成績・関連する動画を見られます。",
@@ -2350,6 +2413,11 @@ def watchable_counts(data):
             "s": Counter(v["s"] for v in ok if v.get("s")), "s_up": Counter(v["s"] for v in up if v.get("s"))}
 
 
+def watchable_series(series_list):
+    """いま見られる動画がある大会の数(/events/ の頭の文・よくある質問・llms.txt で同じ数を使う)"""
+    return sum(1 for x in series_list if x.get("n_avail"))
+
+
 def llms_n(n, n_up):
     """「動画6本」「動画0本・配信予定4本」の形"""
     return f"動画{n}本" + (f"・配信予定{n_up}本" if n_up else "")
@@ -2370,7 +2438,7 @@ def llms_txt(data, series_list, ctx):
         f"- お問い合わせ: {SITE}/contact.html",
         "",
         "## 主なページ",
-        f"- [大会一覧]({SITE}/events/): 配信動画のある{len(series_list)}大会の一覧",
+        f"- [大会一覧]({SITE}/events/): {len(series_list)}大会の一覧(いま動画を見られるのは{watchable_series(series_list)}大会)",
         f"- [技術動画]({SITE}/technique/): レスリングクラブが公開している技術・トレーニング動画を、タックル・投げ技・グラウンドなどの区分で整理",
         f"- [写真]({SITE}/photos/): 大会で撮影された写真(撮影者の許可を得て掲載)を大会ごとに掲載",
         f"- [大会カレンダー]({SITE}/events/calendar/): 開催予定・過去の大会を月ごとに表示",
