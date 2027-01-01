@@ -34,7 +34,7 @@ function fyEn(s){ var m = /^(令和|平成)(元|\d+)年度$/.exec(s||''); if(!m)
 // トップの最初の画面がビルドのときに書き込まれていれば(top_prerender.py の <script id="top-pre">)、
 // これらは最初は読まず、検索・絞り込みを使ったときに初めて読む(トップを軽くする。Issue #368)
 function getJSON(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
-var DATA = null, PAGES = {}, TR = {}, HERO = [], HOME = {}, READY = false, dataP = null, LITE = false;
+var DATA = null, PAGES = {}, TR = {}, HERO = [], HOME = {}, RES = {}, READY = false, dataP = null, LITE = false;
 var TODAY = new Date(); var TODAY_ISO = TODAY.toISOString().slice(0,10);
 var S = {}, E = {}, V = [];
 var byEvent = {}, bySeriesLoose = {}, candByEvent = {}, loose = [];
@@ -46,6 +46,7 @@ function loadData(){
   dataP = Promise.all([dP, pagesP, trP, heroP, homeP]).then(function(a){
     DATA = a[0]; PAGES = (a[1] || {}).events || {}; TR = (a[2] || {}).texts || {};
     HERO = (a[3]||{})[LANG] || []; HOME = (a[4]||{})[LANG] || {};
+    RES = {}; (HOME.res||[]).forEach(function(id){ RES[id] = 1; }); // 結果がある開催回(build_pages.py)。読めないときは空=「結果」と言わない
     prep(); READY = true; return true;
   }, function(){
     // 書き込まれた画面のまま(LITE)なら、列は消さずに上の欄で知らせる。もう一度使ったときに読み直す
@@ -72,8 +73,8 @@ function seriesPage(sid){ var x = DATA.series.filter(function(s){return s.id===s
 /* ---------- 準備(data.json を読んだあとに1回だけ) ---------- */
 function prep(){
 V = DATA.videos;
-DATA.series.forEach(function(s){ S[s.id]=s; s.events=[]; s.videoIds=[]; });
-DATA.events.forEach(function(e){ E[e.id]=e; if(S[e.series]) S[e.series].events.push(e); });
+DATA.series.forEach(function(s){ S[s.id]=s; s.events=[]; s.videoIds=[]; s.a=0; s.u=0; });
+DATA.events.forEach(function(e){ E[e.id]=e; e.a=0; e.u=0; if(S[e.series]) S[e.series].events.push(e); });
 Object.keys(S).forEach(function(k){ S[k].events.sort(function(a,b){ return (a.start||a.year+'-99') < (b.start||b.year+'-99') ? -1 : 1; }); });
 V.forEach(function(v){
   if(v.e){ (byEvent[v.e]=byEvent[v.e]||[]).push(v); }
@@ -81,6 +82,9 @@ V.forEach(function(v){
   else { loose.push(v); }
   if(!v.e && v.c){ v.c.forEach(function(c){ (candByEvent[c]=candByEvent[c]||[]).push(v); }); }
   if(v.s && S[v.s]) S[v.s].videoIds.push(v.id);
+  // 表示用の本数:見られる動画(a)と配信前の枠(u)。見られなくなった動画はどちらにも数えない(大会ページの n_avail・n_up と同じ。#469)
+  var nk = v.vs==='upcoming' ? 'u' : v.vs==='unavailable' ? '' : 'a';
+  if(nk){ if(E[v.e]) E[v.e][nk]++; if(S[v.s]) S[v.s][nk]++; }
 });
 DATA.series.forEach(function(s){
   // 英語名でも探せるように、英語名を別名の最後に足す
@@ -272,21 +276,30 @@ function renderStatus(list, nVid, nPl){
     '<button type="button" data-setyear="'+esc(cf)+'">'+L(esc(cf)+'年にする','Use '+esc(cf))+'</button><button type="button" data-drop="y">'+L('開催年の指定を外す','Clear the year filter')+'</button></div>';
   document.getElementById('status').innerHTML = html;
 }
+// 大会の本数の表示(x は開催回か大会)。「30本」「配信予定8本」「4本・配信予定4本」。どちらも0なら空。top_prerender.py の count_html も同じにする
+function countHtml(x){
+  var h = [];
+  if(x.a) h.push('<span class="num">'+x.a+'</span>'+L('本', x.a===1?' video':' videos'));
+  if(x.u) h.push(L('配信予定<span class="num">'+x.u+'</span>本', '<span class="num">'+x.u+'</span> scheduled'));
+  return h.join(L('・',', '));
+}
 function tileEvent(e){
   var vs = (byEvent[e.id]||[]).slice().sort(function(a,b){ return a.k==='match' ? -1 : 1; });
   var first = vs[0]; var s = S[e.series];
   // 配信動画のない大会(国スポなど)は、大会ごとの絵(FEATURE_ART)があればそれを、数の代わりに「結果あり」を出す
   var art = !first && FEATURE_ART[e.id];
   var th = art ? '<div class="thumb"><img src="'+esc(art.small||art.src)+'"'+(art.tile?' srcset="'+esc(art.tile)+'" sizes="(max-width:760px) 41vw, 260px"':'')+' alt="" loading="lazy" decoding="async" style="object-position:'+esc(art.pos||'50% 50%')+'"></div>' : thumb(first?first.id:'', s?s.name:'');
-  var cnt = e.n ? '<span class="num">'+e.n+'</span>'+L('本 '+e.year+'年 ',' videos · '+e.year+' · ') : L(e.year+'年 結果あり ',e.year+' · Results · ');
+  var c = countHtml(e);
+  var cnt = (c ? c+L(' ',' · ') : '')+L(e.year+'年 ',e.year+' · ')+(!c && RES[e.id] ? L('結果あり ','Results · ') : '');
   return '<a class="tile" href="'+esc(eventPage(e.id)||linkTo(e.series,e.id))+'">'+ th +
     '<div class="tt">'+esc(N(s?s.name:e.name))+'</div><div class="tm">'+cnt+fmtShort(e.start)+(e.end&&e.end!==e.start?L('〜','–')+fmtShort(e.end):'')+'</div></a>';
 }
 function tileSeries(s){
-  var lastE = s.events.filter(function(e){return e.n>0;}).pop(), lv = lastE ? (byEvent[lastE.id]||[]) : [];
+  var shown = s.events.filter(function(e){return e.a+e.u>0;});
+  var lastE = shown[shown.length-1], lv = lastE ? (byEvent[lastE.id]||[]) : [];
   var fv = lv.filter(function(v){return v.k==='match';})[0] || lv[0];
-  var yrs = s.events.filter(function(e){return e.n>0;}).map(function(e){return e.year;});
-  return '<a class="tile" href="'+esc(seriesPage(s.id)||linkTo(s.id,''))+'">'+thumb(fv?fv.id:'', N(s.name))+'<div class="tt">'+esc(N(s.name))+'</div><div class="tm"><span class="num">'+s.n+'</span>'+L('本 ',s.n==1?' video · ':' videos · ')+
+  var yrs = shown.map(function(e){return e.year;});
+  return '<a class="tile" href="'+esc(seriesPage(s.id)||linkTo(s.id,''))+'">'+thumb(fv?fv.id:'', N(s.name))+'<div class="tt">'+esc(N(s.name))+'</div><div class="tm">'+countHtml(s)+L(' ',' · ')+
     (yrs.length? Math.min.apply(null,yrs)+(Math.min.apply(null,yrs)!==Math.max.apply(null,yrs)?L('〜','–')+Math.max.apply(null,yrs):'')+L('年',''):'')+'</div></a>';
 }
 // 横に流れる列。tiles は1枚ずつの HTML、more は見出しの右の「すべて見る」
@@ -328,13 +341,13 @@ var FEATURE_ART = {'wre-2026-kokutai-1012': {src:'/assets/feature/kokutai-2026.j
 var FEAT = [], featI = 0;
 var HERO_MIN_N = 3;
 function buildFeature(){
-  // 「最近開催された大会」は動画が HERO_MIN_N 本以上ある大会だけ(1本だけの大会が一番目立つ場所に出ないように)。top_prerender.py の feature も同じにする
-  var past = DATA.events.filter(function(e){ return e.n>=HERO_MIN_N && e.start && e.start<=TODAY_ISO && e.status!=='cancelled' && !NO_HERO[e.series]; })
+  // 「最近開催された大会」は見られる動画が HERO_MIN_N 本以上ある大会だけ(1本だけの大会が一番目立つ場所に出ないように)。top_prerender.py の feature も同じにする
+  var past = DATA.events.filter(function(e){ return e.a>=HERO_MIN_N && e.start && e.start<=TODAY_ISO && e.status!=='cancelled' && !NO_HERO[e.series]; })
     .sort(function(a,b){ return a.start<b.start?1:-1; });
   // 「これから開催される大会」は、配信枠がある大会のほか、開催回ページを先に作った大会(動画はまだ無い)も入れる
   var future = DATA.events.filter(function(e){ return (e.n>0 || (PAGES[e.id] && e.status==='scheduled')) && e.start && e.start>TODAY_ISO && !NO_HERO[e.series]; })
     .sort(function(a,b){ return a.start<b.start?-1:1; });
-  var used = {};
+  var used = {}, seen = {}; // used:使った写真、seen:もう出した開催回(同じ大会を2回出さない)
   // 大会の写真(hero.json に載っている写真だけ)があればそれを、なければ試合動画のサムネイルを背景にする
   function photoFor(e){
     var keys = [PAGES[e.id] ? U('/photos/'+PAGES[e.id]+'/') : '', U('/photos/'+e.series+'/')], i;
@@ -345,11 +358,12 @@ function buildFeature(){
     return null;
   }
   function evSlide(e, kind){
-    var s = S[e.series], vs = byEvent[e.id]||[], v = vs.filter(function(x){return x.k==='match';})[0] || vs[0];
+    var s = S[e.series], vs = byEvent[e.id]||[], v = vs.filter(function(x){return x.k==='match';})[0] || vs[0], c = countHtml(e);
+    seen[e.id] = 1;
     // 大きく出すのは短い呼び名と年(short・year)。正式な大会名(off)はその下に小さく出す(日本語版だけ)
     return {kind:kind, href:eventPage(e.id)||linkTo(e.series,e.id), name:L(e.official_name||e.name, N(s?s.name:e.name)+' '+e.year),
       short:N(s?s.name:e.name), year:e.year, off:L(e.official_name||e.name||'', ''), start:e.start,
-      meta:'<span><span class="num">'+e.n+'</span>'+L('本',e.n==1?' video':' videos')+'</span><span>'+esc(fmtRange(e.start,e.end))+'</span>'+(e.venue?'<span>'+esc(N(e.venue))+'</span>':''),
+      meta:(c?'<span>'+c+'</span>':'')+'<span>'+esc(fmtRange(e.start,e.end))+'</span>'+(e.venue?'<span>'+esc(N(e.venue))+'</span>':''),
       photo:photoFor(e), vid:v?v.id:''};
   }
   // 始まる3日前から終わって7日までの大会で、結果・公式サイトのリンク(overrides.json の event_links)がある大会を一番前に出す
@@ -357,33 +371,39 @@ function buildFeature(){
   var live = DATA.events.filter(function(e){ return e.links && e.links.length && PAGES[e.id] && e.start && (e.start<=soonTo || (FEAT_FROM[e.id] && FEAT_FROM[e.id]<=today)) && (e.end||e.start)>=weekAgo && e.status!=='cancelled' && !NO_HERO[e.series] && !HIDE_FEAT[e.id]; })
     .sort(function(a,b){ var ia = FEAT_ORDER.indexOf(a.id), ib = FEAT_ORDER.indexOf(b.id);
       if(ia<0) ia = 99; if(ib<0) ib = 99; if(ia!==ib) return ia-ib; return a.start<b.start?1:-1; });
+  function kindOfEv(e){ return e.start>today ? 'soon' : (e.end||e.start)>=today ? 'live' : RES[e.id] ? 'result' : 'recent'; }
+  // 終わったのに結果も動画もない大会は、見るものがないので出さない
+  live = live.filter(function(e){ return kindOfEv(e)!=='recent' || e.a+e.u>0; });
   var out = live.map(function(e){
-    var x = evSlide(e, e.start>today ? 'soon' : (e.end||e.start)>=today ? 'live' : 'result');
+    var kind = kindOfEv(e), x = evSlide(e, kind);
+    // 結果がまだの大会は、動画(または配信予定)がある大会ページを1つ目のボタンにし、公式サイトは2つ目に回す
+    if(!RES[e.id] && e.a+e.u>0) x.cta = kind==='recent' ? (e.a ? FEAT_TXT.recent[1] : PAGE_TXT) : e.a ? L('配信を見る','Watch the streams') : FEAT_TXT.upcoming[1];
     // 配信動画がまだない大会は、同じ大会の前の年の試合動画を背景にする
     if(!x.photo && FEATURE_ART[e.id]) x.art = FEATURE_ART[e.id];
     if(!x.photo && !x.art && !x.vid){ var s = S[e.series], pv = s ? s.events.filter(function(o){ return o.n>0; }).pop() : null, vs = pv ? (byEvent[pv.id]||[]) : [];
       var m = vs.filter(function(v){ return v.k==='match'; })[0] || vs[0]; if(m) x.vid = m.id; }
-    if(!e.n) x.meta = '<span>'+esc(fmtRange(e.start,e.end))+'</span>'+(e.venue?'<span>'+esc(N(e.venue))+'</span>':'');
     x.ext = e.links[0].url; x.extLabel = e.links[0].label;
     if(FEAT_SPECIAL[e.id] && LANG==='ja') x.special = FEAT_SPECIAL[e.id];
     return x;
   });
   // 開催中の大会を先に、次に「まもなく開催」、終わった大会(結果)はそのあと。同じ種類どうしは上の並び(FEAT_ORDER・開催日)のまま
-  var KIND_RANK = {live:0, soon:1, result:2};
+  var KIND_RANK = {live:0, soon:1, result:2, recent:2};
   out = out.map(function(x,i){ return [x,i]; }).sort(function(a,b){ return (KIND_RANK[a[0].kind]-KIND_RANK[b[0].kind]) || (a[1]-b[1]); }).map(function(p){ return p[0]; });
   // 開催予定の大会を「最近開催された大会」より前に出す(初めて来た人が、これから何が見られるかをすぐつかめるように)
   // 近い順に2件まで(小さな大会のすぐあとに大きな大会が控えているとき、両方出せるように)。top_prerender.py の feature も同じにする
-  future.slice(0,2).forEach(function(fe){
+  future.filter(function(e){ return !seen[e.id]; }).slice(0,2).forEach(function(fe){
     var fx = evSlide(fe,'upcoming');
+    if(!(fe.a+fe.u)) fx.cta = PAGE_TXT; // 配信の枠がまだない大会
     if(!fx.photo && FEATURE_ART[fe.id]) fx.art = FEATURE_ART[fe.id];
     // 動画がまだない大会は、同じ大会の前の年の試合動画を背景にし、本数は出さない
     if(!fx.photo && !fx.art && !fx.vid){ var fs = S[fe.series], fpv = fs ? fs.events.filter(function(o){ return o.n>0; }).pop() : null, fvs = fpv ? (byEvent[fpv.id]||[]) : [];
       var fm = fvs.filter(function(v){ return v.k==='match'; })[0] || fvs[0]; if(fm) fx.vid = fm.id; }
-    if(!fe.n) fx.meta = '<span>'+esc(fmtRange(fe.start,fe.end))+'</span>'+(fe.venue?'<span>'+esc(N(fe.venue))+'</span>':'');
     out.push(fx);
   });
-  out = out.concat(past.slice(0,2).map(function(e){ return evSlide(e,'recent'); }));
-  HERO.forEach(function(p,i){ if(!used[i] && out.length<5){ used[i]=1; out.push({kind:'photo', href:p.href, name:p.label, meta:'', photo:p, vid:''}); } });
+  out = out.concat(past.filter(function(e){ return !seen[e.id]; }).slice(0,2).map(function(e){ return evSlide(e,'recent'); }));
+  // 残りは写真。同じ写真ページへの写真は1枚だけ
+  var pages = {}; HERO.forEach(function(p,i){ if(used[i]) pages[p.href]=1; });
+  HERO.forEach(function(p,i){ if(!used[i] && !pages[p.href] && out.length<5){ used[i]=pages[p.href]=1; out.push({kind:'photo', href:p.href, name:p.label, meta:'', photo:p, vid:''}); } });
   return out;
 }
 // 特集の印に添える細い英字(日本語版だけ)
@@ -392,6 +412,7 @@ var FEAT_EN = {soon:'UPCOMING', live:'LIVE', result:'RESULTS', recent:'LATEST', 
 function daysTo(start){ if(!start) return 0; var t = jstDate(new Date().toISOString()); return Math.round((Date.parse(start.slice(0,10)+'T00:00:00Z') - Date.parse(t+'T00:00:00Z'))/864e5); }
 var FEAT_TXT = L({soon:['まもなく開催','大会公式サイトを見る'], live:['開催中','結果・速報を見る'], result:['結果が出ています','結果を見る'], recent:['最近開催された大会','配信一覧を見る'], upcoming:['これから開催される大会','配信予定を見る'], photo:['新しく載った写真','写真を見る']},
                  {soon:['Starting soon','See the official site'], live:['Happening now','See the live results'], result:['Results are in','See the results'], recent:['Latest tournament','Watch the streams'], upcoming:['Upcoming tournament','See the stream schedule'], photo:['New photos','See the photos']});
+var PAGE_TXT = L('大会ページを見る','See the tournament page');
 function showFeature(i){
   if(!FEAT.length) return;
   featI = (i + FEAT.length) % FEAT.length;
@@ -405,8 +426,9 @@ function showFeature(i){
     (f.meta?'<div class="fm">'+f.meta+'</div>':'')+
     // 特集ページがある回は、特集ページへのボタンを大きく一番前に出し、公式サイトは2つ目に回す
     (f.ext && f.special ? '<div class="ctas"><a class="cta cta-sp" href="'+esc(f.special)+'">特集ページを見る</a><a class="cta2" href="'+esc(f.ext)+'" target="_blank" rel="noopener">'+(f.extLabel ? esc(f.extLabel)+'を見る' : t[1])+' ↗</a></div>'
+     : f.ext && f.cta ? '<div class="ctas"><a class="cta" href="'+esc(f.href)+'">'+f.cta+'</a><a class="cta2" href="'+esc(f.ext)+'" target="_blank" rel="noopener">'+(LANG==='ja' && f.extLabel ? esc(f.extLabel)+'を見る' : FEAT_TXT.soon[1])+' ↗</a></div>'
      : f.ext ? '<div class="ctas"><a class="cta" href="'+esc(f.ext)+'" target="_blank" rel="noopener">'+(LANG==='ja' && f.extLabel ? esc(f.extLabel)+'を見る' : t[1])+' ↗</a><a class="cta2" href="'+esc(f.href)+'">'+L('大会ページへ','Tournament page')+'</a></div>'
-           : '<a class="cta" href="'+esc(f.href)+'" tabindex="-1">'+t[1]+'</a>')+'</div>'+
+           : '<a class="cta" href="'+esc(f.href)+'" tabindex="-1">'+(f.cta||t[1])+'</a>')+'</div>'+
     // 背景が動画の絵(文字入りのことが多い)のときは、背景はぼかして暗くし、絵そのものは横に小さく出す(yt)
     '<div class="fside">'+(yt ? '<a class="fposter" href="'+esc(f.href)+'" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/'+encodeURIComponent(f.vid)+'/maxresdefault.jpg" alt="" referrerpolicy="no-referrer" data-thumb></a>' : '')+
     (FEAT.length>1 ? '<div class="fnav"><button type="button" class="fb" data-feat="-1" aria-label="'+L('前の特集','Previous')+'">‹</button><div class="fdots">'+
@@ -429,13 +451,13 @@ function showFeature(i){
 function linkTo(sid,eid){ var p = new URLSearchParams(); p.set('s',sid); if(eid) p.set('e',eid); return '#'+p.toString(); }
 function renderShelves(){
   shelfN = 0;
-  // 配信動画のある大会に加えて、結果・速報のリンク(event_links)と大会ページがある大会(国スポなど)も入れる
-  var past = DATA.events.filter(function(e){ return (e.n>0 || (e.links && e.links.length && PAGES[e.id])) && e.start && e.start<=TODAY_ISO && e.status!=='cancelled'; })
+  // 見られる動画か配信予定がある大会に加えて、結果・速報のリンク(event_links)と大会ページがあり、結果が出ている大会(国スポなど)も入れる
+  var past = DATA.events.filter(function(e){ return (e.a+e.u>0 || (e.links && e.links.length && PAGES[e.id] && RES[e.id])) && e.start && e.start<=TODAY_ISO && e.status!=='cancelled'; })
     .sort(function(a,b){ return a.start<b.start?1:-1; }).slice(0,12);
-  var future = DATA.events.filter(function(e){ return e.n>0 && e.start && e.start>TODAY_ISO; })
+  var future = DATA.events.filter(function(e){ return e.a+e.u>0 && e.start && e.start>TODAY_ISO; })
     .sort(function(a,b){ return a.start<b.start?-1:1; });
   var recent = V.filter(function(v){ return v.vs!=='unavailable' && v.vs!=='upcoming'; }).slice().sort(function(a,b){ return a.p<b.p?1:-1; }).slice(0,12);
-  var rich = DATA.series.filter(function(s){ return s.master && s.n>0; }).sort(function(a,b){ return b.n-a.n; }).slice(0,12);
+  var rich = DATA.series.filter(function(s){ return s.master && s.a>0; }).sort(function(a,b){ return b.a-a.a; }).slice(0,12);
   var h = '';
   if(future.length) h += shelf(L('これから開催される大会','Upcoming tournaments'), L('配信枠が公開されています','Stream pages are already published'), future.map(tileEvent), '<a class="all" href="'+U('/events/calendar/')+'">'+L('カレンダーを見る ›','See the calendar ›')+'</a>', 'UPCOMING');
   h += shelf(L('最近開催された大会','Recent tournaments'), '', past.map(tileEvent), '<a class="all" href="'+U('/events/')+'">'+L('すべて見る ›','See all ›')+'</a>', 'RESULTS');
@@ -446,7 +468,7 @@ function renderShelves(){
   }), '', 'NEW VIDEOS');
   // 区分ごとの列(開催日の新しい大会から)
   SHELF_CATS.forEach(function(c){
-    var list = DATA.series.filter(function(s){ return s.n>0 && (s.groups||[]).indexOf(c[0])>=0; }).sort(function(a,b){ return (b.latest||'') < (a.latest||'') ? -1 : 1; }).slice(0,12);
+    var list = DATA.series.filter(function(s){ return s.a+s.u>0 && (s.groups||[]).indexOf(c[0])>=0; }).sort(function(a,b){ return (b.latest||'') < (a.latest||'') ? -1 : 1; }).slice(0,12);
     if(list.length) h += shelf(c[1], '', list.map(tileSeries), '<button type="button" class="all" data-cat="'+esc(c[0])+'">'+L('すべて見る ›','See all ›')+'</button>', c[2]);
   });
   var tech = HOME.tech || [];
