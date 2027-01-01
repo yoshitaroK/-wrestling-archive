@@ -36,6 +36,9 @@ PAIRS = [
      '<a class="lang" href="/" hreflang="ja" lang="ja" title="日本語版を表示" data-lang="ja">日本語</a>'),
     ('<nav class="topnav" aria-label="メニュー"><a href="/events/">大会一覧</a><a href="/news/">ニュース</a><a href="/players/">選手</a><a href="/photos/">写真</a><a href="/events/calendar/">カレンダー</a><a href="/technique/">技術動画</a><a href="/books/">書籍</a><a href="/uww/">国際大会</a></nav>',
      '<nav class="topnav" aria-label="Menu"><a href="/en/events/">Tournaments</a><a href="/en/players/">Players</a><a href="/en/photos/">Photos</a><a href="/en/events/calendar/">Calendar</a><a href="/en/technique/">Technique</a><a href="/en/uww/">International</a></nav>'),
+    # 新春ビデオ(index.html の <section class="nyv"> を消すときは、この2行も消す)
+    ('aria-label="2027年 新春ビデオ"', 'aria-label="New Year video 2027"'),
+    ('新春ビデオを見る(30秒・音が出ます)', 'Watch the New Year video (30 sec, sound on)'),
     ('<h1 id="jhero-h" class="sr">レスリング配信アーカイブ</h1>', '<h1 id="jhero-h" class="sr">Japan Wrestling Archive</h1>'),
     ('<p class="sr" id="tagline">Japan Wrestling Channel 公式 · レスリングの配信・動画を、大会名・開催年・日程から探せます。収録<b class="num" id="stat-v"></b>本(国際大会の動画を含む)</p>',
      '<p class="sr" id="tagline">Official Japan Wrestling Channel archive · Find wrestling streams and videos by tournament, year and day. <b class="num" id="stat-v"></b> videos, including international tournaments</p>'),
