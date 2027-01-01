@@ -552,6 +552,21 @@ html.nohero.overlay .top.see-through{background:rgba(11,11,14,.96);border-bottom
 @keyframes jh-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 html.intro .jhero-img.on{animation:jh-zoom 7s cubic-bezier(.2,.6,.2,1) both}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}@view-transition{navigation:none}}
+/* 新春ビデオ(2027年1月5日まで、トップのいちばん上に出す)。消すときは、この CSS・下の <section class="nyv">・en_index.py の「新春ビデオ」の行をまとめて消す */
+.nyv{background:var(--navy-2);color:var(--on-navy)}
+html.overlay .nyv{margin-top:calc(-1 * var(--hdr-h,0px));padding-top:var(--hdr-h,0px)}
+html.overlay .nyv~.jhero{margin-top:0}
+html.overlay .nyv~.jhero .jhero-in{padding-top:48px}
+html.nohero .nyv{display:none}
+.nyv-box{position:relative;width:100%;max-width:min(1200px,calc((100vh - 190px) * 16 / 9));min-width:min(100%,640px);margin:0 auto;aspect-ratio:16/9}
+.nyv-box video{display:block;width:100%;height:100%;background:var(--navy-2);object-fit:contain}
+.nyv-play{position:absolute;inset:0;width:100%;border:0;background:none;color:var(--on-navy);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 4%;font:inherit}
+.nyv-play[hidden]{display:none}
+.nyv-play span{display:inline-flex;align-items:center;gap:10px;background:var(--pink-fill);font-weight:700;font-size:15px;line-height:1.4;padding:12px 24px;border-radius:999px}
+.nyv-play svg{width:16px;height:16px;fill:currentColor;flex:none}
+.nyv-play:hover span{filter:brightness(1.12)}
+.nyv-play:focus-visible{outline:3px solid var(--on-navy);outline-offset:-6px}
+@media(max-width:640px){.nyv-play span{font-size:13px;padding:8px 16px}html.overlay .nyv~.jhero .jhero-in{padding-top:22px}}
 
 .bk-n{font-size:14px;font-weight:500;color:var(--ink3);margin-left:6px}
 .bk-cats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}

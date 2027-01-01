@@ -1,9 +1,9 @@
 # レスリング配信アーカイブ(Japan Wrestling Channel アーカイブ)
 
-> YouTubeで公開されている日本のレスリング大会の配信・動画3,352本を、大会名・開催年・日程ごとに整理した Japan Wrestling Channel 公式のアーカイブです。動画はサイト内の YouTube プレーヤーで再生できます。大会の開催日・会場は照合用の大会データに基づきます。
+> YouTubeで公開されている日本のレスリング大会の配信・動画3,382本を、大会名・開催年・日程ごとに整理した Japan Wrestling Channel 公式のアーカイブです。動画はサイト内の YouTube プレーヤーで再生できます。大会の開催日・会場は照合用の大会データに基づきます。
 
 - サイト: https://japanwrestlingchannel.com/
-- データ更新日: 2026年12月31日
+- データ更新日: 2027年1月1日
 - お問い合わせ: https://japanwrestlingchannel.com/contact.html
 
 ## 主なページ
@@ -31,6 +31,7 @@
 
 ## 大会(大会ごとのページ。各ページから開催回ごとのページへ移れます)
 - [サンフラワーカップ](https://japanwrestlingchannel.com/events/sunflower-cup/): 動画0本・配信予定8本
+- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/): 2014〜2026年 動画505本
 - [兵庫県ジュニアオープン](https://japanwrestlingchannel.com/events/x-hyogo-junior/): 2023〜2026年 動画10本
 - [東日本大学女子リーグ戦](https://japanwrestlingchannel.com/events/east-women-league/): 2024〜2026年 動画4本
 - [東日本学生選手権（秋季大会）](https://japanwrestlingchannel.com/events/east-autumn/): 2014〜2026年 動画114本
@@ -55,7 +56,6 @@
 - [全日本マスターズ選手権](https://japanwrestlingchannel.com/events/masters/): 2016〜2026年 動画9本
 - [高谷惣亮杯(ゴールドキッズ年末合宿)](https://japanwrestlingchannel.com/events/x-takatani-cup/): 2022〜2025年 動画8本
 - [第24回兵庫県ジュニアレスリングオープン大会](https://japanwrestlingchannel.com/events/local-280653/): 2025年 動画4本
-- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/): 2014〜2025年 動画475本
 - [障がい者レスリング エキシビションマッチ](https://japanwrestlingchannel.com/events/x-para/): 2023〜2025年 動画2本
 - [BUNSUGI International Wrestling Friendly Match](https://japanwrestlingchannel.com/events/x-bunsugi/): 2025年 動画1本
 - [COMBAT WRESTLING ASIA](https://japanwrestlingchannel.com/events/x-combat-asia/): 2025年 動画1本
@@ -105,6 +105,38 @@
 - 大会ページ: https://japanwrestlingchannel.com/events/sunflower-cup/
 - [鏡優翔 SUNFLOWER CUP 2027 supported by SUNTORY](https://japanwrestlingchannel.com/events/sunflower-cup/2027/): 2027年1月5日〜6日(予定)・神奈川・横浜BUNTAI・動画0本・配信予定8本
   - ニュース: [サンフラワーカップが1月5・6日に横浜で開催 幼年から中学生まで、4面のマットで配信](https://japanwrestlingchannel.com/news/2027-sunflower-cup-preview/)
+
+### 天皇杯全日本選手権
+- 大会ページ: https://japanwrestlingchannel.com/events/tenno-cup/
+- [令和8年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2026/): 2026年12月24日〜27日・東京・駒沢オリンピック公園総合運動場体育館・動画30本・写真あり
+  - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2026/7553
+  - 結果(速報)の1位(大人の部・掲載できる人のみ)(出典: https://wrestling-spirits.jp/2026/12/25/301266/、https://wrestling-spirits.jp/2026/12/26/301374/、https://wrestling-spirits.jp/2026/12/27/301414/): 男子フリースタイル 57kg 樋口黎(ミキハウス)、61kg 深澤遼弥(山梨学院大)、65kg 田南部魁星(ミキハウス)、70kg 森田魁人(警視庁蒲田警察署)、74kg 青柳善の輔(クリナップ)、79kg 高谷大地(自衛隊)、86kg 石黒隼士(自衛隊)、92kg 白井達也(Team SSP)、97kg 吉田アラシ(三恵海運)、125kg 山本泰輝(自衛隊)/男子グレコローマン 55kg 山際航平(フレアス)、60kg 五味虹登(群馬ヤクルト販売)、63kg 中村真翔(育英大)、67kg 曽我部京太郎(ALSOK)、72kg 成國大志(筒井メディカルグループ)、77kg 日下尚(マルハン北日本カンパニー)、82kg 樋口徹心(誠光)、87kg 吉田泰造(日体大)、97kg 仲里優力(松尾建設)、130kg 奈良勇太(警視庁)/女子 50kg 須﨑優衣(キッツ)、53kg 清岡もえ(ALSOK)、55kg 澤谷ゆな(育英大)、57kg 藤波朱理(レスター)、59kg 恒村友香子(サントリー)、62kg 元木咲良(育英大助手)、65kg 元木日陽里(育英大)、68kg 石井亜海(クリナップ)、72kg 竹元紫凛(育英大)、76kg 池畑菜々(育英大)
+  - 特集: [天皇杯 2026 特集](https://japanwrestlingchannel.com/special/tenno-cup-2026/)
+  - ニュース: [石井亜海、ライバル森川美和との対決を制す 世界選手権初戦敗退から立て直し](https://japanwrestlingchannel.com/news/2026-uww-ishii-beats-morikawa/)
+  - ニュース: [元木咲良、ライバル尾﨑野乃香に7-0 妹の日陽里と姉妹で天皇杯優勝](https://japanwrestlingchannel.com/news/2026-uww-motoki-beats-ozaki/)
+  - ニュース: [世界王者・五味虹登が文田健一郎を破る 文田は国内9年ぶりの黒星](https://japanwrestlingchannel.com/news/2026-uww-gomi-beats-fumita/)
+  - ニュース: [樋口黎が4年ぶりV、須﨑優衣と藤波朱理は2連覇 天皇杯の全30階級が終わる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day4/)
+  - ニュース: [清岡もえが5年連続の日本一、高谷大地は4年ぶりV 9階級の優勝者が決まる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day3/)
+  - ニュース: [恒村友香子、東京五輪以来の優勝 2連敗中の相手に雪辱し天皇杯を制す](https://japanwrestlingchannel.com/news/2026-uww-tsunemura-emperors-cup/)
+  - ニュース: [吉田アラシが天皇杯4連覇、奈良勇太は3連覇 12階級の優勝者が決まる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day2/)
+  - ニュース: [天皇杯が開幕 吉田アラシは4連覇へ決勝進出、石黒峻士は準決勝で敗れる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day1/)
+  - ニュース: [UWWも天皇杯に注目 樋口黎は五輪連覇へ再始動、文田健一郎は最後の挑戦](https://japanwrestlingchannel.com/news/2026-uww-higuchi-emperors-cup/)
+  - ニュース: [【天皇杯展望・女子】53kg級に世界王者4人 須﨑優衣・清岡もえは世界一から連覇へ](https://japanwrestlingchannel.com/news/2026-tenno-cup-preview-women/)
+  - ニュース: [【天皇杯展望・グレコ】60kg級に世界王者・五味虹登と五輪王者・文田健一郎](https://japanwrestlingchannel.com/news/2026-tenno-cup-preview-gr/)
+  - ニュース: [【天皇杯展望・フリー】57kg級は樋口黎が第4シードの激戦 山本泰輝は7連覇かかる](https://japanwrestlingchannel.com/news/2026-tenno-cup-preview-fs/)
+- [令和7年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2025/): 2025年12月18日〜21日・東京・駒沢体育館・動画31本・写真あり
+  - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2025/6288
+- [令和6年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2024/): 2024年12月19日〜22日・東京・代々木競技場第2体育館・動画29本
+  - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2024/594
+- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2023/): 2023年12月21日〜24日・東京・代々木競技場第2体育館・動画6本
+- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2022/): 2022年12月22日〜25日・東京・駒沢体育館・動画67本
+- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2021/): 2021年12月16日〜19日・東京・駒沢体育館・動画82本
+- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2020/): 2020年12月17日〜20日・東京・駒沢体育館・動画94本
+- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2019/): 2019年12月19日〜22日・東京・駒沢体育館・動画54本
+- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2018/): 2018年12月20日〜23日・東京・駒沢体育館・動画30本
+- [全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2016/): 2016年12月21日〜23日・東京・代々木競技場第2体育館・動画16本
+- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2015/): 2015年12月21日〜23日・東京・代々木競技場第2体育館・動画23本
+- [全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2014/): 2014年12月21日〜23日・東京・代々木競技場第2体育館・動画41本
 
 ### 兵庫県ジュニアオープン
 - 大会ページ: https://japanwrestlingchannel.com/events/x-hyogo-junior/
@@ -351,38 +383,6 @@
 ### 第24回兵庫県ジュニアレスリングオープン大会
 - 大会ページ: https://japanwrestlingchannel.com/events/local-280653/
 - [第24回兵庫県ジュニアレスリングオープン大会](https://japanwrestlingchannel.com/events/local-280653/2025/): 2025年12月21日・動画4本
-
-### 天皇杯全日本選手権
-- 大会ページ: https://japanwrestlingchannel.com/events/tenno-cup/
-- [令和8年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2026/): 2026年12月24日〜27日・東京・駒沢オリンピック公園総合運動場体育館・動画0本・写真あり
-  - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2026/7553
-  - 結果(速報)の1位(大人の部・掲載できる人のみ)(出典: https://wrestling-spirits.jp/2026/12/25/301266/、https://wrestling-spirits.jp/2026/12/26/301374/、https://wrestling-spirits.jp/2026/12/27/301414/): 男子フリースタイル 57kg 樋口黎(ミキハウス)、61kg 深澤遼弥(山梨学院大)、65kg 田南部魁星(ミキハウス)、70kg 森田魁人(警視庁蒲田警察署)、74kg 青柳善の輔(クリナップ)、79kg 高谷大地(自衛隊)、86kg 石黒隼士(自衛隊)、92kg 白井達也(Team SSP)、97kg 吉田アラシ(三恵海運)、125kg 山本泰輝(自衛隊)/男子グレコローマン 55kg 山際航平(フレアス)、60kg 五味虹登(群馬ヤクルト販売)、63kg 中村真翔(育英大)、67kg 曽我部京太郎(ALSOK)、72kg 成國大志(筒井メディカルグループ)、77kg 日下尚(マルハン北日本カンパニー)、82kg 樋口徹心(誠光)、87kg 吉田泰造(日体大)、97kg 仲里優力(松尾建設)、130kg 奈良勇太(警視庁)/女子 50kg 須﨑優衣(キッツ)、53kg 清岡もえ(ALSOK)、55kg 澤谷ゆな(育英大)、57kg 藤波朱理(レスター)、59kg 恒村友香子(サントリー)、62kg 元木咲良(育英大助手)、65kg 元木日陽里(育英大)、68kg 石井亜海(クリナップ)、72kg 竹元紫凛(育英大)、76kg 池畑菜々(育英大)
-  - 特集: [天皇杯 2026 特集](https://japanwrestlingchannel.com/special/tenno-cup-2026/)
-  - ニュース: [石井亜海、ライバル森川美和との対決を制す 世界選手権初戦敗退から立て直し](https://japanwrestlingchannel.com/news/2026-uww-ishii-beats-morikawa/)
-  - ニュース: [元木咲良、ライバル尾﨑野乃香に7-0 妹の日陽里と姉妹で天皇杯優勝](https://japanwrestlingchannel.com/news/2026-uww-motoki-beats-ozaki/)
-  - ニュース: [世界王者・五味虹登が文田健一郎を破る 文田は国内9年ぶりの黒星](https://japanwrestlingchannel.com/news/2026-uww-gomi-beats-fumita/)
-  - ニュース: [樋口黎が4年ぶりV、須﨑優衣と藤波朱理は2連覇 天皇杯の全30階級が終わる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day4/)
-  - ニュース: [清岡もえが5年連続の日本一、高谷大地は4年ぶりV 9階級の優勝者が決まる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day3/)
-  - ニュース: [恒村友香子、東京五輪以来の優勝 2連敗中の相手に雪辱し天皇杯を制す](https://japanwrestlingchannel.com/news/2026-uww-tsunemura-emperors-cup/)
-  - ニュース: [吉田アラシが天皇杯4連覇、奈良勇太は3連覇 12階級の優勝者が決まる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day2/)
-  - ニュース: [天皇杯が開幕 吉田アラシは4連覇へ決勝進出、石黒峻士は準決勝で敗れる](https://japanwrestlingchannel.com/news/2026-tenno-cup-day1/)
-  - ニュース: [UWWも天皇杯に注目 樋口黎は五輪連覇へ再始動、文田健一郎は最後の挑戦](https://japanwrestlingchannel.com/news/2026-uww-higuchi-emperors-cup/)
-  - ニュース: [【天皇杯展望・女子】53kg級に世界王者4人 須﨑優衣・清岡もえは世界一から連覇へ](https://japanwrestlingchannel.com/news/2026-tenno-cup-preview-women/)
-  - ニュース: [【天皇杯展望・グレコ】60kg級に世界王者・五味虹登と五輪王者・文田健一郎](https://japanwrestlingchannel.com/news/2026-tenno-cup-preview-gr/)
-  - ニュース: [【天皇杯展望・フリー】57kg級は樋口黎が第4シードの激戦 山本泰輝は7連覇かかる](https://japanwrestlingchannel.com/news/2026-tenno-cup-preview-fs/)
-- [令和7年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2025/): 2025年12月18日〜21日・東京・駒沢体育館・動画31本・写真あり
-  - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2025/6288
-- [令和6年度 天皇杯全日本レスリング選手権大会](https://japanwrestlingchannel.com/events/tenno-cup/2024/): 2024年12月19日〜22日・東京・代々木競技場第2体育館・動画29本
-  - 結果(日本レスリング協会): https://www.japan-wrestling.jp/competition/2024/594
-- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2023/): 2023年12月21日〜24日・東京・代々木競技場第2体育館・動画6本
-- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2022/): 2022年12月22日〜25日・東京・駒沢体育館・動画67本
-- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2021/): 2021年12月16日〜19日・東京・駒沢体育館・動画82本
-- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2020/): 2020年12月17日〜20日・東京・駒沢体育館・動画94本
-- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2019/): 2019年12月19日〜22日・東京・駒沢体育館・動画54本
-- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2018/): 2018年12月20日〜23日・東京・駒沢体育館・動画30本
-- [全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2016/): 2016年12月21日〜23日・東京・代々木競技場第2体育館・動画16本
-- [天皇杯全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2015/): 2015年12月21日〜23日・東京・代々木競技場第2体育館・動画23本
-- [全日本選手権](https://japanwrestlingchannel.com/events/tenno-cup/2014/): 2014年12月21日〜23日・東京・代々木競技場第2体育館・動画41本
 
 ### 障がい者レスリング エキシビションマッチ
 - 大会ページ: https://japanwrestlingchannel.com/events/x-para/

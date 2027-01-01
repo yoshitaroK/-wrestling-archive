@@ -7,20 +7,6 @@ X-WR-CALNAME:All Japan Women's Open Championships
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:wre-2025-women-open-1011@japanwrestlingchannel.com
-DTSTAMP:20251011T000000Z
-DTSTART;VALUE=DATE:20251011
-DTEND;VALUE=DATE:20251013
-SUMMARY:All Japan Women's Open Championships 2025
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-LOCATION:Yaizu City Gymnasium\, Shizuoka
-URL:https://japanwrestlingchannel.com/en/events/women-open/
-DESCRIPTION:Tournament info and streams: https://japanwrestlingchannel.com/
- en/events/women-open/\nDates from the Japan Wrestling Federation: https://
- www.japan-wrestling.jp/competition/2025/5005
-END:VEVENT
-BEGIN:VEVENT
 UID:wre-2026-women-open-1024@japanwrestlingchannel.com
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261024

@@ -1,11 +1,11 @@
 {
- "built_at": "2026-12-31T14:38:19+09:00",
- "as_of": "2026-12-31",
- "video_count": 3401,
- "raw_count": 3401,
+ "built_at": "2027-01-01T10:18:50+09:00",
+ "as_of": "2027-01-01",
+ "video_count": 3431,
+ "raw_count": 3431,
  "duplicate_ids_removed": 0,
  "link_counts": {
-  "matched": 2459,
+  "matched": 2489,
   "derived": 306,
   "unmatched": 192,
   "livedate": 178,
@@ -27,24 +27,24 @@
   "x-kansai-camp-2023-03-12",
   "wre-2026-other-d6636195-0930"
  ],
- "events_with_videos": 222,
+ "events_with_videos": 223,
  "previous_video_count": 3401,
  "missing_from_previous": [],
- "new_since_previous": 0,
+ "new_since_previous": 30,
  "unavailable_now": [
   "xKG3ZxG6klM",
   "x1DJCCY2U1Q"
  ],
  "from_other_channels": 277,
  "translation": {
-  "total": 3524,
-  "translated": 3524,
-  "new": 0,
+  "total": 3554,
+  "translated": 3554,
+  "new": 30,
   "pending": 0,
-  "chars_used": 0,
+  "chars_used": 1007,
   "error": "",
-  "name_fixed": 0,
-  "name_suspects": 8,
+  "name_fixed": 3,
+  "name_suspects": 15,
   "name_suspect_examples": [
    {
     "ja": "2021年ジュニアクイーンズカップ(カデット) 46kg級 決勝 太田真蓉（青＝埼玉・埼玉栄高）○［フォール、4:00=4-4］●小川凜佳（中津川ジュニア）",
@@ -85,6 +85,41 @@
     "ja": "令和３年度第65回風間杯全国高校選抜レスリング大会決勝戦 　【65kg級】　細川周（京都・丹後緑風）○［Ｔフォール、3:52=14-2］●平井友真（山梨・甲府城西）",
     "en": "Reiwa 3, 65th Kazama Cup National High School Select Wrestling Tournament Finals  [65kg Class] Shu Hosokawa (Tango Ryokufu, Kyoto) ○ [Technical Fall, 3:52 = 14-2] ● Tomoma Hirai (Kofu Josai, Yamanashi)",
     "expected": "Makoto Hosokawa"
+   },
+   {
+    "ja": "【天皇杯2026】仲里優力 優勝インタビュー｜グレコローマン97kg級",
+    "en": "[2026 Emperor's Cup] Yuki Nakazato's Victory Interview | Greco-Roman 97kg Class",
+    "expected": "Yuri Nakazato"
+   },
+   {
+    "ja": "【天皇杯2026】五味虹登 優勝インタビュー｜グレコローマン60kg級",
+    "en": "[2026 Emperor's Cup] Niji Gomi's Victory Interview | Greco-Roman 60kg Class",
+    "expected": "Koto Gomi"
+   },
+   {
+    "ja": "【天皇杯2026】吉田アラシ 優勝インタビュー｜フリースタイル97kg級",
+    "en": "[2026 Emperor's Cup] Arashi Yoshida's Victory Interview | Freestyle 97kg Class",
+    "expected": "Arash Yoshida"
+   },
+   {
+    "ja": "【天皇杯2026】樋口徹心 優勝インタビュー｜グレコローマン82kg級",
+    "en": "[2026 Emperor's Cup] Tetsushin Higuchi's Victory Interview | Greco-Roman 82kg Class",
+    "expected": "Tesshin Higuchi"
+   },
+   {
+    "ja": "【天皇杯2026】石黒隼士 優勝インタビュー｜フリースタイル86kg級",
+    "en": "[2026 Emperor's Cup] Hayashi Ishiguro's Victory Interview | Freestyle 86kg Class",
+    "expected": "Hayato Ishiguro"
+   },
+   {
+    "ja": "【天皇杯2026】成國大志 優勝インタビュー｜グレコローマン72kg級",
+    "en": "[2026 Emperor's Cup] Daishi Narikuni's Victory Interview | Greco-Roman 72kg Class",
+    "expected": "Taishi Narikuni"
+   },
+   {
+    "ja": "【天皇杯2026】青柳善の輔 優勝インタビュー｜フリースタイル74kg級",
+    "en": "[2026 Emperor's Cup] Zensuke Aoyagi's Victory Interview | Freestyle 74kg Class",
+    "expected": "Yoshinosuke Aoyagi"
    }
   ]
  },
@@ -95,7 +130,7 @@
   "hidden_private": 123,
   "errors": [],
   "video_excluded": 5,
-  "video_links": 1107,
+  "video_links": 1135,
   "event_results": 895,
   "event_results_linked": 497,
   "uww_video_links": 1970,
@@ -110,25 +145,25 @@
   "og_cards": {
    "events-ja": {
     "made": 0,
-    "kept": 11,
-    "removed": 0,
+    "kept": 10,
+    "removed": 1,
     "errors": []
    },
    "ja": {
-    "made": 0,
-    "kept": 1483,
+    "made": 1483,
+    "kept": 0,
     "removed": 0,
     "errors": []
    },
    "events-en": {
     "made": 0,
-    "kept": 11,
-    "removed": 0,
+    "kept": 10,
+    "removed": 1,
     "errors": []
    },
    "en": {
-    "made": 0,
-    "kept": 1483,
+    "made": 1483,
+    "kept": 0,
     "removed": 0,
     "errors": []
    }
@@ -140,9 +175,9 @@
   "no_link": 23,
   "skipped_unknown_event": 111,
   "history_rows": 5087,
-  "history_linked": 1428,
+  "history_linked": 1430,
   "history_hidden": 0,
-  "history_open": 7,
+  "history_open": 5,
   "history_site_preferred": 1022,
   "history_mismatch": [
    "east-autumn グレコローマン 2025 82kg: サイト「渡邊 虎汰郎」/ 歴代記録「渡邊虎太郎」",
@@ -363,7 +398,7 @@
  "en": {
   "pages": 1862,
   "names": 673,
-  "machine_translations": 3524,
+  "machine_translations": 3554,
   "missing_names": [
    "1偵戦大",
    "DM三井製糖",
