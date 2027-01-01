@@ -1,5 +1,5 @@
 {
- "built_at": "2027-01-01T10:18:50+09:00",
+ "built_at": "2027-01-01T10:49:29+09:00",
  "as_of": "2027-01-01",
  "video_count": 3431,
  "raw_count": 3431,
@@ -28,9 +28,9 @@
   "wre-2026-other-d6636195-0930"
  ],
  "events_with_videos": 223,
- "previous_video_count": 3401,
+ "previous_video_count": 3431,
  "missing_from_previous": [],
- "new_since_previous": 30,
+ "new_since_previous": 0,
  "unavailable_now": [
   "xKG3ZxG6klM",
   "x1DJCCY2U1Q"
@@ -39,11 +39,11 @@
  "translation": {
   "total": 3554,
   "translated": 3554,
-  "new": 30,
+  "new": 0,
   "pending": 0,
-  "chars_used": 1007,
+  "chars_used": 0,
   "error": "",
-  "name_fixed": 3,
+  "name_fixed": 0,
   "name_suspects": 15,
   "name_suspect_examples": [
    {
@@ -77,14 +77,9 @@
     "expected": "Kanon Yamashita"
    },
    {
-    "ja": "令和３年度第65回風間杯全国高校選抜レスリング大会決勝戦 　【65kg級】　細川周（京都・丹後緑風）○［Ｔフォール、3:52=14-2］●平井友真（山梨・甲府城西）",
-    "en": "Reiwa 3, 65th Kazama Cup National High School Select Wrestling Tournament Finals  [65kg Class] Shu Hosokawa (Tango Ryokufu, Kyoto) ○ [Technical Fall, 3:52 = 14-2] ● Tomoma Hirai (Kofu Josai, Yamanashi)",
-    "expected": "Yuma Hirai"
-   },
-   {
-    "ja": "令和３年度第65回風間杯全国高校選抜レスリング大会決勝戦 　【65kg級】　細川周（京都・丹後緑風）○［Ｔフォール、3:52=14-2］●平井友真（山梨・甲府城西）",
-    "en": "Reiwa 3, 65th Kazama Cup National High School Select Wrestling Tournament Finals  [65kg Class] Shu Hosokawa (Tango Ryokufu, Kyoto) ○ [Technical Fall, 3:52 = 14-2] ● Tomoma Hirai (Kofu Josai, Yamanashi)",
-    "expected": "Makoto Hosokawa"
+    "ja": "【天皇杯2026】五味虹登 優勝インタビュー｜グレコローマン60kg級",
+    "en": "[2026 Emperor's Cup] Niji Gomi's Victory Interview | Greco-Roman 60kg Class",
+    "expected": "Koto Gomi"
    },
    {
     "ja": "【天皇杯2026】仲里優力 優勝インタビュー｜グレコローマン97kg級",
@@ -92,14 +87,14 @@
     "expected": "Yuri Nakazato"
    },
    {
-    "ja": "【天皇杯2026】五味虹登 優勝インタビュー｜グレコローマン60kg級",
-    "en": "[2026 Emperor's Cup] Niji Gomi's Victory Interview | Greco-Roman 60kg Class",
-    "expected": "Koto Gomi"
-   },
-   {
     "ja": "【天皇杯2026】吉田アラシ 優勝インタビュー｜フリースタイル97kg級",
     "en": "[2026 Emperor's Cup] Arashi Yoshida's Victory Interview | Freestyle 97kg Class",
     "expected": "Arash Yoshida"
+   },
+   {
+    "ja": "【天皇杯2026】成國大志 優勝インタビュー｜グレコローマン72kg級",
+    "en": "[2026 Emperor's Cup] Daishi Narikuni's Victory Interview | Greco-Roman 72kg Class",
+    "expected": "Taishi Narikuni"
    },
    {
     "ja": "【天皇杯2026】樋口徹心 優勝インタビュー｜グレコローマン82kg級",
@@ -112,14 +107,19 @@
     "expected": "Hayato Ishiguro"
    },
    {
-    "ja": "【天皇杯2026】成國大志 優勝インタビュー｜グレコローマン72kg級",
-    "en": "[2026 Emperor's Cup] Daishi Narikuni's Victory Interview | Greco-Roman 72kg Class",
-    "expected": "Taishi Narikuni"
-   },
-   {
     "ja": "【天皇杯2026】青柳善の輔 優勝インタビュー｜フリースタイル74kg級",
     "en": "[2026 Emperor's Cup] Zensuke Aoyagi's Victory Interview | Freestyle 74kg Class",
     "expected": "Yoshinosuke Aoyagi"
+   },
+   {
+    "ja": "令和３年度第65回風間杯全国高校選抜レスリング大会決勝戦 　【65kg級】　細川周（京都・丹後緑風）○［Ｔフォール、3:52=14-2］●平井友真（山梨・甲府城西）",
+    "en": "Reiwa 3, 65th Kazama Cup National High School Select Wrestling Tournament Finals  [65kg Class] Shu Hosokawa (Tango Ryokufu, Kyoto) ○ [Technical Fall, 3:52 = 14-2] ● Tomoma Hirai (Kofu Josai, Yamanashi)",
+    "expected": "Yuma Hirai"
+   },
+   {
+    "ja": "令和３年度第65回風間杯全国高校選抜レスリング大会決勝戦 　【65kg級】　細川周（京都・丹後緑風）○［Ｔフォール、3:52=14-2］●平井友真（山梨・甲府城西）",
+    "en": "Reiwa 3, 65th Kazama Cup National High School Select Wrestling Tournament Finals  [65kg Class] Shu Hosokawa (Tango Ryokufu, Kyoto) ○ [Technical Fall, 3:52 = 14-2] ● Tomoma Hirai (Kofu Josai, Yamanashi)",
+    "expected": "Makoto Hosokawa"
    }
   ]
  },
@@ -146,24 +146,24 @@
    "events-ja": {
     "made": 0,
     "kept": 10,
-    "removed": 1,
+    "removed": 0,
     "errors": []
    },
    "ja": {
-    "made": 1483,
-    "kept": 0,
+    "made": 0,
+    "kept": 1483,
     "removed": 0,
     "errors": []
    },
    "events-en": {
     "made": 0,
     "kept": 10,
-    "removed": 1,
+    "removed": 0,
     "errors": []
    },
    "en": {
-    "made": 1483,
-    "kept": 0,
+    "made": 0,
+    "kept": 1483,
     "removed": 0,
     "errors": []
    }
