@@ -157,6 +157,12 @@ def n_videos(n):
     return L(f"{n}本", i18n.plural(n, "video"))
 
 
+def event_has_results(ev, ctx):
+    """開催回ページに結果の欄(入賞者の欄 または 結果(速報)の欄)があるか"""
+    import players
+    return bool(players.winners_summary(ev, ctx)) or bool(ctx.get("event_results", {}).get(ev["id"]))
+
+
 def n_shown(n, n_up):
     """表示用の本数。見られる動画の本数(n)と、配信前の枠(n_up)を分けて書く(#469)。
     例:「12本」「12本・配信予定4本」「配信予定4本」(見られる動画が0本で配信予定だけのとき)"""
@@ -737,7 +743,7 @@ def event_page(ev, ctx):
         tday = fmt_date(ev["start"])[5:] if not i18n.en() else fmt_date(ev["start"]).rsplit(",", 1)[0]
     tyr = f"{ev['year']}" + (L(f"年({tday})", f" ({tday})") if tday else L("年", ""))
     # このページに結果の欄(入賞者の欄 または 結果(速報)の欄)がある年だけ、題名・説明文に「結果」と書く(#358)
-    has_results = bool(summ) or bool(ctx.get("event_results", {}).get(ev["id"]))
+    has_results = event_has_results(ev, ctx)
     # 結果の欄が UWW の公式結果の日本代表の成績だけの回(日本の選手の行が1件以上)は、題名に「日本代表の結果」と書く(#432)
     team_jp = bool(summ) and summ[0] > 0 and all(players.is_uww(r) for _, r in ctx.get("winners", {}).get(ev["id"], []))
     # 説明文の後ろの「いつ・どこで」。日付が推定(derived)の回は「開催」と書かず、本文と同じく動画の配信日を書く。
@@ -3205,7 +3211,11 @@ def build(root=HERE, inline_css=False, only=None):
             cat_names = {c["slug"]: c["name"] for c in cats}
             home[lang] = {"tech": [{"id": v["id"], "t": v["t"], "cat": N(cat_names.get(v["cat"], "")), "href": U("/technique/" + v["cat"] + "/")}
                                    for v in sorted(shown, key=lambda v: v.get("p") or "", reverse=True)[:12]],
-                          "photos": photo_gallery.home_cards(ctx, photos_by_page, me)}
+                          "photos": photo_gallery.home_cards(ctx, photos_by_page, me),
+                          # 結果がある開催回(トップの「結果が出ています」「結果あり」に使う)。開催回ページに結果の欄があるか、
+                          # 「結果」のリンク(event_links。UWW の公式結果冊子など)がある回
+                          "res": sorted(ev["id"] for ev in data["events"] if event_has_results(ev, ctx)
+                                        or any("結果" in (x.get("label") or "") for x in ev.get("links") or []))}
             # 選手ページ(players.csv / player_results.csv があるときだけ作られる)
             pages.extend(players.build(root, data, ctx, me))
             # 歴代優勝者のページ(/champions/)。日本語版と英語版(英語版の名前はローマ字が確かな人だけ。#76)

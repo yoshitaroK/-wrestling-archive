@@ -163,7 +163,7 @@ def _js_sort(items, before):
 HERO_MIN_N = 3
 
 class _Top:
-    def __init__(self, data, slugs, hero, rules, names, now):
+    def __init__(self, data, slugs, hero, rules, names, now, res=()):
         self.d, self.R = data, rules
         self.PAGES = slugs
         self.HERO = hero or []
@@ -178,11 +178,35 @@ class _Top:
         for v in data.get("videos", []):
             if v.get("e"):
                 self.by_event.setdefault(v["e"], []).append(v)
+        # 表示用の本数:見られる動画(a)と配信前の枠(u)。top.js の prep と同じ。data は書き換えず、ID → [a, u] で持つ
+        self.ev_n, self.s_n = {}, {}
+        for v in data.get("videos", []):
+            if v.get("vs") == 'unavailable':
+                continue
+            i = 1 if v.get("vs") == 'upcoming' else 0
+            for table, key in ((self.ev_n, v.get("e")), (self.s_n, v.get("s"))):
+                if key:
+                    table.setdefault(key, [0, 0])[i] += 1
+        self.res = set(res)  # 結果がある開催回(home.json の res と同じ)
         self.today_iso = now.astimezone(datetime.timezone.utc).date().isoformat()
         jst = datetime.timezone(datetime.timedelta(hours=9))
         self.today = now.astimezone(jst).date().isoformat()
         self.week_ago = (now - datetime.timedelta(days=7)).astimezone(jst).date().isoformat()
         self.soon_to = (now + datetime.timedelta(days=3)).astimezone(jst).date().isoformat()
+
+    def nums(self, x):
+        """開催回か大会の (見られる動画の本数, 配信前の枠の本数)"""
+        return tuple((self.ev_n if "series" in x else self.s_n).get(x["id"], (0, 0)))
+
+    def count_html(self, x):
+        """top.js の countHtml と同じ"""
+        a, u = self.nums(x)
+        h = []
+        if a:
+            h.append(f'<span class="num">{a}</span>' + L('本', ' video' if a == 1 else ' videos'))
+        if u:
+            h.append(L(f'配信予定<span class="num">{u}</span>本', f'<span class="num">{u}</span> scheduled'))
+        return L('・', ', ').join(h)
 
     def N(self, x):
         return self.names.get(x, x) if i18n.LANG == 'en' and x else x
@@ -202,12 +226,13 @@ class _Top:
     # (HERO_MIN_N はモジュールの先頭。top.js の HERO_MIN_N と同じ数)
     def feature(self):
         R, E = self.R, self.d.get("events", [])
-        # top.js の buildFeature と同じ:最近の大会は動画が HERO_MIN_N 本以上、これからの大会は開催回ページを先に作った回も入れる
-        past = _js_sort([e for e in E if e.get("n", 0) >= HERO_MIN_N and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled' and not R["NO_HERO"].get(e["series"])],
+        # top.js の buildFeature と同じ:最近の大会は見られる動画が HERO_MIN_N 本以上、これからの大会は開催回ページを先に作った回も入れる
+        past = _js_sort([e for e in E if self.nums(e)[0] >= HERO_MIN_N and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled' and not R["NO_HERO"].get(e["series"])],
                         lambda a, b: a["start"] < b["start"])
         future = _js_sort([e for e in E if (e.get("n", 0) > 0 or (e["id"] in self.PAGES and e.get("status") == 'scheduled')) and e.get("start") and e["start"] > self.today_iso and not R["NO_HERO"].get(e["series"])],
                           lambda a, b: not (a["start"] < b["start"]))
-        used = {}
+        used, seen = {}, set()  # used:使った写真、seen:もう出した開催回(同じ大会を2回出さない)
+        TXT = self.FEAT_TXT[i18n.LANG]
 
         def photo_for(e):
             keys = [self.U('/photos/' + self.PAGES[e["id"]] + '/') if e["id"] in self.PAGES else '', self.U('/photos/' + e["series"] + '/')]
@@ -227,10 +252,11 @@ class _Top:
             s = self.S.get(e["series"])
             vs = self.by_event.get(e["id"], [])
             v = next((x for x in vs if x.get("k") == 'match'), vs[0] if vs else None)
+            seen.add(e["id"])
             return {"kind": kind, "href": self.event_page(e["id"]) or self.link_to(e["series"], e["id"]),
                     "name": L(e.get("official_name") or e.get("name"), self.N(s["name"] if s else e.get("name")) + ' ' + str(e["year"])),
                     "short": self.N(s["name"] if s else e.get("name")), "year": e["year"], "off": L(e.get("official_name") or e.get("name") or '', ''), "start": e.get("start"),
-                    "meta": '<span><span class="num">' + str(e.get("n", 0)) + '</span>' + L('本', ' video' if e.get("n", 0) == 1 else ' videos') + '</span><span>' + esc(fmt_range(e.get("start"), e.get("end"))) + '</span>' +
+                    "meta": ('<span>' + self.count_html(e) + '</span>' if self.count_html(e) else '') + '<span>' + esc(fmt_range(e.get("start"), e.get("end"))) + '</span>' +
                             ('<span>' + esc(self.N(e["venue"])) + '</span>' if e.get("venue") else ''),
                     "photo": photo_for(e), "vid": v["id"] if v else ''}
 
@@ -250,8 +276,16 @@ class _Top:
         live = sorted(live, key=functools.cmp_to_key(live_cmp))
         out = []
         for e in live:
-            kind = 'soon' if e["start"] > self.today else ('live' if (e.get("end") or e["start"]) >= self.today else 'result')
+            a, u = self.nums(e)
+            kind = ('soon' if e["start"] > self.today else 'live' if (e.get("end") or e["start"]) >= self.today else
+                    'result' if e["id"] in self.res else 'recent')
+            if kind == 'recent' and not a + u:
+                continue  # 終わったのに結果も動画もない大会は、見るものがないので出さない
             x = ev_slide(e, kind)
+            # 結果がまだの大会は、動画(または配信予定)がある大会ページを1つ目のボタンにする(top.js の buildFeature と同じ)
+            if e["id"] not in self.res and a + u:
+                x["cta"] = ((TXT["recent"][1] if a else self.page_txt()) if kind == 'recent' else
+                            L('配信を見る', 'Watch the streams') if a else TXT["upcoming"][1])
             if not x["photo"] and e["id"] in R["FEATURE_ART"]:
                 x["art"] = R["FEATURE_ART"][e["id"]]
             if not x["photo"] and not x.get("art") and not x["vid"]:
@@ -261,17 +295,17 @@ class _Top:
                 m = next((v for v in vs if v.get("k") == 'match'), vs[0] if vs else None)
                 if m:
                     x["vid"] = m["id"]
-            if not e.get("n"):
-                x["meta"] = '<span>' + esc(fmt_range(e.get("start"), e.get("end"))) + '</span>' + ('<span>' + esc(self.N(e["venue"])) + '</span>' if e.get("venue") else '')
             x["ext"], x["extLabel"] = e["links"][0]["url"], e["links"][0].get("label")
             if R.get("FEAT_SPECIAL", {}).get(e["id"]) and i18n.LANG == 'ja':
                 x["special"] = R["FEAT_SPECIAL"][e["id"]]
             out.append(x)
-        rank = {'live': 0, 'soon': 1, 'result': 2}
+        rank = {'live': 0, 'soon': 1, 'result': 2, 'recent': 2}
         out = [p[0] for p in sorted([(x, i) for i, x in enumerate(out)], key=lambda p: (rank[p[0]["kind"]], p[1]))]
         # 開催予定の大会は近い順に2件まで(小さな大会のすぐあとに大きな大会が控えているとき、両方出せるように)。top.js の buildFeature も同じにする
-        for fe in future[:2]:
+        for fe in [e for e in future if e["id"] not in seen][:2]:
             x = ev_slide(fe, 'upcoming')
+            if not sum(self.nums(fe)):
+                x["cta"] = self.page_txt()  # 配信の枠がまだない大会
             if not x["photo"] and fe["id"] in R["FEATURE_ART"]:
                 x["art"] = R["FEATURE_ART"][fe["id"]]
             if not x["photo"] and not x.get("art") and not x["vid"]:
@@ -281,15 +315,20 @@ class _Top:
                 m = next((v for v in vs if v.get("k") == 'match'), vs[0] if vs else None)
                 if m:
                     x["vid"] = m["id"]
-            if not fe.get("n"):
-                x["meta"] = '<span>' + esc(fmt_range(fe.get("start"), fe.get("end"))) + '</span>' + ('<span>' + esc(self.N(fe["venue"])) + '</span>' if fe.get("venue") else '')
             out.append(x)
-        out += [ev_slide(e, 'recent') for e in past[:2]]
+        out += [ev_slide(e, 'recent') for e in [e for e in past if e["id"] not in seen][:2]]
+        # 残りは写真。同じ写真ページへの写真は1枚だけ
+        pages = {p["href"] for i, p in enumerate(self.HERO) if used.get(i)}
         for i, p in enumerate(self.HERO):
-            if not used.get(i) and len(out) < 5:
+            if not used.get(i) and p["href"] not in pages and len(out) < 5:
                 used[i] = 1
+                pages.add(p["href"])
                 out.append({"kind": 'photo', "href": p["href"], "name": p.get("label"), "meta": '', "photo": p, "vid": ''})
         return out
+
+    @staticmethod
+    def page_txt():
+        return L('大会ページを見る', 'See the tournament page')
 
     FEAT_TXT = {
         'ja': {'soon': ['まもなく開催', '大会公式サイトを見る'], 'live': ['開催中', '結果・速報を見る'], 'result': ['結果が出ています', '結果を見る'],
@@ -323,8 +362,10 @@ class _Top:
                # 特集ページがある回は、特集ページへのボタンを大きく一番前に出し、公式サイトは2つ目に回す(top.js の showFeature と同じ)
                ('<div class="ctas"><a class="cta cta-sp" href="' + esc(f["special"]) + '">特集ページを見る</a><a class="cta2" href="' + esc(f["ext"]) + '" target="_blank" rel="noopener">' + (esc(f["extLabel"]) + 'を見る' if f.get("extLabel") else t[1]) + ' ↗</a></div>'
                 if f.get("ext") and f.get("special") else
+                '<div class="ctas"><a class="cta" href="' + esc(f["href"]) + '">' + f["cta"] + '</a><a class="cta2" href="' + esc(f["ext"]) + '" target="_blank" rel="noopener">' + (esc(f["extLabel"]) + 'を見る' if i18n.LANG == 'ja' and f.get("extLabel") else self.FEAT_TXT[i18n.LANG]["soon"][1]) + ' ↗</a></div>'
+                if f.get("ext") and f.get("cta") else
                 '<div class="ctas"><a class="cta" href="' + esc(f["ext"]) + '" target="_blank" rel="noopener">' + (esc(f["extLabel"]) + 'を見る' if i18n.LANG == 'ja' and f.get("extLabel") else t[1]) + ' ↗</a><a class="cta2" href="' + esc(f["href"]) + '">' + L('大会ページへ', 'Tournament page') + '</a></div>'
-                if f.get("ext") else '<a class="cta" href="' + esc(f["href"]) + '" tabindex="-1">' + t[1] + '</a>') + '</div>' +
+                if f.get("ext") else '<a class="cta" href="' + esc(f["href"]) + '" tabindex="-1">' + (f.get("cta") or t[1]) + '</a>') + '</div>' +
                '<div class="fside">' + (('<a class="fposter" href="' + esc(f["href"]) + '" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/' + esc(f["vid"]) + '/maxresdefault.jpg" alt="" referrerpolicy="no-referrer" data-thumb></a>') if yt else '') +
                ('<div class="fnav"><button type="button" class="fb" data-feat="-1" aria-label="' + L('前の特集', 'Previous') + '">‹</button><div class="fdots">' +
                 ''.join('<button type="button" data-featto="' + str(k) + '" aria-label="' + L(f"{k + 1}件目({n}件中)", f"Item {k + 1} of {n}") + '"' + (' aria-current="true"' if k == 0 else '') + '></button>' for k in range(n)) +
@@ -364,8 +405,8 @@ class _Top:
                   ' alt="" loading="lazy" decoding="async" style="object-position:' + esc(art.get("pos") or '50% 50%') + '"></div>')
         else:
             th = thumb(first["id"] if first else '', s["name"] if s else '')
-        n = e.get("n", 0)
-        cnt = ('<span class="num">' + str(n) + '</span>' + L(f"本 {e['year']}年 ", f" videos · {e['year']} · ")) if n else L(f"{e['year']}年 結果あり ", f"{e['year']} · Results · ")
+        c = self.count_html(e)
+        cnt = (c + L(' ', ' · ') if c else '') + L(f"{e['year']}年 ", f"{e['year']} · ") + (L('結果あり ', 'Results · ') if not c and e["id"] in self.res else '')
         return ('<a class="tile" href="' + esc(self.event_page(e["id"]) or self.link_to(e["series"], e["id"])) + '">' + th +
                 '<div class="tt">' + esc(self.N(s["name"] if s else e.get("name"))) + '</div><div class="tm">' + cnt + fmt_short(e.get("start")) +
                 ((L('〜', '–') + fmt_short(e["end"])) if e.get("end") and e["end"] != e.get("start") else '') + '</div></a>')
@@ -389,7 +430,7 @@ class _Top:
         return m
 
     def tile_series(self, s):
-        evs = [e for e in s["events"] if e.get("n", 0) > 0]
+        evs = [e for e in s["events"] if sum(self.nums(e)) > 0]
         lv = self.by_event.get(evs[-1]["id"], []) if evs else []
         fv = next((v for v in lv if v.get("k") == 'match'), lv[0] if lv else None)
         yrs = [e["year"] for e in evs]
@@ -398,7 +439,7 @@ class _Top:
             lo, hi = min(yrs), max(yrs)
             span = str(lo) + ((L('〜', '–') + str(hi)) if lo != hi else '') + L('年', '')
         return ('<a class="tile" href="' + esc(self.series_page(s["id"]) or self.link_to(s["id"], '')) + '">' + thumb(fv["id"] if fv else '', self.N(s["name"])) +
-                '<div class="tt">' + esc(self.N(s["name"])) + '</div><div class="tm"><span class="num">' + str(s.get("n", 0)) + '</span>' + L('本 ', ' video · ' if s.get("n", 0) == 1 else ' videos · ') + span + '</div></a>')
+                '<div class="tt">' + esc(self.N(s["name"])) + '</div><div class="tm">' + self.count_html(s) + L(' ', ' · ') + span + '</div></a>')
 
     def series_page(self, sid):
         s = self.S.get(sid)
@@ -421,11 +462,11 @@ class _Top:
         home = home or {}
         E = self.d.get("events", [])
         series = [self.S[x["id"]] for x in self.d.get("series", []) if x["id"] in self.S]
-        past = _js_sort([e for e in E if (e.get("n", 0) > 0 or (e.get("links") and e["id"] in self.PAGES)) and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled'],
+        past = _js_sort([e for e in E if (sum(self.nums(e)) > 0 or (e.get("links") and e["id"] in self.PAGES and e["id"] in self.res)) and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled'],
                         lambda a, b: a["start"] < b["start"])[:12]
-        future = _js_sort([e for e in E if e.get("n", 0) > 0 and e.get("start") and e["start"] > self.today_iso], lambda a, b: not (a["start"] < b["start"]))
+        future = _js_sort([e for e in E if sum(self.nums(e)) > 0 and e.get("start") and e["start"] > self.today_iso], lambda a, b: not (a["start"] < b["start"]))
         recent = _js_sort([v for v in self.d.get("videos", []) if v.get("vs") not in ('unavailable', 'upcoming')], lambda a, b: a["p"] < b["p"])[:12]
-        rich = sorted([x for x in series if x.get("master") and x.get("n", 0) > 0], key=lambda x: -x["n"])[:12]
+        rich = sorted([x for x in series if x.get("master") and self.nums(x)[0] > 0], key=lambda x: -self.nums(x)[0])[:12]
         k = [0]
         all_ = lambda href, text=None: '<a class="all" href="' + href + '">' + (text or L('すべて見る ›', 'See all ›')) + '</a>'
 
@@ -447,7 +488,7 @@ class _Top:
                     L(esc(fmt_date(self.jst_date(v["p"]))) + 'に公開', 'Published ' + esc(fmt_date(self.jst_date(v["p"])))) + '</div></a>')
         h += shelf(L('最近追加した動画', 'Recently added videos'), L('YouTubeへの公開が新しい順', 'Newest on YouTube first'), [vtile(v) for v in recent], '', 'NEW VIDEOS')
         for c in self.SHELF_CATS[i18n.LANG]:
-            lst = _js_sort([x for x in series if x.get("n", 0) > 0 and c[0] in (x.get("groups") or [])],
+            lst = _js_sort([x for x in series if sum(self.nums(x)) > 0 and c[0] in (x.get("groups") or [])],
                            lambda a, b: not ((self.latest(b) or '') < (self.latest(a) or '')))[:12]
             if lst:
                 h += shelf(c[1], '', [self.tile_series(x) for x in lst], '<button type="button" class="all" data-cat="' + esc(c[0]) + '">' + L('すべて見る ›', 'See all ›') + '</button>', c[2] if len(c) > 2 else '')
@@ -506,7 +547,7 @@ def render(data, slugs, hero, rules, now=None, home=None, uww_n=0):
         for ev in data.get("events", []):
             if ev.get("fy_label") and ev["fy_label"] not in names:
                 names[ev["fy_label"]] = i18n.fy_label(ev["fy_label"])
-    t = _Top(data, slugs, hero, rules, names, now or datetime.datetime.now(datetime.timezone.utc))
+    t = _Top(data, slugs, hero, rules, names, now or datetime.datetime.now(datetime.timezone.utc), (home or {}).get("res") or ())
     parts = {}
     feat = t.feature()
     fh = t.feature_html(feat)
