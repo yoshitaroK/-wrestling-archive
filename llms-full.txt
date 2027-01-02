@@ -3,7 +3,7 @@
 > YouTubeで公開されている日本のレスリング大会の配信・動画3,382本を、大会名・開催年・日程ごとに整理した Japan Wrestling Channel 公式のアーカイブです。動画はサイト内の YouTube プレーヤーで再生できます。大会の開催日・会場は照合用の大会データに基づきます。
 
 - サイト: https://japanwrestlingchannel.com/
-- データ更新日: 2027年1月1日
+- データ更新日: 2027年1月2日
 - お問い合わせ: https://japanwrestlingchannel.com/contact.html
 
 ## 主なページ
@@ -104,7 +104,6 @@
 ### サンフラワーカップ
 - 大会ページ: https://japanwrestlingchannel.com/events/sunflower-cup/
 - [鏡優翔 SUNFLOWER CUP 2027 supported by SUNTORY](https://japanwrestlingchannel.com/events/sunflower-cup/2027/): 2027年1月5日〜6日(予定)・神奈川・横浜BUNTAI・動画0本・配信予定8本
-  - ニュース: [サンフラワーカップが1月5・6日に横浜で開催 幼年から中学生まで、4面のマットで配信](https://japanwrestlingchannel.com/news/2027-sunflower-cup-preview/)
 
 ### 天皇杯全日本選手権
 - 大会ページ: https://japanwrestlingchannel.com/events/tenno-cup/
@@ -733,7 +732,6 @@
 
 ## ニュース(新しい順)
 
-- 2026-12-30 [サンフラワーカップが1月5・6日に横浜で開催 幼年から中学生まで、4面のマットで配信](https://japanwrestlingchannel.com/news/2027-sunflower-cup-preview/): パリ五輪金メダリストの鏡優翔が大会会長を務める「鏡優翔 SUNFLOWER CUP 2027」が1月5日(火)と6日(水)、横浜BUNTAIで開かれる。5日は幼年・小学1・2年とビギナー、6日は小学3〜6年と中学生。試合はマットごとにYouTubeで配信される予定。
 - 2026-12-30 [ソウル五輪金のジュルファラキャンさん死去、62歳 アルメニアの名監督](https://japanwrestlingchannel.com/news/2026-uww-julfalakyan-obituary/): 1988年ソウル五輪の男子グレコローマン68kg級金メダリスト、レボン・ジュルファラキャンさんが12月28日に亡くなった。62歳。アルメニア代表の監督を20年間務め、7人の世界王者を育てた。
 - 2026-12-29 [石井亜海、ライバル森川美和との対決を制す 世界選手権初戦敗退から立て直し](https://japanwrestlingchannel.com/news/2026-uww-ishii-beats-morikawa/): 天皇杯の女子68kg級で、石井亜海が森川美和に3-1で勝って優勝した。アジア大会で金メダルを取りながら世界選手権は初戦で敗れるなど、浮き沈みの大きかった1年を優勝で締めくくった。
 - 2026-12-28 [元木咲良、ライバル尾﨑野乃香に7-0 妹の日陽里と姉妹で天皇杯優勝](https://japanwrestlingchannel.com/news/2026-uww-motoki-beats-ozaki/): 天皇杯の女子62kg級決勝で、パリ五輪金メダルの元木咲良が尾﨑野乃香に7-0で勝った。65kg級の妹・日陽里と合わせ、姉妹での優勝は2017年の川井姉妹以来になる。UWW が伝えた藤波朱理、樋口黎の話も紹介する。
