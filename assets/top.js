@@ -325,6 +325,10 @@ var SHELF_CATS = L([['大学','大学の大会','UNIVERSITY'],['高校','高校�
 /* ---------- 特集(トップの大きな写真。‹ › で切り替える) ---------- */
 // 大きな枠に出さない大会(主催者の希望)。下の列には出る
 var NO_HERO = {'x-fujinami-cup':1};
+// この時刻までトップページ(特集・「これから開催される大会」の列・区分ごとの列)に出さない開催回。大会ページ・大会一覧・カレンダーには今までどおり出る
+var TOP_FROM = {'wre-2027-sunflower-cup-0105':'2027-01-04T18:00:00+09:00'};
+function held(e){ var t = TOP_FROM[e.id]; return !!t && Date.now() < Date.parse(t); }
+function heldSeries(s){ return s.events.some(held) && !s.a; } // 見られる動画がある大会は、前の回のために列に残す
 // 特集の一番前に出さない開催回(国スポは終わったので、次の大会に席を譲る)。大会ページや下の列には今までどおり出る
 var HIDE_FEAT = {'wre-2026-kokutai-1012':1};
 // 特集の一番前に並べる順番(開催中→まもなく開催→結果の順に分けたうえで、ここに書いた開催回が先、あとは開催日の新しい順)
@@ -345,7 +349,7 @@ function buildFeature(){
   var past = DATA.events.filter(function(e){ return e.a>=HERO_MIN_N && e.start && e.start<=TODAY_ISO && e.status!=='cancelled' && !NO_HERO[e.series]; })
     .sort(function(a,b){ return a.start<b.start?1:-1; });
   // 「これから開催される大会」は、配信枠がある大会のほか、開催回ページを先に作った大会(動画はまだ無い)も入れる
-  var future = DATA.events.filter(function(e){ return (e.n>0 || (PAGES[e.id] && e.status==='scheduled')) && e.start && e.start>TODAY_ISO && !NO_HERO[e.series]; })
+  var future = DATA.events.filter(function(e){ return (e.n>0 || (PAGES[e.id] && e.status==='scheduled')) && e.start && e.start>TODAY_ISO && !NO_HERO[e.series] && !held(e); })
     .sort(function(a,b){ return a.start<b.start?-1:1; });
   var used = {}, seen = {}; // used:使った写真、seen:もう出した開催回(同じ大会を2回出さない)
   // 大会の写真(hero.json に載っている写真だけ)があればそれを、なければ試合動画のサムネイルを背景にする
@@ -368,7 +372,7 @@ function buildFeature(){
   }
   // 始まる3日前から終わって7日までの大会で、結果・公式サイトのリンク(overrides.json の event_links)がある大会を一番前に出す
   var today = jstDate(new Date().toISOString()), weekAgo = jstDate(new Date(Date.now()-7*864e5).toISOString()), soonTo = jstDate(new Date(Date.now()+3*864e5).toISOString());
-  var live = DATA.events.filter(function(e){ return e.links && e.links.length && PAGES[e.id] && e.start && (e.start<=soonTo || (FEAT_FROM[e.id] && FEAT_FROM[e.id]<=today)) && (e.end||e.start)>=weekAgo && e.status!=='cancelled' && !NO_HERO[e.series] && !HIDE_FEAT[e.id]; })
+  var live = DATA.events.filter(function(e){ return e.links && e.links.length && PAGES[e.id] && e.start && (e.start<=soonTo || (FEAT_FROM[e.id] && FEAT_FROM[e.id]<=today)) && (e.end||e.start)>=weekAgo && e.status!=='cancelled' && !NO_HERO[e.series] && !HIDE_FEAT[e.id] && !held(e); })
     .sort(function(a,b){ var ia = FEAT_ORDER.indexOf(a.id), ib = FEAT_ORDER.indexOf(b.id);
       if(ia<0) ia = 99; if(ib<0) ib = 99; if(ia!==ib) return ia-ib; return a.start<b.start?1:-1; });
   function kindOfEv(e){ return e.start>today ? 'soon' : (e.end||e.start)>=today ? 'live' : RES[e.id] ? 'result' : 'recent'; }
@@ -454,7 +458,7 @@ function renderShelves(){
   // 見られる動画か配信予定がある大会に加えて、結果・速報のリンク(event_links)と大会ページがあり、結果が出ている大会(国スポなど)も入れる
   var past = DATA.events.filter(function(e){ return (e.a+e.u>0 || (e.links && e.links.length && PAGES[e.id] && RES[e.id])) && e.start && e.start<=TODAY_ISO && e.status!=='cancelled'; })
     .sort(function(a,b){ return a.start<b.start?1:-1; }).slice(0,12);
-  var future = DATA.events.filter(function(e){ return e.a+e.u>0 && e.start && e.start>TODAY_ISO; })
+  var future = DATA.events.filter(function(e){ return e.a+e.u>0 && e.start && e.start>TODAY_ISO && !held(e); })
     .sort(function(a,b){ return a.start<b.start?-1:1; });
   var recent = V.filter(function(v){ return v.vs!=='unavailable' && v.vs!=='upcoming'; }).slice().sort(function(a,b){ return a.p<b.p?1:-1; }).slice(0,12);
   var rich = DATA.series.filter(function(s){ return s.master && s.a>0; }).sort(function(a,b){ return b.a-a.a; }).slice(0,12);
@@ -468,7 +472,7 @@ function renderShelves(){
   }), '', 'NEW VIDEOS');
   // 区分ごとの列(開催日の新しい大会から)
   SHELF_CATS.forEach(function(c){
-    var list = DATA.series.filter(function(s){ return s.a+s.u>0 && (s.groups||[]).indexOf(c[0])>=0; }).sort(function(a,b){ return (b.latest||'') < (a.latest||'') ? -1 : 1; }).slice(0,12);
+    var list = DATA.series.filter(function(s){ return s.a+s.u>0 && (s.groups||[]).indexOf(c[0])>=0 && !heldSeries(s); }).sort(function(a,b){ return (b.latest||'') < (a.latest||'') ? -1 : 1; }).slice(0,12);
     if(list.length) h += shelf(c[1], '', list.map(tileSeries), '<button type="button" class="all" data-cat="'+esc(c[0])+'">'+L('すべて見る ›','See all ›')+'</button>', c[2]);
   });
   var tech = HOME.tech || [];
@@ -973,7 +977,8 @@ var blankUrl = !location.hash.replace(/^#/,'') && !new URLSearchParams(location.
 // 書き込んだ日が今日(日本時間)で、検索・絞り込みの指定が URL に無いときは、data.json を読まずに書き込まれた画面をそのまま使う。
 // 日付が変わったあと(次の更新の前)は、開催中・これからの大会の並びが変わるので、今までどおり data.json を読んで描き直す
 // (列の「これから/最近」は世界時の日付 TODAY_ISO で分けるので、それも書き込んだときと同じであること)
-if(PRE && !window.__DATA__ && blankUrl && PRE.today === jstDate(new Date().toISOString()) && PRE.iso === TODAY_ISO){
+if(PRE && !window.__DATA__ && blankUrl && PRE.today === jstDate(new Date().toISOString()) && PRE.iso === TODAY_ISO &&
+   (PRE.held||[]).every(function(id){ return held({id:id}); })){ // 隠していた大会を出す時刻を過ぎていたら、描き直す
   LITE = true;
   FEAT = PRE.feat || []; showFeature(0);
   document.getElementById('feat').removeAttribute('data-wait');

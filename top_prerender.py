@@ -84,7 +84,7 @@ def _js_value(src, name):
 def read_rules(root):
     with open(os.path.join(root, "assets", "top.js"), encoding="utf-8") as f:
         src = f.read()
-    return {k: _js_value(src, k) for k in ("NO_HERO", "HIDE_FEAT", "FEAT_ORDER", "FEAT_FROM", "FEATURE_ART", "FEAT_SPECIAL")}
+    return {k: _js_value(src, k) for k in ("NO_HERO", "HIDE_FEAT", "FEAT_ORDER", "FEAT_FROM", "TOP_FROM", "FEATURE_ART", "FEAT_SPECIAL")}
 
 
 # ---------- top.js と同じ書き方(文字の形をそろえる) ----------
@@ -188,6 +188,7 @@ class _Top:
                 if key:
                     table.setdefault(key, [0, 0])[i] += 1
         self.res = set(res)  # 結果がある開催回(home.json の res と同じ)
+        self.now = now
         self.today_iso = now.astimezone(datetime.timezone.utc).date().isoformat()
         jst = datetime.timezone(datetime.timedelta(hours=9))
         self.today = now.astimezone(jst).date().isoformat()
@@ -222,6 +223,15 @@ class _Top:
         from urllib.parse import urlencode
         return '#' + urlencode([('s', sid)] + ([('e', eid)] if eid else []))
 
+    def held(self, e):
+        """top.js の held と同じ。TOP_FROM に書いた時刻まで、トップページに出さない開催回"""
+        t = self.R["TOP_FROM"].get(e["id"])
+        return bool(t) and self.now < datetime.datetime.fromisoformat(t)
+
+    def held_series(self, s):
+        """top.js の heldSeries と同じ"""
+        return any(self.held(e) for e in self.S[s["id"]]["events"]) and not self.nums(s)[0]
+
     # ---- 特集(buildFeature の1件目) ----
     # (HERO_MIN_N はモジュールの先頭。top.js の HERO_MIN_N と同じ数)
     def feature(self):
@@ -229,7 +239,7 @@ class _Top:
         # top.js の buildFeature と同じ:最近の大会は見られる動画が HERO_MIN_N 本以上、これからの大会は開催回ページを先に作った回も入れる
         past = _js_sort([e for e in E if self.nums(e)[0] >= HERO_MIN_N and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled' and not R["NO_HERO"].get(e["series"])],
                         lambda a, b: a["start"] < b["start"])
-        future = _js_sort([e for e in E if (e.get("n", 0) > 0 or (e["id"] in self.PAGES and e.get("status") == 'scheduled')) and e.get("start") and e["start"] > self.today_iso and not R["NO_HERO"].get(e["series"])],
+        future = _js_sort([e for e in E if (e.get("n", 0) > 0 or (e["id"] in self.PAGES and e.get("status") == 'scheduled')) and e.get("start") and e["start"] > self.today_iso and not R["NO_HERO"].get(e["series"]) and not self.held(e)],
                           lambda a, b: not (a["start"] < b["start"]))
         used, seen = {}, set()  # used:使った写真、seen:もう出した開催回(同じ大会を2回出さない)
         TXT = self.FEAT_TXT[i18n.LANG]
@@ -263,7 +273,7 @@ class _Top:
         live = [e for e in E if e.get("links") and e["id"] in self.PAGES and e.get("start")
                 and (e["start"] <= self.soon_to or (R["FEAT_FROM"].get(e["id"]) and R["FEAT_FROM"][e["id"]] <= self.today))
                 and (e.get("end") or e["start"]) >= self.week_ago and e.get("status") != 'cancelled'
-                and not R["NO_HERO"].get(e["series"]) and not R["HIDE_FEAT"].get(e["id"])]
+                and not R["NO_HERO"].get(e["series"]) and not R["HIDE_FEAT"].get(e["id"]) and not self.held(e)]
         order = R["FEAT_ORDER"]
 
         def live_cmp(a, b):
@@ -464,7 +474,7 @@ class _Top:
         series = [self.S[x["id"]] for x in self.d.get("series", []) if x["id"] in self.S]
         past = _js_sort([e for e in E if (sum(self.nums(e)) > 0 or (e.get("links") and e["id"] in self.PAGES and e["id"] in self.res)) and e.get("start") and e["start"] <= self.today_iso and e.get("status") != 'cancelled'],
                         lambda a, b: a["start"] < b["start"])[:12]
-        future = _js_sort([e for e in E if sum(self.nums(e)) > 0 and e.get("start") and e["start"] > self.today_iso], lambda a, b: not (a["start"] < b["start"]))
+        future = _js_sort([e for e in E if sum(self.nums(e)) > 0 and e.get("start") and e["start"] > self.today_iso and not self.held(e)], lambda a, b: not (a["start"] < b["start"]))
         recent = _js_sort([v for v in self.d.get("videos", []) if v.get("vs") not in ('unavailable', 'upcoming')], lambda a, b: a["p"] < b["p"])[:12]
         rich = sorted([x for x in series if x.get("master") and self.nums(x)[0] > 0], key=lambda x: -self.nums(x)[0])[:12]
         k = [0]
@@ -488,7 +498,7 @@ class _Top:
                     L(esc(fmt_date(self.jst_date(v["p"]))) + 'に公開', 'Published ' + esc(fmt_date(self.jst_date(v["p"])))) + '</div></a>')
         h += shelf(L('最近追加した動画', 'Recently added videos'), L('YouTubeへの公開が新しい順', 'Newest on YouTube first'), [vtile(v) for v in recent], '', 'NEW VIDEOS')
         for c in self.SHELF_CATS[i18n.LANG]:
-            lst = _js_sort([x for x in series if sum(self.nums(x)) > 0 and c[0] in (x.get("groups") or [])],
+            lst = _js_sort([x for x in series if sum(self.nums(x)) > 0 and c[0] in (x.get("groups") or []) and not self.held_series(x)],
                            lambda a, b: not ((self.latest(b) or '') < (self.latest(a) or '')))[:12]
             if lst:
                 h += shelf(c[1], '', [self.tile_series(x) for x in lst], '<button type="button" class="all" data-cat="' + esc(c[0]) + '">' + L('すべて見る ›', 'See all ›') + '</button>', c[2] if len(c) > 2 else '')
@@ -578,7 +588,8 @@ def render(data, slugs, hero, rules, now=None, home=None, uww_n=0):
     # top.js が data.json を読まずに最初の画面を動かすための中身(特集の全件・開催年の選択肢・作った日)。
     # トップの列と特集が両方そろったときだけ書く(どちらかが欠けたら、top.js は今までどおり data.json を読む)
     if sh and fh and parts.get("stat") and parts.get("build"):
-        pre = {"today": t.today, "iso": t.today_iso, "feat": feat, "years": t.years()}
+        pre = {"today": t.today, "iso": t.today_iso, "feat": feat, "years": t.years(),
+               "held": [e["id"] for e in data.get("events", []) if t.held(e)]}
         parts["json"] = ('<script type="application/json" id="top-pre">' +
                          json.dumps(pre, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>')
     return parts
